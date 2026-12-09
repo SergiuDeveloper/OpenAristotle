@@ -1,0 +1,766 @@
+"use strict";
+const V = new URL(document.currentScript.src).search;   // ?v=<site version>, passed on so workers and data are fresh too
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(k => k != null));
+  return n;
+};
+const GROUPS = [
+  ["Conditions", "#f0506e", "disease symptom syndrome risk_factor"],
+  ["Drugs & substances", "#3b8bf5", "drug drug_class chemical food"],
+  ["Body & biology", "#f0a020", "anatomical_structure cell_type protein gene biological_process"],
+  ["Organisms", "#45b369", "pathogen organism"],
+  ["Tests & procedures", "#9470ee", "procedure diagnostic_test medical_device measurement"],
+  ["People", "#14b8a6", "population_group person"],
+  ["Organizations", "#e060b0", "organization"],
+  ["Places", "#b07d56", "place"],
+  ["Habits & behaviors", "#b8a820", "behavior"],
+  ["Other", "#8b95a5", ""],
+];
+const groupOf = {};
+GROUPS.forEach(([, , cs], i) => cs.split(" ").forEach(c => groupOf[c] = i));
+const TEXT_PREDS = new Set(["name", "also_known_as", "definition", "instance_of"]);
+const MAX_ROWS = 500;
+
+const ents = new Map();          // atom -> {id, name, cls, group, out, in, nb: Map(neighbour -> count)}
+const stmtById = new Map();
+let articles = {}, hiddenGroups = new Set(), graph, view = { type: "overview" }, focus = null;
+
+const plain = a => a.replace(/^v_(?=\d)/, "").replace(/_/g, " ");
+const label = a => ents.get(a)?.name ?? plain(a);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const ent = a => {
+  if (!ents.has(a)) ents.set(a, { id: a, name: plain(a), cls: [], group: GROUPS.length - 1, aka: [], out: [], in: [], nb: new Map() });
+  return ents.get(a);
+};
+
+// ------------------------------------------------------------ data
+async function loadData() {
+  const r = await fetch("data/kb.json" + V);
+  if (!r.ok) throw new Error("could not load data/kb.json");
+  const kb = await r.json();
+  articles = kb.articles;
+  const preds = new Map();
+  for (const [id, s, p, type, o, meta] of kb.stmts) {
+    const st = { id, s, p, type, o, meta };
+    stmtById.set(id, st);
+    preds.set(p, (preds.get(p) ?? 0) + 1);
+    const e = ent(s);
+    e.out.push(st);
+    if (p === "instance_of") { e.cls.push(o); ent(o).in.push(st); continue; }
+    if (p === "also_known_as") { e.aka.push(type === 0 ? plain(o) : o); continue; }
+    if (p === "name" && type === 1) { e.name = o; continue; }
+    if (type === 0) {
+      const f = ent(o);
+      f.in.push(st);
+      if (s !== o) { e.nb.set(o, (e.nb.get(o) ?? 0) + 1); f.nb.set(s, (f.nb.get(s) ?? 0) + 1); }
+    }
+  }
+  for (const e of ents.values()) {
+    const c = e.cls.find(c => c in groupOf);
+    if (c) e.group = groupOf[c];
+    e.aka = [...new Set(e.aka)];
+  }
+  for (const [p, n] of [...preds].sort((a, b) => b[1] - a[1]))
+    $("preds").append(el("button", { className: "chip", textContent: `${p} ${n}`, onclick: () => setQuery(`fact(S, ${p}, O).`) }));
+}
+
+// ------------------------------------------------------------ graph
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let colors = {};
+const readColors = () => colors = { ink: css("--ink"), bg: css("--bg"), island: css("--island"), line: css("--edge"), soft: css("--soft"), accent: css("--accent") };
+
+function graphData() {
+  const visible = a => ents.has(a) && !hiddenGroups.has(ents.get(a).group);
+  let ids;
+  if (view.type === "overview") ids = [...ents.keys()].filter(visible);
+  else if (view.type === "focus") ids = [view.id, ...[...ents.get(view.id).nb.keys()].filter(visible)];
+  else ids = view.ids.filter(visible);
+  $("caption").textContent = view.type === "overview" ? `All ${ids.length.toLocaleString()} concepts`
+    : view.type === "focus" ? `All ${(ids.length - 1).toLocaleString()} concepts linked to ${ents.get(view.id).name}`
+    : ids.length ? `${ids.length.toLocaleString()} concepts in your query` : "No concepts to draw for this query";
+  const set = new Set(ids), links = new Map();
+  for (const a of ids) for (const st of ents.get(a).out) {
+    if (st.type !== 0 || TEXT_PREDS.has(st.p) || st.s === st.o || !set.has(st.o)) continue;
+    const k = st.s + "|" + st.o;
+    if (!links.has(k)) links.set(k, { source: st.s, target: st.o, preds: new Set() });
+    links.get(k).preds.add(plain(st.p));
+  }
+  const old = new Map(graph.graphData().nodes.map(n => [n.id, n]));
+  return { nodes: ids.map(id => old.get(id) ?? { id }), links: [...links.values()] };
+}
+
+let hover = null, byDegree = [];
+// a light pull to the middle, so unconnected concepts stay in view
+function gravity() {
+  let nodes = [];
+  const f = k => { for (const n of nodes) { n.vx -= n.x * k * .06; n.vy -= n.y * k * .06; } };
+  f.initialize = ns => { nodes = ns; };
+  return f;
+}
+// labels: most connected first, skipping any that would overlap one already drawn
+const widths = new Map();
+let labelHits = [];                                   // [screen box, concept] of every name drawn: a tap on a name picks that concept
+function labelAt(e) {
+  if (!e) return null;
+  const c = $("graph").querySelector("canvas").getBoundingClientRect(), x = e.clientX - c.left, y = e.clientY - c.top;
+  for (let k = labelHits.length; k--;) {               // drawn last = on top
+    const [b, id] = labelHits[k];
+    if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return id;
+  }
+  return null;
+}
+function drawLabels(ctx, scale) {
+  const w = graph.width(), h = graph.height(), grid = new Map(), cell = 80;
+  labelHits = [];
+  ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineJoin = "round";
+  const list = hover ? [{ id: hover }, ...byDegree] : byDegree;
+  let shown = 0;
+  if (view.type === "overview") {                     // island titles, on top of the links: inside the island, or above it once zoomed in
+    const px = w < 500 ? 11 : 13, above = scale > .55, taken = [];
+    ctx.font = `600 ${px / scale}px system-ui, sans-serif`; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4 / scale; ctx.strokeStyle = colors.bg; ctx.fillStyle = colors.ink;
+    for (const i of islands) {                        // biggest first
+      if (i.list.length < 2 || i.r * scale < (w < 500 ? 5 : 12)) continue;   // too small for a title yet
+      const lines = [i.title];
+      const p = graph.graph2ScreenCoords(i.x, above ? i.y - i.r : i.y);
+      if (p.x < -150 || p.y < -40 || p.x > w + 150 || p.y > h + 40) continue;
+      const cy = above ? p.y - px : p.y;
+      const half = Math.max(...lines.map(t => widths.get(px + t) ?? widths.set(px + t, ctx.measureText(t).width * scale).get(px + t))) / 2, hh = lines.length * px * .6;
+      const cx = half * 2 + 12 < w && p.x > 0 && p.x < w ? Math.max(half + 6, Math.min(w - half - 6, p.x)) : p.x;
+      const box = [cx - half - 8, cy - hh - 5, cx + half + 8, cy + hh + 5];
+      if (taken.some(o => box[0] < o[2] && o[0] < box[2] && box[1] < o[3] && o[1] < box[3])) continue;
+      taken.push(box);
+      if (i.key && ents.has(i.key)) labelHits.push([box, i.key]);
+      lines.forEach((t, k) => {
+        const g = graph.screen2GraphCoords(cx, cy + (k - (lines.length - 1) / 2) * px * 1.2);
+        ctx.strokeText(t, g.x, g.y); ctx.fillText(t, g.x, g.y);
+      });
+    }
+    ctx.textBaseline = "top";
+  }
+  const roomy = view.type !== "overview" || scale > .55;
+  for (let n of list) {
+    if (!roomy && n.id !== hover) { if (!hover) break; continue; }
+    const forced = n.id === hover || n.id === focus;
+    if (n.x === undefined) n = byDegree.find(m => m.id === n.id);
+    if (!n || n.x === undefined) continue;
+    const p = graph.graph2ScreenCoords(n.x, n.y);
+    if (p.x < 0 || p.y < 0 || p.x > w || p.y > h) continue;
+    const name = ents.get(n.id).name, t = name.length > 32 ? name.slice(0, 31) + "…" : name;
+    const px = n.id === focus ? 15 : 12, tw = t.length * px * .55, top = p.y + drawn(n, scale) * scale + 2;
+    const box = [p.x - tw / 2, top, p.x + tw / 2, top + px + 2], keys = [];
+    for (let x = Math.floor(box[0] / cell); x <= Math.floor(box[2] / cell); x++)
+      for (let y = Math.floor(box[1] / cell); y <= Math.floor(box[3] / cell); y++) keys.push(x + "," + y);
+    if (!forced && keys.some(k => grid.get(k)?.some(o => box[0] < o[2] && o[0] < box[2] && box[1] < o[3] && o[1] < box[3]))) continue;
+    keys.forEach(k => (grid.get(k) ?? grid.set(k, []).get(k)).push(box));
+    labelHits.push([[box[0] - 4, box[1] - 3, box[2] + 4, box[3] + 3], n.id]);
+    const y = n.y + drawn(n, scale) + 2 / scale;
+    ctx.font = `${n.id === focus ? 600 : 400} ${px / scale}px system-ui, sans-serif`;
+    ctx.lineWidth = 3 / scale; ctx.strokeStyle = colors.bg; ctx.strokeText(t, n.x, y);
+    ctx.fillStyle = colors.ink; ctx.fillText(t, n.x, y);
+    if (++shown > 220) break;
+  }
+}
+// Overview: islands by kind, detailed kind or article; concepts spiral out from the most connected. Never overlaps.
+let rim = null;                                       // outer size of the ring of loose concepts
+let islands = [], home = new Map();                   // home: concept -> its island
+function articleOf() {
+  const count = new Map(), out = new Map();
+  for (const st of stmtById.values()) for (const x of st.type === 0 && st.p !== "instance_of" ? [st.s, st.o] : [st.s]) {
+    const art = st.id.split("_")[0], c = count.get(x) ?? count.set(x, new Map()).get(x);
+    c.set(art, (c.get(art) ?? 0) + 1);
+  }
+  for (const [a, c] of count) out.set(a, [...c].sort((x, y) => y[1] - x[1])[0][0]);
+  for (const [id, x] of Object.entries(articles)) out.set(x.title.toLowerCase().replace(/[^a-z0-9]+/g, "_"), id);
+  return out;
+}
+const aspect = () => Math.max(.6, Math.min(1.35, Math.sqrt($("graph").clientWidth / Math.max(1, $("graph").clientHeight))));
+// One cluster per condition (or drug, ...): every other concept joins the one it is most tied to
+function clusterBy(g) {
+  const art = articleOf(), topic = e => articles[art.get(e.id)]?.title.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  const out = new Map(), score = (e, n) => {
+    const N = ents.get(n).nb;
+    let w = e.nb.get(n) + (topic(e) === n ? 2 : 0);
+    for (const x of e.nb.keys()) if (N.has(x)) w += 1 / Math.log(2 + ents.get(x).nb.size);
+    return w;
+  };
+  const rest = [];
+  for (const e of ents.values()) {
+    if (e.group === g) { out.set(e.id, e.id); continue; }
+    let best = null, top = 0;
+    for (const n of e.nb.keys()) if (ents.get(n).group === g) { const w = score(e, n); if (w > top) { top = w; best = n; } }
+    if (best) out.set(e.id, best); else rest.push(e);
+  }
+  const near = rest.map(e => {                        // no direct link: its article's subject, else a specific neighbour's cluster
+    if (ents.get(topic(e))?.group === g) return [e.id, topic(e)];
+    const votes = new Map();
+    for (const n of e.nb.keys()) if (out.has(n) && ents.get(n).nb.size < 40) votes.set(out.get(n), (votes.get(out.get(n)) ?? 0) + 1);
+    return [e.id, [...votes].sort((x, y) => y[1] - x[1])[0]?.[0]];
+  });
+  for (const [a, c] of near) if (c) out.set(a, c);    // the rest stay loose, around the clusters
+  return out;
+}
+function buildIslands(mode) {
+  const each = mode.startsWith("each"), own = each ? clusterBy(+mode.slice(4)) : null;
+  const GAP = 36, members = new Map();
+  const art = mode === "article" ? articleOf() : null;
+  const keyOf = e => each ? own.get(e.id) ?? "" : mode === "article" ? articles[art.get(e.id)]?.title ?? "General terms"
+    : mode === "class" ? cap(plain(e.cls.find(c => c in groupOf) ?? e.cls.find(c => c === "study" || c === "event" || c === "publication" || c === "guideline" || c === "concept") ?? "other"))
+    : GROUPS[e.group][0];
+  for (const e of ents.values()) { const k = keyOf(e); (members.get(k) ?? members.set(k, []).get(k)).push(e.id); }
+  const loose = each ? members.get("") ?? [] : [];
+  if (each) members.delete("");
+  islands = [...members].map(([title, list]) => ({
+    title: each ? cap(label(title)) : title, key: each ? title : null, r: list.length < 2 ? 30 : GAP * Math.sqrt(list.length) + 30,
+    list: list.sort((x, y) => (y === title) - (x === title) || ents.get(y).nb.size - ents.get(x).nb.size),
+  })).sort((x, y) => y.r - x.r);
+  home = new Map();
+  for (const i of islands) for (const a of i.list) home.set(a, i);
+  const CELL = 300, near = new Map(), wide = aspect(), NONE = [];   // near: which islands could touch one in this grid cell
+  const step = each ? 30 : 14;
+  let last = null, from = 0;
+  for (const i of islands) {
+    const gap = !each ? 320 : i.list.length < 2 ? 60 : 200;
+    // pack: first free spot on a widening, wide-screen spiral
+    for (let t = last === i.r ? from : 0; ; t++) {    // same size as the one before: earlier spots are known to be taken
+      const d = step * Math.sqrt(t), x = wide * d * Math.cos(t * 2.39996), y = d / wide * Math.sin(t * 2.39996);
+      if ((near.get(Math.floor(x / CELL) * 65536 + Math.floor(y / CELL)) ?? NONE).every(o => Math.hypot(o.x - x, o.y - y) > o.r + i.r + gap)) { i.x = x; i.y = y; from = t; last = i.r; break; }
+    }
+    const reach = i.r * 2 + gap;                      // later islands are never bigger
+    for (let cx = Math.floor((i.x - reach) / CELL); cx <= Math.floor((i.x + reach) / CELL); cx++)
+      for (let cy = Math.floor((i.y - reach) / CELL); cy <= Math.floor((i.y + reach) / CELL); cy++) {
+        const key = cx * 65536 + cy;
+        (near.get(key) ?? near.set(key, []).get(key)).push(i);
+      }
+    i.list.forEach((a, k) => {
+      const d = GAP * Math.sqrt(k), th = k * 2.39996;
+      ents.get(a).home = [i.x + d * Math.cos(th), i.y + d * Math.sin(th)];
+    });
+  }
+  rim = null;
+  if (!loose.length) return;
+  // loose concepts: an even ring around the clusters, each on the side of what it links to
+  const R0 = 120 + Math.max(...islands.map(i => Math.hypot(i.x / wide, i.y * wide) + i.r * Math.max(wide, 1 / wide)));
+  const R1 = Math.sqrt(R0 * R0 + loose.length * 60 * 60 / Math.PI), angle = new Map();
+  for (const i of islands) for (const a of i.list) angle.set(a, Math.atan2(i.y, i.x));
+  for (let pass = 0, left = loose; pass < 6; pass++) {
+    const found = [];
+    for (const a of left) {
+      let x = 0, y = 0;
+      for (const n of ents.get(a).nb.keys()) if (angle.has(n)) { x += Math.cos(angle.get(n)); y += Math.sin(angle.get(n)); }
+      if (x || y) found.push([a, Math.atan2(y, x)]);
+    }
+    found.forEach(([a, th]) => angle.set(a, th));
+    left = left.filter(a => !angle.has(a));
+  }
+  loose.sort((a, b) => (angle.get(a) ?? 9) - (angle.get(b) ?? 9));
+  loose.forEach((a, j) => {
+    const th = -Math.PI + 2 * Math.PI * (j + .5) / loose.length, R = Math.sqrt(R0 * R0 + (j * .618034 % 1) * (R1 * R1 - R0 * R0));
+    const x = wide * R * Math.cos(th), y = R / wide * Math.sin(th);
+    ents.get(a).home = [x, y];
+    home.set(a, { x, y });
+  });
+  rim = [wide * R1, R1 / wide];
+}
+// One concept: its neighbours on rings around it, one sector per kind
+function rings(nodes) {
+  const ARC = 120, STEP = 85, wide = aspect(), rest = nodes.filter(n => n.id !== focus);
+  const by = GROUPS.map((_, g) => rest.filter(n => ents.get(n.id).group === g)).filter(l => l.length);
+  const pos = new Map([[focus, [0, 0]]]);
+  let start = -Math.PI / 2;
+  for (const list of by) {
+    const width = 2 * Math.PI * list.length / rest.length;
+    list.sort((a, b) => ents.get(b.id).nb.size - ents.get(a.id).nb.size);
+    for (let k = 0, i = 0; i < list.length; k++) {
+      const R = 200 + k * STEP, fit = Math.max(1, Math.floor(width * R / ARC)), row = list.slice(i, i + fit);
+      row.forEach((n, j) => {
+        const th = start + width * (j + .5) / row.length;
+        pos.set(n.id, [wide * R * Math.cos(th), R / wide * Math.sin(th)]);
+      });
+      i += row.length;
+    }
+    start += width;
+  }
+  return pos;
+}
+const touch = matchMedia("(pointer: coarse)").matches;
+const TAP_MIN = 7;      // phones: a dot must be drawn at least this many pixels across (radius) to be tappable
+let pinched = false;   // a two-finger gesture is under way: its finger lifts are not taps
+let userMoved = false;
+function drawGraph() {
+  const data = graphData(), fixed = view.type !== "set";
+  if (view.type === "overview") data.nodes.forEach(n => { [n.x, n.y] = [n.fx, n.fy] = ents.get(n.id).home; });
+  else if (view.type === "focus") {
+    const pos = rings(data.nodes);
+    data.nodes.forEach(n => { [n.x, n.y] = [n.fx, n.fy] = pos.get(n.id); });
+  } else data.nodes.forEach(n => { n.fx = n.fy = undefined; });
+  graph.d3Force("charge").strength(-700);
+  graph.d3Force("link").distance(130).strength(.08);
+  graph.cooldownTime(fixed ? 0 : 4000).linkDirectionalArrowLength(fixed && view.type === "overview" ? 0 : 4);
+  byDegree = data.nodes.slice().sort((a, b) => (b.id === focus) - (a.id === focus) || ents.get(b.id).nb.size - ents.get(a.id).nb.size);
+  $("grouping").hidden = view.type !== "overview";
+  hover = null; userMoved = false;
+  graph.graphData(data);
+  sendLinks(data);
+  if (!fixed) graph.d3ReheatSimulation();
+  fitPending = !fixed;
+  if (fixed) setTimeout(fit, 60);
+}
+let fitPending = false;
+const radius = n => 3 + Math.min(9, Math.sqrt(ents.get(n.id).nb.size));
+const drawn = (n, scale) => Math.max(radius(n), (view.type === "overview" ? (graph.width() < 500 ? .6 : 1.1) : 4) / scale);
+
+function fit() {
+  const { nodes } = graph.graphData();
+  if (!nodes.length || userMoved) return;
+  const over = view.type === "overview", ms = view.type === "set" ? 500 : 0;
+  const xs = over ? rim ? [-rim[0], rim[0]] : islands.flatMap(i => [i.x - i.r, i.x + i.r]) : nodes.map(n => n.x);
+  const ys = over ? rim ? [-rim[1], rim[1]] : islands.flatMap(i => [i.y - i.r, i.y + i.r]) : nodes.map(n => n.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const top = 48, bottom = $("legend").offsetHeight + 24;   // keep clear of the selector and the legend
+  const z = Math.min(2.2, (graph.width() - (over ? 24 : 70)) / Math.max(1, x1 - x0), Math.max(60, graph.height() - top - bottom) / Math.max(1, y1 - y0));
+  graph.centerAt((x0 + x1) / 2, (y0 + y1) / 2 + (bottom - top) / 2 / z, ms);
+  graph.zoom(z, ms);
+}
+
+// Overview drawing
+let shot = null, base = null, ver = 0, asked = "", askTimer = 0;   // shot: links at the last view; base: links of the whole graph
+let linkWorker = null;
+if (window.OffscreenCanvas && window.Worker) {
+  linkWorker = new Worker("links-worker.js" + V);
+  linkWorker.onmessage = ({ data }) => {
+    if (data.ver !== ver) return data.bmp.close();
+    if (shot && shot !== base) shot.bmp.close();
+    shot = data; base ??= data;
+    graph.linkColor(graph.linkColor());               // redraw
+  };
+}
+function curve(s, t) {
+  const A = home.get(s.id), B = home.get(t.id);
+  if (A !== B) return [s.x, s.y, A.x * .75 + B.x * .25, A.y * .75 + B.y * .25, A.x * .25 + B.x * .75, A.y * .25 + B.y * .75, t.x, t.y];
+  const cx = (s.x + t.x) * .3 + A.x * .4, cy = (s.y + t.y) * .3 + A.y * .4;
+  return [s.x, s.y, (s.x + 2 * cx) / 3, (s.y + 2 * cy) / 3, (t.x + 2 * cx) / 3, (t.y + 2 * cy) / 3, t.x, t.y];
+}
+let linksOf = new Map();
+function sendLinks(data) {
+  clearTimeout(askTimer);
+  ver++; shot?.bmp.close(); if (base !== shot) base?.bmp.close(); shot = base = null; asked = "";
+  linksOf = new Map();
+  if (view.type !== "overview") return;
+  const at = new Map(data.nodes.map(n => [n.id, n])), segs = new Float32Array(data.links.length * 8), kinds = new Uint8Array(data.links.length);
+  data.links.forEach((l, i) => {
+    const s = at.get(l.source.id ?? l.source), t = at.get(l.target.id ?? l.target), c = { pts: curve(s, t) };
+    segs.set(c.pts, i * 8);
+    const same = home.get(s.id) === home.get(t.id);
+    kinds[i] = same ? ents.get(s.id).group * 2 + 1 : GROUPS.length * 2;   // links between clusters are grey
+    for (const x of [s.id, t.id]) (linksOf.get(x) ?? linksOf.set(x, []).get(x)).push(c.pts);
+  });
+  linkWorker?.postMessage({ segs, kinds, colors: [...GROUPS.map(g => g[1]), "#7f8aa3"] });
+}
+function paintOverview(ctx, scale) {
+  const w = graph.width(), h = graph.height(), a = graph.screen2GraphCoords(0, 0), b = graph.screen2GraphCoords(w, h);
+  ctx.fillStyle = colors.island; ctx.beginPath();
+  for (const i of islands) if (i.list.length > 1) { ctx.moveTo(i.x + i.r, i.y); ctx.arc(i.x, i.y, i.r, 0, 7); }
+  ctx.fill();
+  // ask for the links at this view once it stops moving
+  const key = [w, h, scale, a.x, a.y].join();
+  if (linkWorker && key !== asked) {
+    asked = key; clearTimeout(askTimer);
+    const view = { W: w * 1.4, H: h * 1.4, dpr: Math.min(2, devicePixelRatio || 1), k: scale, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, ver };
+    askTimer = setTimeout(() => linkWorker.postMessage(view), 120);
+  }
+  const box = p => [p.x - p.W / 2 / p.k, p.y - p.H / 2 / p.k, p.W / p.k, p.H / p.k];
+  if (shot) {
+    const [x, y, W, H] = box(shot), p = x <= a.x && y <= a.y && x + W >= b.x && y + H >= b.y ? shot : base;
+    if (hover) ctx.globalAlpha = .3;
+    ctx.drawImage(p.bmp, ...box(p)); ctx.globalAlpha = 1;
+  }
+  if (hover) {
+    ctx.strokeStyle = colors.accent; ctx.lineWidth = 1.6 / scale; ctx.beginPath();
+    for (const p of linksOf.get(hover) ?? []) { ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(...p.slice(2)); }
+    ctx.stroke();
+  }
+  const paths = GROUPS.map(() => new Path2D());
+  for (const n of byDegree) {
+    const r = drawn(n, scale);
+    if (n.x + r < a.x || n.y + r < a.y || n.x - r > b.x || n.y - r > b.y) continue;
+    const p = paths[ents.get(n.id).group];
+    if (r * scale < 2) p.rect(n.x - r * .9, n.y - r * .9, r * 1.8, r * 1.8);   // too small to tell from a circle
+    else { p.moveTo(n.x + r, n.y); p.arc(n.x, n.y, r, 0, 7); }
+    if (n.id === hover) { ctx.lineWidth = 6 / scale; ctx.strokeStyle = colors.accent; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.stroke(); }
+  }
+  paths.forEach((p, g) => { ctx.fillStyle = GROUPS[g][1]; ctx.fill(p); });
+}
+
+const touches = (l, a) => a && (l.source.id === a || l.target.id === a);
+function initGraph() {
+  buildIslands($("groupby").value);
+  $("groupby").onchange = () => { buildIslands($("groupby").value); drawGraph(); };
+  readColors();
+  const box = $("graph");
+  graph = new ForceGraph(box)
+    .nodeVal(1).nodeLabel(() => "")
+    // overview links are curves pulled through both islands, so links between the same two islands travel together
+    // thousands of links: links-worker.js draws them, paintOverview shows the picture
+    .linkCanvasObjectMode(() => view.type === "overview" ? "replace" : undefined)
+    .linkCanvasObject(() => {})
+    .linkPointerAreaPaint((l, color, ctx, scale) => {
+      if (view.type === "overview" || l.source.x === undefined) return;           // thousands of links: only concepts react to the mouse
+      ctx.strokeStyle = color; ctx.lineWidth = 6 / scale;
+      ctx.beginPath(); ctx.moveTo(l.source.x, l.source.y); ctx.lineTo(l.target.x, l.target.y); ctx.stroke();
+    })
+    .linkColor(l => touches(l, hover) ? colors.accent : view.type === "set" || touches(l, focus) ? colors.line : colors.line + "30")
+    .linkWidth(l => touches(l, hover) ? 1.8 : 1)
+    .onRenderFramePre((ctx, scale) => { if (view.type === "overview") paintOverview(ctx, scale); })
+    .linkDirectionalArrowLength(3).linkDirectionalArrowRelPos(.9)
+    .linkLabel(l => {
+      const d = document.createElement("div");
+      d.textContent = `${label(l.source.id)} → ${[...l.preds].join(", ")} → ${label(l.target.id)}`;
+      return d.innerHTML;                       // escaped text
+    })
+    .nodeCanvasObject((n, ctx, scale) => {
+      if (view.type === "overview") return;           // drawn by paintOverview
+      const e = ents.get(n.id), r = drawn(n, scale), main = n.id === focus;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fillStyle = GROUPS[e.group][1]; ctx.fill();
+      if (main || n.id === hover) { ctx.lineWidth = 2.5 / scale; ctx.strokeStyle = colors.accent; ctx.stroke(); }
+    })
+    .nodePointerAreaPaint((n, c, ctx, scale) => {
+      const r = drawn(n, scale);
+      if (touch && r * scale < TAP_MIN) return;      // phones: a dot too small to aim at can't be tapped (it would catch pinches)
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(n.x, n.y, touch ? r + 6 / scale : Math.max(radius(n) + 3, 5 / scale), 0, 7); ctx.fill();
+    })
+    .onRenderFramePost(drawLabels)
+    .onNodeHover(n => { nodeHover = n ? n.id : null; setHover(); })
+    // A name drawn on top of a dot wins: what you tap is what you see
+    .onNodeClick((n, e) => { if (!pinched) go(labelAt(e) ?? n.id); })
+    // A tap on a name picks it. Otherwise, mouse: empty space goes back to the overview; touch: nothing (the reset button does)
+    .onBackgroundClick(e => {
+      if (pinched) return;
+      const id = labelAt(e);
+      if (id) go(id); else if (focus && !touch && e?.pointerType !== "touch") location.hash = "#/";
+    })
+    .onLinkClick((l, e) => { const id = !pinched && labelAt(e); if (id) go(id); })   // a name drawn over a link
+    .onEngineTick(() => { if (fitPending && (fitPending = false, true)) setTimeout(fit, 900); })
+    .onEngineStop(fit)
+    .autoPauseRedraw(true);
+  graph.d3Force("gravity", gravity());
+  // Phones: a pinch's first finger often lands on a concept. Don't drag concepts by touch (that steals the pinch from
+  // zooming), and don't count a finger lifted from a two-finger gesture as a tap.
+  if (touch) graph.enableNodeDrag(false);
+  // Mouse: a name under the pointer is what's hovered (and clicked), even over another concept's dot
+  let nodeHover = null, nameHover = null;
+  function setHover() {
+    const h = nameHover ?? nodeHover;
+    if (h === hover) return;
+    hover = h; graph.linkColor(graph.linkColor()); box.style.cursor = h ? "pointer" : "";
+  }
+  box.addEventListener("pointermove", e => { if (e.pointerType !== "touch") { nameHover = labelAt(e); setHover(); } }, { passive: true });
+  box.addEventListener("pointerleave", () => { nameHover = nodeHover = null; setHover(); });
+  const fingers = new Set();
+  box.addEventListener("pointerdown", e => { fingers.add(e.pointerId); if (fingers.size > 1) pinched = true; }, { capture: true, passive: true });
+  for (const ev of ["pointerup", "pointercancel"]) box.addEventListener(ev, e => {
+    fingers.delete(e.pointerId);
+    if (!fingers.size && pinched) setTimeout(() => { pinched = false; });   // after this lift's click, which comes in the same event
+  }, { capture: true, passive: true });
+  for (const ev of ["wheel", "pointerdown"]) box.addEventListener(ev, () => { userMoved = true; }, { capture: true, passive: true });
+  let shape = aspect();
+  new ResizeObserver(() => {
+    if (!box.clientWidth || !box.clientHeight) return;
+    graph.width(box.clientWidth).height(box.clientHeight);
+    if (Math.abs(aspect() - shape) > .15) { shape = aspect(); buildIslands($("groupby").value); drawGraph(); }
+    else fit();
+  }).observe(box);
+  addEventListener("themechange", () => { readColors(); graph.linkColor(graph.linkColor()); });
+  GROUPS.forEach(([name, color], i) => {
+    const dot = el("i"); dot.style.background = color;
+    const b = el("button", {}, dot, name);
+    b.setAttribute("aria-pressed", "true");
+    b.onclick = () => {
+      hiddenGroups.has(i) ? hiddenGroups.delete(i) : hiddenGroups.add(i);
+      b.setAttribute("aria-pressed", String(!hiddenGroups.has(i)));
+      drawGraph();
+    };
+    $("legend").append(b);
+  });
+}
+
+// ------------------------------------------------------------ concept panel
+const go = a => {
+  const h = "#/c/" + encodeURIComponent(a);
+  if (location.hash === h) route(); else location.hash = h;
+};
+const link = (a, className = "link") => el("button", { className, textContent: label(a), onclick: () => go(a) });
+const value = (type, o) => type === 0 && ents.has(o) ? link(o) : type === 0 ? plain(o) : o;
+
+function sourceLink(id) {
+  const a = articles[id.split("_")[0]];
+  return a ? el("a", { href: a.url, target: "_blank", rel: "noopener", textContent: a.title, title: id }) : id;
+}
+function factLine(st, incoming) {
+  const li = el("li", {}, incoming ? link(st.s) : value(st.type, st.o));
+  const m = el("div", { className: "meta" });
+  st.meta.forEach(([k, t, v]) => m.append(`${plain(k)}: `, value(t, v), "; "));
+  m.append("from ", sourceLink(st.id));
+  li.append(m);
+  return li;
+}
+function factGroups(list, incoming) {
+  const by = new Map();
+  for (const st of list) (by.get(st.p) ?? by.set(st.p, []).get(st.p)).push(st);
+  const frag = document.createDocumentFragment();
+  for (const [p, sts] of [...by].sort((a, b) => b[1].length - a[1].length)) {
+    const ul = el("ul", { className: "facts" });
+    sts.slice(0, 8).forEach(s => ul.append(factLine(s, incoming)));
+    frag.append(el("h3", { textContent: cap(plain(p)) + (sts.length > 1 ? ` (${sts.length})` : "") }), ul);
+    if (sts.length > 8) {
+      const b = el("button", { className: "more", textContent: `Show ${sts.length - 8} more` });
+      b.onclick = () => { sts.slice(8).forEach(s => ul.append(factLine(s, incoming))); b.remove(); };
+      frag.append(b);
+    }
+  }
+  return frag;
+}
+// concepts that share neighbours with e but are not directly linked to it (rare shared neighbours count more)
+function related(e) {
+  const score = new Map();
+  for (const n of e.nb.keys()) {
+    const nb = ents.get(n).nb, w = 1 / Math.log(2 + nb.size);
+    for (const x of nb.keys()) if (x !== e.id && !e.nb.has(x)) score.set(x, (score.get(x) ?? 0) + w);
+  }
+  return [...score].sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+}
+function showConcept(a) {
+  const e = ents.get(a), box = $("concept");
+  box.replaceChildren();
+  box.scrollTop = 0;
+  box.append(el("h1", { textContent: cap(e.name) }));
+  const cls = [...new Set(e.cls)];
+  if (cls.length) box.append(el("div", { className: "kind", textContent: cls.map(plain).join(", ") }));
+  box.append(el("div", { className: "atom", textContent: a }));
+  const def = e.out.find(s => s.p === "definition");
+  if (def) box.append(el("p", { className: "def", textContent: def.o }));
+  if (e.aka.length) box.append(el("p", { className: "hint", textContent: "Also called " + e.aka.join(", ") }));
+  box.append(el("div", { className: "row" },
+    el("button", { textContent: "Query this concept", onclick: () => setQuery(`fact(${a}, Relation, X) ; fact(X, Relation, ${a}).`) })));
+  const rel = related(e);
+  if (rel.length) box.append(el("h2", { textContent: "Related concepts" }), el("div", { className: "chips" }, ...rel.map(x => link(x, "chip"))));
+  const out = e.out.filter(s => !TEXT_PREDS.has(s.p));
+  if (out.length) box.append(el("h2", { textContent: "Facts" }), factGroups(out, false));
+  const members = e.in.filter(s => s.p === "instance_of"), inc = e.in.filter(s => !TEXT_PREDS.has(s.p));
+  if (inc.length || members.length) box.append(el("h2", { textContent: "Mentioned by" }), factGroups([...inc, ...members], true));
+}
+function showHome() {
+  const box = $("concept");
+  box.replaceChildren(
+    el("h1", { textContent: "Knowledge you can reason over" }),
+    el("p", { className: "def", textContent: "A fully symbolic knowledge base: facts from Wikipedia, reasoned over by a logic engine instead of guessed by an AI. Click a concept to follow its connections, or ask the engine a question." }),
+    el("div", { className: "stats" }, ...[[Object.keys(articles).length, "articles"], [ents.size, "concepts"], [stmtById.size, "facts"]].map(([n, t]) =>
+      el("div", {}, el("b", { textContent: n.toLocaleString() }), el("span", { textContent: t })))),
+    el("h2", { textContent: "More than a knowledge base" }),
+    el("p", { className: "def", textContent: "A knowledge base stores facts. OpenAristotle also reasons over them, so it answers questions whose answer is written nowhere. Tap one to run it:" }),
+    el("ul", { className: "why tries" }, ...[
+      ["Chains facts across articles.", "What does aspirin treat, what does that affect, and what is that part of?", "fact(aspirin, treats, C), fact(C, affects, B), part_of_trans(B, Whole)."],
+      ["Inherits through classes.", "Which drugs treat atrial fibrillation because they are anticoagulants?", "treats_via(Drug, anticoagulant, Disease)."],
+      ["Counts and compares.", "How many drugs treat hypertension?", "aggregate_all(count, D, fact(D, treats, hypertension), N)."],
+      ["Rules out.", "Which atrial fibrillation treatments have no contraindication on record?", "fact(D, treats, atrial_fibrillation), \\+ warning(D, _, contraindicated_in)."],
+      ["Applies safety rules.", "What are blood-pressure drugs contraindicated in?", "fact(D, treats, hypertension), warning(D, Situation, contraindicated_in)."]]
+      .map(([b, q, code]) => el("li", {}, el("b", { textContent: b }), " ", el("a", { href: "#", textContent: q, onclick: e => { e.preventDefault(); setQuery(code); } })))),
+    el("h2", { textContent: "Why use it" }),
+    el("ul", { className: "why" }, ...[
+      ["Safer AI by design.", " The AI only translates. A logic engine derives every answer from explicit facts, so nothing is made up, and when the facts are silent it says so instead of guessing. ", el("a", { href: "about.html#safety", textContent: "How" })],
+      ["Fully symbolic.", " Knowledge is stored as logical facts and rules, not hidden in model weights. You can read, check and fix every one."],
+      ["Multi-hop reasoning.", " The engine chains facts across articles: aspirin treats heart attacks, which affect heart muscle, which is part of the heart. Three facts, three articles."],
+      ["Every fact has a source:", " the exact Wikipedia article version it came from."],
+      ["Made for AI agents.", " Connect yours over ", el("a", { href: "api.html", textContent: "MCP or the API" }), ": free, read-only, no key."]].map(([b, ...t]) => el("li", {}, el("b", { textContent: b }), ...t))),
+    el("h2", { textContent: "Expressive and tractable" }),
+    el("p", { className: "def", textContent: "Every knowledge representation trades off what can be asked (expressivity) against how reliably it is answered (tractability). OpenAristotle keeps both: facts that carry dates, doses, conditions and sources, reasoned over with plain Horn rules under time limits. The formalism matters: across 14 formalisms the paper found averages from 0.546 F1 (neo-Davidsonian events) to 0.615 (triples). In a separate test, learning from the five best, the weakest starting point scored 0.782 F1 and our learned one 0.816 on the same questions. It was learned by rewriting it from the system's failures and keeping only rewrites that scored better." }),
+    el("p", { className: "more" }, el("a", { href: "about.html#expressivity", textContent: "How it was learned" })),
+    el("h2", { textContent: "Results" }),
+    el("div", { className: "stats results" }, ...[["0.97", "F1 on held-out questions", "RAG 0.86 · model alone 0.79"], ["0.98", "F1 on unseen multi-hop", "RAG 0.83"], ["2–4%", "wrong when fact-checking", "RAG 6.7%"]].map(([n, t, c]) =>
+      el("div", {}, el("b", { textContent: n }), el("span", { textContent: t }), el("small", { textContent: c })))),
+    el("p", { className: "more" }, el("a", { href: "results.html", textContent: "All results from the paper" })),
+    el("div", { className: "row" }, el("button", { className: "primary", textContent: "Ask a question", onclick: () => tab("query") }),
+      el("a", { className: "btn", href: "contribute.html", textContent: "Put your agent to work" })),
+    el("h2", { textContent: "Articles" }));
+  const chips = el("div", { className: "chips" });
+  Object.values(articles).sort((x, y) => x.title.localeCompare(y.title)).forEach(a => {
+    const atom = a.title.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    if (ents.has(atom)) chips.append(link(atom, "chip"));
+  });
+  box.append(chips);
+}
+function route() {
+  let a = null;
+  try { a = decodeURIComponent((location.hash.match(/^#\/c\/(.+)/) ?? [])[1] ?? ""); } catch { }
+  if (a && ents.has(a)) { focus = a; view = { type: "focus", id: a }; showConcept(a); document.title = cap(label(a)) + " | OpenAristotle"; }
+  else { focus = null; view = { type: "overview" }; showHome(); document.title = "OpenAristotle"; }
+  $("ffilter").value = "";
+  tab($("facts").hidden ? "concept" : "facts");          // stay on Facts while clicking around
+  drawGraph();
+}
+// ------------------------------------------------------------ facts list
+let shownFacts = [], factCount = 0;
+function fullFact(st) {
+  const m = el("div", { className: "meta" });
+  st.meta.forEach(([k, t, v]) => m.append(`${plain(k)}: `, value(t, v), "; "));
+  m.append("from ", sourceLink(st.id));
+  return el("li", {}, link(st.s), el("span", { className: "rel", textContent: ` ${plain(st.p)} ` }), value(st.type, st.o), m);
+}
+function moreFacts() {
+  const next = shownFacts.slice(factCount, factCount + 100);
+  $("flist").append(...next.map(fullFact));
+  factCount += next.length;
+  const left = shownFacts.length - factCount;
+  $("fmore").hidden = !left;
+  $("fmore").textContent = `Show ${Math.min(100, left)} more of ${left.toLocaleString()} left`;
+}
+function showFacts() {
+  const words = fold($("ffilter").value).split(/\s+/).filter(Boolean);
+  shownFacts = [...stmtById.values()].filter(st =>
+    (!focus || st.s === focus || (st.type === 0 && st.o === focus) || st.meta.some(([, t, v]) => t === 0 && v === focus)) &&
+    (!words.length || (st.text ??= fold([label(st.s), plain(st.p), st.type === 0 ? label(st.o) : st.o, ...st.meta.map(x => x[1] === 0 ? label(x[2]) : x[2])].join(" ")),
+      words.every(w => st.text.includes(w)))));
+  const n = shownFacts.length.toLocaleString();
+  $("fcount").textContent = `${n} fact${shownFacts.length === 1 ? "" : "s"}` + (focus ? ` about ${label(focus)}` : " in the knowledge base") + (words.length ? " match" : "");
+  $("fall").hidden = !focus;
+  $("flist").replaceChildren();
+  factCount = 0;
+  $("facts").scrollTop = 0;
+  moreFacts();
+}
+let ftimer;
+$("ffilter").oninput = () => { clearTimeout(ftimer); ftimer = setTimeout(showFacts, 150); };
+$("fmore").onclick = moreFacts;
+$("fall").onclick = () => { location.hash = "#/"; };
+$("tab-facts").onclick = () => tab("facts");
+
+function tab(name) {
+  if (document.body.classList.contains("graph-big") && name === "query") $("grow").click();
+  if (name === "facts") showFacts();
+  for (const t of ["concept", "facts", "query"]) { $(t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); }
+}
+
+// ------------------------------------------------------------ search
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+let sel = -1;
+function search() {
+  const q = fold($("q").value.trim()), ul = $("hits");
+  ul.replaceChildren(); sel = -1;
+  if (!q) return closeHits();
+  const hits = [];
+  for (const e of ents.values()) {
+    let s = 0;
+    for (const n of [e.name, ...e.aka]) { const f = fold(n); s = Math.max(s, f === q ? 3 : f.startsWith(q) ? 2 : f.includes(q) ? 1 : 0); }
+    if (s) hits.push([s * 1e5 + e.nb.size, e]);
+  }
+  hits.sort((a, b) => b[0] - a[0]).slice(0, 9).forEach(([, e], i) => {
+    const li = el("li", { id: "hit" + i, onmousedown: ev => { ev.preventDefault(); pick(e.id); } }, e.name, el("small", { textContent: plain(e.cls[0] ?? "") }));
+    li.setAttribute("role", "option"); li.dataset.id = e.id;
+    ul.append(li);
+  });
+  if (!hits.length) ul.append(el("li", { textContent: "No concept found" }));
+  ul.hidden = false; $("q").setAttribute("aria-expanded", "true");
+}
+function closeHits() { $("hits").hidden = true; $("q").setAttribute("aria-expanded", "false"); $("q").removeAttribute("aria-activedescendant"); }
+function pick(a) { $("q").value = ""; closeHits(); $("q").blur(); go(a); }
+$("q").oninput = search;
+$("q").onblur = closeHits;
+$("q").onkeydown = ev => {
+  const lis = [...$("hits").querySelectorAll("[data-id]")];
+  if (ev.key === "Escape") return closeHits();
+  if (ev.key === "Enter" && lis.length) return pick((lis[sel] ?? lis[0]).dataset.id);
+  if (!["ArrowDown", "ArrowUp"].includes(ev.key) || !lis.length) return;
+  ev.preventDefault();
+  sel = (sel + (ev.key === "ArrowDown" ? 1 : lis.length - 1 + (sel < 0))) % lis.length;
+  lis.forEach((l, i) => l.setAttribute("aria-selected", String(i === sel)));
+  $("q").setAttribute("aria-activedescendant", lis[sel].id);
+};
+
+// ------------------------------------------------------------ query engine
+let worker, running = 0, qid = 0, timer;
+function startEngine() {
+  worker = new Worker("worker.js" + V);
+  $("run").disabled = true;
+  worker.onmessage = ({ data }) => {
+    if (data.type === "ready") { $("run").disabled = false; if ($("qstatus").textContent.startsWith("Loading")) say("Ctrl+Enter also runs it"); }
+    else if (data.type === "fatal") say("The engine could not start: " + data.message, true);
+    else if (data.id === running) { finish(); showResults(data); }
+  };
+  worker.onerror = e => say("The engine could not start: " + e.message, true);
+}
+function say(t, bad) { $("qstatus").textContent = t; $("qstatus").classList.toggle("error", !!bad); }
+function finish() { running = 0; clearTimeout(timer); $("stop").hidden = true; $("run").disabled = false; }
+function stopQuery(msg) { finish(); worker.terminate(); say(msg, true); startEngine(); }
+function runQuery() {
+  if (running || $("run").disabled) return;
+  let text = $("code").value.trim();
+  if (!text) return say("Type a query first.", true);
+  if (!text.endsWith(".")) text += ".";
+  running = ++qid;
+  $("run").disabled = true; $("stop").hidden = false;
+  $("results").replaceChildren();
+  say("Running…");
+  timer = setTimeout(() => stopQuery("Stopped after 20 seconds. Try a more specific query."), 20000);
+  worker.postMessage({ id: running, text, max: MAX_ROWS + 1 });
+}
+function showResults(r) {
+  if (r.status !== "ok") return say(r.status, true);
+  const keep = r.vars.map((_, i) => r.rows.some(row => row[i][0] !== "v"));      // hide never-bound variables
+  r.vars = r.vars.filter((_, i) => keep[i]);
+  r.rows = r.rows.map(row => row.filter((_, i) => keep[i]));
+  const more = r.rows.length > MAX_ROWS, rows = r.rows.slice(0, MAX_ROWS);
+  const time = r.ms < 1000 ? `${Math.max(1, Math.round(r.ms))} ms` : `${(r.ms / 1000).toFixed(1)} s`;
+  if (!r.vars.length) say(rows.length ? `True (${time})` : `False: nothing in the knowledge base proves it (${time})`);
+  else say(rows.length ? `${more ? `First ${MAX_ROWS}` : rows.length} answer${rows.length === 1 ? "" : "s"} (${time})` : `No answers (${time})`);
+  const found = new Set($("code").value.match(/\b[a-z]\w*/g)?.filter(a => ents.get(a)?.nb.size) ?? []);
+  if (r.vars.length && rows.length) {
+    const body = el("tbody");
+    for (const row of rows) body.append(el("tr", {}, ...row.map(([t, v]) => {
+      const st = t === "e" && stmtById.get(v);
+      if (t === "e" && ents.has(v)) { if (ents.get(v).nb.size) found.add(v); return el("td", {}, link(v)); }
+      if (st) return el("td", {}, sourceLink(v), el("div", { className: "atom", textContent: v }));
+      return el("td", { className: t === "n" ? "num" : "", textContent: t === "e" ? plain(v) : v });
+    })));
+    $("results").append(el("table", {}, el("thead", {}, el("tr", {}, ...r.vars.map(v => el("th", { textContent: v })))), body));
+  }
+  focus = null; view = { type: "set", ids: [...found] };
+  drawGraph();
+}
+function setQuery(text) { $("code").value = text; tab("query"); $("query").scrollTop = 0; if (!touch) $("code").focus(); runQuery(); }
+
+// phones: the page links sit behind the menu button in the top bar
+{
+  const top = document.querySelector(".top"), btn = $("menu");
+  const show = open => { top.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.onclick = e => { e.stopPropagation(); show(!top.classList.contains("open")); };
+  document.addEventListener("click", e => { if (!$("nav").contains(e.target)) show(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") show(false); });
+}
+
+// the reset button: back to the whole graph, fitted to the screen
+$("reset").onclick = () => {
+  userMoved = false;
+  if (location.hash && location.hash !== "#/") location.hash = "#/"; else fit();
+};
+
+// phones: make the graph or the panel bigger
+$("grow").onclick = () => {
+  const big = document.body.classList.toggle("graph-big");
+  $("grow").textContent = big ? "Show details" : "Bigger graph";
+};
+$("run").onclick = runQuery;
+$("stop").onclick = () => stopQuery("Stopped.");
+$("code").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runQuery(); } };
+$("tab-concept").onclick = () => tab("concept");
+$("tab-query").onclick = () => tab("query");
+EXAMPLES.forEach(([title, q]) => $("examples").append(el("li", {}, el("button", { className: "link", textContent: title, onclick: () => setQuery(q) }))));
+$("code").value = EXAMPLES[0][1];
+
+loadData().then(() => {
+  initGraph();
+  addEventListener("hashchange", route);
+  route();
+  startEngine();
+}).catch(e => { $("concept").replaceChildren(el("p", { className: "error", textContent: "The knowledge base could not be loaded: " + e.message })); });

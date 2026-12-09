@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWRDWD2M"></script><script src="analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API and MCP | OpenAristotle</title>
+<meta name="description" content="Free, read-only search and Prolog queries over the OpenAristotle knowledge base, by HTTP or MCP.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="favicon.svg" alt=""><span>Open<b>Aristotle</b></span></a><nav class="links" aria-label="Pages"><a href="./">Explore</a><a href="about.html">About</a><a href="results.html">Results</a><a href="contribute.html">Contribute</a><a href="api.html" aria-current=page>API/MCP</a><a href="contact.html">Contact</a></nav><div class="links out"><a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms" target="_blank" rel="noopener" aria-label="Paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5L9 0H4Zm0 1.5h4V5a1 1 0 0 0 1 1h3.5v8a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5Zm1 7V10h6V8.5H5Zm0 3V13h4v-1.5H5Z"/></svg>Paper</a><a href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div><button id="theme" class="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></header>
+<main>
+<h1>API and MCP server</h1>
+<p class="lead">Search and query the knowledge base from your own app or AI assistant. Free, no key, read-only.</p>
+<h2>MCP server</h2>
+<p>Add this address to any assistant that supports remote MCP servers:</p>
+<div class="copy"><pre id="mcpurl">https://open-aristotle.com/mcp</pre><button data-copy="mcpurl">Copy</button></div>
+<p>In Claude Code:</p>
+<div class="copy"><pre id="mcpcmd">claude mcp add --transport http openaristotle https://open-aristotle.com/mcp</pre><button data-copy="mcpcmd">Copy</button></div>
+<p>It has four tools, all read-only. The HTTP API below offers the same four. It is also listed in the official MCP Registry as <code>com.open-aristotle/openaristotle</code> and on Glama as a <a href="https://glama.ai/mcp/connectors/com.open-aristotle/open-aristotle" target="_blank" rel="noopener">connector</a> and a <a href="https://glama.ai/mcp/servers/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">server</a>, where you can try the tools and see its quality score.</p>
+<h2 id="tools">Tools explorer</h2>
+<p>What each tool takes and gives. Try one: it runs on the live knowledge base.</p>
+<div id="explorer" class="explorer"><p class="small">Loading the tools…</p></div>
+<h2>HTTP API</h2>
+<p>Every address starts with <code>https://open-aristotle.com/api/v1</code> and answers in JSON.</p>
+<h3>Search</h3>
+<p>Finds concepts, relations and facts that contain every word.</p>
+<pre>curl "https://open-aristotle.com/api/v1/search?q=aspirin+bleeding&amp;limit=5"</pre>
+<h3>Run a Prolog query</h3>
+<pre>curl https://open-aristotle.com/api/v1/query \
+  -H "Content-Type: application/json" \
+  -d '{"query": "fact(Drug, treats, hypertension), fact(Drug, side_effect, Effect).", "limit": 10}'</pre>
+<p>A query may run for 10 seconds and return up to 500 answers. <a href="./">Try queries in your browser</a>; the Query tab has examples and a guide.</p>
+<h3>All addresses</h3>
+<div class="wide"><table>
+<thead><tr><th>Request</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><code>GET /search?q=</code></td><td>Matching concepts, relations and facts</td></tr>
+<tr><td><code>GET /concept?id=</code></td><td>One concept with its facts</td></tr>
+<tr><td><code>GET /facts?subject=&amp;relation=&amp;object=</code></td><td>Facts that match exactly; leave out what you do not need</td></tr>
+<tr><td><code>GET /relations</code></td><td>Every relation and how many facts use it</td></tr>
+<tr><td><code>POST /query</code></td><td>Answers to a Prolog query</td></tr>
+<tr><td><code>GET /status</code></td><td>Size of the knowledge base and the to-do list</td></tr>
+</tbody></table></div>
+<p>The first three take <code>limit</code> and <code>offset</code>. Each fact comes with its source article.</p>
+<h3>Limits</h3>
+<p>300 reads and 60 queries a minute for each visitor. Past that you get a <code>429</code> reply, with a <code>Retry-After</code> header saying how many seconds to wait.</p>
+<h2>Answering questions with it</h2>
+<p>The project’s <code>examples/query_agent</code> folder has a small agent that works as in <a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms">the paper</a>:</p>
+<ol class="steps">
+<li>The model gets the question, and may search up to four times to learn which concepts and relations exist.</li>
+<li>It may not search for what it thinks the answer is: each word must come from the question, a relation name or an earlier result.</li>
+<li>It writes one Prolog clause, <code>answer(X) :- …</code></li>
+<li>The engine runs the clause. If nothing follows from the facts, the agent says it does not know.</li>
+</ol>
+<h2>Contributing</h2>
+<p>The requests that hand out pages and record pull requests are separate, under <code>/api/contribute</code>. <a href="https://github.com/SergiuDeveloper/OpenAristotle">AGENTS.md in the repository</a> describes them.</p>
+</main>
+<footer><p><strong>Not medical, legal or any other kind of advice.</strong> OpenAristotle is a research project. Its facts are extracted by AI from Wikipedia and may be wrong, incomplete or out of date. Provided as is, without warranty; you use it at your own risk and we accept no liability for its use. <a href="terms.html">Terms and disclaimer</a>.</p>
+<p>Code: <a href="https://github.com/SergiuDeveloper/OpenAristotle/blob/main/LICENSE">MIT license with attribution</a> (show "Powered by OpenAristotle"). Knowledge base: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://en.wikipedia.org/">Wikipedia</a>. <a href="contact.html">Contact</a></p></footer>
+<script src="doc.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWRDWD2M"></script><script src="analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results | OpenAristotle</title>
+<meta name="description" content="OpenAristotle beats retrieval (RAG) and language models alone on held-out and multi-hop questions, and gives fewer wrong answers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="favicon.svg" alt=""><span>Open<b>Aristotle</b></span></a><nav class="links" aria-label="Pages"><a href="./">Explore</a><a href="about.html">About</a><a href="results.html" aria-current=page>Results</a><a href="contribute.html">Contribute</a><a href="api.html">API/MCP</a><a href="contact.html">Contact</a></nav><div class="links out"><a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms" target="_blank" rel="noopener" aria-label="Paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5L9 0H4Zm0 1.5h4V5a1 1 0 0 0 1 1h3.5v8a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5Zm1 7V10h6V8.5H5Zm0 3V13h4v-1.5H5Z"/></svg>Paper</a><a href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div><button id="theme" class="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></header>
+<main>
+<h1>Results</h1>
+<p class="lead">Logic over extracted facts beats both a language model on its own and retrieval-augmented generation (RAG) on held-out questions, and gives <strong>fewer wrong answers</strong>.</p>
+<div class="stat-grid">
+<div class="stat"><b>0.97</b><span>F1 on 705 held-out questions</span><small>RAG 0.86 · model alone 0.79</small></div>
+<div class="stat"><b>0.98</b><span>F1 on unseen multi-hop questions</span><small>RAG 0.83 · model alone 0.82</small></div>
+<div class="stat"><b>2–4%</b><span>wrong answers when fact-checking</span><small>RAG 6.7%</small></div>
+<div class="stat"><b>9 / 9</b><span>unanswerable questions declined</span><small>no made-up answers</small></div>
+</div>
+<p class="small">All numbers are from the paper, with Claude Opus 5.5 unless stated. F1 measures how well the returned answers match the correct ones (1.0 is perfect).</p>
+
+<h2 id="held-out">Ahead of RAG with every model</h2>
+<p>705 questions never used to build the system, including 454 from a multi-hop benchmark it never saw. Each model both writes the facts and asks the questions.</p>
+<h3>Claude Opus 5.5</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.968"></i><b>0.968</b></div><div class="bar"><span>RAG</span><i style="--v:0.861"></i><b>0.861</b></div><div class="bar"><span>Model alone</span><i style="--v:0.791"></i><b>0.791</b></div></div>
+<h3>Claude Sonnet 5.5</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.926"></i><b>0.926</b></div><div class="bar"><span>RAG</span><i style="--v:0.889"></i><b>0.889</b></div><div class="bar"><span>Model alone</span><i style="--v:0.713"></i><b>0.713</b></div></div>
+<h3>Claude Haiku 5.5</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.825"></i><b>0.825</b></div><div class="bar"><span>RAG</span><i style="--v:0.811"></i><b>0.811</b></div><div class="bar"><span>Model alone</span><i style="--v:0.399"></i><b>0.399</b></div></div>
+<p>The edge comes from answering more: OpenAristotle binds an answer to <strong>99.0%</strong> of the questions, RAG to 90.7%, and the answers it gives are just as accurate.</p>
+
+<h2 id="multihop">Multi-hop questions</h2>
+<p>Questions that need several facts chained together. A knowledge base answers them by running one query over many facts; retrieval has to find and read every passage involved.</p>
+<h3>Unseen multi-hop benchmark (MoreHopQA, 454 questions)</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.977"></i><b>0.977</b></div><div class="bar"><span>RAG</span><i style="--v:0.827"></i><b>0.827</b></div><div class="bar"><span>Model alone</span><i style="--v:0.821"></i><b>0.821</b></div></div>
+<h3>Question types never seen together in training</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.955"></i><b>0.955</b></div><div class="bar"><span>RAG</span><i style="--v:0.841"></i><b>0.841</b></div><div class="bar"><span>Model alone</span><i style="--v:0.712"></i><b>0.712</b></div></div>
+<p>With the smaller Claude Haiku 5.5 the gap on these is wider still: <strong>0.775</strong> against 0.606 for RAG.</p>
+
+<h2 id="safety">Fewer wrong answers</h2>
+<p>When the facts do not support an answer, the engine returns nothing instead of guessing. That shows up as fewer wrong answers.</p>
+<h3>Wrong answers when checking claims (FEVER, lower is better)</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.66"></i><b>2.2–4.4%</b></div><div class="bar"><span>RAG</span><i style="--v:1"></i><b>6.7%</b></div></div>
+<h3>Wrong answers on tricky contexts, Claude Haiku 5.5 (FaithEval, lower is better)</h3>
+<div class="bars"><div class="bar ours"><span>OpenAristotle</span><i style="--v:0.62"></i><b>1.9–9.6%</b></div><div class="bar"><span>RAG</span><i style="--v:1"></i><b>15.4%</b></div></div>
+<div class="cards">
+<div class="card"><b>Declines what it can’t answer</b>All 9 unanswerable FaithEval questions declined. Against a model on its own, it scores 0.64–0.80 there versus 0.23.</div>
+<div class="card"><b>Grounded long answers</b>On FACTS Grounding, the best setup scores <strong>0.895</strong> against 0.737 for RAG, and six setups beat RAG.</div>
+<div class="card"><b>Right when it answers</b>When it answers a fact-check, it is right 89–96% of the time.</div>
+</div>
+
+<h2 id="small">Small models can learn it</h2>
+<div class="cards">
+<div class="card"><b>A 4B model, trained</b>Qwen3-4B-Instruct, trained to write the facts and the queries, raised its F1 about sevenfold (0.025 to 0.172) and carried that over to collections it never saw.</div>
+<div class="card"><b>Almost never wrong</b>When the trained 4B model answers a fact-check, it is right <strong>98–100%</strong> of the time.</div>
+</div>
+
+<h2>Read more</h2>
+<p>The paper has every table.</p>
+<a class="card paper" href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms"><b>Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models: An Empirical Study of Formalisms for Neuro-Symbolic Question Answering</b>Read it on alphaXiv</a>
+<p><a href="about.html#safety">How the safety works</a> · <a href="api.html">Use it from your agent</a></p>
+</main>
+<footer><p><strong>Not medical, legal or any other kind of advice.</strong> OpenAristotle is a research project. Its facts are extracted by AI from Wikipedia and may be wrong, incomplete or out of date. Provided as is, without warranty; you use it at your own risk and we accept no liability for its use. <a href="terms.html">Terms and disclaimer</a>.</p>
+<p>Code: <a href="https://github.com/SergiuDeveloper/OpenAristotle/blob/main/LICENSE">MIT license with attribution</a> (show "Powered by OpenAristotle"). Knowledge base: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://en.wikipedia.org/">Wikipedia</a>. <a href="contact.html">Contact</a></p></footer>
+</body>
+</html>

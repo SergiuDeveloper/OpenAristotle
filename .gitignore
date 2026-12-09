@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+/data/
+/server/var/
+work/
+/pilot/relations_refused.txt
+/.claude/
+.env
+node_modules/

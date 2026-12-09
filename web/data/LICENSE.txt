@@ -1,0 +1,4 @@
+The knowledge base in this folder is derived from English Wikipedia articles, by their contributors, and is licensed under
+Creative Commons Attribution-ShareAlike 4.0 International: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: the text was turned into logical statements by an AI model. Each statement id begins with the source article id;
+kb.json lists the exact article versions.

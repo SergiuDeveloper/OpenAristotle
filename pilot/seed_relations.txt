@@ -1,0 +1,88 @@
+# canonical <- raw names.   ~name = reversed direction.   name[key=value] = adds that detail to the statement.
+caused_by <- ~causes ~caused most_common_cause[qualifier=most_common] reversible_cause[qualifier=reversible]
+causes_not <- ~not_caused_by
+treats <- first_line_treatment_for[line=first] ~treated_by ~first_line_treatment[line=first] ~managed_by
+prevents <- ~prevented_by ~has_prevention_method
+effect_uncertain_for <- insufficient_evidence_for not_proven_to_prevent[outcome=prevention]
+associated_gene <- has_risk_gene associated_locus[kind=locus]
+common_in <- common_among prevalent_in
+more_common_in <- highest_prevalence_in[degree=highest]
+less_common_in <- uncommon_in
+worsens <- exacerbates ~worsened_by
+has_finding <- examination_finding[kind=examination] ecg_finding[kind=ecg] radiographic_sign[kind=radiography]
+has_criterion <- has_diagnostic_criterion[kind=diagnostic] diagnostic_criterion[kind=diagnostic] diagnostic_rule[kind=diagnostic]
+diagnosed_by <- identified_by routine_blood_test[kind=routine_blood_test]
+detects <- ~detected_by
+measures <- ~measured_by
+assesses <- ~assessed_by
+suspended_before <- recommended_to_stop_before
+safe_in <- safe_for
+increases <- ~increased_by
+improves <- ~improved_by
+impairs <- ~impaired_by
+delays <- ~delayed_by
+inhibits <- ~inhibited_by
+activates <- stimulates
+regulates <- ~regulated_by modulates
+binds <- binds_to
+targets <- drug_target
+acts_on <- site_of_action
+metabolized_by <- ~metabolizes
+catalyzes <- ~catalyzed_by
+has_metabolite <- ~active_metabolite_of[kind=active]
+has_active_form <- active_form
+derived_from <- derivative_of originates_from
+contains <- has_ingredient
+has_part <- has_component includes
+subclass_of <- ~has_subtype ~has_species form_of
+formerly_endemic_in <- historically_present_in
+developed_by <- ~developed
+synthesized_by <- first_synthesized_by[order=first]
+discovered_by <- ~discovered
+described_by <- ~described ~first_documented[order=first] ~first_recorded[order=first] ~first_reported[order=first]
+named_by <- ~named name_coined_by ~coined
+studied_by <- ~studied
+conducted_by <- ~conducted
+published_by <- ~published
+proposed_by <- ~proposed
+recommended_by <- recommended_by_historical_figure[kind=historical] ~recommends ~recommended
+written_by <- ~wrote
+received_award <- won
+worked_for <- worked_at employed_by affiliated_with
+had_disease <- has_disease had_condition
+funded_by <- ~funds sponsored_by
+recalled_by <- ~recalled
+collaborated_with <- collaborates_with partnered_with
+medical_specialty <- specialty medical_field
+under_investigation_for <- studied_for
+similar_to <- resembles
+differential_diagnosis <- ~mistaken_for
+more_effective_than <- better_than ~less_effective_than ~inferior_to
+more_potent_than <- ~weaker_than
+predictor_of <- predicts
+not_predictor_of <- not_predicts
+involves <- involves_process involves_cell ~involved_in
+listed_in <- included_in
+trend <- prevalence_trend[measure=prevalence] incidence_trend[measure=incidence] mortality_trend[measure=mortality]
+depends_on <- severity_depends_on[aspect=severity] severity_determined_by[aspect=severity] treatment_depends_on[aspect=treatment] response_depends_on[aspect=response] dose_depends_on[aspect=dose] prognosis_depends_on[aspect=prognosis] progress_determined_by[aspect=progress] determined_by
+available_as <- availability
+evidence_status <- evidence_quality benefit_status
+preceded_by <- ~precedes
+succeeded_by <- ~succeeded replaced_by
+enantiomer_of <- ~has_enantiomer
+has_feature <- characterized_by
+antidote <- ~antidote_to
+uses <- used uses_method
+protein_binding_percent <- protein_bound_percent
+pka <- acid_dissociation_constant_pka
+year_approved <- approved_for_medical_use
+patent_expired_year <- patent_expired patent_expiry_year
+time_to_peak_hours <- time_to_peak_concentration_hours
+half_life_hours <- plasma_half_life_hours[qualifier=plasma]
+bioavailability_percent <- systemic_availability_percent
+treatment_duration_days <- treatment_days
+year_founded <- founded_in
+limitation <- has_limitation
+advantage <- has_advantage
+history <- history_note historical_description
+management_goal <- treatment_goal

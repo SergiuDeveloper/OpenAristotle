@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWRDWD2M"></script><script src="analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAristotle · Verifiable reasoning for AI agents</title>
+<meta name="description" content="An open knowledge base you can reason over: search, explore and query logical facts extracted from Wikipedia, starting with medicine.">
+<meta property="og:title" content="OpenAristotle"><meta property="og:description" content="An open knowledge base you can reason over: search, explore and query logical facts extracted from Wikipedia, starting with medicine."><meta property="og:type" content="website">
+<meta property="og:url" content="https://open-aristotle.com/"><meta property="og:image" content="https://open-aristotle.com/icon-512.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><img src="favicon.svg" alt=""><span>Open<b>Aristotle</b></span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Find a concept" autocomplete="off" spellcheck="false"
+           role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a concept">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+  <div id="nav" role="navigation" aria-label="Pages">
+  <div class="links"><a href="about.html">About</a><a href="results.html">Results</a><a href="contribute.html">Contribute</a><a href="api.html">API/MCP</a><a href="contact.html">Contact</a></div>
+  <div class="links out"><a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms" target="_blank" rel="noopener" aria-label="Paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5L9 0H4Zm0 1.5h4V5a1 1 0 0 0 1 1h3.5v8a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5Zm1 7V10h6V8.5H5Zm0 3V13h4v-1.5H5Z"/></svg>Paper</a><a href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div>
+  </div><button id="menu" class="theme" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="theme" class="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</header>
+<main>
+  <section id="stage" aria-label="Concept graph">
+    <div id="graph"></div>
+    <div id="legend" aria-label="Show or hide kinds of concept"></div>
+    <div id="caption"></div>
+    <button id="reset" title="Reset the view" aria-label="Reset the view"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <label id="grouping">Group by
+      <select id="groupby">
+        <optgroup label="One cluster for each"><option value="each0">Condition</option><option value="each1">Drug or substance</option><option value="each2">Body part or process</option><option value="each3">Organism</option><option value="each4">Test or procedure</option><option value="each5">Person or group</option><option value="each6">Organization</option><option value="each7">Place</option><option value="each8">Habit or behavior</option></optgroup>
+        <optgroup label="Bigger groups"><option value="kind">Kind</option><option value="class">Detailed kind</option><option value="article">Article</option></optgroup>
+      </select>
+    </label>
+  </section>
+  <aside>
+    <nav>
+      <div role="tablist">
+      <button role="tab" id="tab-concept" aria-controls="concept" aria-selected="true">Concept</button>
+      <button role="tab" id="tab-facts" aria-controls="facts" aria-selected="false">Facts</button>
+      <button role="tab" id="tab-query" aria-controls="query" aria-selected="false">Query</button>
+      </div>
+      <button id="grow">Bigger graph</button>
+    </nav>
+    <div id="concept" role="tabpanel" aria-labelledby="tab-concept"></div>
+    <div id="facts" role="tabpanel" aria-labelledby="tab-facts" hidden>
+      <input id="ffilter" type="search" placeholder="Filter these facts" aria-label="Filter these facts" autocomplete="off" spellcheck="false">
+      <div class="row"><span class="hint" id="fcount" aria-live="polite"></span><button id="fall" hidden>Show all facts</button></div>
+      <ul class="facts" id="flist"></ul>
+      <button class="more" id="fmore" hidden></button>
+    </div>
+    <div id="query" role="tabpanel" aria-labelledby="tab-query" hidden>
+      <label for="code">Prolog query</label>
+      <textarea id="code" rows="5" spellcheck="false" autocapitalize="off"></textarea>
+      <div class="row">
+        <button id="run" class="primary" disabled>Run query</button>
+        <button id="stop" hidden>Stop</button>
+        <span class="hint" id="qstatus">Loading the engine…</span>
+      </div>
+      <div id="results"></div>
+      <h3>Examples</h3>
+      <ul id="examples"></ul>
+      <details>
+        <summary>How to write a query</summary>
+        <p>Words starting with a capital letter are variables; the engine fills them in. A comma means “and”, a semicolon “or”, and <code>\+</code> “not found”. Not found does not mean false: the knowledge base is incomplete.</p>
+        <dl>
+          <dt>fact(S, P, O)</dt><dd>Subject, relation, object</dd>
+          <dt>stmt(Id, S, P, O)</dt><dd>The same, with the statement’s id</dd>
+          <dt>meta(Id, Key, Value)</dt><dd>Details of a statement: year, place, certainty…</dd>
+          <dt>source(Id, Title)</dt><dd>The article a statement came from</dd>
+          <dt>isa(X, Class)</dt><dd>X is a kind of Class, at any depth</dd>
+          <dt>warning(Drug, X, Kind)</dt><dd>The sources advise against Drug in situation X</dd>
+          <dt>treats_via(Drug, Class, X)</dt><dd>Drug belongs to a Class that treats X</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>All relations</summary>
+        <div id="preds"></div>
+      </details>
+    </div>
+    <footer><div class="links"><a href="about.html">About</a><a href="results.html">Results</a><a href="contribute.html">Contribute</a><a href="api.html">API/MCP</a><a href="contact.html">Contact</a><a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms" target="_blank" rel="noopener">Paper</a><a href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">GitHub</a></div>Research project, not medical, legal or any other advice. Facts extracted by AI from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) and may contain errors. Provided as is; no liability. <a href="terms.html">Terms and disclaimer</a></footer>
+  </aside>
+</main>
+<script src="vendor/force-graph.min.js"></script>
+<script src="notice.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

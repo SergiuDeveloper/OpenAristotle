@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWRDWD2M"></script><script src="analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | OpenAristotle</title>
+<meta name="description" content="How OpenAristotle turns text into logical facts you can search, query and check.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="favicon.svg" alt=""><span>Open<b>Aristotle</b></span></a><nav class="links" aria-label="Pages"><a href="./">Explore</a><a href="about.html" aria-current=page>About</a><a href="results.html">Results</a><a href="contribute.html">Contribute</a><a href="api.html">API/MCP</a><a href="contact.html">Contact</a></nav><div class="links out"><a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms" target="_blank" rel="noopener" aria-label="Paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5L9 0H4Zm0 1.5h4V5a1 1 0 0 0 1 1h3.5v8a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5Zm1 7V10h6V8.5H5Zm0 3V13h4v-1.5H5Z"/></svg>Paper</a><a href="https://github.com/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div><button id="theme" class="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></header>
+<main>
+<h1>Knowledge you can reason over</h1>
+<p class="lead">OpenAristotle is an open, fully symbolic knowledge base: neuro-symbolic AI built for safety. AI reads articles and writes down what they say as logical facts. A logic engine, not the AI, works out the answers.</p>
+<p>It is meant to cover any subject. We started with medicine.</p>
+<div class="cards">
+<a class="card" href="./"><b>Explore</b>Browse the graph and run queries in your browser.</a>
+<a class="card" href="api.html"><b>Build</b>Ground your own app or AI assistant with the free API or MCP server.</a>
+<a class="card" href="contribute.html"><b>Contribute</b>Put your coding agent to work on an article nobody has done yet.</a>
+</div>
+<h2 id="vision">The vision</h2>
+<p class="lead">Knowledge that agents build, agents use, and people can check.</p>
+<p>Language models keep what they know in their weights. You cannot see why they answer what they do, and you cannot fix one fact without retraining. OpenAristotle keeps knowledge outside the model, as plain logical facts. Models only translate: text into facts, and questions into queries. A logic engine does the reasoning.</p>
+<div class="cards">
+<div class="card"><b>Possible now</b>Writing knowledge down as logic used to take experts decades. Today’s models do it reliably: in the paper, on held-out questions, this scored 0.97 F1 with Claude Opus, against 0.86 for retrieval (RAG) and 0.79 for the model alone.</div>
+<div class="card"><b>Built by agents</b>Each article is a separate job, so thousands of coding agents can work at once. Adding knowledge means adding facts: nothing to retrain. Even a small 4-billion-parameter model can be trained to do the translating.</div>
+<div class="card"><b>Every answer explained</b>An answer follows from facts and rules you can see. Ask for the ids of the facts it used, and each one leads to the exact article version it came from. You can follow every step.</div>
+<div class="card"><b>Easy to correct</b>Spot a wrong fact? Change or remove it, and every answer that used it changes right away. Nothing is hidden in weights.</div>
+<div class="card"><b>Guarantees</b>The engine only gives what follows from the facts. When they are silent, it says so instead of guessing. Rules can encode constraints, such as warnings about a drug, that always apply. Queries can only read; nothing can change the knowledge base.</div>
+<div class="card"><b>For agents too</b>Through the MCP server, an AI assistant can look things up and reason over facts it can cite, instead of relying on memory.</div>
+</div>
+<p>These guarantees are about the reasoning, not the facts: if a fact is wrong, answers built on it are wrong too. That is why every fact shows its source and can be fixed.</p>
+<h2 id="results">Results</h2>
+<p class="lead">From the paper, with Claude Opus 5.5.</p>
+<div class="stat-grid">
+<div class="stat"><b>0.97</b><span>F1 on held-out questions</span><small>RAG 0.86 · model alone 0.79</small></div>
+<div class="stat"><b>0.98</b><span>F1 on unseen multi-hop questions</span><small>RAG 0.83 · model alone 0.82</small></div>
+<div class="stat"><b>2–4%</b><span>wrong answers when fact-checking</span><small>RAG 6.7%</small></div>
+</div>
+<p>It stays ahead of RAG with Claude Sonnet and Haiku too. <a href="results.html">All results</a>.</p>
+<h2 id="safety">Safety by design</h2>
+<p class="lead">Next-generation AI safety comes from not letting the language model answer at all.</p>
+<p>Most AI systems are one neural network that both knows and answers. If it is wrong, it is wrong fluently, and nobody can see why. OpenAristotle splits the work. The neural part, a language model, only translates: articles into facts, questions into queries. The symbolic part, a logic engine, does all the reasoning. That split is what makes it safer:</p>
+<div class="cards">
+<div class="card"><b>No made-up answers</b>The engine returns only what follows from the facts. The language model never answers from memory, so it cannot slip in something that is not in the knowledge base.</div>
+<div class="card"><b>Silence instead of guesses</b>When the knowledge base does not cover a question, the answer is empty, not a confident guess.</div>
+<div class="card"><b>Traceable</b>Every fact carries an id that names the article version it came from. Any answer can be traced back to its sources, step by step.</div>
+<div class="card"><b>Fixable in one place</b>Correct or remove one fact, and every answer that relied on it changes at once. No retraining, nothing hidden.</div>
+<div class="card"><b>Rules that always apply</b>Safety knowledge, like what a drug is contraindicated in, is a rule, not a tendency. <code>warning(Drug, Situation, Kind)</code> finds every such warning, every time.</div>
+<div class="card"><b>Same question, same answer</b>Logic is deterministic. The same query on the same facts always gives the same result, so behaviour can be tested and audited.</div>
+<div class="card"><b>Read-only and sandboxed</b>Queries run in a sandbox with time and memory limits. They cannot change the knowledge base, write files or reach the network.</div>
+</div>
+<h2 id="guarantees">Guarantees: what is and is not guaranteed</h2>
+<p>These are guarantees about the reasoning, not about whether the facts are true. None of this is formal verification of medicine or of any single answer.</p>
+<div class="cards">
+<div class="card"><b>Guaranteed: sound derivation</b>Every query result is derived by SWI-Prolog from the stored facts and the published rules. The engine cannot add a fact that is not in the knowledge base.</div>
+<div class="card"><b>Guaranteed: deterministic</b>The same query on the same knowledge base always gives the same results.</div>
+<div class="card"><b>Guaranteed: read-only, bounded</b>Queries run in a sandbox that cannot change the knowledge base, write files or reach the network, with time and memory limits.</div>
+<div class="card"><b>Guaranteed: traceable</b>Every fact names the article and Wikipedia revision it came from. Every fact passes an automatic checker, which also runs on every contribution.</div>
+<div class="card"><b>Not guaranteed: true facts</b>AI extracted the facts, and most have not been reviewed by a person. Wikipedia can be wrong too. A wrong fact gives wrong answers.</div>
+<div class="card"><b>Not guaranteed: what an assistant says</b>An AI assistant that uses the API or MCP server writes its own words. Only the query results come from the engine.</div>
+<div class="card"><b>Not guaranteed: completeness</b>An empty answer means the question is not covered. It does not mean false or safe.</div>
+<div class="card"><b>Not guaranteed: fitness for any use</b>Nothing here is advice. See the <a href="terms.html">terms and disclaimer</a>.</div>
+</div>
+<h2 id="symbolic">Fully symbolic knowledge and reasoning</h2>
+<p>Both halves are symbolic. <strong>Knowledge representation:</strong> every statement is a logical fact, <code>stmt(Id, Subject, Relation, Object)</code>, with details such as dates, doses and conditions attached to its id, and relation names merged into one vocabulary. <strong>Reasoning:</strong> SWI-Prolog answers queries over those facts, plus general rules for classes, parts, places, family trees and warnings. No embeddings or similarity scores decide an answer.</p>
+<h2 id="expressivity">Expressive and tractable</h2>
+<p>Every way of writing knowledge down trades off two things (Levesque &amp; Brachman, 1984):</p>
+<ul>
+<li><strong>Expressivity:</strong> can a question be asked over the facts at all? The paper measures it as the share of questions for which the query finds an answer.</li>
+<li><strong>Tractability:</strong> when it can, is the answer right, reliably and fast? Measured as the F1 of the answers found.</li>
+</ul>
+<p>A richer language can say more but is harder to reason over; a plainer one is easy to reason over but leaves questions that cannot be asked. OpenAristotle aims for both:</p>
+<ul>
+<li><strong>Expressive where questions need it.</strong> Each fact is a statement with an id, so it can carry dates, doses, populations, conditions, sources and doubt. Rules add classes, parts, places, time spans, counting and “not on record”.</li>
+<li><strong>Tractable by construction.</strong> Only plain facts and Horn rules. Recursive rules are tabled, so chains end even when they loop, and every query runs under time and memory limits.</li>
+</ul>
+<h3>The formalism matters</h3>
+<p>How facts are shaped changes what can be answered. The paper measured this in two separate tests, and their numbers should not be compared with each other: they use different questions.</p>
+<p><strong>Test 1: 14 formalisms compared.</strong> n-ary predicates, triples, Davidsonian and neo-Davidsonian events, frames, AMR, event calculus, intervals, description logic, reified RDF, property graphs, Skolem terms, modal facts and controlled natural language, on five question sets of one to four hops. Averaged over all their setups:</p>
+<table>
+<tr><th>Model</th><th>Weakest formalism</th><th>Strongest formalism</th></tr>
+<tr><td>Claude Opus</td><td>neo-Davidsonian events, 0.546 F1</td><td>triples, 0.615 F1</td></tr>
+<tr><td>Claude Haiku</td><td>AMR, 0.217 F1</td><td>modal facts, 0.370 F1</td></tr>
+</table>
+<p><strong>Test 2: learning a formalism.</strong> The five strongest formalisms from test 1, plus a blank description, were each used as a starting point and rewritten from their failures. All were scored on the same 705 held-out questions. With Claude Haiku, the weakest starting point scored 0.782 F1; the learned formalism OpenAristotle uses scored <strong>0.816</strong>. On MoreHopQA, a collection never used for learning, it rose from 0.787 to <strong>0.862</strong>.</p>
+<p>Note that 0.782 is the weakest of the five best starting points, not the weakest of all 14 formalisms: the weaker ones were not part of test 2, so the paper has no learned-versus-weakest-of-14 number.</p>
+<h3>Learned, not hand-designed</h3>
+<p>The paper measured both for 84 representations: 14 ways to shape facts, 3 ways to show them to the query writer, and facts alone or with rules. It then <strong>learned the representation itself</strong>:</p>
+<ol class="steps">
+<li>A model encodes the articles from a written description of the representation.</li>
+<li>A second model answers training questions over the result, without seeing the description.</li>
+<li>A third reads the failures and rewrites the description. A rewrite is kept only if it scores higher (F1 combines both measures), and it may not name anything from the articles, so answers cannot leak in.</li>
+</ol>
+<p>For the statement-with-id representation used here, the best run raised training F1 from 0.751 to 0.790 in two rounds, mostly through tractability (0.827 to 0.869). On MoreHopQA, a collection never encoded during learning, F1 rose from 0.787 to 0.862. The rewriter found its fixes in the failures: one name per relation, numbers instead of text for years and amounts, a way to record doubt and who claims what, ordered steps for procedures, start and end years instead of durations, and a shared set of rules. Our encoding brief builds on that learned description. Gains elsewhere were smaller: averaged over all runs, held-out F1 barely moved, so learning worked best in the best runs, not every run.</p>
+<h2 id="multihop">Multi-hop reasoning</h2>
+<p>Real questions need several facts joined together, often from different articles. A language model has to hold the whole chain in its head; the engine just follows it.</p>
+<h3>An example, step by step</h3>
+<p>The question: <em>what does aspirin treat, what does that affect, and what is that part of?</em> No single article answers it.</p>
+<pre><code>fact(aspirin, treats, C), fact(C, affects, B), part_of_trans(B, Whole).</code></pre>
+<p>Words starting with a capital letter (<code>C</code>, <code>B</code>, <code>Whole</code>) are blanks the engine fills in. Each comma is a hop:</p>
+<ol class="steps">
+<li><strong><code>fact(aspirin, treats, C)</code></strong> finds what aspirin treats: <code>C = myocardial_infarction</code>, a heart attack. From the Aspirin article.</li>
+<li><strong><code>fact(C, affects, B)</code></strong> takes that <code>C</code> and finds what it affects: <code>B = myocardium</code>, the heart muscle. From the Myocardial infarction article.</li>
+<li><strong><code>part_of_trans(B, Whole)</code></strong> finds what <code>B</code> is part of, following “part of” links as far as they go: <code>Whole = heart</code>. Also stated in the Atrial fibrillation article.</li>
+</ol>
+<p>The answer: <strong>aspirin → myocardial infarction → myocardium → heart</strong>. The engine keeps only combinations where every link lines up; if one is missing, that path gives no answer instead of a guess. Each hop is a fact with an id that leads to its source, and the same query always gives the same answer.</p>
+<p>To see the sources, ask for the fact ids too:</p>
+<pre><code>stmt(I1, aspirin, treats, C), stmt(I2, C, affects, B), stmt(I3, B, part_of, Whole),
+source(I1, A1), source(I2, A2), source(I3, A3).</code></pre>
+<p>Paste either query into the <a href="./">Query tab</a>, or send it through the <a href="api.html">API or MCP</a>.</p>
+<h3>More</h3>
+<p>Another: which blood-pressure drugs come with warnings?</p>
+<pre><code>fact(Drug, treats, hypertension), warning(Drug, Situation, Kind).</code></pre>
+<p>Rules for classes work the same way: <code>treats_via(Drug, Class, Disease)</code> finds that warfarin treats atrial fibrillation because it is an anticoagulant, and anticoagulants do.</p>
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Collect.</strong> We listed the English Wikipedia articles that its Medicine, Pharmacology and Anatomy projects look after: about 72,000.</li>
+<li><strong>Extract.</strong> A language model reads one article at a time and writes each thing it states as a fact. For example, “aspirin is used to reduce fever” becomes <code>stmt(w1525_s3, aspirin, treats, fever)</code>. The first part is the fact’s id, which also says which article it came from. Dates, doses, conditions and doubts are attached to that id.</li>
+<li><strong>Tidy.</strong> Different names for the same relation are merged into one. The original wording is kept.</li>
+<li><strong>Reason.</strong> Facts and a few general rules are loaded into SWI-Prolog. A query gets the answers that follow from them, and nothing else.</li>
+<li><strong>Check.</strong> Every fact links to the version of the article it was taken from.</li>
+</ol>
+<p>When the knowledge base does not cover something, a query gives no answer instead of a guess. No answer does not mean the thing is false.</p>
+<h2>The paper</h2>
+<p>The method comes from this paper:</p>
+<a class="card paper" href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms"><b>Towards Fully Symbolic Knowledge Representation and Reasoning with Large Language Models: An Empirical Study of Formalisms for Neuro-Symbolic Question Answering</b>Read it on alphaXiv</a>
+<p>It studies language models used only as translators: one turns a text into a Prolog knowledge base, another turns a question into a Prolog query, and the logic engine finds the answer. The rules our extraction follows were learned automatically, as the paper describes.</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<p><strong>Nothing on this site is advice</strong>: not medical, legal, financial or any other kind. It is a research project, not a medical device, and must not be used to diagnose, treat or make decisions about anyone’s health. Using it does not make anyone your doctor.</p>
+<p>AI extracted the facts and nobody has reviewed most of them. They may be wrong, incomplete, out of date or missing the context that makes them safe. Ask a qualified professional about your situation. <strong>In an emergency, call your local emergency number.</strong></p>
+<p>Everything is provided as is, without warranty of any kind. You use it at your own risk, and to the fullest extent the law allows we accept no liability for any loss or harm from using it or relying on it. The full <a href="terms.html">terms of use and disclaimer</a> apply. OpenAristotle is not affiliated with or endorsed by Wikipedia or the Wikimedia Foundation.</p>
+<h2 id="privacy">Privacy</h2>
+<p>The site has no ads. It uses Google Analytics, through Google Tag Manager, to count visits and see which pages are used; Google sets cookies for that. The API and MCP server are not tracked. If you write to us we keep your name, email address and message so we can reply. If you contribute, your facts and your GitHub name are public on the pull request, and we keep its link. We keep a scrambled code in place of your internet address when you take a page, to limit how many one person can hold.</p>
+<h2>Contact</h2>
+<p><a href="contact.html">Get in touch</a>.</p>
+</main>
+<footer><p><strong>Not medical, legal or any other kind of advice.</strong> OpenAristotle is a research project. Its facts are extracted by AI from Wikipedia and may be wrong, incomplete or out of date. Provided as is, without warranty; you use it at your own risk and we accept no liability for its use. <a href="terms.html">Terms and disclaimer</a>.</p>
+<p>Code: <a href="https://github.com/SergiuDeveloper/OpenAristotle/blob/main/LICENSE">MIT license with attribution</a> (show "Powered by OpenAristotle"). Knowledge base: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://en.wikipedia.org/">Wikipedia</a>. <a href="contact.html">Contact</a></p></footer>
+</body>
+</html>
