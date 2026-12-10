@@ -60,6 +60,34 @@ const logQuery = (channel, tool, input) => {
 const pruneQueries = () => db.prepare("DELETE FROM queries WHERE at < ?").run(Date.now() - KEEP_QUERIES_MS);
 pruneQueries(); setInterval(pruneQueries, 864e5).unref();
 
+// Once a day, from DIGEST_HOUR (local time, default 8), email MAIL_TO the searches and queries stored since the last email.
+const DIGEST_HOUR = +(process.env.DIGEST_HOUR || 8);
+const localDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const setting = (k, v) => v === undefined ? db.prepare("SELECT value FROM settings WHERE key = ?").get(k)?.value
+  : db.prepare("INSERT INTO settings VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(k, String(v));
+async function sendDigest(force = false) {
+  if (!mailReady) return;
+  const now = new Date();
+  if (!force && (setting("digest_day") === localDay(now) || now.getHours() < DIGEST_HOUR)) return;
+  const last = +(setting("digest_last_id") ?? 0);
+  const rows = db.prepare("SELECT id, at, channel, tool, input FROM queries WHERE id > ? ORDER BY id").all(last);
+  const count = c => rows.filter(r => r.channel === c).length;
+  const lines = [rows.length ? `${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (searches included): site ${count("site")}, API ${count("api")}, MCP ${count("mcp")}.` : "No new queries since the last email.", ""];
+  let size = 0;
+  for (const [i, r] of rows.entries()) {
+    let input = r.input; try { const o = JSON.parse(r.input); input = o.query ?? o.q ?? o.id ?? r.input; if (typeof input !== "string") input = JSON.stringify(input); } catch {}
+    const line = `${new Date(r.at).toLocaleString("en-GB")}  ${r.channel.padEnd(4)}  ${r.tool.padEnd(11)}  ${input}`;
+    if ((size += line.length) > 400e3) { lines.push(`...and ${rows.length - i} more, in the queries table.`); break; }
+    lines.push(line);
+  }
+  await sendMail({ subject: `OpenAristotle: ${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (${localDay(now)})`, text: lines.join("\n"), id: `digest-${now.getTime()}` });
+  setting("digest_day", localDay(now));
+  if (rows.length) setting("digest_last_id", rows.at(-1).id);
+}
+let digesting = false;
+const digestTick = () => { if (digesting) return; digesting = true; sendDigest().catch(e => console.error("daily email failed:", e.message)).finally(() => { digesting = false; }); };
+setTimeout(digestTick, 30e3).unref(); setInterval(digestTick, 600e3).unref();
+
 // ------------------------------------------------------------ knowledge base: search and lookup
 const stem = t => { for (const s of ["ies", "es", "s", "ed", "ing"]) if (t.length > s.length + 2 && t.endsWith(s)) return t.slice(0, -s.length) + (s === "ies" ? "y" : ""); return t; };
 const toks = s => [...new Set(String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem))];
