@@ -241,7 +241,7 @@ Answer (lists cut to two items):
 ```
 
 ## find_facts
-**Filter facts.** Facts with exactly this subject, relation and/or object id.
+**Filter facts.** Facts with exactly this subject, relation and/or object id. Give at least one.
 
 HTTP: `GET /api/v1/facts` with the inputs as query parameters.
 

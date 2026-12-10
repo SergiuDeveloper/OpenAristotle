@@ -53,7 +53,9 @@ const OPEN = "done_at IS NULL AND (claim_expires IS NULL OR claim_expires < ?)";
 // Every search and query (site, API and MCP) is stored with the time and where it came from, kept 12 months.
 // No IP address or other identifier is stored with it. The site and the API docs say so.
 const KEEP_QUERIES_MS = 365 * 864e5;
+const MAIN_INPUTS = ["q", "id", "query", "subject", "relation", "object"];
 const logQuery = (channel, tool, input) => {
+  if (!MAIN_INPUTS.some(k => String(input?.[k] ?? "").trim())) return;   // an empty request is refused, not stored
   try { db.prepare("INSERT INTO queries(at, channel, tool, input) VALUES(?, ?, ?, ?)").run(Date.now(), channel, tool, JSON.stringify(input ?? {}).slice(0, 10000)); }
   catch (e) { console.error("could not store the query:", e.message); }
 };
@@ -259,6 +261,7 @@ const tools = {
   },
   find_facts: a => {
     const [s, p, o] = ["subject", "relation", "object"].map(k => text(a[k] ?? "", 500, k, false)), off = int(a.offset, 0, 0, 1e7);
+    if (!s && !p && !o) throw new Problem(400, "Give a subject, a relation or an object.");
     const base = s ? concepts.get(s)?.facts ?? [] : p ? relations.get(p) ?? [] : o ? concepts.get(o)?.facts ?? facts : facts;
     const l = s || p || o ? base.filter(f => (!s || f.s === s) && (!p || f.p === p) && (!o || f.o === o)) : base;
     return { total: l.length, facts: l.slice(off, off + int(a.limit, 50, 1, 500)).map(showFact) };

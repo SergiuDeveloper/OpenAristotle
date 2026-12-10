@@ -44,7 +44,7 @@ export const TOOLS = [
     { ...concept, properties: { ...concept.properties, facts: arr(fact, "This page of its facts") }, required: [...concept.required, "facts"] },
     "GET /api/v1/concept?id=", { id: "atrial_fibrillation", limit: 3 }),
   tool("find_facts", "Filter facts",
-    "Facts with exactly this subject, relation and/or object id.",
+    "Facts with exactly this subject, relation and/or object id. Give at least one.",
     { subject: str("Concept id"), relation: str("Relation name, e.g. treats"), object: str("Concept id"), limit: num("Facts to return (default 50)", 500), offset: num("Facts to skip", 1e7, 0) }, [],
     obj({ total: { type: "integer", description: "All matching facts" }, facts: arr(fact, "This page of them") }),
     "GET /api/v1/facts?subject=&relation=&object=", { relation: "treats", object: "hypertension", limit: 3 }),
