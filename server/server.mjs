@@ -71,14 +71,20 @@ async function sendDigest(force = false) {
   if (!force && (setting("digest_day") === localDay(now) || now.getHours() < DIGEST_HOUR)) return;
   const last = +(setting("digest_last_id") ?? 0);
   const rows = db.prepare("SELECT id, at, channel, tool, input FROM queries WHERE id > ? ORDER BY id").all(last);
-  const count = c => rows.filter(r => r.channel === c).length;
-  const lines = [rows.length ? `${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (searches included): site ${count("site")}, API ${count("api")}, MCP ${count("mcp")}.` : "No new queries since the last email.", ""];
-  let size = 0;
-  for (const [i, r] of rows.entries()) {
-    let input = r.input; try { const o = JSON.parse(r.input); input = o.query ?? o.q ?? o.id ?? r.input; if (typeof input !== "string") input = JSON.stringify(input); } catch {}
-    const line = `${new Date(r.at).toLocaleString("en-GB")}  ${r.channel.padEnd(4)}  ${r.tool.padEnd(11)}  ${input}`;
-    if ((size += line.length) > 400e3) { lines.push(`...and ${rows.length - i} more, in the queries table.`); break; }
-    lines.push(line);
+  const CHANNELS = [["site", "Website (UI)"], ["api", "API"], ["mcp", "MCP server"]];
+  const lines = [rows.length ? `${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (searches included): ` +
+    CHANNELS.map(([c, name]) => `${name} ${rows.filter(r => r.channel === c).length}`).join(", ") + "." : "No new queries since the last email.", ""];
+  for (const [c, name] of CHANNELS) {
+    const mine = rows.filter(r => r.channel === c);
+    let size = 0;                                      // each section gets its own room, so a flood on one never hides the others
+    lines.push(`== ${name}: ${mine.length} ==`);
+    for (const [i, r] of mine.entries()) {
+      let input = r.input; try { const o = JSON.parse(r.input); input = o.query ?? o.q ?? o.id ?? r.input; if (typeof input !== "string") input = JSON.stringify(input); } catch {}
+      const line = `${new Date(r.at).toLocaleString("en-GB")}  ${r.tool.padEnd(11)}  ${input}`;
+      if ((size += line.length) > 130e3) { lines.push(`...and ${mine.length - i} more, in the queries table.`); break; }
+      lines.push(line);
+    }
+    lines.push("");
   }
   await sendMail({ subject: `OpenAristotle: ${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (${localDay(now)})`, text: lines.join("\n"), id: `digest-${now.getTime()}` });
   setting("digest_day", localDay(now));
