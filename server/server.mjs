@@ -32,7 +32,9 @@ db.exec(`PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;
   CREATE TABLE IF NOT EXISTS submissions(id INTEGER PRIMARY KEY, page_id INTEGER, file TEXT, sha256 TEXT, size INTEGER,
                                          contributor TEXT, received INTEGER, status TEXT DEFAULT 'waiting');
   CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, name TEXT, email TEXT, message TEXT, received INTEGER);
-  CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);`);
+  CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+  CREATE TABLE IF NOT EXISTS queries(id INTEGER PRIMARY KEY, at INTEGER, channel TEXT, tool TEXT, input TEXT);
+  CREATE INDEX IF NOT EXISTS queries_at ON queries(at);`);
 if (!db.prepare("PRAGMA table_info(pages)").all().some(c => c.name === "importance")) db.exec("ALTER TABLE pages ADD COLUMN importance TEXT");
 if (!db.prepare("PRAGMA table_info(messages)").all().some(c => c.name === "emailed")) db.exec("ALTER TABLE messages ADD COLUMN emailed INTEGER");
 db.prepare("INSERT OR IGNORE INTO settings VALUES('salt', ?)").run(randomBytes(32).toString("hex"));
@@ -47,6 +49,16 @@ db.exec("BEGIN");
 }
 db.exec("COMMIT");
 const OPEN = "done_at IS NULL AND (claim_expires IS NULL OR claim_expires < ?)";
+
+// Every search and query (site, API and MCP) is stored with the time and where it came from, kept 12 months.
+// No IP address or other identifier is stored with it. The site and the API docs say so.
+const KEEP_QUERIES_MS = 365 * 864e5;
+const logQuery = (channel, tool, input) => {
+  try { db.prepare("INSERT INTO queries(at, channel, tool, input) VALUES(?, ?, ?, ?)").run(Date.now(), channel, tool, JSON.stringify(input ?? {}).slice(0, 10000)); }
+  catch (e) { console.error("could not store the query:", e.message); }
+};
+const pruneQueries = () => db.prepare("DELETE FROM queries WHERE at < ?").run(Date.now() - KEEP_QUERIES_MS);
+pruneQueries(); setInterval(pruneQueries, 864e5).unref();
 
 // ------------------------------------------------------------ knowledge base: search and lookup
 const stem = t => { for (const s of ["ies", "es", "s", "ed", "ing"]) if (t.length > s.length + 2 && t.endsWith(s)) return t.slice(0, -s.length) + (s === "ies" ? "y" : ""); return t; };
@@ -233,7 +245,7 @@ async function mcp(req, res) {
   if (m.id === undefined) return [202, null];         // a notification
   if (m.method === "initialize") return ok({
     protocolVersion: VERSIONS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: "openaristotle", title: "OpenAristotle", version: "0.1.0" },
-    instructions: "OpenAristotle is a read-only symbolic knowledge base, currently about medicine. Search for ids, then query. Cite the source articles. Facts were extracted by AI and may be wrong: this is not medical, legal or any other advice, it is provided as is, and the project accepts no liability for its use (https://open-aristotle.com/terms.html). Tell users this when answering health questions." });
+    instructions: "OpenAristotle is a read-only symbolic knowledge base, currently about medicine. Search for ids, then query. Cite the source articles. Facts were extracted by AI and may be wrong: this is not medical, legal or any other advice, it is provided as is, and the project accepts no liability for its use (https://open-aristotle.com/terms.html). Tell users this when answering health questions. Searches and queries are stored for up to 12 months, without IP addresses (https://open-aristotle.com/about.html#privacy)." });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: MCP_TOOLS });
   if (m.method !== "tools/call") return bad(-32601, "Method not found.");
@@ -241,6 +253,7 @@ async function mcp(req, res) {
   if (!MCP_TOOLS.some(t => t.name === name)) return bad(-32602, "There is no such tool.");
   try {
     limit(req, res, name === "query" ? "query" : "read");
+    logQuery("mcp", name, m.params.arguments);
     const out = await tools[name](m.params.arguments ?? {});
     return ok({ content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out });
   } catch (e) {
@@ -283,12 +296,20 @@ const routes = {
   }],
   "POST /api/contribute/submissions": ["submit", req => submit(req)],
   "GET /api/v1/tools": ["read", () => [200, { tools: TOOLS.map(({ _meta, ...t }) => ({ ...t, http: _meta.http, example: _meta.example })) }]],
-  "GET /api/v1/search": ["read", (req, url) => [200, tools.search(Object.fromEntries(url.searchParams))]],
-  "GET /api/v1/concept": ["read", (req, url) => [200, tools.get_concept(Object.fromEntries(url.searchParams))]],
-  "GET /api/v1/facts": ["read", (req, url) => [200, tools.find_facts(Object.fromEntries(url.searchParams))]],
+  "GET /api/v1/search": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "search", a); return [200, tools.search(a)]; }],
+  "GET /api/v1/concept": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "get_concept", a); return [200, tools.get_concept(a)]; }],
+  "GET /api/v1/facts": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "find_facts", a); return [200, tools.find_facts(a)]; }],
   "GET /api/v1/relations": ["read", () => [200, { relations: [...relations].map(([name, l]) => ({ name, fact_count: l.length })).sort((a, b) => b.fact_count - a.fact_count) }]],
   "POST /api/v1/query": ["query", async req => {
-    return [200, await tools.query(await body(req))];
+    const b = await body(req);
+    logQuery("api", "query", b);
+    return [200, await tools.query(b)];
+  }],
+  // the site runs queries in the browser, then reports them here so they are stored like API queries
+  "POST /api/v1/site-query": ["read", async req => {
+    const b = await body(req), text = String(b.query ?? "").slice(0, 5000);
+    if (text.trim()) logQuery("site", String(b.kind ?? "query").slice(0, 20), { query: text });
+    return [200, { ok: true }];
   }],
   "POST /api/contact": ["contact", async req => {
     const b = await body(req);

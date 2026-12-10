@@ -46,6 +46,8 @@
 <p>The first three take <code>limit</code> and <code>offset</code>. Each fact comes with its source article.</p>
 <h3>Limits</h3>
 <p>300 reads and 60 queries a minute for each visitor. Past that you get a <code>429</code> reply, with a <code>Retry-After</code> header saying how many seconds to wait.</p>
+<h3>What we store</h3>
+<p>Every search and query, through the API or the MCP server, is stored with the tool, the input and the time for up to 12 months, to see how OpenAristotle is used. No IP address or other identifier is stored with it. See <a href="about.html#privacy">Privacy</a>.</p>
 <h2>Answering questions with it</h2>
 <p>The project’s <code>examples/query_agent</code> folder has a small agent that works as in <a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms">the paper</a>:</p>
 <ol class="steps">

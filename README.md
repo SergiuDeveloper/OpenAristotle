@@ -218,6 +218,9 @@ treats_via(Drug, Class, Disease).                                   % warfarin t
 claude mcp add --transport http openaristotle https://open-aristotle.com/mcp
 ```
 
+Searches and queries made on the site, the API and the MCP server are stored (tool, input, time; no IP address) for up to
+12 months, to see how OpenAristotle is used. See [Privacy](https://open-aristotle.com/about.html#privacy).
+
 It is also in the official MCP Registry as `com.open-aristotle/openaristotle`, and on Glama, where you can try the tools and see its quality score:
 
 [![OpenAristotle MCP connector](https://glama.ai/mcp/connectors/com.open-aristotle/open-aristotle/badges/score.svg)](https://glama.ai/mcp/connectors/com.open-aristotle/open-aristotle)

@@ -704,6 +704,8 @@ function runQuery() {
   say("Running…");
   timer = setTimeout(() => stopQuery("Stopped after 20 seconds. Try a more specific query."), 20000);
   worker.postMessage({ id: running, text, max: MAX_ROWS + 1 });
+  // stored on our server, as the page says under the query box
+  fetch("/api/v1/site-query", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: text }), keepalive: true }).catch(() => {});
 }
 function showResults(r) {
   if (r.status !== "ok") return say(r.status, true);
