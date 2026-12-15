@@ -783,6 +783,7 @@ async function ask(q) {
   if (asking) return;
   if (q.length < 5) return askSay("Type a question first.", true);
   $("question").value = q;
+  if (touch) $("question").blur();                        // phones: put the keyboard away so the answer has room
   tab("ask");
   const box = $("answer"), steps = el("ol", { className: "steps" });
   box.replaceChildren(el("h3", { textContent: "Reasoning" }), steps);
@@ -877,6 +878,8 @@ function showAnswer(box, clause, d) {
 $("askform").onsubmit = e => { e.preventDefault(); ask(); };
 $("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } };
 $("askstop").onclick = () => asking?.abort();
+$("question").onfocus = () => { if (matchMedia("(max-width: 800px)").matches) document.body.classList.add("typing"); };
+$("question").onblur = () => setTimeout(() => document.body.classList.remove("typing"), 150);   // the graph resizes itself
 ASK_EXAMPLES.forEach(q => $("askexamples").append(el("li", {}, el("button", { type: "button", textContent: q, onclick: () => ask(q) }))));
 
 loadData().then(() => {

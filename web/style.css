@@ -113,6 +113,8 @@ footer .links { margin: 0 -11px 4px; flex-wrap: wrap; }
   #stage { flex: 0 0 46%; touch-action: none; border-width: 1px 0 0; border-radius: 0; }
   aside { flex: 1; margin-top: -14px; z-index: 1; border-width: 1px 0 0; border-radius: 20px 20px 0 0; }
   .graph-big #stage { flex: 1; }
+  .typing #stage { display: none; }                   /* phones: while the keyboard is up, the question box gets the screen */
+  .typing aside { margin-top: 0; border-radius: 0; }
   .graph-big aside { flex: none; padding-bottom: 8px; }
   .graph-big [role=tabpanel], .graph-big aside footer { display: none; }
   #caption { display: none; }
@@ -153,7 +155,7 @@ footer .links { margin: 0 -11px 4px; flex-wrap: wrap; }
 /* Ask tab */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #ask .def { margin-bottom: 12px; }
-#question { font: 15px/1.5 var(--sans, inherit); }
+#question { font: 16px/1.5 var(--sans, inherit); }   /* 16px or more: iPhones zoom the whole page in on smaller text */
 .hint.small { font-size: 12.5px; line-height: 1.5; }
 .asks { margin: 6px 0 18px; padding: 0; list-style: none; display: grid; gap: 6px; }
 .asks button { padding: 8px 12px; width: 100%; text-align: left; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; transition: border-color .15s, background .15s; }
