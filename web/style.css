@@ -142,9 +142,11 @@ footer .links { margin: 0 -11px 4px; flex-wrap: wrap; }
   #hits { position: fixed; left: 10px; right: 10px; top: 60px; max-height: 60dvh; overflow-y: auto; }
   #hits li { padding: 11px 10px; }
 }
-/* phone on its side: graph and panel next to each other */
-@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+/* phone on its side: graph and panel next to each other. min-width: an upright Android phone with its keyboard open is
+   also wider than tall (about 412 x 350), and must keep the upright layout */
+@media (min-width: 560px) and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
   main { display: grid; grid-template-columns: 1fr 45%; }
+  .typing main { grid-template-columns: 1fr; }
   aside footer, #grow, #caption { display: none; }
   aside { margin: 0; border-radius: 0; border-width: 1px 0 0 1px; }
   #legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
