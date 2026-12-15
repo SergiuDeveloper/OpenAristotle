@@ -3,7 +3,8 @@
 // TRUST_PROXY=1 when behind a reverse proxy that sets X-Forwarded-For. MAIL_*: see mailer.mjs. A .env file works too.
 import "./env.mjs";
 import { mailReady, sendMail } from "./mailer.mjs";
-import { TOOLS, MCP_TOOLS } from "./tools-spec.mjs";
+import { TOOLS, MCP_TOOLS, NOTICE } from "./tools-spec.mjs";
+import { makeAsk } from "./ask.mjs";
 import { createServer } from "node:http";
 import { createReadStream, readFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { createHash, createHmac, randomBytes } from "node:crypto";
@@ -18,7 +19,12 @@ const PORT = +(process.env.PORT ?? 8123), HOST = process.env.HOST ?? "127.0.0.1"
 const DATA = process.env.DATA_DIR ?? path.join(here, "var");
 const DAY = 86400e3, CLAIM_DAYS = 7, MAX_OPEN_CLAIMS = 25;
 // requests allowed per visitor: [how many, per how many seconds]
-const LIMITS = { read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600] };
+const LIMITS = { read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600], ask: [5, 600] };
+// Questions in plain English each start a paid model call. For each visitor: one at a time, 5 in a burst then one every
+// 2 minutes (LIMITS.ask), and ASKS_PER_VISITOR_DAY a day. For everyone together: MAX_ASKING at once, ASKS_PER_MINUTE a minute
+// and ASKS_PER_DAY a day (kept in the database, so a restart does not reset it).
+const ASKS_PER_MINUTE = +(process.env.ASKS_PER_MINUTE ?? 6), MAX_ASKING = +(process.env.MAX_ASKING ?? 3);
+const ASKS_PER_DAY = +(process.env.ASKS_PER_DAY ?? 300), ASKS_PER_VISITOR_DAY = +(process.env.ASKS_PER_VISITOR_DAY ?? 30);
 
 class Problem extends Error { constructor(status, message, headers = {}) { super(message); this.status = status; this.headers = headers; } }
 
@@ -162,7 +168,7 @@ function startEngine() {
   w.on("exit", () => { if (engine === w) engine = null; });
 }
 startEngine();
-async function runQuery(text, max) {
+async function runQuery(text, max, why = false) {
   if (waiting >= MAX_WAITING) throw new Problem(503, "The engine is busy. Try again in a few seconds.", { "Retry-After": "5" });
   waiting++;
   const mine = tail.then(async () => {
@@ -176,7 +182,7 @@ async function runQuery(text, max) {
       const died = () => { end(); no(new Problem(422, "The query used too many resources and was stopped.")); };
       const timer = setTimeout(() => { end(); if (engine === w) engine = null; w.terminate(); startEngine(); no(new Problem(422, `The query ran longer than ${QUERY_MS / 1000} seconds and was stopped.`)); }, QUERY_MS);
       w.on("message", got); w.once("exit", died);
-      w.postMessage({ text, max });
+      w.postMessage({ text, max, why });
     });
   });
   tail = mine.catch(() => {});
@@ -186,6 +192,7 @@ async function runQuery(text, max) {
 // ------------------------------------------------------------ requests
 const buckets = new Map();
 setInterval(() => { const now = Date.now(); for (const [k, b] of buckets) if (b.full < now) buckets.delete(k); }, 60e3).unref();
+setInterval(() => { const day = localDay(new Date()); for (const [k, [d]] of askDays) if (d !== day) askDays.delete(k); }, 3600e3).unref();
 function visitor(req) {
   let ip = req.socket.remoteAddress ?? "";
   if (process.env.TRUST_PROXY === "1") ip = (req.headers["x-forwarded-for"] ?? ip).split(",").at(-1).trim();
@@ -251,8 +258,10 @@ async function submit(req) {
   return [201, { ok: true, page_id: pageId, message: "Thank you! The page is done and will not be handed out again. The facts join the knowledge base when the pull request is merged." }];
 }
 
-// ------------------------------------------------------------ the four read-only tools, shared by the API and MCP
+// ------------------------------------------------------------ the five read-only tools, shared by the API and MCP
+const FORMALISM = readFileSync(path.join(here, "formalism.md"), "utf8");
 const tools = {
+  get_formalism: () => ({ format: "markdown", text: FORMALISM }),
   search: a => search(text(a.q, 200, "q"), int(a.limit, 20, 1, 100), int(a.offset, 0, 0, 1e6)),
   get_concept: a => {
     const c = concepts.get(text(a.id, 200, "id")), lim = int(a.limit, 100, 1, 500), off = int(a.offset, 0, 0, 1e6);
@@ -275,6 +284,13 @@ const tools = {
 };
 
 // ------------------------------------------------------------ MCP (Streamable HTTP, stateless): POST /mcp
+const MCP_INSTRUCTIONS = `OpenAristotle is a read-only symbolic knowledge base of facts extracted by AI from medical articles on Wikipedia. It covers medicine only, and only part of it.
+
+Trust: every fact may be wrong, incomplete or out of date; none was reviewed by doctors. Nothing here is medical, legal or any other advice, it is provided as is, and the project accepts no liability for its use (https://open-aristotle.com/terms.html). When you answer a person from it, say where the answer came from, that it may be wrong and that it is not medical advice; for health decisions, send them to a qualified professional. No answers means the knowledge base does not say, not that something is false.
+
+How to use it: call get_formalism once first; it explains how facts are written (stmt(Id, S, R, O) plus meta(Id, Key, Value) details such as certainty, condition and population) and every predicate you can query. Then search for exact concept ids and relation names (never guess them, and never search for what you think the answer is), write one read-only Prolog query whose answers come from the facts, run it with query, and cite the statement ids and source articles. Check meta for conditions and certainty before stating a fact as unconditional.
+
+Searches and queries are stored for up to 12 months, without IP addresses (https://open-aristotle.com/about.html#privacy).`;
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 async function mcp(req, res) {
   const m = await body(req), ok = result => [200, { jsonrpc: "2.0", id: m.id, result }], bad = (code, message) => [200, { jsonrpc: "2.0", id: m.id ?? null, error: { code, message } }];
@@ -282,7 +298,7 @@ async function mcp(req, res) {
   if (m.id === undefined) return [202, null];         // a notification
   if (m.method === "initialize") return ok({
     protocolVersion: VERSIONS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: "openaristotle", title: "OpenAristotle", version: "0.1.0" },
-    instructions: "OpenAristotle is a read-only symbolic knowledge base, currently about medicine. Search for ids, then query. Cite the source articles. Facts were extracted by AI and may be wrong: this is not medical, legal or any other advice, it is provided as is, and the project accepts no liability for its use (https://open-aristotle.com/terms.html). Tell users this when answering health questions. Searches and queries are stored for up to 12 months, without IP addresses (https://open-aristotle.com/about.html#privacy)." });
+    instructions: MCP_INSTRUCTIONS });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: MCP_TOOLS });
   if (m.method !== "tools/call") return bad(-32601, "Method not found.");
@@ -291,7 +307,7 @@ async function mcp(req, res) {
   try {
     limit(req, res, name === "query" ? "query" : "read");
     logQuery("mcp", name, m.params.arguments);
-    const out = await tools[name](m.params.arguments ?? {});
+    const out = { ...await tools[name](m.params.arguments ?? {}), notice: NOTICE };
     return ok({ content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out });
   } catch (e) {
     if (!(e instanceof Problem)) throw e;
@@ -299,9 +315,51 @@ async function mcp(req, res) {
   }
 }
 
+// ------------------------------------------------------------ questions in plain English (the site's Ask box): POST /ask
+const asker = makeAsk({ search, relationNames: () => [...relations.keys()], runQuery, port: PORT });
+let asking = 0, askTimes = [];
+const askingNow = new Set(), askDays = new Map();    // visitors with a question running; visitor -> [day, questions that day]
+const untilMidnight = () => { const d = new Date(); d.setHours(24, 0, 0, 0); return String(Math.ceil((d - Date.now()) / 1000)); };
+async function askRoute(req, res) {
+  const b = await body(req, 8 * 1024), question = text(b.question, 500, "question");
+  if (question.length < 5) throw new Problem(400, "Ask a question of at least 5 characters.");
+  const who = visitor(req), now = Date.now(), day = localDay(new Date());
+  if (askingNow.has(who)) throw new Problem(429, "Please wait for your current question to finish.", { "Retry-After": "10" });
+  const mine = askDays.get(who)?.[0] === day ? askDays.get(who)[1] : 0;
+  if (mine >= ASKS_PER_VISITOR_DAY) throw new Problem(429, `You have asked ${ASKS_PER_VISITOR_DAY} questions today, the daily limit. The Query tab has no limit.`, { "Retry-After": untilMidnight() });
+  const all = setting("ask_day") === day ? +setting("ask_count") : 0;
+  if (all >= ASKS_PER_DAY) throw new Problem(503, "The Ask box has answered all the questions it can today. Please come back tomorrow, or use the Query tab.", { "Retry-After": untilMidnight() });
+  askTimes = askTimes.filter(t => t > now - 60e3);
+  if (asking >= MAX_ASKING || askTimes.length >= ASKS_PER_MINUTE)
+    throw new Problem(503, "Many people are asking right now. Please try again in a minute, or write a query in the Query tab.", { "Retry-After": "60" });
+  try { limit(req, res, "ask"); }
+  catch (e) { e.message = "You are asking quickly: one question every 2 minutes after the first five. Please wait a moment."; throw e; }
+  askTimes.push(now); asking++; askingNow.add(who);
+  askDays.set(who, [day, mine + 1]); setting("ask_day", day); setting("ask_count", all + 1);
+  res.writeHead(200, { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+  const emit = (ev, data) => res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`);
+  const ac = new AbortController();
+  res.on("close", () => ac.abort());
+  const ping = setInterval(() => res.write(": ping\n\n"), 15e3);   // keeps proxies from closing a quiet stream
+  try {
+    const r = await asker.ask(question, emit, ac.signal);
+    logQuery("site", "ask", { q: question, clause: r.clause || undefined, status: r.status, answers: r.answers });
+  } finally { clearInterval(ping); asking--; askingNow.delete(who); res.end(); }
+}
+// The model's own MCP server for one question: this machine only, never through the tunnel, with the secret token
+async function internalAsk(req, res, id) {
+  const local = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
+  if (!local || req.headers["x-forwarded-for"] || req.headers["cf-connecting-ip"] || req.headers.authorization !== `Bearer ${asker.TOKEN}`)
+    throw new Problem(403, "Forbidden.");
+  if (req.method !== "POST") return res.writeHead(405, { Allow: "POST" }).end();
+  const out = asker.mcp(id, await body(req));
+  return out ? res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(out)) : res.writeHead(202).end();
+}
+
 // /api/v1 and /mcp only ever read the knowledge base. /api/contribute and /api/contact write to a separate inbox.
 const routes = {
-  "GET /api/v1": ["read", () => [200, { name: "OpenAristotle API", docs: "/api.html", contribute: "/contribute.html" }]],
+  "GET /api/v1": ["read", () => [200, { name: "OpenAristotle API", docs: "/api.html", formalism: "/api/v1/formalism", contribute: "/contribute.html", notice: NOTICE }]],
+  "GET /api/v1/formalism": ["read", () => [200, { ...tools.get_formalism(), notice: NOTICE }]],
   "GET /api/v1/status": ["read", () => {
     const now = Date.now(), one = (w, ...a) => db.prepare(`SELECT count(*) AS n FROM pages WHERE ${w}`).get(...a).n;
     return [200, { pages: { total: one("1"), open: one(OPEN, now), claimed: one("done_at IS NULL AND claim_expires >= ?", now), done: one("done_at IS NOT NULL") },
@@ -333,14 +391,14 @@ const routes = {
   }],
   "POST /api/contribute/submissions": ["submit", req => submit(req)],
   "GET /api/v1/tools": ["read", () => [200, { tools: TOOLS.map(({ _meta, ...t }) => ({ ...t, http: _meta.http, example: _meta.example })) }]],
-  "GET /api/v1/search": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "search", a); return [200, tools.search(a)]; }],
-  "GET /api/v1/concept": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "get_concept", a); return [200, tools.get_concept(a)]; }],
-  "GET /api/v1/facts": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "find_facts", a); return [200, tools.find_facts(a)]; }],
+  "GET /api/v1/search": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "search", a); return [200, { ...tools.search(a), notice: NOTICE }]; }],
+  "GET /api/v1/concept": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "get_concept", a); return [200, { ...tools.get_concept(a), notice: NOTICE }]; }],
+  "GET /api/v1/facts": ["read", (req, url) => { const a = Object.fromEntries(url.searchParams); logQuery("api", "find_facts", a); return [200, { ...tools.find_facts(a), notice: NOTICE }]; }],
   "GET /api/v1/relations": ["read", () => [200, { relations: [...relations].map(([name, l]) => ({ name, fact_count: l.length })).sort((a, b) => b.fact_count - a.fact_count) }]],
   "POST /api/v1/query": ["query", async req => {
     const b = await body(req);
     logQuery("api", "query", b);
-    return [200, await tools.query(b)];
+    return [200, { ...await tools.query(b), notice: NOTICE }];
   }],
   // the site runs queries in the browser, then reports them here so they are stored like API queries
   "POST /api/v1/site-query": ["read", async req => {
@@ -430,6 +488,11 @@ const server = createServer({ requestTimeout: 120e3, headersTimeout: 15e3 }, asy
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     const url = new URL(req.url, "http://localhost"), pathname = url.pathname;
+    if (pathname.startsWith("/internal/ask/")) return await internalAsk(req, res, pathname.slice(14));
+    if (pathname === "/ask") {
+      if (req.method !== "POST") throw new Problem(405, "Not allowed.");
+      return await askRoute(req, res);
+    }
     if (pathname.startsWith("/api/") || pathname === "/mcp") {
       res.setHeader("Access-Control-Allow-Origin", "*");
       res.setHeader("Access-Control-Expose-Headers", "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining");

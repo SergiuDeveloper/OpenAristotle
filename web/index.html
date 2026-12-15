@@ -40,13 +40,32 @@
   <aside>
     <nav>
       <div role="tablist">
-      <button role="tab" id="tab-concept" aria-controls="concept" aria-selected="true">Concept</button>
+      <button role="tab" id="tab-ask" aria-controls="ask" aria-selected="true">Ask</button>
+      <button role="tab" id="tab-concept" aria-controls="concept" aria-selected="false">Concept</button>
       <button role="tab" id="tab-facts" aria-controls="facts" aria-selected="false">Facts</button>
       <button role="tab" id="tab-query" aria-controls="query" aria-selected="false">Query</button>
       </div>
       <button id="grow">Bigger graph</button>
     </nav>
-    <div id="concept" role="tabpanel" aria-labelledby="tab-concept"></div>
+    <div id="ask" role="tabpanel" aria-labelledby="tab-ask">
+      <h1>Ask a question</h1>
+      <p class="def">In plain English. An AI model only translates your question into one logic query; the logic engine finds the answer in the facts, or says it doesn’t know.</p>
+      <form id="askform">
+        <label for="question" class="sr">Your question</label>
+        <textarea id="question" rows="3" maxlength="500" placeholder="e.g. Which drugs that treat hypertension can cause a cough?"></textarea>
+        <div class="row">
+          <button id="askbtn" class="primary" type="submit">Ask</button>
+          <button id="askstop" type="button" hidden>Stop</button>
+          <span class="hint" id="astatus" aria-live="polite"></span>
+        </div>
+      </form>
+      <div id="answer" aria-live="polite"></div>
+      <h3>Try one</h3>
+      <ul class="tries asks" id="askexamples"></ul>
+      <p class="hint small">Medical articles from Wikipedia only, so far. Answers come from facts extracted by AI, which may be wrong: not medical advice. Your question goes to Claude Opus (Anthropic) to be translated, and is stored on our server for up to 12 months, without your IP address. <a href="about.html#privacy">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p class="hint small">Prefer to write the logic yourself? Use the <button type="button" class="link" id="toquery">Query tab</button>.</p>
+    </div>
+    <div id="concept" role="tabpanel" aria-labelledby="tab-concept" hidden></div>
     <div id="facts" role="tabpanel" aria-labelledby="tab-facts" hidden>
       <input id="ffilter" type="search" placeholder="Filter these facts" aria-label="Filter these facts" autocomplete="off" spellcheck="false">
       <div class="row"><span class="hint" id="fcount" aria-live="polite"></span><button id="fall" hidden>Show all facts</button></div>

@@ -27,10 +27,16 @@ const ready = (async () => {
   return m;
 })();
 ready.then(() => parentPort.postMessage({ type: "ready" }), e => { throw e; });
-parentPort.on("message", async ({ text, max }) => {
+parentPort.on("message", async ({ text, max, why }) => {
   const m = await ready;
   let out;
   try {
+    if (why) {                                         // answer(X) :- Body. -> each answer with the statements that prove it
+      const r = m.prolog.query("oa_why(Text, Max, Status, Rows)", { Text: text, Max: max }).once();
+      out = !r || r.error ? { status: (r && r.message) || "The query failed." }
+        : { status: String(r.Status), rows: r.Rows.map(([c, ids]) => [c.map(String), ids.map(String)]) };
+      return parentPort.postMessage({ type: "result", ...out });
+    }
     const r = m.prolog.query("oa_run(Text, Max, Status, Vars, Rows)", { Text: text, Max: max }).once();
     out = !r || r.error ? { status: (r && r.message) || "The query failed." }
       : { status: String(r.Status), vars: r.Vars.map(String), rows: r.Rows.map(x => x.map(c => c.map(String))) };

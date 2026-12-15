@@ -19,7 +19,11 @@
 <div class="copy"><pre id="mcpurl">https://open-aristotle.com/mcp</pre><button data-copy="mcpurl">Copy</button></div>
 <p>In Claude Code:</p>
 <div class="copy"><pre id="mcpcmd">claude mcp add --transport http openaristotle https://open-aristotle.com/mcp</pre><button data-copy="mcpcmd">Copy</button></div>
-<p>It has four tools, all read-only. The HTTP API below offers the same four. It is also listed in the official MCP Registry as <code>com.open-aristotle/openaristotle</code> and on Glama as a <a href="https://glama.ai/mcp/connectors/com.open-aristotle/open-aristotle" target="_blank" rel="noopener">connector</a> and a <a href="https://glama.ai/mcp/servers/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">server</a>, where you can try the tools and see its quality score.</p>
+<p>It has five tools, all read-only. The HTTP API below offers the same five. It is also listed in the official MCP Registry as <code>com.open-aristotle/openaristotle</code> and on Glama as a <a href="https://glama.ai/mcp/connectors/com.open-aristotle/open-aristotle" target="_blank" rel="noopener">connector</a> and a <a href="https://glama.ai/mcp/servers/SergiuDeveloper/OpenAristotle" target="_blank" rel="noopener">server</a>, where you can try the tools and see its quality score.</p>
+<h2 id="formalism">Read this first: the formalism, and how far to trust it</h2>
+<p>The knowledge base covers <strong>medicine only</strong>, from Wikipedia, and only part of it. Every fact was extracted by AI and may be wrong, incomplete or out of date; none was reviewed by doctors. <strong>Do not trust it blindly, and never use it for decisions about anyone’s health.</strong> No answers means the knowledge base does not say, not that something is false.</p>
+<p>So that an agent knows how to use it, the MCP server tells every client this when it connects, every tool result carries a short <code>notice</code>, and the <code>get_formalism</code> tool (<code>GET /api/v1/formalism</code>) returns the full guide: how facts are written (statements with ids, and details such as certainty, condition and population), every predicate you can query, and the query method from the paper.</p>
+<pre>curl https://open-aristotle.com/api/v1/formalism</pre>
 <h2 id="tools">Tools explorer</h2>
 <p>What each tool takes and gives. Try one: it runs on the live knowledge base.</p>
 <div id="explorer" class="explorer"><p class="small">Loading the tools…</p></div>
@@ -36,6 +40,7 @@
 <h3>All addresses</h3>
 <div class="wide"><table>
 <thead><tr><th>Request</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><code>GET /formalism</code></td><td>How the knowledge is written, how to query it, and its limits (Markdown)</td></tr>
 <tr><td><code>GET /search?q=</code></td><td>Matching concepts, relations and facts</td></tr>
 <tr><td><code>GET /concept?id=</code></td><td>One concept with its facts</td></tr>
 <tr><td><code>GET /facts?subject=&amp;relation=&amp;object=</code></td><td>Facts that match exactly; give at least one, leave out what you do not need</td></tr>
@@ -43,13 +48,13 @@
 <tr><td><code>POST /query</code></td><td>Answers to a Prolog query</td></tr>
 <tr><td><code>GET /status</code></td><td>Size of the knowledge base and the to-do list</td></tr>
 </tbody></table></div>
-<p>The first three take <code>limit</code> and <code>offset</code>. Each fact comes with its source article.</p>
+<p>Search, concept and facts take <code>limit</code> and <code>offset</code>. Each fact comes with its source article, and every answer with a <code>notice</code> on what the data is and how far to trust it.</p>
 <h3>Limits</h3>
 <p>300 reads and 60 queries a minute for each visitor. Past that you get a <code>429</code> reply, with a <code>Retry-After</code> header saying how many seconds to wait.</p>
 <h3>What we store</h3>
 <p>Every search and query, through the API or the MCP server, is stored with the tool, the input and the time for up to 12 months, to see how OpenAristotle is used. No IP address or other identifier is stored with it. See <a href="about.html#privacy">Privacy</a>.</p>
 <h2>Answering questions with it</h2>
-<p>The project’s <code>examples/query_agent</code> folder has a small agent that works as in <a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms">the paper</a>:</p>
+<p>The <a href="./">Ask box on the front page</a> does this for you with Claude Opus. The project’s <code>examples/query_agent</code> folder has the same agent, to run yourself, working as in <a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms">the paper</a>:</p>
 <ol class="steps">
 <li>The model gets the question, and may search up to four times to learn which concepts and relations exist.</li>
 <li>It may not search for what it thinks the answer is: each word must come from the question, a relation name or an earlier result.</li>

@@ -581,7 +581,7 @@ function showHome() {
     el("div", { className: "stats results" }, ...[["0.97", "F1 on held-out questions", "RAG 0.86 · model alone 0.79"], ["0.98", "F1 on unseen multi-hop", "RAG 0.83"], ["2–4%", "wrong when fact-checking", "RAG 6.7%"]].map(([n, t, c]) =>
       el("div", {}, el("b", { textContent: n }), el("span", { textContent: t }), el("small", { textContent: c })))),
     el("p", { className: "more" }, el("a", { href: "results.html", textContent: "All results from the paper" })),
-    el("div", { className: "row" }, el("button", { className: "primary", textContent: "Ask a question", onclick: () => tab("query") }),
+    el("div", { className: "row" }, el("button", { className: "primary", textContent: "Ask a question", onclick: () => { tab("ask"); $("question").focus(); } }),
       el("a", { className: "btn", href: "contribute.html", textContent: "Put your agent to work" })),
     el("h2", { textContent: "Articles" }));
   const chips = el("div", { className: "chips" });
@@ -591,13 +591,16 @@ function showHome() {
   });
   box.append(chips);
 }
+let firstRoute = true;
 function route() {
   let a = null;
   try { a = decodeURIComponent((location.hash.match(/^#\/c\/(.+)/) ?? [])[1] ?? ""); } catch { }
   if (a && ents.has(a)) { focus = a; view = { type: "focus", id: a }; showConcept(a); document.title = cap(label(a)) + " | OpenAristotle"; }
   else { focus = null; view = { type: "overview" }; showHome(); document.title = "OpenAristotle"; }
   $("ffilter").value = "";
-  tab($("facts").hidden ? "concept" : "facts");          // stay on Facts while clicking around
+  if (firstRoute && !a) tab("ask");                       // a fresh visit starts at the Ask box
+  else tab($("facts").hidden ? "concept" : "facts");     // stay on Facts while clicking around
+  firstRoute = false;
   drawGraph();
 }
 // ------------------------------------------------------------ facts list
@@ -639,7 +642,7 @@ $("tab-facts").onclick = () => tab("facts");
 function tab(name) {
   if (document.body.classList.contains("graph-big") && name === "query") $("grow").click();
   if (name === "facts") showFacts();
-  for (const t of ["concept", "facts", "query"]) { $(t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); }
+  for (const t of ["ask", "concept", "facts", "query"]) { $(t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); }
 }
 
 // ------------------------------------------------------------ search
@@ -756,9 +759,125 @@ $("run").onclick = runQuery;
 $("stop").onclick = () => stopQuery("Stopped.");
 $("code").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runQuery(); } };
 $("tab-concept").onclick = () => tab("concept");
+$("tab-ask").onclick = () => tab("ask");
+$("toquery").onclick = () => tab("query");
 $("tab-query").onclick = () => tab("query");
 EXAMPLES.forEach(([title, q]) => $("examples").append(el("li", {}, el("button", { className: "link", textContent: title, onclick: () => setQuery(q) }))));
 $("code").value = EXAMPLES[0][1];
+
+// ------------------------------------------------------------ Ask: a question in plain English
+// The server has Claude Opus write ONE Prolog clause with the query method from the paper; the engine runs it.
+const ASK_EXAMPLES = [
+  "Which drugs that treat hypertension can cause a cough?",
+  "How many drugs treat hypertension?",
+  "Which drugs treat a complication of obesity?",
+  "What do the sources warn against in pregnancy?",
+  "Which atrial fibrillation treatments have no contraindication on record?",
+  "What are the symptoms of malaria?",
+];
+let asking = null;
+function askSay(t, bad) { $("astatus").textContent = t; $("astatus").classList.toggle("error", !!bad); }
+function askDone() { asking = null; $("askbtn").disabled = false; $("askstop").hidden = true; }
+async function ask(q) {
+  q = (q ?? $("question").value).trim();
+  if (asking) return;
+  if (q.length < 5) return askSay("Type a question first.", true);
+  $("question").value = q;
+  tab("ask");
+  const box = $("answer"), steps = el("ol", { className: "steps" });
+  box.replaceChildren(el("h3", { textContent: "Reasoning" }), steps);
+  let thought = null;                                    // the paragraph the model is writing into now
+  // the step in progress: always last in the list, with a spinner and a running clock
+  const now = el("span"), clock = el("small", { className: "clock" }), current = el("li", { className: "current" }, el("i", { className: "spin" }), now, clock);
+  const t0 = Date.now(), tick = setInterval(() => { clock.textContent = ` ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
+  let searches = 0;
+  const doing = t => { now.textContent = t; askSay(t); steps.append(current); };
+  const step = (cls, ...kids) => { thought = null; const li = el("li", { className: cls }, ...kids); steps.append(li, current); return li; };
+  doing("Starting: Claude Opus is reading your question…");
+  asking = new AbortController();
+  $("askbtn").disabled = true; $("askstop").hidden = false;
+  askSay("Reading the knowledge base…");
+  let clause = "", got = false;
+  const on = {
+    thought: d => {
+      if (d.start) { thought = null; doing(d.kind === "thinking" ? "Thinking about what to look up…" : "Writing down its plan…"); return; }
+      if (!d.text?.trim() && !thought) return;           // hidden thinking arrives empty: show nothing
+      if (!thought || thought.dataset.kind !== d.kind) {
+        const li = step("thought " + d.kind, d.kind === "thinking" ? el("small", { textContent: "Thinking" }) : null);
+        const p = el("p"); p.dataset.kind = d.kind; li.append(p); thought = p;
+      }
+      thought.textContent += d.text;
+    },
+    doing: d => doing(d.tool === "search" ? `Searching the knowledge base (search ${++searches} of at most 4)…` : d.tool === "submit" ? "Handing in its logic query…" : "Working…"),
+    step: d => (doing("Reading what the search found…"), step("search", el("small", { textContent: "Searched the knowledge base" }),
+      el("ul", {}, ...d.found.map(f => el("li", {}, el("b", { textContent: `“${f.keyword}”` }), " ",
+        f.rejected ? el("span", { className: "error", textContent: `not searched: “${f.rejected.join("”, “")}” is not in the question or an earlier result, and could smuggle in a guessed answer` })
+          : el("span", {}, `${f.facts.toLocaleString()} fact${f.facts === 1 ? "" : "s"}`,
+              ...f.concepts.slice(0, 3).flatMap(c => [", ", ents.has(c) ? link(c) : plain(c)]),
+              f.relations.length ? `; relations ${f.relations.slice(0, 3).map(plain).join(", ")}` : "")))))),
+    clause: d => { clause = d.clause; step("clause", el("small", { textContent: "Wrote one logic query" }), el("pre", { className: "atom", textContent: d.clause })); doing("The logic engine is proving the answers from the facts…"); },
+    done: d => { got = true; current.remove(); showAnswer(box, clause, d); askSay(`Answered in ${Math.round(d.ms / 1000)} s`); },
+    error: d => { got = true; current.remove(); askSay(d.message, true); },
+  };
+  try {
+    const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }), signal: asking.signal });
+    if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.error || "The question could not be asked."); }
+    const rd = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await rd.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = block.match(/^event: (.+)$/m)?.[1], data = block.match(/^data: (.+)$/m)?.[1];
+        if (ev && data && on[ev]) on[ev](JSON.parse(data));
+      }
+    }
+    if (!got) askSay("The answer was cut off. Please try again.", true);
+  } catch (e) {
+    if (e.name === "AbortError") askSay("Stopped.");
+    else askSay(e.message === "Failed to fetch" ? "Could not reach the server." : e.message, true);
+  } finally { clearInterval(tick); current.remove(); if (!steps.children.length) box.replaceChildren(); askDone(); }
+}
+// why an answer follows: the facts its proof used, each with its source article
+function proofOf(a) {
+  const sts = (a.facts ?? []).map(id => stmtById.get(id)).filter(Boolean);
+  if (sts.length && a.type === "number") return el("div", {}, el("p", { className: "hint", textContent: `Computed over these facts${sts.length >= 20 ? " (the first 20)" : ""}:` }), el("ul", { className: "facts proof" }, ...sts.map(fullFact)));
+  return sts.length ? el("ul", { className: "facts proof" }, ...sts.map(fullFact))
+    : el("p", { className: "hint", textContent: a.facts ? "Computed from the facts (a count, comparison or absence), not read from one fact." : "Proof not available for this answer." });
+}
+function showAnswer(box, clause, d) {
+  const vals = d.answers.map(a => a.value);
+  const engine = el("li", { className: "engine" }, el("small", { textContent: "The logic engine ran it" }),
+    el("p", { textContent: d.answers.length ? `It proved ${d.more ? "more than 100" : d.answers.length} answer${d.answers.length === 1 ? "" : "s"} from the facts${d.answers.some(a => a.facts?.length) ? ". Open one to see the facts behind it." : "."}` : "Nothing in the facts proves an answer." }));
+  box.querySelector(".steps")?.append(engine);
+  box.append(el("h3", { textContent: "Answer" }));
+  if (!d.answers.length) {
+    box.append(el("p", { className: "big", textContent: "Not known" }),
+      el("p", { className: "hint", textContent: d.note && !/^No answers?$/.test(d.note) ? `The query could not run: ${d.note}` :
+        "The knowledge base does not say. That does not mean the answer is no: it only covers part of medicine." }));
+  } else if (vals.length === 1 && ["yes", "no"].includes(vals[0])) {
+    box.append(el("p", { className: "big", textContent: cap(vals[0]) }), el("details", { className: "ans" }, el("summary", { textContent: "Why" }), proofOf(d.answers[0])));
+  } else if (vals.length === 1 && d.answers[0].type === "number") {
+    box.append(el("p", { className: "big", textContent: vals[0].toLocaleString() }), el("details", { className: "ans" }, el("summary", { textContent: "Why" }), proofOf(d.answers[0])));
+  } else {
+    box.append(el("p", { className: "hint", textContent: `${d.more ? "First 100" : vals.length} answer${vals.length === 1 ? "" : "s"}. Open one to see why.` }),
+      el("div", { className: "whys" }, ...d.answers.map(a => el("details", { className: "ans" },
+        el("summary", {}, a.type === "concept" ? (ents.has(a.value) ? label(a.value) : plain(String(a.value))) : String(a.value),
+          a.type === "concept" && ents.has(a.value) ? el("button", { className: "link go", textContent: "open", onclick: e => { e.preventDefault(); go(a.value); } }) : null),
+        proofOf(a)))));
+    const found = d.answers.filter(a => a.type === "concept" && ents.get(a.value)?.nb.size).map(a => a.value);
+    if (found.length) { focus = null; view = { type: "set", ids: found }; drawGraph(); }
+  }
+  if (clause) box.append(el("div", { className: "row" }, el("button", { textContent: "Open the query in the Query tab", onclick: () => setQuery(clause) })));
+  box.append(el("p", { className: "hint small", textContent: "Derived by the logic engine from facts extracted by AI from Wikipedia. They may be wrong: check the sources in the Query tab. Not medical advice." }));
+}
+$("askform").onsubmit = e => { e.preventDefault(); ask(); };
+$("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } };
+$("askstop").onclick = () => asking?.abort();
+ASK_EXAMPLES.forEach(q => $("askexamples").append(el("li", {}, el("button", { type: "button", textContent: q, onclick: () => ask(q) }))));
 
 loadData().then(() => {
   initGraph();

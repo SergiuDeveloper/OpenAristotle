@@ -107,7 +107,7 @@ if ($("explorer")) (async () => {
       form.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === as)));
       if (as === "MCP") req.textContent = `POST ${base}/mcp\n` + JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: t.name, arguments: a } }, null, 2);
       else if (t.http.startsWith("POST")) req.textContent = `curl ${base}${t.http.slice(5)} \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(a)}'`;
-      else req.textContent = `curl "${base}${t.http.slice(4).split("?")[0]}?${new URLSearchParams(a)}"`;
+      else req.textContent = `curl "${base}${t.http.slice(4).split("?")[0]}${Object.keys(a).length ? "?" + new URLSearchParams(a) : ""}"`;
     };
     form.oninput = render;
     form.querySelectorAll(".seg button").forEach(b => b.onclick = () => { as = b.dataset.k; render(); });
@@ -119,14 +119,14 @@ if ($("explorer")) (async () => {
           body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: t.name, arguments: args() } }) });
         const d = await r.json(), out = d.result;
         if (!r.ok || d.error || out?.isError) { res.classList.add("error"); res.textContent = d.error?.message ?? out?.content?.[0]?.text ?? `HTTP ${r.status}`; }
-        else res.textContent = JSON.stringify(out.structuredContent, null, 2);
+        else res.textContent = out.structuredContent.format === "markdown" ? out.structuredContent.text + "\n\nnotice: " + out.structuredContent.notice : JSON.stringify(out.structuredContent, null, 2);
       } catch { res.classList.add("error"); res.textContent = "Could not reach the server."; }
       b.disabled = false;
     };
     panel.replaceChildren(
       el("h3", {}, t.title, " ", el("code", { textContent: t.name })),
       el("p", { textContent: t.description }),
-      el("h4", { textContent: "Input" }), table(fields(t.inputSchema), ["Name", "Type", "Meaning"]),
+      el("h4", { textContent: "Input" }), ins.length ? table(fields(t.inputSchema), ["Name", "Type", "Meaning"]) : el("p", { textContent: "None." }),
       el("h4", { textContent: "Output" }), table(fields(t.outputSchema), ["Field", "Type", "Meaning"]),
       el("h4", { textContent: "Try it" }), form,
       el("div", { className: "pair" }, el("div", {}, el("small", { textContent: "Request" }), req), el("div", {}, el("small", { textContent: "Answer" }), res)));
