@@ -80,15 +80,15 @@ async function sendDigest(force = false) {
   const last = +(setting("digest_last_id") ?? 0);
   const rows = db.prepare("SELECT id, at, channel, tool, input FROM queries WHERE id > ? ORDER BY id").all(last);
   const CHANNELS = [["site", "Website (UI)"], ["api", "API"], ["mcp", "MCP server"]];
-  const lines = [rows.length ? `${rows.length} new quer${rows.length === 1 ? "y" : "ies"} (searches included): ` +
-    CHANNELS.map(([c, name]) => `${name} ${rows.filter(r => r.channel === c).length}`).join(", ") + "." : "No new queries since the last email.", ""];
+  const lines = rows.length ? [] : ["No new queries."];
   for (const [c, name] of CHANNELS) {
     const mine = rows.filter(r => r.channel === c);
+    if (!mine.length) continue;
     let size = 0;                                      // each section gets its own room, so a flood on one never hides the others
-    lines.push(`== ${name}: ${mine.length} ==`);
+    lines.push(name);
     for (const [i, r] of mine.entries()) {
       let input = r.input; try { const o = JSON.parse(r.input); input = o.query ?? o.q ?? o.id ?? r.input; if (typeof input !== "string") input = JSON.stringify(input); } catch {}
-      const line = `${new Date(r.at).toLocaleString("en-GB")}  ${r.tool.padEnd(11)}  ${input}`;
+      const line = `${i + 1}. ${input.replace(/\s+/g, " ").trim()}`;
       if ((size += line.length) > 130e3) { lines.push(`...and ${mine.length - i} more, in the queries table.`); break; }
       lines.push(line);
     }
