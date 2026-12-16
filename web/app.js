@@ -766,7 +766,8 @@ EXAMPLES.forEach(([title, q]) => $("examples").append(el("li", {}, el("button", 
 $("code").value = EXAMPLES[0][1];
 
 // ------------------------------------------------------------ Ask: a question in plain English
-// The server has Claude Opus write ONE Prolog clause with the query method from the paper; the engine runs it.
+// The server has Claude Opus write ONE Prolog clause with the query method from the paper; the engine runs it, and
+// Claude then words the final answer from what the engine proved.
 const ASK_EXAMPLES = [
   "Which drugs that treat hypertension can cause a cough?",
   "How many drugs treat hypertension?",
@@ -798,7 +799,7 @@ async function ask(q) {
   asking = new AbortController();
   $("askbtn").disabled = true; $("askstop").hidden = false;
   askSay("Reading the knowledge base…");
-  let clause = "", got = false;
+  let clause = "", got = false, said = null, words = "";
   const on = {
     thought: d => {
       if (d.start) { thought = null; doing(d.kind === "thinking" ? "Thinking about what to look up…" : "Writing down its plan…"); return; }
@@ -817,7 +818,18 @@ async function ask(q) {
               ...f.concepts.slice(0, 3).flatMap(c => [", ", ents.has(c) ? link(c) : plain(c)]),
               f.relations.length ? `; relations ${f.relations.slice(0, 3).map(plain).join(", ")}` : "")))))),
     clause: d => { clause = d.clause; step("clause", el("small", { textContent: "Wrote one logic query" }), el("pre", { className: "atom", textContent: d.clause })); doing("The logic engine is proving the answers from the facts…"); },
-    done: d => { got = true; current.remove(); showAnswer(box, clause, d); askSay(`Answered in ${Math.round(d.ms / 1000)} s`); },
+    done: d => {
+      got = true;
+      said = showAnswer(box, clause, d);
+      if (d.writing) return doing("Writing the answer from these facts…");
+      current.remove(); askSay(`Answered in ${Math.round(d.ms / 1000)} s`);
+    },
+    say: d => { words += d.text; said?.replaceChildren(...written(words)); },
+    said: d => {
+      current.remove();
+      if (!d.ok) said?.replaceChildren(el("p", { className: "hint", textContent: "The written answer could not be finished. What the engine proved is below." }));
+      askSay(`Answered in ${Math.round(d.ms / 1000)} s`);
+    },
     error: d => { got = true; current.remove(); askSay(d.message, true); },
   };
   try {
@@ -849,12 +861,25 @@ function proofOf(a) {
   return sts.length ? el("ul", { className: "facts proof" }, ...sts.map(fullFact))
     : el("p", { className: "hint", textContent: a.facts ? "Computed from the facts (a count, comparison or absence), not read from one fact." : "Proof not available for this answer." });
 }
+// the written answer: paragraphs, with [[concept_id|words]] as links to concepts that exist
+function written(t) {
+  t = t.replace(/\[\[[^\]]*\]?$|\[$/, "");                // a link still being written
+  return t.split(/\n\s*\n/).filter(p => p.trim()).map(p => el("p", {}, ...p.trim().split(/(\[\[[^\]]+\]\])/).filter(Boolean).map(x => {
+    const m = x.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+    if (!m) return x;
+    const id = m[1].trim(), name = m[2] ?? plain(id);
+    return ents.has(id) ? el("a", { className: "link", href: "#", textContent: name, onclick: e => { e.preventDefault(); go(id); } }) : name;
+  })));
+}
+// shows what the engine proved; returns the place for the written answer
 function showAnswer(box, clause, d) {
   const vals = d.answers.map(a => a.value);
   const engine = el("li", { className: "engine" }, el("small", { textContent: "The logic engine ran it" }),
     el("p", { textContent: d.answers.length ? `It proved ${d.more ? "more than 100" : d.answers.length} answer${d.answers.length === 1 ? "" : "s"} from the facts${d.answers.some(a => a.facts?.length) ? ". Open one to see the facts behind it." : "."}` : "Nothing in the facts proves an answer." }));
   box.querySelector(".steps")?.append(engine);
-  box.append(el("h3", { textContent: "Answer" }));
+  const said = el("div", { className: "said" });
+  box.append(el("h3", { textContent: "Answer" }), said);
+  if (d.writing) box.append(el("h3", { textContent: "What the logic engine proved" }));
   if (!d.answers.length) {
     box.append(el("p", { className: "big", textContent: "Not known" }),
       el("p", { className: "hint", textContent: d.note && !/^No answers?$/.test(d.note) ? `The query could not run: ${d.note}` :
@@ -873,7 +898,8 @@ function showAnswer(box, clause, d) {
     if (found.length) { focus = null; view = { type: "set", ids: found }; drawGraph(); }
   }
   if (clause) box.append(el("div", { className: "row" }, el("button", { textContent: "Open the query in the Query tab", onclick: () => setQuery(clause) })));
-  box.append(el("p", { className: "hint small", textContent: "Derived by the logic engine from facts extracted by AI from Wikipedia. They may be wrong: check the sources in the Query tab. Not medical advice." }));
+  box.append(el("p", { className: "hint small", textContent: (d.writing ? "Worded by AI from what the logic engine proved, using facts" : "Derived by the logic engine from facts") + " extracted by AI from Wikipedia. They may be wrong: check the sources. Not medical advice." }));
+  return said;
 }
 $("askform").onsubmit = e => { e.preventDefault(); ask(); };
 $("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } };

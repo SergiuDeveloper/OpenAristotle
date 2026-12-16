@@ -92,6 +92,12 @@ oa_prove((C *-> X ; Y), P, T, D) :- !, ( oa_prove(C, P, M, D) *-> oa_prove(X, M,
 oa_prove((A ; B), P, T, D) :- !, ( oa_prove(A, P, T, D) ; oa_prove(B, P, T, D) ).
 oa_prove((C -> X), P, T, D) :- !, oa_prove(C, P, M, D) -> oa_prove(X, M, T, D).
 oa_prove(\+ A, T, T, _) :- !, \+ user:A.
+oa_prove(call(G), P, T, D) :- !, oa_prove(G, P, T, D).
+oa_prove(once(G), P, T, D) :- !, once(oa_prove(G, P, T, D)).
+oa_prove(distinct(G), P, T, D) :- !, distinct(G, oa_prove(G, P, T, D)).
+oa_prove(distinct(W, G), P, T, D) :- !, distinct(W, oa_prove(G, P, T, D)).
+oa_prove(limit(N, G), P, T, D) :- !, limit(N, oa_prove(G, P, T, D)).
+oa_prove(order_by(S, G), P, T, D) :- !, order_by(S, oa_prove(G, P, T, D)).
 oa_prove(stmt(I, S, R, O), [I|T], T, _) :- !, user:stmt(I, S, R, O).
 oa_prove(meta(I, K, V), [I|T], T, _) :- !, user:meta(I, K, V).
 oa_prove(G, [col(Pairs)|T], T, D) :- oa_collects(G, Tpl, Inner), !,

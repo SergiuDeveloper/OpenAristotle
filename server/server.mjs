@@ -316,7 +316,8 @@ async function mcp(req, res) {
 }
 
 // ------------------------------------------------------------ questions in plain English (the site's Ask box): POST /ask
-const asker = makeAsk({ search, relationNames: () => [...relations.keys()], runQuery, port: PORT });
+const factIds = new Map(facts.map(f => [f.id, f]));
+const asker = makeAsk({ search, relationNames: () => [...relations.keys()], runQuery, factById: id => { const f = factIds.get(id); return f && showFact(f); }, port: PORT });
 let asking = 0, askTimes = [];
 const askingNow = new Set(), askDays = new Map();    // visitors with a question running; visitor -> [day, questions that day]
 const untilMidnight = () => { const d = new Date(); d.setHours(24, 0, 0, 0); return String(Math.ceil((d - Date.now()) / 1000)); };

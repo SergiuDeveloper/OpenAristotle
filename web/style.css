@@ -167,6 +167,7 @@ footer .links { margin: 0 -11px 4px; flex-wrap: wrap; }
 #answer .steps { margin: 0 0 8px; padding: 0; list-style: none; font-size: 13px; color: var(--soft); }
 #answer .steps li::before { content: "→ "; }
 #answer h3 { margin-top: 4px; }
+#answer .said p { margin: 0 0 10px; line-height: 1.55; }
 #answer .big { font: 650 22px/1.2 var(--display, inherit); margin: 2px 0 6px; }
 #answer pre { margin: 8px 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--wash); border-radius: 10px; }
 #answer .row { margin-top: 10px; }

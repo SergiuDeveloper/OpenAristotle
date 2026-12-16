@@ -243,7 +243,8 @@ it can query and the query method from the paper. The MCP server says the same w
 carries a short `notice`: the data is medical only, extracted by AI, may be wrong, and is not advice.
 
 **In plain English.** Type a question in the Ask box on [open-aristotle.com](https://open-aristotle.com): Claude Opus writes one
-Prolog clause with the paper's query method, and the engine answers. [examples/query_agent](examples/query_agent) is the same
+Prolog clause with the paper's query method, the engine proves the answers, and Claude words them using only those answers and
+the facts behind them. The proved answers are always listed too. [examples/query_agent](examples/query_agent) is the same
 agent, to run yourself.
 
 ## Put your agent to work
