@@ -56,10 +56,12 @@ article(w1771587, "Pregnancy").
 article(w19019270, "Sexually transmitted infection").
 article(w19167679, "Virus").
 article(w19356, "Mental disorder").
+article(w20082214, "Obsessive\u2013compulsive disorder").
 article(w23312, "Penicillin").
 article(w25107, "Polio").
 article(w26383679, "Selective serotonin reuptake inhibitor").
 article(w26538695, "Seppuku").
+article(w28764, "Serotonin").
 article(w29113700, "Autism").
 article(w2965, "Alcoholism").
 article(w318049, "Fibromyalgia").
@@ -188,6 +190,8 @@ relation_alias(has_component, has_part, same).
 relation_alias(has_diagnostic_criterion, has_criterion, same).
 relation_alias(has_disease, had_disease, same).
 relation_alias(has_enantiomer, enantiomer_of, inverse).
+relation_alias(has_heart_type, has_feature, same).
+relation_alias(has_hypothesis, has_theory, same).
 relation_alias(has_ingredient, contains, same).
 relation_alias(has_limitation, limitation, same).
 relation_alias(has_marker, biomarker_of, inverse).
@@ -400,8 +404,18 @@ relation_alias(worked_at, worked_for, same).
 relation_alias(worsened_by, worsens, inverse).
 relation_alias(wrote, written_by, inverse).
 relation_alias(year_discovered, discovered_in, same).
-relation_alias(has_heart_type, has_feature, same).
-relation_alias(has_hypothesis, has_theory, same).
+relation_alias(annual_prevalence_percent, twelve_month_prevalence_percent, same).
+relation_alias(duration_hours_per_day, hours_per_day, same).
+relation_alias(earlier_onset_in, earlier_onset_of, inverse).
+relation_alias(genetic_correlation_with, genetic_overlap_with, same).
+relation_alias(genetic_variant_count, associated_genetic_variant_count, same).
+relation_alias(higher_at, higher_in, same).
+relation_alias(ld50_mg_per_kg, lethal_dose_mg_per_kg, same).
+relation_alias(necessary_for, requires, inverse).
+relation_alias(predominates_in, dominant_in, same).
+relation_alias(signals_via, acts_through, same).
+relation_alias(stored_in, stores, inverse).
+relation_alias(substrate, substrate_of, inverse).
 stmt(w1525_s1, aspirin, instance_of, drug).
 stmt(w1525_s2, aspirin, name, "Aspirin").
 stmt(w1525_s3, aspirin, definition, "Aspirin is the genericized trademark for acetylsalicylic acid (ASA), a nonsteroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation, and as an antithrombotic.").
@@ -46211,6 +46225,1639 @@ stmt(w19356_s1832, animal_model_of_mental_disorder, definition, "Laboratory atte
 stmt(w19356_s1833, animal_model_of_mental_disorder, criticized_for, "empirical grounds").
 stmt(w19356_s1834, animal_model_of_mental_disorder, opposed_on, animal_rights).
 stmt(w19356_s1835, animal_rights, instance_of, concept).
+stmt(w20082214_s2, obsessive_compulsive_disorder, subclass_of, mental_disorder).
+stmt(w20082214_s4, obsessive_compulsive_disorder, name, "Obsessive-compulsive disorder").
+stmt(w20082214_s5, obsessive_compulsive_disorder, also_known_as, "OCD").
+stmt(w20082214_s6, obsessive_compulsive_disorder, definition, "Obsessive-compulsive disorder (OCD) is a mental disorder in which an individual has intrusive thoughts (an obsession) and feels the need to perform certain behaviors (compulsions) repeatedly to relieve the distress caused by the obsession, to the extent where it impairs general function.").
+stmt(w20082214_s7, obsessive_compulsive_disorder, medical_specialty, psychiatry).
+stmt(w20082214_s9, obsessive_compulsive_disorder, medical_specialty, clinical_psychology).
+stmt(w20082214_s11, obsessive_compulsive_disorder, has_symptom, obsession).
+stmt(w20082214_s12, obsession, instance_of, symptom).
+stmt(w20082214_s13, obsession, definition, "Obsessions are persistent unwanted thoughts, mental images, or urges that generate feelings of anxiety, disgust, or discomfort.").
+stmt(w20082214_s14, obsessive_compulsive_disorder, has_symptom, compulsion).
+stmt(w20082214_s15, compulsion, instance_of, symptom).
+stmt(w20082214_s16, compulsion, definition, "Compulsions are repetitive actions performed in response to obsessions to reduce anxiety.").
+stmt(w20082214_s17, obsessive_compulsive_disorder, has_symptom, intrusive_thought).
+stmt(w20082214_s18, intrusive_thought, instance_of, symptom).
+stmt(w20082214_s19, obsession, also_known_as, "intrusive thought").
+stmt(w20082214_s20, obsessive_compulsive_disorder, has_symptom, distress).
+stmt(w20082214_s22, obsessive_compulsive_disorder, has_effect, functional_impairment).
+stmt(w20082214_s23, functional_impairment, instance_of, concept).
+stmt(w20082214_s24, obsessive_compulsive_disorder, has_complication, tic).
+stmt(w20082214_s25, tic, instance_of, symptom).
+stmt(w20082214_s26, obsessive_compulsive_disorder, has_complication, anxiety_disorder).
+stmt(w20082214_s28, obsessive_compulsive_disorder, has_complication, suicide).
+stmt(w20082214_s30, obsessive_compulsive_disorder, onset_age_years, 35).
+stmt(w20082214_s31, obsessive_compulsive_disorder, has_risk_factor, family_history).
+stmt(w20082214_s33, obsessive_compulsive_disorder, has_risk_factor, neurobiology).
+stmt(w20082214_s34, neurobiology, instance_of, risk_factor).
+stmt(w20082214_s35, obsessive_compulsive_disorder, has_risk_factor, temperament).
+stmt(w20082214_s37, obsessive_compulsive_disorder, has_risk_factor, childhood_trauma).
+stmt(w20082214_s39, obsessive_compulsive_disorder, has_risk_factor, drug_exposure).
+stmt(w20082214_s40, drug_exposure, instance_of, risk_factor).
+stmt(w20082214_s41, obsessive_compulsive_disorder, diagnosed_by, clinical_evaluation).
+stmt(w20082214_s42, clinical_evaluation, instance_of, procedure).
+stmt(w20082214_s43, obsessive_compulsive_disorder, diagnosed_by, yale_brown_obsessive_compulsive_scale).
+stmt(w20082214_s44, yale_brown_obsessive_compulsive_scale, instance_of, diagnostic_test).
+stmt(w20082214_s45, yale_brown_obsessive_compulsive_scale, also_known_as, "Y-BOCS").
+stmt(w20082214_s46, yale_brown_obsessive_compulsive_scale, measures, symptom_severity).
+stmt(w20082214_s48, yale_brown_obsessive_compulsive_scale, rated_by, expert).
+stmt(w20082214_s49, expert, instance_of, population_group).
+stmt(w20082214_s50, obsessive_compulsive_disorder, differential_diagnosis, anxiety_disorder).
+stmt(w20082214_s51, obsessive_compulsive_disorder, differential_diagnosis, major_depressive_disorder).
+stmt(w20082214_s53, obsessive_compulsive_disorder, differential_diagnosis, eating_disorder).
+stmt(w20082214_s55, obsessive_compulsive_disorder, differential_diagnosis, tic_disorder).
+stmt(w20082214_s56, tic_disorder, instance_of, disease).
+stmt(w20082214_s57, obsessive_compulsive_disorder, differential_diagnosis, obsessive_compulsive_personality_disorder).
+stmt(w20082214_s58, obsessive_compulsive_personality_disorder, instance_of, disease).
+stmt(w20082214_s59, obsessive_compulsive_personality_disorder, also_known_as, "OCPD").
+stmt(w20082214_s60, cognitive_behavioral_therapy, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s62, cognitive_behavioral_therapy, also_known_as, "CBT").
+stmt(w20082214_s63, medication, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s65, transcranial_magnetic_stimulation, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s67, transcranial_magnetic_stimulation, also_known_as, "TMS").
+stmt(w20082214_s68, surgery, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s70, selective_serotonin_reuptake_inhibitor, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s72, selective_serotonin_reuptake_inhibitor, also_known_as, "SSRI").
+stmt(w20082214_s73, clomipramine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s74, clomipramine, instance_of, drug).
+stmt(w20082214_s75, atypical_antipsychotic, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s77, atypical_antipsychotic, also_known_as, "second-generation antipsychotic").
+stmt(w20082214_s78, obsessive_compulsive_disorder, lifetime_prevalence_percent, 2.3).
+stmt(w20082214_s79, obsessive_compulsive_disorder, history, "OCD has been described since antiquity and has affected numerous notable historical and contemporary figures; understandings of it were historically rooted in religious beliefs.").
+stmt(w20082214_s80, obsessive_compulsive_disorder, historically_understood_through, religious_belief).
+stmt(w20082214_s81, religious_belief, instance_of, concept).
+stmt(w20082214_s82, anxiety, caused_by, obsession).
+stmt(w20082214_s84, disgust, caused_by, obsession).
+stmt(w20082214_s85, disgust, instance_of, symptom).
+stmt(w20082214_s86, discomfort, caused_by, obsession).
+stmt(w20082214_s87, discomfort, instance_of, symptom).
+stmt(w20082214_s88, obsession, has_form, unwanted_thought).
+stmt(w20082214_s89, unwanted_thought, instance_of, concept).
+stmt(w20082214_s90, obsession, has_form, mental_image).
+stmt(w20082214_s91, mental_image, instance_of, concept).
+stmt(w20082214_s92, obsession, has_form, urge).
+stmt(w20082214_s93, urge, instance_of, concept).
+stmt(w20082214_s94, fear_of_contamination, subclass_of, obsession).
+stmt(w20082214_s95, fear_of_contamination, instance_of, symptom).
+stmt(w20082214_s96, obsessive_compulsive_disorder, has_symptom, fear_of_contamination).
+stmt(w20082214_s97, obsession_with_symmetry, subclass_of, obsession).
+stmt(w20082214_s98, obsession_with_symmetry, instance_of, symptom).
+stmt(w20082214_s99, obsessive_compulsive_disorder, has_symptom, obsession_with_symmetry).
+stmt(w20082214_s100, fear_of_acting_blasphemously, subclass_of, obsession).
+stmt(w20082214_s101, fear_of_acting_blasphemously, instance_of, symptom).
+stmt(w20082214_s102, obsessive_compulsive_disorder, has_symptom, fear_of_acting_blasphemously).
+stmt(w20082214_s103, sexual_obsession, subclass_of, obsession).
+stmt(w20082214_s104, sexual_obsession, instance_of, symptom).
+stmt(w20082214_s105, obsessive_compulsive_disorder, has_symptom, sexual_obsession).
+stmt(w20082214_s106, fear_of_harming_others_or_oneself, subclass_of, obsession).
+stmt(w20082214_s107, fear_of_harming_others_or_oneself, instance_of, symptom).
+stmt(w20082214_s108, obsessive_compulsive_disorder, has_symptom, fear_of_harming_others_or_oneself).
+stmt(w20082214_s109, compulsion, decreases, anxiety).
+stmt(w20082214_s110, washing_compulsion, subclass_of, compulsion).
+stmt(w20082214_s111, washing_compulsion, instance_of, behavior).
+stmt(w20082214_s112, obsessive_compulsive_disorder, has_symptom, washing_compulsion).
+stmt(w20082214_s113, checking_compulsion, subclass_of, compulsion).
+stmt(w20082214_s114, checking_compulsion, instance_of, behavior).
+stmt(w20082214_s115, obsessive_compulsive_disorder, has_symptom, checking_compulsion).
+stmt(w20082214_s116, counting_compulsion, subclass_of, compulsion).
+stmt(w20082214_s117, counting_compulsion, instance_of, behavior).
+stmt(w20082214_s118, obsessive_compulsive_disorder, has_symptom, counting_compulsion).
+stmt(w20082214_s119, reassurance_seeking, subclass_of, compulsion).
+stmt(w20082214_s120, reassurance_seeking, instance_of, behavior).
+stmt(w20082214_s121, obsessive_compulsive_disorder, has_symptom, reassurance_seeking).
+stmt(w20082214_s122, situational_avoidance, subclass_of, compulsion).
+stmt(w20082214_s123, situational_avoidance, instance_of, behavior).
+stmt(w20082214_s124, obsessive_compulsive_disorder, has_symptom, situational_avoidance).
+stmt(w20082214_s125, compulsion, hours_per_day, 1).
+stmt(w20082214_s126, compulsion, decreases, quality_of_life).
+stmt(w20082214_s128, compulsion, decreases, distress).
+stmt(w20082214_s129, compulsion, reinforces, obsession).
+stmt(w20082214_s130, obsessive_compulsive_disorder, has_feature, egodystonia).
+stmt(w20082214_s131, egodystonia, instance_of, concept).
+stmt(w20082214_s132, egodystonia, definition, "Egodystonic thoughts and behaviors are inconsistent with one's ideal self-image.").
+stmt(w20082214_s133, obsessive_compulsive_disorder, cause_status, not_fully_understood).
+stmt(w20082214_s134, not_fully_understood, instance_of, concept).
+stmt(w20082214_s135, obsessive_compulsive_disorder, cause_status, multifactorial).
+stmt(w20082214_s136, multifactorial, instance_of, concept).
+stmt(w20082214_s137, obsessive_compulsive_disorder, caused_by, genetic_predisposition).
+stmt(w20082214_s139, obsessive_compulsive_disorder, caused_by, environmental_stressor).
+stmt(w20082214_s140, environmental_stressor, instance_of, risk_factor).
+stmt(w20082214_s141, childhood_trauma, subclass_of, environmental_stressor).
+stmt(w20082214_s142, obsessive_compulsive_disorder, caused_by, brain_structure_abnormality).
+stmt(w20082214_s143, brain_structure_abnormality, instance_of, risk_factor).
+stmt(w20082214_s144, obsessive_compulsive_disorder, caused_by, neurotransmitter_dysfunction).
+stmt(w20082214_s145, neurotransmitter_dysfunction, instance_of, risk_factor).
+stmt(w20082214_s146, obsessive_compulsive_disorder, caused_by, drug_exposure).
+stmt(w20082214_s147, obsessive_compulsive_disorder, caused_by, autoimmune_process).
+stmt(w20082214_s148, autoimmune_process, instance_of, biological_process).
+stmt(w20082214_s150, obsessive_compulsive_disorder, caused_by, evolutionary_factor).
+stmt(w20082214_s151, evolutionary_factor, instance_of, risk_factor).
+stmt(w20082214_s152, obsessive_compulsive_disorder, diagnosed_by, clinical_presentation).
+stmt(w20082214_s153, clinical_presentation, instance_of, procedure).
+stmt(w20082214_s154, obsessive_compulsive_disorder, involves, cortico_striato_thalamo_cortical_circuit).
+stmt(w20082214_s155, cortico_striato_thalamo_cortical_circuit, instance_of, anatomical_structure).
+stmt(w20082214_s156, cortico_striato_thalamo_cortical_circuit, part_of, brain).
+stmt(w20082214_s158, obsessive_compulsive_disorder, involves, serotonin).
+stmt(w20082214_s160, obsessive_compulsive_disorder, involves, dopamine).
+stmt(w20082214_s162, obsessive_compulsive_disorder, involves, glutamate).
+stmt(w20082214_s164, obsessive_compulsive_disorder, increases_risk_of, suicidality).
+stmt(w20082214_s165, suicidality, instance_of, symptom).
+stmt(w20082214_s166, obsessive_compulsive_disorder, misconception, "The term obsessive-compulsive or OCD is often used informally to describe someone overly meticulous or fixated, but OCD can present in many ways, and not all sufferers focus on cleanliness or symmetry.").
+stmt(w20082214_s167, obsessive_compulsive_disorder, course, chronic).
+stmt(w20082214_s168, chronic, instance_of, concept).
+stmt(w20082214_s169, obsessive_compulsive_disorder_treatment, instance_of, procedure).
+stmt(w20082214_s170, obsessive_compulsive_disorder_treatment, improves, ability_to_function).
+stmt(w20082214_s171, ability_to_function, instance_of, measurement).
+stmt(w20082214_s172, obsessive_compulsive_disorder_treatment, improves, quality_of_life).
+stmt(w20082214_s173, obsessive_compulsive_disorder_treatment, monitored_by, yale_brown_obsessive_compulsive_scale).
+stmt(w20082214_s174, exposure_and_response_prevention, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s175, exposure_and_response_prevention, instance_of, procedure).
+stmt(w20082214_s176, exposure_and_response_prevention, also_known_as, "ERP").
+stmt(w20082214_s177, exposure_and_response_prevention, subclass_of, cognitive_behavioral_therapy).
+stmt(w20082214_s178, exposure_and_response_prevention, combined_with, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s179, treatment_resistant_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s180, treatment_resistant_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s181, treatment_resistant_obsessive_compulsive_disorder, definition, "OCD in patients who fail to improve after treatment with SSRIs alone qualifies as treatment-resistant.").
+stmt(w20082214_s182, treatment_resistant_obsessive_compulsive_disorder, caused_by, ssri_nonresponse).
+stmt(w20082214_s183, ssri_nonresponse, instance_of, concept).
+stmt(w20082214_s184, clomipramine, treats, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s185, atypical_antipsychotic, treats, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s186, transcranial_magnetic_stimulation, treats, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s187, deep_brain_stimulation, treats, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s189, deep_brain_stimulation, subclass_of, surgery).
+stmt(w20082214_s190, obsessive_compulsive_disorder, has_symptom_cluster, symptom_dimension).
+stmt(w20082214_s191, symptom_dimension, instance_of, concept).
+stmt(w20082214_s192, yale_brown_obsessive_compulsive_scale, symptom_category_count, 13).
+stmt(w20082214_s193, obsessive_compulsive_disorder, symptom_grouping_count, 3).
+stmt(w20082214_s194, obsessive_compulsive_disorder, symptom_grouping_count, 4).
+stmt(w20082214_s195, meta_analytic_review_of_ocd_symptom_structure, instance_of, study).
+stmt(w20082214_s196, obsessive_compulsive_disorder, has_symptom_cluster, symmetry_factor).
+stmt(w20082214_s197, symmetry_factor, instance_of, concept).
+stmt(w20082214_s198, obsessive_compulsive_disorder, has_symptom_cluster, forbidden_thoughts_factor).
+stmt(w20082214_s199, forbidden_thoughts_factor, instance_of, concept).
+stmt(w20082214_s200, obsessive_compulsive_disorder, has_symptom_cluster, cleaning_factor).
+stmt(w20082214_s201, cleaning_factor, instance_of, concept).
+stmt(w20082214_s202, obsessive_compulsive_disorder, has_symptom_cluster, hoarding_factor).
+stmt(w20082214_s203, hoarding_factor, instance_of, concept).
+stmt(w20082214_s204, symmetry_factor, correlates_with, ordering_obsession).
+stmt(w20082214_s205, ordering_obsession, subclass_of, obsession).
+stmt(w20082214_s206, ordering_obsession, instance_of, symptom).
+stmt(w20082214_s207, symmetry_factor, correlates_with, counting_obsession).
+stmt(w20082214_s208, counting_obsession, subclass_of, obsession).
+stmt(w20082214_s209, counting_obsession, instance_of, symptom).
+stmt(w20082214_s210, symmetry_factor, correlates_with, obsession_with_symmetry).
+stmt(w20082214_s211, symmetry_factor, correlates_with, repeating_compulsion).
+stmt(w20082214_s212, repeating_compulsion, subclass_of, compulsion).
+stmt(w20082214_s213, repeating_compulsion, instance_of, behavior).
+stmt(w20082214_s214, forbidden_thoughts_factor, correlates_with, violent_intrusive_thought).
+stmt(w20082214_s215, violent_intrusive_thought, subclass_of, intrusive_thought).
+stmt(w20082214_s216, violent_intrusive_thought, instance_of, symptom).
+stmt(w20082214_s217, forbidden_thoughts_factor, correlates_with, religious_intrusive_thought).
+stmt(w20082214_s218, religious_intrusive_thought, subclass_of, intrusive_thought).
+stmt(w20082214_s219, religious_intrusive_thought, instance_of, symptom).
+stmt(w20082214_s220, forbidden_thoughts_factor, correlates_with, sexual_intrusive_thought).
+stmt(w20082214_s221, sexual_intrusive_thought, subclass_of, intrusive_thought).
+stmt(w20082214_s222, sexual_intrusive_thought, instance_of, symptom).
+stmt(w20082214_s223, cleaning_factor, correlates_with, fear_of_contamination).
+stmt(w20082214_s224, cleaning_factor, correlates_with, cleaning_compulsion).
+stmt(w20082214_s225, cleaning_compulsion, subclass_of, compulsion).
+stmt(w20082214_s226, cleaning_compulsion, instance_of, behavior).
+stmt(w20082214_s227, hoarding_factor, involves, hoarding).
+stmt(w20082214_s228, hoarding, instance_of, behavior).
+stmt(w20082214_s229, hoarding_factor, differs_from, symmetry_factor).
+stmt(w20082214_s230, hoarding_factor, differs_from, forbidden_thoughts_factor).
+stmt(w20082214_s231, hoarding_factor, differs_from, cleaning_factor).
+stmt(w20082214_s232, obsessive_compulsive_disorder, onset_age_years, 9.6).
+stmt(w20082214_s233, boys, instance_of, population_group).
+stmt(w20082214_s234, one_study, instance_of, study).
+stmt(w20082214_s235, obsessive_compulsive_disorder, onset_age_years, 11.0).
+stmt(w20082214_s237, obsessive_compulsive_disorder, comorbid_with, attention_deficit_hyperactivity_disorder).
+stmt(w20082214_s239, obsessive_compulsive_disorder, comorbid_with, depression).
+stmt(w20082214_s241, obsessive_compulsive_disorder, comorbid_with, anxiety).
+stmt(w20082214_s242, obsessive_compulsive_disorder, comorbid_with, disruptive_behavior_disorder).
+stmt(w20082214_s243, disruptive_behavior_disorder, instance_of, disease).
+stmt(w20082214_s244, obsessive_compulsive_disorder, affects, academic_performance).
+stmt(w20082214_s245, academic_performance, instance_of, measurement).
+stmt(w20082214_s246, obsessive_compulsive_disorder, affects, social_functioning).
+stmt(w20082214_s248, obsessive_compulsive_disorder, onset_age_years, 21).
+stmt(w20082214_s250, obsessive_compulsive_disorder, onset_age_years, 24).
+stmt(w20082214_s252, early_onset_obsessive_compulsive_disorder, associated_with, greater_symptom_severity).
+stmt(w20082214_s253, early_onset_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s254, early_onset_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s255, greater_symptom_severity, instance_of, concept).
+stmt(w20082214_s256, premenstrual_phase, worsens, obsessive_compulsive_disorder).
+stmt(w20082214_s257, premenstrual_phase, instance_of, biological_process).
+stmt(w20082214_s258, obsessive_compulsive_disorder, onset_age_years, 25).
+stmt(w20082214_s259, washing_subtype, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s260, washing_subtype, instance_of, disease).
+stmt(w20082214_s261, washing_subtype, improves, pattern_recognition).
+stmt(w20082214_s262, pattern_recognition, instance_of, biological_process).
+stmt(w20082214_s263, obsessive_thought_subtype, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s264, obsessive_thought_subtype, instance_of, disease).
+stmt(w20082214_s265, obsessive_thought_subtype, improves, spatial_working_memory).
+stmt(w20082214_s266, spatial_working_memory, instance_of, biological_process).
+stmt(w20082214_s267, spatial_working_memory, subclass_of, working_memory).
+stmt(w20082214_s269, obsessive_compulsive_disorder_subtype, distinguished_by, neuroimaging).
+stmt(w20082214_s270, obsessive_compulsive_disorder_subtype, instance_of, concept).
+stmt(w20082214_s272, obsessive_compulsive_disorder_subtype, distinguished_by, treatment_response).
+stmt(w20082214_s274, hoarding_subtype, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s275, hoarding_subtype, instance_of, disease).
+stmt(w20082214_s276, hoarding_subtype, superlative, least_responsive_to_treatment).
+stmt(w20082214_s277, least_responsive_to_treatment, instance_of, concept).
+stmt(w20082214_s278, obsessive_compulsive_disorder, described_as, homogeneous_disorder).
+stmt(w20082214_s279, homogeneous_disorder, instance_of, concept).
+stmt(w20082214_s280, obsessive_compulsive_disorder, note, "Many of the symptoms of OCD may be the result of comorbid disorders.").
+stmt(w20082214_s281, obsessive_compulsive_disorder, associated_with, attention_deficit_hyperactivity_disorder).
+stmt(w20082214_s283, obsessive_compulsive_disorder, associated_with, autism_spectrum_disorder).
+stmt(w20082214_s285, autism_spectrum_disorder, also_known_as, "ASD").
+stmt(w20082214_s286, attention_deficit_hyperactivity_disorder, also_known_as, "ADHD").
+stmt(w20082214_s287, obsession, described_as, stress_inducing).
+stmt(w20082214_s288, stress_inducing, instance_of, concept).
+stmt(w20082214_s289, compulsion, used_for, "seeking relief from obsession-related anxiety").
+stmt(w20082214_s290, obsession, varies_by, clarity).
+stmt(w20082214_s291, clarity, instance_of, concept).
+stmt(w20082214_s292, obsession, varies_by, vividness).
+stmt(w20082214_s293, vividness, instance_of, concept).
+stmt(w20082214_s294, vague_obsession, subclass_of, obsession).
+stmt(w20082214_s295, vague_obsession, instance_of, symptom).
+stmt(w20082214_s296, vague_obsession, description, "A relatively vague obsession could involve a general sense of disarray or tension, accompanied by a belief that life cannot proceed as normal while the imbalance remains.").
+stmt(w20082214_s297, cognitive_appraisal_model_of_ocd, instance_of, concept).
+stmt(w20082214_s298, cognitive_appraisal_model_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s299, cognitive_appraisal_model_of_ocd, claim, "The meaning a person assigns to an intrusive thought can contribute to its persistence as an obsession.").
+stmt(w20082214_s300, thought_action_fusion, instance_of, concept).
+stmt(w20082214_s301, thought_action_fusion, also_known_as, "TAF").
+stmt(w20082214_s302, thought_action_fusion, definition, "Thought-action fusion is when a person believes that thinking about an event makes it more likely to happen, or even that thinking about an action is morally equivalent to carrying it out.").
+stmt(w20082214_s303, thought_action_fusion, supports, cognitive_appraisal_model_of_ocd).
+stmt(w20082214_s304, intense_obsession, subclass_of, obsession).
+stmt(w20082214_s305, intense_obsession, instance_of, symptom).
+stmt(w20082214_s306, intense_obsession, example, "a preoccupation with the thought or image of a close family member or friend dying").
+stmt(w20082214_s307, relationship_rightness_obsession, subclass_of, obsession).
+stmt(w20082214_s308, relationship_rightness_obsession, instance_of, symptom).
+stmt(w20082214_s309, fear_of_external_harm, subclass_of, obsession).
+stmt(w20082214_s310, fear_of_external_harm, instance_of, symptom).
+stmt(w20082214_s311, fear_of_external_harm, description, "Obsessions concerning the possibility that someone or something other than oneself, such as God, the devil, or disease, will harm the patient or the people or things the patient cares about.").
+stmt(w20082214_s312, invisible_protrusion_sensation, subclass_of, obsession).
+stmt(w20082214_s313, invisible_protrusion_sensation, instance_of, symptom).
+stmt(w20082214_s314, invisible_protrusion_sensation, description, "The sensation of invisible protrusions emanating from one's body.").
+stmt(w20082214_s315, ensouled_object_belief, subclass_of, obsession).
+stmt(w20082214_s316, ensouled_object_belief, instance_of, symptom).
+stmt(w20082214_s317, ensouled_object_belief, description, "The feeling that inanimate objects are ensouled.").
+stmt(w20082214_s318, scrupulosity, subclass_of, obsession).
+stmt(w20082214_s319, scrupulosity, instance_of, symptom).
+stmt(w20082214_s320, scrupulosity, definition, "Scrupulosity is the pathological guilt or anxiety about moral or religious issues.").
+stmt(w20082214_s321, obsessive_compulsive_disorder, has_symptom, scrupulosity).
+stmt(w20082214_s322, scrupulosity, involves, fear_of_being_an_evil_person).
+stmt(w20082214_s323, fear_of_being_an_evil_person, instance_of, symptom).
+stmt(w20082214_s324, scrupulosity, involves, fear_of_divine_retribution).
+stmt(w20082214_s325, fear_of_divine_retribution, instance_of, symptom).
+stmt(w20082214_s326, mysophobia, subclass_of, obsession).
+stmt(w20082214_s327, mysophobia, instance_of, symptom).
+stmt(w20082214_s328, mysophobia, definition, "Mysophobia is a pathological fear of contamination and germs.").
+stmt(w20082214_s329, obsessive_compulsive_disorder, has_symptom, mysophobia).
+stmt(w20082214_s330, sexual_obsession, description, "Intrusive thoughts or images of various sexual acts with strangers, acquaintances, relatives, animals, or religious figures, which can include heterosexual or homosexual contact with people of any age.").
+stmt(w20082214_s331, sexual_obsession, note, "Some disquieting sexual thoughts are normal at times, but people with OCD may attach extraordinary significance to such thoughts.").
+stmt(w20082214_s332, sexual_orientation_obsession, subclass_of, sexual_obsession).
+stmt(w20082214_s333, sexual_orientation_obsession, instance_of, symptom).
+stmt(w20082214_s334, sexual_orientation_obsession, misdiagnosed_as, crisis_of_sexual_identity).
+stmt(w20082214_s335, crisis_of_sexual_identity, instance_of, concept).
+stmt(w20082214_s336, obsessional_doubt, instance_of, symptom).
+stmt(w20082214_s337, obsessive_compulsive_disorder, has_symptom, obsessional_doubt).
+stmt(w20082214_s338, uncertainty_about_acting_on_thoughts, caused_by, obsessional_doubt).
+stmt(w20082214_s339, uncertainty_about_acting_on_thoughts, instance_of, symptom).
+stmt(w20082214_s340, self_criticism, caused_by, uncertainty_about_acting_on_thoughts).
+stmt(w20082214_s341, self_criticism, instance_of, symptom).
+stmt(w20082214_s342, self_loathing, caused_by, uncertainty_about_acting_on_thoughts).
+stmt(w20082214_s343, self_loathing, instance_of, symptom).
+stmt(w20082214_s344, pedophilia_themed_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s345, pedophilia_themed_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s346, pedophilia_themed_obsessive_compulsive_disorder, also_known_as, "pedophile OCD").
+stmt(w20082214_s347, pedophilia_themed_obsessive_compulsive_disorder, also_known_as, "P-OCD").
+stmt(w20082214_s348, pedophilia_themed_obsessive_compulsive_disorder, definition, "Pedophilia-themed OCD is an OCD subtype regarding recurring compulsions and obsessions over one being a pedophile.").
+stmt(w20082214_s349, obsessive_compulsive_disorder, note, "Most people with OCD understand that their thoughts do not correspond with reality; however, they feel that they must act as though these ideas are correct or realistic.").
+stmt(w20082214_s350, compulsive_hoarding, instance_of, behavior).
+stmt(w20082214_s351, compulsive_hoarding, subclass_of, hoarding).
+stmt(w20082214_s352, compulsive_hoarding, example, "treating inorganic matter as if it had the sentience or rights of living organisms, despite accepting that such behavior is irrational").
+stmt(w20082214_s353, hoarding, controversy, "There is debate as to whether hoarding should be considered an independent syndrome from OCD.").
+stmt(w20082214_s354, compulsion, caused_by, obsession).
+stmt(w20082214_s355, compulsion, reason, "Some people with OCD perform compulsive rituals because they inexplicably feel that they must do so, while others act compulsively to mitigate the anxiety that stems from obsessive thoughts.").
+stmt(w20082214_s356, external_compulsion, subclass_of, compulsion).
+stmt(w20082214_s357, external_compulsion, instance_of, behavior).
+stmt(w20082214_s358, external_compulsion, description, "external observable behaviors").
+stmt(w20082214_s359, mental_compulsion, subclass_of, compulsion).
+stmt(w20082214_s360, mental_compulsion, instance_of, behavior).
+stmt(w20082214_s361, mental_compulsion, description, "internal mental acts").
+stmt(w20082214_s362, compulsion, used_for, "preventing a dreaded event from occurring or pushing the event from one's thoughts").
+stmt(w20082214_s363, significant_distress, caused_by, compulsion).
+stmt(w20082214_s364, significant_distress, instance_of, symptom).
+stmt(w20082214_s365, body_focused_repetitive_behavior, part_of, obsessive_compulsive_spectrum).
+stmt(w20082214_s366, body_focused_repetitive_behavior, instance_of, disease).
+stmt(w20082214_s367, obsessive_compulsive_spectrum, instance_of, concept).
+stmt(w20082214_s368, excessive_skin_picking, subclass_of, body_focused_repetitive_behavior).
+stmt(w20082214_s369, excessive_skin_picking, instance_of, behavior).
+stmt(w20082214_s370, hair_pulling, subclass_of, body_focused_repetitive_behavior).
+stmt(w20082214_s371, hair_pulling, instance_of, behavior).
+stmt(w20082214_s372, nail_biting, subclass_of, body_focused_repetitive_behavior).
+stmt(w20082214_s373, nail_biting, instance_of, behavior).
+stmt(w20082214_s374, compulsion, used_for, "fending off feelings of panic or dread").
+stmt(w20082214_s375, memory_distrust, instance_of, symptom).
+stmt(w20082214_s376, obsessive_compulsive_disorder, has_symptom, memory_distrust).
+stmt(w20082214_s377, memory_distrust, definition, "Memory distrust is a symptom of OCD characterized by insecurity in one's skills in perception, attention and memory, even in cases where there is no clear evidence of a deficit.").
+stmt(w20082214_s378, compulsion, caused_by, memory_distrust).
+stmt(w20082214_s379, hand_washing_compulsion, subclass_of, washing_compulsion).
+stmt(w20082214_s380, hand_washing_compulsion, instance_of, behavior).
+stmt(w20082214_s381, cleaning_compulsion, description, "common compulsion of cleaning").
+stmt(w20082214_s382, checking_compulsion, example, "checking locks on doors").
+stmt(w20082214_s383, repeating_compulsion, example, "repeatedly turning on and off switches").
+stmt(w20082214_s384, ordering_compulsion, subclass_of, compulsion).
+stmt(w20082214_s385, ordering_compulsion, instance_of, behavior).
+stmt(w20082214_s386, ordering_compulsion, description, "ordering items in a certain way").
+stmt(w20082214_s387, reassurance_seeking, also_known_as, "requesting reassurance").
+stmt(w20082214_s388, morning_routine, not_instance_of, compulsion).
+stmt(w20082214_s389, morning_routine, instance_of, behavior).
+stmt(w20082214_s390, nighttime_routine, not_instance_of, compulsion).
+stmt(w20082214_s391, nighttime_routine, instance_of, behavior).
+stmt(w20082214_s392, religious_practice, not_instance_of, compulsion).
+stmt(w20082214_s393, religious_practice, instance_of, behavior).
+stmt(w20082214_s394, compulsion, depends_on, context).
+stmt(w20082214_s395, context, instance_of, concept).
+stmt(w20082214_s396, compulsion, example, "Arranging and ordering books for eight hours a day would be expected of someone who works in a library, but this routine would seem abnormal in other situations.").
+stmt(w20082214_s397, habit, instance_of, behavior).
+stmt(w20082214_s398, habit, differs_from, compulsion).
+stmt(w20082214_s399, habit, increases, efficiency).
+stmt(w20082214_s400, efficiency, instance_of, concept).
+stmt(w20082214_s401, compulsion, disrupts, daily_life).
+stmt(w20082214_s402, daily_life, instance_of, concept).
+stmt(w20082214_s403, compulsion, differs_from, tic).
+stmt(w20082214_s404, tic, example, "touching, tapping, rubbing or blinking").
+stmt(w20082214_s405, compulsion, differs_from, stereotyped_movement).
+stmt(w20082214_s406, stereotyped_movement, instance_of, symptom).
+stmt(w20082214_s407, stereotyped_movement, example, "head banging, body rocking or self-biting").
+stmt(w20082214_s408, compulsion, similar_to, complex_tic).
+stmt(w20082214_s409, complex_tic, instance_of, symptom).
+stmt(w20082214_s410, complex_tic, subclass_of, tic).
+stmt(w20082214_s411, obsessive_compulsive_disorder, comorbid_with, tic_disorder).
+stmt(w20082214_s412, compulsion, used_for, "escaping from obsessive thoughts").
+stmt(w20082214_s413, compulsion, used_for, "avoiding situations that may trigger obsessions").
+stmt(w20082214_s414, contamination_obsession_handwashing, instance_of, concept).
+stmt(w20082214_s415, contamination_obsession_handwashing, example_of, compulsion).
+stmt(w20082214_s416, obsessive_compulsive_disorder, note, "In addition to the anxiety and fear that typically accompany OCD, affected individuals may spend hours performing compulsions every day, which can make it difficult to fulfill work, familial or social roles.").
+stmt(w20082214_s417, obsessive_compulsive_disorder, impairs, work_role).
+stmt(w20082214_s418, work_role, instance_of, concept).
+stmt(w20082214_s419, obsessive_compulsive_disorder, impairs, family_role).
+stmt(w20082214_s420, family_role, instance_of, concept).
+stmt(w20082214_s421, obsessive_compulsive_disorder, impairs, social_role).
+stmt(w20082214_s422, social_role, instance_of, concept).
+stmt(w20082214_s423, compulsion, has_effect, adverse_physical_symptom).
+stmt(w20082214_s424, adverse_physical_symptom, instance_of, symptom).
+stmt(w20082214_s425, dermatitis, caused_by, obsessive_hand_washing).
+stmt(w20082214_s426, obsessive_hand_washing, instance_of, behavior).
+stmt(w20082214_s427, obsessive_hand_washing, same_as, hand_washing_compulsion).
+stmt(w20082214_s428, dermatitis, instance_of, disease).
+stmt(w20082214_s429, rationalization, instance_of, behavior).
+stmt(w20082214_s430, obsessive_compulsive_disorder, has_feature, rationalization).
+stmt(w20082214_s431, rationalization, description, "Individuals with OCD often use rationalizations to explain their behavior; these rationalizations do not apply to the behavioral pattern, but to each individual occurrence.").
+stmt(w20082214_s432, rationalization, example, "Someone compulsively checking the front door may argue that the time and stress associated with one check is less than the time and stress associated with being robbed, so checking is the better option.").
+stmt(w20082214_s433, rationalization, has_feature, cyclical_reasoning).
+stmt(w20082214_s434, cyclical_reasoning, instance_of, concept).
+stmt(w20082214_s435, primarily_obsessional_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s436, primarily_obsessional_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s437, primarily_obsessional_obsessive_compulsive_disorder, also_known_as, "primarily obsessional OCD").
+stmt(w20082214_s438, primarily_obsessional_obsessive_compulsive_disorder, definition, "Primarily obsessional OCD is OCD that manifests in mental instead of overt compulsions.").
+stmt(w20082214_s439, primarily_obsessional_obsessive_compulsive_disorder, has_symptom, mental_compulsion).
+stmt(w20082214_s440, primarily_obsessional_obsessive_compulsive_disorder, has_symptom, mental_avoidance).
+stmt(w20082214_s441, mental_avoidance, subclass_of, mental_compulsion).
+stmt(w20082214_s442, mental_avoidance, instance_of, behavior).
+stmt(w20082214_s443, primarily_obsessional_obsessive_compulsive_disorder, has_symptom, rumination).
+stmt(w20082214_s444, rumination, subclass_of, mental_compulsion).
+stmt(w20082214_s445, rumination, instance_of, behavior).
+stmt(w20082214_s446, primarily_obsessional_obsessive_compulsive_disorder, share_of_cases_percent, 50).
+stmt(w20082214_s447, insight, instance_of, concept).
+stmt(w20082214_s448, insight, definition, "Insight in OCD is how convinced someone is that their OCD-related beliefs are true.").
+stmt(w20082214_s450, dsm_5, also_known_as, "DSM-5").
+stmt(w20082214_s451, dsm_5, describes, insight).
+stmt(w20082214_s452, obsessive_compulsive_disorder, classified_by, insight).
+stmt(w20082214_s453, good_or_fair_insight, instance_of, concept).
+stmt(w20082214_s454, good_or_fair_insight, part_of, insight).
+stmt(w20082214_s455, good_or_fair_insight, definition, "Good or fair insight is characterized by the acknowledgment that obsessive-compulsive beliefs are not or may not be true.").
+stmt(w20082214_s456, good_or_fair_insight, superlative, least_severe_insight_level).
+stmt(w20082214_s457, least_severe_insight_level, instance_of, concept).
+stmt(w20082214_s458, good_or_fair_insight, note, "Good insight can include cases where the individual has no insight during the experience but demonstrates insight later, when they are in a calmer state of mind.").
+stmt(w20082214_s459, poor_insight, instance_of, concept).
+stmt(w20082214_s460, poor_insight, part_of, insight).
+stmt(w20082214_s461, poor_insight, definition, "Poor insight is characterized by the belief that obsessive-compulsive beliefs are probably true.").
+stmt(w20082214_s462, absent_insight, instance_of, concept).
+stmt(w20082214_s463, absent_insight, part_of, insight).
+stmt(w20082214_s464, absent_insight, also_known_as, "absent/delusional insight").
+stmt(w20082214_s465, absent_insight, definition, "Absence of insight is when the individual is completely convinced that their obsessional beliefs are true; it is also identified as a delusional thought pattern.").
+stmt(w20082214_s466, absent_insight, superlative, most_severe_insight_level).
+stmt(w20082214_s467, most_severe_insight_level, instance_of, concept).
+stmt(w20082214_s468, absent_insight, instance_of, symptom).
+stmt(w20082214_s469, absent_insight, subclass_of, delusion).
+stmt(w20082214_s471, absent_insight, prevalence_percent, 4).
+stmt(w20082214_s472, people_with_obsessive_compulsive_disorder, instance_of, population_group).
+stmt(w20082214_s473, absent_insight, prevalence_percent, 4).
+stmt(w20082214_s474, absent_insight, differential_diagnosis, psychotic_disorder).
+stmt(w20082214_s476, overvalued_idea, instance_of, symptom).
+stmt(w20082214_s477, overvalued_idea, also_known_as, "overvalued ideation").
+stmt(w20082214_s478, overvalued_idea, also_known_as, "OVI").
+stmt(w20082214_s479, obsessive_compulsive_disorder, has_symptom, overvalued_idea).
+stmt(w20082214_s480, overvalued_idea, definition, "Overvalued ideas are ideas that are abnormal compared to the affected individual's culture and more treatment-resistant than most negative thoughts and obsessions.").
+stmt(w20082214_s481, overvalued_idea, note, "After some discussion, it is possible to convince the individual that their fears are unfounded.").
+stmt(w20082214_s482, exposure_and_response_prevention, hampered_by, overvalued_idea).
+stmt(w20082214_s483, obsessive_compulsive_belief, instance_of, concept).
+stmt(w20082214_s484, obsessive_compulsive_belief, varies_by, belief_strength).
+stmt(w20082214_s485, belief_strength, instance_of, measurement).
+stmt(w20082214_s486, overvalued_idea, similar_to, poor_insight).
+stmt(w20082214_s488, overvalued_idea, similar_to, idealized_value).
+stmt(w20082214_s489, idealized_value, instance_of, concept).
+stmt(w20082214_s490, idealized_value, description, "values so rigidly held by, and so important to, affected individuals that they end up becoming a defining identity").
+stmt(w20082214_s491, overvalued_idea, severity, "severe symptom").
+stmt(w20082214_s493, overvalued_idea, historical_belief, "Overvalued ideation was historically thought to be linked to poorer treatment outcome in patients with OCD.").
+stmt(w20082214_s494, overvalued_idea, not_predictor_of, prognosis).
+stmt(w20082214_s495, prognosis, instance_of, concept).
+stmt(w20082214_s496, overvalued_ideas_scale, instance_of, diagnostic_test).
+stmt(w20082214_s497, overvalued_ideas_scale, also_known_as, "OVIS").
+stmt(w20082214_s498, overvalued_ideas_scale, measures, overvalued_idea).
+stmt(w20082214_s499, overvalued_idea, more_stable_with, extreme_ovis_score).
+stmt(w20082214_s500, extreme_ovis_score, instance_of, measurement).
+stmt(w20082214_s501, obsessive_compulsive_disorder, associated_with, above_average_intelligence).
+stmt(w20082214_s502, above_average_intelligence, instance_of, concept).
+stmt(w20082214_s503, obsessive_compulsive_disorder, has_symptom, cognitive_deficit).
+stmt(w20082214_s505, review_2013_ocd_cognition, instance_of, study).
+stmt(w20082214_s506, review_2013_ocd_cognition, year_published, 2013).
+stmt(w20082214_s507, obsessive_compulsive_disorder, impairs, spatial_memory).
+stmt(w20082214_s508, spatial_memory, instance_of, biological_process).
+stmt(w20082214_s509, obsessive_compulsive_disorder, impairs, verbal_memory).
+stmt(w20082214_s511, obsessive_compulsive_disorder, impairs, verbal_fluency).
+stmt(w20082214_s512, verbal_fluency, instance_of, biological_process).
+stmt(w20082214_s513, obsessive_compulsive_disorder, impairs, executive_function).
+stmt(w20082214_s515, obsessive_compulsive_disorder, impairs, processing_speed).
+stmt(w20082214_s516, processing_speed, instance_of, biological_process).
+stmt(w20082214_s517, obsessive_compulsive_disorder, not_affects, auditory_attention).
+stmt(w20082214_s518, auditory_attention, instance_of, biological_process).
+stmt(w20082214_s519, obsessive_compulsive_disorder, impairs, organizational_strategy_formulation).
+stmt(w20082214_s520, organizational_strategy_formulation, instance_of, biological_process).
+stmt(w20082214_s521, obsessive_compulsive_disorder, impairs, set_shifting).
+stmt(w20082214_s522, set_shifting, instance_of, biological_process).
+stmt(w20082214_s523, obsessive_compulsive_disorder, impairs, motor_inhibition).
+stmt(w20082214_s524, motor_inhibition, instance_of, biological_process).
+stmt(w20082214_s525, obsessive_compulsive_disorder, impairs, cognitive_inhibition).
+stmt(w20082214_s526, cognitive_inhibition, instance_of, biological_process).
+stmt(w20082214_s527, obsessive_compulsive_disorder_subtype, associated_with, cognitive_deficit).
+stmt(w20082214_s528, washers, instance_of, population_group).
+stmt(w20082214_s529, washers, outperformed, checkers).
+stmt(w20082214_s530, checkers, instance_of, population_group).
+stmt(w20082214_s531, meta_analysis_washing_vs_checking, instance_of, study).
+stmt(w20082214_s532, contamination_and_cleaning_dimension, instance_of, concept).
+stmt(w20082214_s533, contamination_and_cleaning_dimension, associated_with, higher_inhibition_test_score).
+stmt(w20082214_s534, higher_inhibition_test_score, instance_of, measurement).
+stmt(w20082214_s535, contamination_and_cleaning_dimension, associated_with, higher_verbal_memory_test_score).
+stmt(w20082214_s536, higher_verbal_memory_test_score, instance_of, measurement).
+stmt(w20082214_s537, pediatric_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s538, pediatric_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s539, pediatric_obsessive_compulsive_disorder, also_known_as, "pediatric OCD").
+stmt(w20082214_s540, obsessive_compulsive_disorder, prevalence_percent, 1).
+stmt(w20082214_s541, obsessive_compulsive_disorder, onset, childhood).
+stmt(w20082214_s543, international_ocd_onset_study, instance_of, study).
+stmt(w20082214_s544, obsessive_compulsive_disorder, onset, adolescence).
+stmt(w20082214_s546, obsessive_compulsive_disorder, share_of_cases_percent, 21).
+stmt(w20082214_s547, obsessive_compulsive_disorder, share_of_cases_percent, 36).
+stmt(w20082214_s548, obsessive_compulsive_disorder, diagnosis_note, "OCD diagnosis in children occurs at similar rates across different ethnic groups and races.").
+stmt(w20082214_s549, african_american_children, instance_of, population_group).
+stmt(w20082214_s550, african_american_children, less_likely_to, receive_ocd_treatment).
+stmt(w20082214_s551, receive_ocd_treatment, instance_of, concept).
+stmt(w20082214_s552, pediatric_obsessive_compulsive_disorder, similar_to, obsessive_compulsive_disorder).
+stmt(w20082214_s553, obsessive_compulsive_disorder, described_as, highly_familial_disorder).
+stmt(w20082214_s554, highly_familial_disorder, instance_of, concept).
+stmt(w20082214_s555, obsessive_compulsive_disorder, heritability_percent, 50).
+stmt(w20082214_s556, pediatric_obsessive_compulsive_disorder, onset_age_years, 10).
+stmt(w20082214_s557, men, earlier_onset_of, obsessive_compulsive_disorder).
+stmt(w20082214_s558, obsessive_compulsive_disorder, more_severe_in, men).
+stmt(w20082214_s559, sporadic_obsessive_compulsive_disorder, subclass_of, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s560, sporadic_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s561, tic_related_obsessive_compulsive_disorder, subclass_of, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s562, tic_related_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s563, pediatric_obsessive_compulsive_disorder, subtype_count, 4).
+stmt(w20082214_s564, childrens_yale_brown_obsessive_compulsive_scale, instance_of, diagnostic_test).
+stmt(w20082214_s565, childrens_yale_brown_obsessive_compulsive_scale, also_known_as, "CY-BOCS").
+stmt(w20082214_s566, childrens_yale_brown_obsessive_compulsive_scale, also_known_as, "Children's Yale-Brown Obsessive-Compulsive Scale").
+stmt(w20082214_s567, pediatric_obsessive_compulsive_disorder, diagnosed_by, childrens_yale_brown_obsessive_compulsive_scale).
+stmt(w20082214_s568, childrens_yale_brown_obsessive_compulsive_scale, based_on, yale_brown_obsessive_compulsive_scale).
+stmt(w20082214_s569, childrens_yale_brown_obsessive_compulsive_scale, not_includes, insight).
+stmt(w20082214_s570, childrens_yale_brown_obsessive_compulsive_scale, note, "Insight, avoidance, indecisiveness, responsibility, pervasive slowness and doubting are not included in the rating of overall severity.").
+stmt(w20082214_s571, childrens_yale_brown_obsessive_compulsive_scale, has_feature, convergent_validity).
+stmt(w20082214_s572, convergent_validity, instance_of, measurement).
+stmt(w20082214_s573, childrens_yale_brown_obsessive_compulsive_scale, has_feature, discriminant_validity).
+stmt(w20082214_s574, discriminant_validity, instance_of, measurement).
+stmt(w20082214_s575, cy_bocs_total_severity_score, instance_of, measurement).
+stmt(w20082214_s576, cy_bocs_total_severity_score, part_of, childrens_yale_brown_obsessive_compulsive_scale).
+stmt(w20082214_s577, cy_bocs_total_severity_score, used_for, "monitoring, as it is responsive to pharmacotherapy and psychotherapy").
+stmt(w20082214_s578, positive_treatment_response, instance_of, concept).
+stmt(w20082214_s579, positive_treatment_response, threshold_min, 25).
+stmt(w20082214_s580, diagnostic_remission, instance_of, concept).
+stmt(w20082214_s581, diagnostic_remission, threshold_min, 45).
+stmt(w20082214_s582, diagnostic_remission, threshold_max, 15).
+stmt(w20082214_s583, child_behavior_checklist_obsessive_compulsive_subscale, instance_of, diagnostic_test).
+stmt(w20082214_s584, child_behavior_checklist_obsessive_compulsive_subscale, also_known_as, "CBCL-OCS").
+stmt(w20082214_s585, child_behavior_checklist_obsessive_compulsive_subscale, also_known_as, "CBCL-OCD").
+stmt(w20082214_s586, child_behavior_checklist_obsessive_compulsive_subscale, detects, obsessive_compulsive_disorder).
+stmt(w20082214_s587, childrens_florida_obsessive_compulsive_inventory, instance_of, diagnostic_test).
+stmt(w20082214_s588, childrens_florida_obsessive_compulsive_inventory, also_known_as, "C-FOCI").
+stmt(w20082214_s589, childrens_florida_obsessive_compulsive_inventory, question_count, 17).
+stmt(w20082214_s590, childrens_florida_obsessive_compulsive_inventory, detects, obsessive_compulsive_disorder).
+stmt(w20082214_s591, childrens_florida_obsessive_compulsive_inventory, symptom_checklist_max_score, 17).
+stmt(w20082214_s592, childrens_florida_obsessive_compulsive_inventory, severity_scale_max_score, 85).
+stmt(w20082214_s593, cognitive_behavioral_therapy, treats, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s594, cognitive_behavioral_therapy, combined_with, medication).
+stmt(w20082214_s595, selective_serotonin_reuptake_inhibitor, treats, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s596, american_academy_of_child_and_adolescent_psychiatry, instance_of, organization).
+stmt(w20082214_s597, american_academy_of_child_and_adolescent_psychiatry, also_known_as, "AACAP").
+stmt(w20082214_s598, american_academy_of_child_and_adolescent_psychiatry, issued, aacap_ssri_dosing_guideline).
+stmt(w20082214_s599, aacap_ssri_dosing_guideline, instance_of, guideline).
+stmt(w20082214_s600, aacap_ssri_dosing_guideline, about, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s601, medication_plus_cbt, instance_of, procedure).
+stmt(w20082214_s602, medication_plus_cbt, more_effective_than, medication).
+stmt(w20082214_s603, obsessive_compulsive_disorder, comorbid_with, obsessive_compulsive_personality_disorder).
+stmt(w20082214_s604, obsessive_compulsive_disorder, comorbid_with, major_depressive_disorder).
+stmt(w20082214_s605, obsessive_compulsive_disorder, comorbid_with, bipolar_disorder).
+stmt(w20082214_s607, obsessive_compulsive_disorder, comorbid_with, generalized_anxiety_disorder).
+stmt(w20082214_s609, obsessive_compulsive_disorder, comorbid_with, anorexia_nervosa).
+stmt(w20082214_s611, obsessive_compulsive_disorder, comorbid_with, social_anxiety_disorder).
+stmt(w20082214_s613, obsessive_compulsive_disorder, comorbid_with, bulimia_nervosa).
+stmt(w20082214_s615, obsessive_compulsive_disorder, comorbid_with, tourette_syndrome).
+stmt(w20082214_s616, tourette_syndrome, instance_of, disease).
+stmt(w20082214_s617, obsessive_compulsive_disorder, comorbid_with, transformation_obsession).
+stmt(w20082214_s618, transformation_obsession, instance_of, disease).
+stmt(w20082214_s619, obsessive_compulsive_disorder, comorbid_with, autism_spectrum_disorder).
+stmt(w20082214_s620, obsessive_compulsive_disorder, comorbid_with, dermatillomania).
+stmt(w20082214_s621, dermatillomania, instance_of, disease).
+stmt(w20082214_s622, dermatillomania, also_known_as, "skin picking disorder").
+stmt(w20082214_s623, obsessive_compulsive_disorder, comorbid_with, body_dysmorphic_disorder).
+stmt(w20082214_s625, obsessive_compulsive_disorder, comorbid_with, trichotillomania).
+stmt(w20082214_s626, trichotillomania, instance_of, disease).
+stmt(w20082214_s627, trichotillomania, also_known_as, "hair pulling disorder").
+stmt(w20082214_s628, obsessive_compulsive_disorder, has_symptom, suicidal_tendency).
+stmt(w20082214_s629, suicidal_tendency, instance_of, symptom).
+stmt(w20082214_s630, obsessive_compulsive_disorder, suicide_attempt_percent, 15).
+stmt(w20082214_s631, depression, increases_risk_of, suicide_attempt).
+stmt(w20082214_s633, anxiety, increases_risk_of, suicide_attempt).
+stmt(w20082214_s634, prior_suicide_attempt, increases_risk_of, suicide_attempt).
+stmt(w20082214_s635, prior_suicide_attempt, instance_of, risk_factor).
+stmt(w20082214_s636, disordered_eating, instance_of, symptom).
+stmt(w20082214_s637, obsessive_compulsive_disorder, associated_with, disordered_eating).
+stmt(w20082214_s638, obsessive_compulsive_disorder, comorbid_with, eating_disorder).
+stmt(w20082214_s639, another_study, instance_of, study).
+stmt(w20082214_s640, obsessive_compulsive_disorder, comorbid_with, eating_disorder).
+stmt(w20082214_s641, obsessive_compulsive_disorder, associated_with, delayed_sleep_phase_disorder).
+stmt(w20082214_s642, delayed_sleep_phase_disorder, instance_of, disease).
+stmt(w20082214_s643, severe_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s644, severe_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s645, severe_obsessive_compulsive_disorder, associated_with, sleep_disturbance).
+stmt(w20082214_s647, obsessive_compulsive_disorder, decreases, total_sleep_time).
+stmt(w20082214_s648, total_sleep_time, instance_of, measurement).
+stmt(w20082214_s649, obsessive_compulsive_disorder, decreases, sleep_efficiency).
+stmt(w20082214_s650, sleep_efficiency, instance_of, measurement).
+stmt(w20082214_s651, obsessive_compulsive_disorder, has_symptom, delayed_sleep_onset).
+stmt(w20082214_s652, delayed_sleep_onset, instance_of, symptom).
+stmt(w20082214_s653, obsessive_compulsive_disorder, has_symptom, delayed_sleep_offset).
+stmt(w20082214_s654, delayed_sleep_offset, instance_of, symptom).
+stmt(w20082214_s655, obsessive_compulsive_disorder, associated_with, drug_addiction).
+stmt(w20082214_s656, drug_addiction, instance_of, disease).
+stmt(w20082214_s657, anxiety_disorder, increases_risk_of, drug_addiction).
+stmt(w20082214_s658, drug_addiction, instance_of, behavior).
+stmt(w20082214_s659, drug_addiction, subclass_of, compulsion).
+stmt(w20082214_s660, obsessive_compulsive_disorder, comorbid_with, depression).
+stmt(w20082214_s661, obsessive_compulsive_disorder, associated_with, feeling_out_of_control).
+stmt(w20082214_s662, feeling_out_of_control, instance_of, symptom).
+stmt(w20082214_s663, mineka_watson_and_clark_1998, instance_of, publication).
+stmt(w20082214_s664, mineka_watson_and_clark_1998, year_published, 1998).
+stmt(w20082214_s665, ocd_like_signs, instance_of, symptom).
+stmt(w20082214_s666, ocd_like_signs, not_diagnostic_of, obsessive_compulsive_disorder).
+stmt(w20082214_s667, ocd_like_signs, found_in, obsessive_compulsive_personality_disorder).
+stmt(w20082214_s668, ocd_like_signs, found_in, autism_spectrum_disorder).
+stmt(w20082214_s669, ocd_like_signs, found_in, attention_deficit_hyperactivity_disorder).
+stmt(w20082214_s670, ocd_like_signs, found_in, post_traumatic_stress_disorder).
+stmt(w20082214_s672, post_traumatic_stress_disorder, also_known_as, "PTSD").
+stmt(w20082214_s673, ocd_like_signs, found_in, bodily_disorder).
+stmt(w20082214_s674, bodily_disorder, instance_of, disease).
+stmt(w20082214_s675, ocd_like_signs, found_in, stereotyped_behavior).
+stmt(w20082214_s676, stereotyped_behavior, instance_of, behavior).
+stmt(w20082214_s677, perseveration, instance_of, symptom).
+stmt(w20082214_s678, attention_deficit_hyperactivity_disorder, has_symptom, perseveration).
+stmt(w20082214_s679, post_traumatic_stress_disorder, has_symptom, perseveration).
+stmt(w20082214_s680, tic_related_obsessive_compulsive_disorder, also_known_as, "Tourettic OCD").
+stmt(w20082214_s681, tic_related_obsessive_compulsive_disorder, also_known_as, "tic-related OCD").
+stmt(w20082214_s682, tic_related_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s683, tic_related_obsessive_compulsive_disorder, definition, "Tic-related OCD is OCD that presents symptoms typically associated with Tourette syndrome, such as compulsions that may appear to resemble motor tics.").
+stmt(w20082214_s684, tic_related_obsessive_compulsive_disorder, associated_with, tourette_syndrome).
+stmt(w20082214_s685, obsessive_compulsive_disorder, has_complication, major_depressive_episode).
+stmt(w20082214_s687, obsessive_compulsive_disorder, comorbidity_percent, 19).
+stmt(w20082214_s688, bipolar_disorder, comorbid_with, obsessive_compulsive_disorder).
+stmt(w20082214_s689, obsessive_compulsive_disorder, prevalence_percent, 1).
+stmt(w20082214_s691, obsessive_compulsive_disorder, has_symptom, cyclothymic_trait).
+stmt(w20082214_s692, cyclothymic_trait, instance_of, symptom).
+stmt(w20082214_s693, obsessive_compulsive_disorder, has_symptom, hypomanic_episode).
+stmt(w20082214_s694, hypomanic_episode, instance_of, symptom).
+stmt(w20082214_s695, obsessive_compulsive_disorder, associated_with, anxiety_disorder).
+stmt(w20082214_s696, obsessive_compulsive_disorder, comorbid_with, specific_phobia).
+stmt(w20082214_s698, obsessive_compulsive_disorder, comorbid_with, social_anxiety_disorder).
+stmt(w20082214_s699, obsessive_compulsive_disorder, comorbid_with, panic_disorder).
+stmt(w20082214_s701, obsessive_compulsive_disorder, comorbid_with, generalized_anxiety_disorder).
+stmt(w20082214_s702, obsessive_compulsive_disorder, comorbid_with, attention_deficit_hyperactivity_disorder).
+stmt(w20082214_s703, obsessive_compulsive_disorder, caused_by, environmental_factor).
+stmt(w20082214_s705, obsessive_compulsive_disorder, caused_by, genetic_factor).
+stmt(w20082214_s707, obsessive_compulsive_disorder, has_risk_factor, adverse_childhood_experience).
+stmt(w20082214_s709, obsessive_compulsive_disorder, has_risk_factor, stressful_life_event).
+stmt(w20082214_s710, stressful_life_event, instance_of, risk_factor).
+stmt(w20082214_s711, drug_induced_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s712, drug_induced_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s713, drug_induced_obsessive_compulsive_disorder, also_known_as, "substance/medication-induced obsessive-compulsive disorder").
+stmt(w20082214_s714, drug_induced_obsessive_compulsive_disorder, caused_by, medication).
+stmt(w20082214_s715, drug_induced_obsessive_compulsive_disorder, caused_by, toxin_exposure).
+stmt(w20082214_s716, toxin_exposure, instance_of, risk_factor).
+stmt(w20082214_s717, drug_induced_obsessive_compulsive_disorder, caused_by, methamphetamine).
+stmt(w20082214_s719, drug_induced_obsessive_compulsive_disorder, caused_by, cocaine).
+stmt(w20082214_s721, drug_induced_obsessive_compulsive_disorder, affects, people_without_a_history_of_ocd).
+stmt(w20082214_s722, people_without_a_history_of_ocd, instance_of, population_group).
+stmt(w20082214_s723, methamphetamine, side_effect, obsessive_compulsive_symptom).
+stmt(w20082214_s724, obsessive_compulsive_symptom, instance_of, symptom).
+stmt(w20082214_s725, cocaine, side_effect, obsessive_compulsive_symptom).
+stmt(w20082214_s726, atypical_antipsychotic, side_effect, obsessive_compulsive_disorder).
+stmt(w20082214_s727, olanzapine, side_effect, obsessive_compulsive_disorder).
+stmt(w20082214_s729, olanzapine, subclass_of, atypical_antipsychotic).
+stmt(w20082214_s730, clozapine, side_effect, obsessive_compulsive_disorder).
+stmt(w20082214_s732, clozapine, subclass_of, atypical_antipsychotic).
+stmt(w20082214_s734, atypical_antipsychotic, increases_risk_of, obsessive_compulsive_disorder).
+stmt(w20082214_s735, drug_induced_obsessive_compulsive_disorder, has_criterion, "General OCD symptoms (obsessions, compulsions, skin picking, hair pulling, etc.) that developed soon after exposure to the substance or medication which can produce such symptoms.").
+stmt(w20082214_s736, drug_induced_obsessive_compulsive_disorder, has_criterion, "The onset of symptoms cannot be explained by an obsessive-compulsive and related disorder that is not substance/medication-induced and should last for a substantial period of time (about 1 month).").
+stmt(w20082214_s737, drug_induced_obsessive_compulsive_disorder, has_criterion, "The disturbance does not exclusively occur during delirium.").
+stmt(w20082214_s738, drug_induced_obsessive_compulsive_disorder, has_criterion, "It clinically induces distress or impairment in social, occupational or other important areas of functioning.").
+stmt(w20082214_s739, drug_induced_obsessive_compulsive_disorder, duration_months, 1).
+stmt(w20082214_s740, drug_induced_obsessive_compulsive_disorder, not_occurs_only_in, delirium).
+stmt(w20082214_s742, obsessive_compulsive_disorder, inheritance, genetic_component).
+stmt(w20082214_s743, genetic_component, instance_of, concept).
+stmt(w20082214_s744, identical_twins, instance_of, population_group).
+stmt(w20082214_s745, identical_twins, more_likely_than, fraternal_twins).
+stmt(w20082214_s746, fraternal_twins, instance_of, population_group).
+stmt(w20082214_s747, obsessive_compulsive_disorder, has_risk_factor, first_degree_relative_with_ocd).
+stmt(w20082214_s748, first_degree_relative_with_ocd, instance_of, risk_factor).
+stmt(w20082214_s749, childhood_onset_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s750, childhood_onset_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s751, childhood_onset_obsessive_compulsive_disorder, more_familial_than, adult_onset_obsessive_compulsive_disorder).
+stmt(w20082214_s752, adult_onset_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s753, adult_onset_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s754, obsessive_compulsive_disorder, heritability_percent, 50).
+stmt(w20082214_s755, obsessive_compulsive_disorder, described_as, heterogeneous_disorder).
+stmt(w20082214_s756, heterogeneous_disorder, instance_of, concept).
+stmt(w20082214_s757, ocd_genome_wide_association_study, instance_of, study).
+stmt(w20082214_s758, ocd_genome_wide_association_study, subclass_of, genome_wide_association_study).
+stmt(w20082214_s760, ocd_genome_wide_association_study, about, obsessive_compulsive_disorder).
+stmt(w20082214_s761, obsessive_compulsive_disorder, associated_loci_count, 30).
+stmt(w20082214_s762, obsessive_compulsive_disorder, likely_causal_gene_count, 25).
+stmt(w20082214_s763, obsessive_compulsive_disorder, associated_gene, wdr6).
+stmt(w20082214_s764, wdr6, instance_of, gene).
+stmt(w20082214_s765, wdr6, name, "WDR6").
+stmt(w20082214_s766, obsessive_compulsive_disorder, associated_gene, dalrd3).
+stmt(w20082214_s767, dalrd3, instance_of, gene).
+stmt(w20082214_s768, dalrd3, name, "DALRD3").
+stmt(w20082214_s769, obsessive_compulsive_disorder, associated_gene, ctnnd1).
+stmt(w20082214_s770, ctnnd1, instance_of, gene).
+stmt(w20082214_s771, ctnnd1, name, "CTNND1").
+stmt(w20082214_s772, obsessive_compulsive_disorder, associated_genetic_variant_count, 11500).
+stmt(w20082214_s773, ocd_genetic_risk, instance_of, risk_factor).
+stmt(w20082214_s774, obsessive_compulsive_disorder, has_risk_factor, ocd_genetic_risk).
+stmt(w20082214_s775, ocd_genetic_risk, associated_with, excitatory_neuron).
+stmt(w20082214_s776, excitatory_neuron, instance_of, cell_type).
+stmt(w20082214_s777, ocd_genetic_risk, associated_with, excitatory_neuron).
+stmt(w20082214_s780, ocd_genetic_risk, associated_with, d1_medium_spiny_neuron).
+stmt(w20082214_s781, d1_medium_spiny_neuron, instance_of, cell_type).
+stmt(w20082214_s782, ocd_genetic_risk, associated_with, d2_medium_spiny_neuron).
+stmt(w20082214_s783, d2_medium_spiny_neuron, instance_of, cell_type).
+stmt(w20082214_s784, ocd_genetic_risk, overlaps_with, anxiety).
+stmt(w20082214_s785, ocd_genetic_risk, overlaps_with, depression).
+stmt(w20082214_s786, ocd_genetic_risk, overlaps_with, anorexia_nervosa).
+stmt(w20082214_s787, ocd_genetic_risk, overlaps_with, tourette_syndrome).
+stmt(w20082214_s788, anorexia_nervosa, genetic_overlap_with, obsessive_compulsive_disorder).
+stmt(w20082214_s789, relative_of_ocd_proband, instance_of, population_group).
+stmt(w20082214_s790, relative_of_ocd_proband, increased_risk_of, anorexia_nervosa).
+stmt(w20082214_s791, human_serotonin_transporter_gene, instance_of, gene).
+stmt(w20082214_s792, human_serotonin_transporter_gene, also_known_as, "hSERT").
+stmt(w20082214_s793, human_serotonin_transporter_gene, encodes, serotonin_transporter).
+stmt(w20082214_s794, serotonin_transporter, instance_of, protein).
+stmt(w20082214_s795, hsert_mutation, instance_of, concept).
+stmt(w20082214_s796, hsert_mutation, part_of, human_serotonin_transporter_gene).
+stmt(w20082214_s797, hsert_mutation, found_in, obsessive_compulsive_disorder).
+stmt(w20082214_s798, serotonin_transporter_l_allele, instance_of, gene).
+stmt(w20082214_s799, serotonin_transporter_l_allele, associated_with, obsessive_compulsive_disorder).
+stmt(w20082214_s800, caucasians, instance_of, population_group).
+stmt(w20082214_s801, systematic_review_of_serotonin_transporter_alleles, instance_of, study).
+stmt(w20082214_s802, systematic_review_of_serotonin_transporter_alleles, finding, "Neither allele was associated with OCD overall, but in Caucasians the L allele was associated with OCD.").
+stmt(w20082214_s803, homozygous_s_allele, instance_of, gene).
+stmt(w20082214_s804, homozygous_s_allele, increases_risk_of, obsessive_compulsive_disorder).
+stmt(w20082214_s805, another_meta_analysis, instance_of, study).
+stmt(w20082214_s806, ls_genotype, instance_of, gene).
+stmt(w20082214_s807, ls_genotype, inversely_associated_with, obsessive_compulsive_disorder).
+stmt(w20082214_s808, btbd3, instance_of, gene).
+stmt(w20082214_s809, btbd3, name, "BTBD3").
+stmt(w20082214_s810, obsessive_compulsive_disorder, associated_gene, btbd3).
+stmt(w20082214_s811, dlgap1, instance_of, gene).
+stmt(w20082214_s812, dlgap1, name, "DLGAP1").
+stmt(w20082214_s813, obsessive_compulsive_disorder, associated_gene, dlgap1).
+stmt(w20082214_s814, slc1a1, instance_of, gene).
+stmt(w20082214_s815, slc1a1, name, "SLC1A1").
+stmt(w20082214_s816, obsessive_compulsive_disorder, associated_gene, slc1a1).
+stmt(w20082214_s817, one_meta_analysis, instance_of, study).
+stmt(w20082214_s818, catechol_o_methyltransferase, instance_of, gene).
+stmt(w20082214_s819, catechol_o_methyltransferase, also_known_as, "COMT").
+stmt(w20082214_s820, catechol_o_methyltransferase, associated_with, obsessive_compulsive_disorder).
+stmt(w20082214_s821, catechol_o_methyltransferase, not_associated_with, obsessive_compulsive_disorder).
+stmt(w20082214_s822, catechol_o_methyltransferase, note, "The relationship between OCD and COMT has been inconsistent.").
+stmt(w20082214_s823, moderate_compulsive_behavior, instance_of, behavior).
+stmt(w20082214_s824, moderate_compulsive_behavior, has_feature, evolutionary_advantage).
+stmt(w20082214_s825, evolutionary_advantage, instance_of, concept).
+stmt(w20082214_s826, evolutionary_psychologists, instance_of, population_group).
+stmt(w20082214_s827, moderate_compulsive_behavior, example, "moderate constant checking of hygiene, the hearth or the environment for enemies").
+stmt(w20082214_s828, hoarding, has_feature, evolutionary_advantage).
+stmt(w20082214_s829, obsessive_compulsive_disorder, hypothesis, "OCD may be the extreme statistical tail of such behaviors, possibly the result of a high number of predisposing genes.").
+stmt(w20082214_s830, obsessive_compulsive_disorder, imaging_finding, frontal_cortex_difference).
+stmt(w20082214_s831, frontal_cortex_difference, instance_of, concept).
+stmt(w20082214_s832, frontal_cortex_difference, located_in, frontal_cortex).
+stmt(w20082214_s833, frontal_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s834, obsessive_compulsive_disorder, imaging_finding, subcortical_structure_difference).
+stmt(w20082214_s835, subcortical_structure_difference, instance_of, concept).
+stmt(w20082214_s836, obsessive_compulsive_disorder, associated_with, brain_area_abnormality).
+stmt(w20082214_s837, brain_area_abnormality, instance_of, concept).
+stmt(w20082214_s838, obsessive_compulsive_disorder, has_feature, unusually_high_brain_activity).
+stmt(w20082214_s839, unusually_high_brain_activity, instance_of, concept).
+stmt(w20082214_s840, obsessive_compulsive_disorder, has_feature, low_serotonin).
+stmt(w20082214_s842, serotonin, subclass_of, neurotransmitter).
+stmt(w20082214_s843, neurotransmitter, instance_of, chemical).
+stmt(w20082214_s844, serotonin, definition, "Serotonin is a neurotransmitter that some nerve cells use to communicate with each other, and is thought to be involved in regulating many functions, influencing emotions, mood, memory, and sleep.").
+stmt(w20082214_s845, serotonin, regulates, emotion).
+stmt(w20082214_s846, emotion, instance_of, biological_process).
+stmt(w20082214_s847, serotonin, regulates, mood).
+stmt(w20082214_s848, mood, instance_of, biological_process).
+stmt(w20082214_s849, serotonin, regulates, memory).
+stmt(w20082214_s851, serotonin, regulates, sleep).
+stmt(w20082214_s853, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, instance_of, syndrome).
+stmt(w20082214_s854, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, also_known_as, "PANDAS").
+stmt(w20082214_s855, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, caused_by, group_a_streptococcal_infection).
+stmt(w20082214_s856, group_a_streptococcal_infection, instance_of, disease).
+stmt(w20082214_s857, group_a_streptococcal_infection, also_known_as, "GABHS").
+stmt(w20082214_s858, obsessive_compulsive_disorder, caused_by, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections).
+stmt(w20082214_s859, obsessive_compulsive_disorder, caused_by, post_streptococcal_autoimmune_process).
+stmt(w20082214_s860, post_streptococcal_autoimmune_process, instance_of, biological_process).
+stmt(w20082214_s861, tic_disorder, caused_by, post_streptococcal_autoimmune_process).
+stmt(w20082214_s862, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, evidence_status, insufficient).
+stmt(w20082214_s864, pediatric_acute_onset_neuropsychiatric_syndrome, instance_of, syndrome).
+stmt(w20082214_s865, pediatric_acute_onset_neuropsychiatric_syndrome, also_known_as, "PANS").
+stmt(w20082214_s866, pediatric_acute_onset_neuropsychiatric_syndrome, status, proposed).
+stmt(w20082214_s868, childhood_acute_neuropsychiatric_syndrome, instance_of, syndrome).
+stmt(w20082214_s869, childhood_acute_neuropsychiatric_syndrome, also_known_as, "CANS").
+stmt(w20082214_s870, childhood_acute_neuropsychiatric_syndrome, status, proposed).
+stmt(w20082214_s871, pediatric_acute_onset_neuropsychiatric_syndrome, caused_by, group_a_streptococcal_infection).
+stmt(w20082214_s872, childhood_acute_neuropsychiatric_syndrome, caused_by, group_a_streptococcal_infection).
+stmt(w20082214_s873, pediatric_acute_onset_neuropsychiatric_syndrome, note, "The CANS and PANS hypotheses include different possible mechanisms underlying acute-onset neuropsychiatric conditions.").
+stmt(w20082214_s874, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, status, unproven).
+stmt(w20082214_s875, unproven, instance_of, concept).
+stmt(w20082214_s876, pediatric_acute_onset_neuropsychiatric_syndrome, status, unproven).
+stmt(w20082214_s877, childhood_acute_neuropsychiatric_syndrome, status, unproven).
+stmt(w20082214_s878, pediatric_autoimmune_neuropsychiatric_disorders_associated_with_streptococcal_infections, controversy, "Whether PANDAS is a distinct entity differing from other cases of tic disorders or OCD is debated.").
+stmt(w20082214_s879, anti_basal_ganglia_antibody, instance_of, protein).
+stmt(w20082214_s880, obsessive_compulsive_disorder, associated_with, anti_basal_ganglia_antibody).
+stmt(w20082214_s881, review_of_anti_basal_ganglia_antibody_studies, instance_of, study).
+stmt(w20082214_s882, anti_basal_ganglia_antibody, targets, basal_ganglia).
+stmt(w20082214_s883, basal_ganglia, instance_of, anatomical_structure).
+stmt(w20082214_s884, obsessive_compulsive_disorder, more_common_in, bullied_people).
+stmt(w20082214_s885, bullied_people, instance_of, population_group).
+stmt(w20082214_s886, obsessive_compulsive_disorder, more_common_in, abused_people).
+stmt(w20082214_s887, abused_people, instance_of, population_group).
+stmt(w20082214_s888, obsessive_compulsive_disorder, more_common_in, neglected_people).
+stmt(w20082214_s889, neglected_people, instance_of, population_group).
+stmt(w20082214_s890, obsessive_compulsive_disorder, has_trigger, significant_life_event).
+stmt(w20082214_s891, significant_life_event, instance_of, risk_factor).
+stmt(w20082214_s892, obsessive_compulsive_disorder, has_trigger, childbirth).
+stmt(w20082214_s894, obsessive_compulsive_disorder, has_trigger, bereavement).
+stmt(w20082214_s896, childhood_trauma, associated_with, obsessive_compulsive_symptom).
+stmt(w20082214_s897, some_studies, instance_of, study).
+stmt(w20082214_s898, symptom_provocation_neuroimaging, instance_of, diagnostic_test).
+stmt(w20082214_s899, symptom_provocation_neuroimaging, subclass_of, neuroimaging).
+stmt(w20082214_s900, obsessive_compulsive_disorder, abnormal_activity_in, orbitofrontal_cortex).
+stmt(w20082214_s901, orbitofrontal_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s902, orbitofrontal_cortex, also_known_as, "OFC").
+stmt(w20082214_s903, obsessive_compulsive_disorder, abnormal_activity_in, dorsolateral_prefrontal_cortex).
+stmt(w20082214_s905, dorsolateral_prefrontal_cortex, also_known_as, "dlPFC").
+stmt(w20082214_s906, obsessive_compulsive_disorder, abnormal_activity_in, premotor_cortex).
+stmt(w20082214_s907, premotor_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s908, obsessive_compulsive_disorder, abnormal_activity_in, superior_temporal_gyrus).
+stmt(w20082214_s910, obsessive_compulsive_disorder, abnormal_activity_in, globus_pallidus_externus).
+stmt(w20082214_s911, globus_pallidus_externus, instance_of, anatomical_structure).
+stmt(w20082214_s912, obsessive_compulsive_disorder, abnormal_activity_in, hippocampus).
+stmt(w20082214_s913, obsessive_compulsive_disorder, abnormal_activity_in, uncus).
+stmt(w20082214_s914, uncus, instance_of, anatomical_structure).
+stmt(w20082214_s915, obsessive_compulsive_disorder, abnormal_activity_in, caudate_nucleus).
+stmt(w20082214_s916, caudate_nucleus, instance_of, anatomical_structure).
+stmt(w20082214_s917, obsessive_compulsive_disorder, abnormal_activity_in, posterior_cingulate_cortex).
+stmt(w20082214_s918, posterior_cingulate_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s919, obsessive_compulsive_disorder, abnormal_activity_in, superior_parietal_lobule).
+stmt(w20082214_s920, superior_parietal_lobule, instance_of, anatomical_structure).
+stmt(w20082214_s921, older_ocd_neuroimaging_meta_analysis, instance_of, study).
+stmt(w20082214_s922, obsessive_compulsive_disorder, increased_activity_in, orbital_gyrus).
+stmt(w20082214_s923, orbital_gyrus, instance_of, anatomical_structure).
+stmt(w20082214_s924, obsessive_compulsive_disorder, increased_activity_in, head_of_caudate_nucleus).
+stmt(w20082214_s925, head_of_caudate_nucleus, instance_of, anatomical_structure).
+stmt(w20082214_s926, head_of_caudate_nucleus, part_of, caudate_nucleus).
+stmt(w20082214_s927, obsessive_compulsive_disorder, abnormal_activity_in, anterior_cingulate_cortex).
+stmt(w20082214_s928, anterior_cingulate_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s929, anterior_cingulate_cortex, also_known_as, "ACC").
+stmt(w20082214_s930, affective_vs_nonaffective_task_meta_analysis, instance_of, study).
+stmt(w20082214_s931, affective_vs_nonaffective_task_meta_analysis, finding, "Differences from controls in regions implicated in salience, habit, goal-directed behavior, self-referential thinking and cognitive control.").
+stmt(w20082214_s932, obsessive_compulsive_disorder, increased_activity_in, insular_cortex).
+stmt(w20082214_s933, insular_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s934, insular_cortex, also_known_as, "insula").
+stmt(w20082214_s935, obsessive_compulsive_disorder, increased_activity_in, anterior_cingulate_cortex).
+stmt(w20082214_s936, obsessive_compulsive_disorder, increased_activity_in, head_of_caudate_nucleus).
+stmt(w20082214_s937, obsessive_compulsive_disorder, increased_activity_in, putamen).
+stmt(w20082214_s938, putamen, instance_of, anatomical_structure).
+stmt(w20082214_s939, obsessive_compulsive_disorder, decreased_activity_in, medial_prefrontal_cortex).
+stmt(w20082214_s940, medial_prefrontal_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s941, medial_prefrontal_cortex, also_known_as, "mPFC").
+stmt(w20082214_s942, obsessive_compulsive_disorder, decreased_activity_in, posterior_caudate).
+stmt(w20082214_s943, posterior_caudate, instance_of, anatomical_structure).
+stmt(w20082214_s944, posterior_caudate, part_of, caudate_nucleus).
+stmt(w20082214_s945, obsessive_compulsive_disorder, increased_activity_in, precuneus).
+stmt(w20082214_s946, precuneus, instance_of, anatomical_structure).
+stmt(w20082214_s947, obsessive_compulsive_disorder, increased_activity_in, posterior_cingulate_cortex).
+stmt(w20082214_s948, obsessive_compulsive_disorder, decreased_activity_in, pallidum).
+stmt(w20082214_s949, pallidum, instance_of, anatomical_structure).
+stmt(w20082214_s950, obsessive_compulsive_disorder, decreased_activity_in, ventral_anterior_thalamus).
+stmt(w20082214_s951, ventral_anterior_thalamus, instance_of, anatomical_structure).
+stmt(w20082214_s952, obsessive_compulsive_disorder, decreased_activity_in, posterior_caudate).
+stmt(w20082214_s953, obsessive_compulsive_disorder, shares_mechanism_with, attention_deficit_hyperactivity_disorder).
+stmt(w20082214_s954, attention_deficit_hyperactivity_disorder, involves, anterior_cingulate_cortex).
+stmt(w20082214_s955, attention_deficit_hyperactivity_disorder, involves, prefrontal_cortex).
+stmt(w20082214_s957, obsessive_compulsive_disorder, involves, prefrontal_cortex).
+stmt(w20082214_s958, obsessive_compulsive_disorder, shares_mechanism_with, bipolar_disorder).
+stmt(w20082214_s959, bipolar_disorder, involves, orbitofrontal_cortex).
+stmt(w20082214_s960, bipolar_disorder, involves, dorsolateral_prefrontal_cortex).
+stmt(w20082214_s961, obsessive_compulsive_disorder, imaging_finding, decreased_dorsolateral_prefrontal_cortex_volume).
+stmt(w20082214_s962, decreased_dorsolateral_prefrontal_cortex_volume, instance_of, concept).
+stmt(w20082214_s963, obsessive_compulsive_disorder, imaging_finding, increased_grey_matter_volume).
+stmt(w20082214_s964, increased_grey_matter_volume, instance_of, concept).
+stmt(w20082214_s965, lenticular_nucleus, instance_of, anatomical_structure).
+stmt(w20082214_s966, obsessive_compulsive_disorder, imaging_finding, decreased_grey_matter_volume).
+stmt(w20082214_s967, decreased_grey_matter_volume, instance_of, concept).
+stmt(w20082214_s968, dorsal_medial_frontal_anterior_cingulate_gyri, instance_of, anatomical_structure).
+stmt(w20082214_s969, anxiety_disorder, imaging_finding, decreased_grey_matter_volume).
+stmt(w20082214_s970, anxiety_disorder, imaging_finding, decreased_grey_matter_volume).
+stmt(w20082214_s971, obsessive_compulsive_disorder, differs_from, anxiety_disorder).
+stmt(w20082214_s972, obsessive_compulsive_disorder, imaging_finding, increased_white_matter_volume).
+stmt(w20082214_s973, increased_white_matter_volume, instance_of, concept).
+stmt(w20082214_s974, anterior_midline_tracts, instance_of, anatomical_structure).
+stmt(w20082214_s975, obsessive_compulsive_disorder, imaging_finding, decreased_fractional_anisotropy).
+stmt(w20082214_s976, decreased_fractional_anisotropy, instance_of, concept).
+stmt(w20082214_s977, executive_dysfunction_model_of_ocd, instance_of, concept).
+stmt(w20082214_s978, executive_dysfunction_model_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s979, executive_dysfunction_model_of_ocd, based_on, dorsolateral_prefrontal_cortex).
+stmt(w20082214_s980, executive_dysfunction_model_of_ocd, based_on, striatum).
+stmt(w20082214_s981, striatum, instance_of, anatomical_structure).
+stmt(w20082214_s982, executive_dysfunction_model_of_ocd, based_on, thalamus).
+stmt(w20082214_s984, modulatory_control_dysfunction_model_of_ocd, instance_of, concept).
+stmt(w20082214_s985, modulatory_control_dysfunction_model_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s986, modulatory_control_dysfunction_model_of_ocd, based_on, anterior_cingulate_cortex).
+stmt(w20082214_s987, modulatory_control_dysfunction_model_of_ocd, based_on, medial_prefrontal_cortex).
+stmt(w20082214_s988, modulatory_control_dysfunction_model_of_ocd, based_on, orbitofrontal_cortex).
+stmt(w20082214_s989, orbitofrontal_cortex_dysfunction, instance_of, concept).
+stmt(w20082214_s990, improper_valuation_of_behavior, caused_by, orbitofrontal_cortex_dysfunction).
+stmt(w20082214_s991, improper_valuation_of_behavior, instance_of, symptom).
+stmt(w20082214_s992, decreased_behavioral_control, caused_by, orbitofrontal_cortex_dysfunction).
+stmt(w20082214_s993, decreased_behavioral_control, instance_of, symptom).
+stmt(w20082214_s994, altered_amygdala_activation, instance_of, concept).
+stmt(w20082214_s995, exaggerated_fear, caused_by, altered_amygdala_activation).
+stmt(w20082214_s996, exaggerated_fear, instance_of, symptom).
+stmt(w20082214_s997, exaggerated_negative_stimulus_representation, caused_by, altered_amygdala_activation).
+stmt(w20082214_s998, exaggerated_negative_stimulus_representation, instance_of, symptom).
+stmt(w20082214_s1000, altered_amygdala_activation, located_in, amygdala).
+stmt(w20082214_s1001, checking_compulsion, increased_activity_in, caudate_nucleus).
+stmt(w20082214_s1002, checking_compulsion, increased_activity_in, anterior_cingulate_cortex).
+stmt(w20082214_s1003, fear_of_contamination, increased_activity_in, cortical_region).
+stmt(w20082214_s1004, cortical_region, instance_of, anatomical_structure).
+stmt(w20082214_s1005, fear_of_contamination, increased_activity_in, cerebellar_region).
+stmt(w20082214_s1006, cerebellar_region, instance_of, anatomical_structure).
+stmt(w20082214_s1007, aggressive_intrusive_thought, instance_of, symptom).
+stmt(w20082214_s1008, aggressive_intrusive_thought, subclass_of, intrusive_thought).
+stmt(w20082214_s1009, aggressive_intrusive_thought, increased_connectivity_of, amygdala).
+stmt(w20082214_s1010, aggressive_intrusive_thought, increased_connectivity_of, ventral_striatum).
+stmt(w20082214_s1011, ventral_striatum, instance_of, anatomical_structure).
+stmt(w20082214_s1012, ventral_striatum, also_known_as, "VS").
+stmt(w20082214_s1013, aggressive_intrusive_thought, increased_connectivity_of, ventromedial_prefrontal_cortex).
+stmt(w20082214_s1014, ventromedial_prefrontal_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s1015, taboo_intrusive_thought, instance_of, symptom).
+stmt(w20082214_s1016, taboo_intrusive_thought, subclass_of, intrusive_thought).
+stmt(w20082214_s1017, taboo_intrusive_thought, description, "sexual or religious intrusive thoughts").
+stmt(w20082214_s1018, taboo_intrusive_thought, increased_connectivity_between, ventral_striatum).
+stmt(w20082214_s1019, aggressive_intrusive_thought, differs_from, taboo_intrusive_thought).
+stmt(w20082214_s1020, affective_dysregulation_model_of_ocd, instance_of, concept).
+stmt(w20082214_s1021, affective_dysregulation_model_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s1022, affective_dysregulation_model_of_ocd, claim, "Affective dysregulation links excessive reliance on habit-based action selection with compulsions.").
+stmt(w20082214_s1023, obsessive_compulsive_disorder, decreased_activity_in, ventral_striatum).
+stmt(w20082214_s1024, affective_dysregulation_model_of_ocd, supported_by, decreased_ventral_striatum_reward_anticipation).
+stmt(w20082214_s1025, decreased_ventral_striatum_reward_anticipation, instance_of, concept).
+stmt(w20082214_s1026, obsessive_compulsive_disorder, increased_connectivity_between, ventral_striatum).
+stmt(w20082214_s1027, obsessive_compulsive_disorder, impairs, pavlovian_fear_extinction).
+stmt(w20082214_s1028, pavlovian_fear_extinction, instance_of, biological_process).
+stmt(w20082214_s1029, obsessive_compulsive_disorder, has_feature, amygdala_hyperresponsiveness).
+stmt(w20082214_s1030, amygdala_hyperresponsiveness, instance_of, concept).
+stmt(w20082214_s1031, obsessive_compulsive_disorder, has_feature, amygdala_hyporesponsiveness).
+stmt(w20082214_s1032, amygdala_hyporesponsiveness, instance_of, concept).
+stmt(w20082214_s1033, nucleus_accumbens_stimulation, instance_of, procedure).
+stmt(w20082214_s1034, nucleus_accumbens_stimulation, decreases, obsession).
+stmt(w20082214_s1035, nucleus_accumbens_stimulation, decreases, compulsion).
+stmt(w20082214_s1036, nucleus_accumbens, instance_of, anatomical_structure).
+stmt(w20082214_s1037, nucleus_accumbens_stimulation, targets, nucleus_accumbens).
+stmt(w20082214_s1038, affective_dysregulation_model_of_ocd, supported_by, nucleus_accumbens_stimulation).
+stmt(w20082214_s1039, serotonin_hypothesis_of_ocd, instance_of, concept).
+stmt(w20082214_s1040, serotonin_hypothesis_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s1041, serotonin_hypothesis_of_ocd, based_on, antidepressant).
+stmt(w20082214_s1043, peripheral_serotonin_marker_study, instance_of, study).
+stmt(w20082214_s1044, peripheral_serotonin_marker_study, finding, "Studies of peripheral markers of serotonin and challenges with proserotonergic compounds have yielded inconsistent results, including evidence pointing towards basal hyperactivity of serotonergic systems.").
+stmt(w20082214_s1045, obsessive_compulsive_disorder, has_feature, serotonergic_basal_hyperactivity).
+stmt(w20082214_s1046, serotonergic_basal_hyperactivity, instance_of, concept).
+stmt(w20082214_s1048, v_5_ht2a_receptor, also_known_as, "5-HT2A").
+stmt(w20082214_s1049, obsessive_compulsive_disorder, altered_binding_of, v_5_ht2a_receptor).
+stmt(w20082214_s1050, obsessive_compulsive_disorder, altered_binding_of, serotonin_transporter).
+stmt(w20082214_s1051, obsessive_compulsive_disorder, involves, serotonergic_system_dysfunction).
+stmt(w20082214_s1052, serotonergic_system_dysfunction, instance_of, concept).
+stmt(w20082214_s1053, selective_serotonin_reuptake_inhibitor, decreases, orbitofrontal_cortex_overactivity).
+stmt(w20082214_s1054, orbitofrontal_cortex_overactivity, instance_of, concept).
+stmt(w20082214_s1055, selective_serotonin_reuptake_inhibitor, activates, v_5_ht2a_receptor).
+stmt(w20082214_s1056, selective_serotonin_reuptake_inhibitor, activates, v_5_ht2c_receptor).
+stmt(w20082214_s1057, v_5_ht2c_receptor, instance_of, protein).
+stmt(w20082214_s1058, v_5_ht2c_receptor, also_known_as, "5-HT2C").
+stmt(w20082214_s1059, dopaminergic_dysfunction, instance_of, concept).
+stmt(w20082214_s1060, dopaminergic_dysfunction, located_in, cortico_striato_thalamo_cortical_circuit).
+stmt(w20082214_s1061, cognitive_rigidity, caused_by, dopaminergic_dysfunction).
+stmt(w20082214_s1062, cognitive_rigidity, instance_of, symptom).
+stmt(w20082214_s1063, emotional_dysregulation, caused_by, dopaminergic_dysfunction).
+stmt(w20082214_s1064, emotional_dysregulation, instance_of, symptom).
+stmt(w20082214_s1065, compulsive_behavior, caused_by, dopaminergic_dysfunction).
+stmt(w20082214_s1066, compulsive_behavior, instance_of, behavior).
+stmt(w20082214_s1067, review_2020_ocd_dopamine, instance_of, study).
+stmt(w20082214_s1068, review_2020_ocd_dopamine, year_published, 2020).
+stmt(w20082214_s1069, obsessive_compulsive_disorder, decreases, striatal_d2_receptor).
+stmt(w20082214_s1070, striatal_d2_receptor, instance_of, protein).
+stmt(w20082214_s1071, obsessive_compulsive_disorder, no_effect_on, dopamine_transporter).
+stmt(w20082214_s1072, dopamine_transporter, instance_of, protein).
+stmt(w20082214_s1073, review_2020_ocd_dopamine, finding, "Evidence for other dopaminergic changes in OCD is limited.").
+stmt(w20082214_s1074, deep_brain_stimulation, increases, dopamine).
+stmt(w20082214_s1075, reduced_striatal_dopamine_release, instance_of, concept).
+stmt(w20082214_s1076, obsessive_compulsive_symptom, caused_by, reduced_striatal_dopamine_release).
+stmt(w20082214_s1077, n_acetylaspartic_acid, instance_of, chemical).
+stmt(w20082214_s1078, obsessive_compulsive_disorder, decreases, n_acetylaspartic_acid).
+stmt(w20082214_s1079, n_acetylaspartic_acid, biomarker_of, neuron_density).
+stmt(w20082214_s1080, neuron_density, instance_of, measurement).
+stmt(w20082214_s1081, obsessive_compulsive_disorder, increases, cerebrospinal_glutamate).
+stmt(w20082214_s1082, cerebrospinal_glutamate, instance_of, measurement).
+stmt(w20082214_s1083, riluzole, instance_of, drug).
+stmt(w20082214_s1084, riluzole, inhibits, glutamate).
+stmt(w20082214_s1085, riluzole, subclass_of, glutamatergic_drug).
+stmt(w20082214_s1086, glutamatergic_drug, instance_of, drug_class).
+stmt(w20082214_s1087, glutamatergic_drug, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1088, obsessive_compulsive_disorder, involves, glutamate).
+stmt(w20082214_s1089, recent_neurobiological_model_of_ocd, instance_of, concept).
+stmt(w20082214_s1090, recent_neurobiological_model_of_ocd, about, obsessive_compulsive_disorder).
+stmt(w20082214_s1091, recent_neurobiological_model_of_ocd, claim, "OCD arises from interactions among genetic risk factors, cortico-striato-thalamocortical circuits, and multiple neurotransmitter systems including serotonin, dopamine, and glutamate, instead of dysfunction in a single pathway.").
+stmt(w20082214_s1092, obsessive_compulsive_disorder, diagnosed_by, psychologist).
+stmt(w20082214_s1094, obsessive_compulsive_disorder, diagnosed_by, psychiatrist).
+stmt(w20082214_s1096, obsessive_compulsive_disorder, diagnosed_by, clinical_social_worker).
+stmt(w20082214_s1098, obsessive_compulsive_disorder, diagnosed_by, licensed_mental_health_professional).
+stmt(w20082214_s1099, licensed_mental_health_professional, instance_of, population_group).
+stmt(w20082214_s1100, obsessive_compulsive_disorder, not_diagnosed_by, medical_exam).
+stmt(w20082214_s1101, medical_exam, instance_of, diagnostic_test).
+stmt(w20082214_s1103, diagnostic_and_statistical_manual_of_mental_disorders, also_known_as, "DSM").
+stmt(w20082214_s1104, dsm_5, part_of, diagnostic_and_statistical_manual_of_mental_disorders).
+stmt(w20082214_s1105, obsessive_compulsive_disorder, has_criterion, "The person must have obsessions, compulsions or both.").
+stmt(w20082214_s1106, obsessive_compulsive_disorder, has_criterion, "There must be recurring and strong thoughts or impulses that intrude on the day-to-day lives of the patients and cause noticeable levels of anxiousness.").
+stmt(w20082214_s1107, obsessive_compulsive_disorder, has_criterion, "The thoughts, impulses or images are of a degree or type that lies outside the normal range of worries about conventional problems.").
+stmt(w20082214_s1108, obsession, note, "A person may attempt to ignore or suppress obsessions, neutralize them with another thought or action, or try to rationalize their anxiety away. People with OCD tend to recognize their obsessions as irrational.").
+stmt(w20082214_s1109, obsessive_compulsive_disorder, has_criterion, "Compulsions become clinically significant when a person feels compelled to perform them in response to an obsession or according to rules that must be applied rigidly, and consequently feels or causes significant distress.").
+stmt(w20082214_s1110, obsessive_compulsive_disorder, differs_from, ordinary_ordering_behavior).
+stmt(w20082214_s1111, ordinary_ordering_behavior, instance_of, behavior).
+stmt(w20082214_s1112, compulsion, used_for, "preventing or reducing distress or preventing some dreaded event or situation").
+stmt(w20082214_s1113, obsessive_compulsive_disorder, has_criterion, "The obsessions or compulsions must be time-consuming, often taking up more than one hour per day, or cause impairment in social, occupational or scholastic functioning.").
+stmt(w20082214_s1114, obsessive_compulsive_disorder, threshold_min, 1).
+stmt(w20082214_s1115, obsessive_compulsive_disorder, impairs, occupational_functioning).
+stmt(w20082214_s1116, occupational_functioning, instance_of, measurement).
+stmt(w20082214_s1117, obsessive_compulsive_disorder, impairs, scholastic_functioning).
+stmt(w20082214_s1118, scholastic_functioning, instance_of, measurement).
+stmt(w20082214_s1119, obsessive_compulsive_disorder, impairs, social_functioning).
+stmt(w20082214_s1120, obsessive_compulsive_disorder, management, "It is helpful to quantify the severity of symptoms and impairment before and during treatment, using the person's estimate of time spent each day and concrete rating scales.").
+stmt(w20082214_s1121, yale_brown_obsessive_compulsive_scale, used_for, "quantifying OCD severity before and during treatment").
+stmt(w20082214_s1122, obsessive_compulsive_inventory_revised, instance_of, diagnostic_test).
+stmt(w20082214_s1123, obsessive_compulsive_inventory_revised, also_known_as, "OCI-R").
+stmt(w20082214_s1124, obsessive_compulsive_inventory_revised, also_known_as, "obsessive-compulsive inventory").
+stmt(w20082214_s1125, obsessive_compulsive_inventory_revised, measures, symptom_severity).
+stmt(w20082214_s1126, obsessive_compulsive_inventory_revised, rated_by, patient).
+stmt(w20082214_s1127, patient, instance_of, population_group).
+stmt(w20082214_s1128, child_behavior_checklist_obsessive_compulsive_subscale, question_count, 8).
+stmt(w20082214_s1129, child_behavior_checklist_obsessive_compulsive_subscale, has_feature, moderate_accuracy).
+stmt(w20082214_s1130, moderate_accuracy, instance_of, measurement).
+stmt(w20082214_s1131, systematic_review_2025_cbcl_ocs, instance_of, study).
+stmt(w20082214_s1132, systematic_review_2025_cbcl_ocs, year_published, 2025).
+stmt(w20082214_s1133, rating_scale, instance_of, diagnostic_test).
+stmt(w20082214_s1134, yale_brown_obsessive_compulsive_scale, subclass_of, rating_scale).
+stmt(w20082214_s1135, obsessive_compulsive_inventory_revised, subclass_of, rating_scale).
+stmt(w20082214_s1136, rating_scale, used_for, "standardizing when psychiatric consultation is appropriate").
+stmt(w20082214_s1137, obsessive_compulsive_disorder, diagnosis_note, "The health professional also makes sure that the signs of obsessions and compulsions are not the results of any drugs, prescription or recreational, that the patient may be taking.").
+stmt(w20082214_s1138, obsessive_compulsive_disorder, differential_diagnosis, drug_induced_obsessive_compulsive_disorder).
+stmt(w20082214_s1139, obsessive_compulsive_disorder, has_symptom, fear_of_germs).
+stmt(w20082214_s1140, fear_of_germs, instance_of, symptom).
+stmt(w20082214_s1141, fear_of_germs, subclass_of, obsession).
+stmt(w20082214_s1142, obsessive_compulsive_disorder, has_symptom, fear_of_hurting_loved_ones).
+stmt(w20082214_s1143, fear_of_hurting_loved_ones, instance_of, symptom).
+stmt(w20082214_s1144, fear_of_hurting_loved_ones, subclass_of, obsession).
+stmt(w20082214_s1145, obsessive_compulsive_disorder, has_symptom, fear_of_embarrassment).
+stmt(w20082214_s1146, fear_of_embarrassment, instance_of, symptom).
+stmt(w20082214_s1147, fear_of_embarrassment, subclass_of, obsession).
+stmt(w20082214_s1148, obsessive_compulsive_disorder, has_symptom, obsession_with_neatness).
+stmt(w20082214_s1149, obsession_with_neatness, instance_of, symptom).
+stmt(w20082214_s1150, obsession_with_neatness, subclass_of, obsession).
+stmt(w20082214_s1151, obsessive_compulsive_disorder, has_symptom, societally_unacceptable_sexual_thought).
+stmt(w20082214_s1152, societally_unacceptable_sexual_thought, instance_of, symptom).
+stmt(w20082214_s1153, societally_unacceptable_sexual_thought, subclass_of, sexual_obsession).
+stmt(w20082214_s1154, obsessive_compulsive_disorder, diagnosis_note, "Specific categories of obsessive thought are often diagnosed as their own type of OCD.").
+stmt(w20082214_s1155, obsessive_compulsive_disorder, part_of, obsessive_compulsive_spectrum).
+stmt(w20082214_s1156, obsessive_compulsive_disorder, has_criterion, "The person's mental illness does not fit one of the other categories of a mental disorder better.").
+stmt(w20082214_s1157, trichotillomania, exception_to, obsessive_compulsive_disorder).
+stmt(w20082214_s1158, obsessive_compulsive_disorder, comorbid_with, mental_disorder).
+stmt(w20082214_s1159, obsessive_compulsive_disorder, classified_by, insight).
+stmt(w20082214_s1160, obsessive_compulsive_disorder, comorbid_with, tic_disorder).
+stmt(w20082214_s1161, tic_disorder, has_symptom, grunting).
+stmt(w20082214_s1163, grunting, subclass_of, tic).
+stmt(w20082214_s1164, tic_disorder, has_symptom, jerking).
+stmt(w20082214_s1165, jerking, instance_of, symptom).
+stmt(w20082214_s1166, jerking, subclass_of, tic).
+stmt(w20082214_s1167, tic_disorder, has_symptom, shrugging).
+stmt(w20082214_s1168, shrugging, instance_of, symptom).
+stmt(w20082214_s1169, shrugging, subclass_of, tic).
+stmt(w20082214_s1170, tic_disorder, has_symptom, sniffling).
+stmt(w20082214_s1171, sniffling, instance_of, symptom).
+stmt(w20082214_s1172, sniffling, subclass_of, tic).
+stmt(w20082214_s1173, tic_disorder, has_symptom, excessive_blinking).
+stmt(w20082214_s1174, excessive_blinking, instance_of, symptom).
+stmt(w20082214_s1175, excessive_blinking, subclass_of, tic).
+stmt(w20082214_s1176, obsessive_compulsive_disorder_diagnosis, instance_of, procedure).
+stmt(w20082214_s1177, obsessive_compulsive_disorder_diagnosis, trend, "There has been a significant amount of progress over the last few decades; as of 2022, there is statistically significant improvement in the diagnostic process for individuals with OCD.").
+stmt(w20082214_s1178, obsessive_compulsive_disorder_diagnosis, faster_in, younger_people).
+stmt(w20082214_s1180, obsessive_compulsive_disorder, misdiagnosed_as, obsessive_compulsive_personality_disorder).
+stmt(w20082214_s1181, obsessive_compulsive_disorder, differs_from, obsessive_compulsive_personality_disorder).
+stmt(w20082214_s1182, obsessive_compulsive_disorder, described_as, egodystonia).
+stmt(w20082214_s1183, distress, caused_by, egodystonia).
+stmt(w20082214_s1184, obsessive_compulsive_personality_disorder, described_as, egosyntonia).
+stmt(w20082214_s1185, egosyntonia, instance_of, concept).
+stmt(w20082214_s1186, egosyntonia, definition, "Egosyntonic is marked by the person's acceptance that the characteristics and behaviors displayed are compatible with their self-image, or are otherwise appropriate, correct or reasonable.").
+stmt(w20082214_s1187, obsessive_compulsive_disorder, note, "People with OCD are often aware that their behavior is not rational and are unhappy about their obsessions, but nevertheless feel compelled by them.").
+stmt(w20082214_s1188, obsessive_compulsive_personality_disorder, note, "People with OCPD are not aware of anything abnormal; they will readily explain why their actions are rational, it is usually impossible to convince them otherwise, and they tend to derive pleasure from their obsessions or compulsions.").
+stmt(w20082214_s1189, psychotropic_medication, instance_of, drug_class).
+stmt(w20082214_s1190, psychotropic_medication, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1191, cognitive_behavioral_therapy, method, "OCD patients are asked to overcome intrusive thoughts by not indulging in any compulsions; they are taught that rituals keep OCD strong, while not performing them causes OCD to become weaker.").
+stmt(w20082214_s1192, compulsion, decreases, memory_trust).
+stmt(w20082214_s1193, memory_trust, instance_of, concept).
+stmt(w20082214_s1194, memory_distrust, increases, compulsion).
+stmt(w20082214_s1195, exposure_and_response_prevention, definition, "Exposure and response prevention (ERP) is a CBT technique that involves teaching the person to deliberately come into contact with situations that trigger obsessive thoughts and fears (exposure), without carrying out the usual compulsive acts associated with the obsession (response prevention).").
+stmt(w20082214_s1196, exposure_and_response_prevention, has_step, erp_exposure_step).
+stmt(w20082214_s1197, erp_exposure_step, instance_of, concept).
+stmt(w20082214_s1198, erp_exposure_step, step_text, "Deliberately come into contact with situations that trigger obsessive thoughts and fears.").
+stmt(w20082214_s1199, exposure_and_response_prevention, has_step, erp_response_prevention_step).
+stmt(w20082214_s1200, erp_response_prevention_step, instance_of, concept).
+stmt(w20082214_s1201, erp_response_prevention_step, step_text, "Do not carry out the usual compulsive acts associated with the obsession.").
+stmt(w20082214_s1202, exposure_and_response_prevention, has_effect, tolerance_of_discomfort).
+stmt(w20082214_s1203, tolerance_of_discomfort, instance_of, concept).
+stmt(w20082214_s1204, exposure_and_response_prevention, combined_with, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1205, exposure_and_response_prevention, more_effective_than, other_therapy_approaches).
+stmt(w20082214_s1206, other_therapy_approaches, instance_of, procedure).
+stmt(w20082214_s1207, exposure_and_response_prevention, discontinuation_percent, 25).
+stmt(w20082214_s1208, cognitive_behavioral_therapy, sessions_count, 12).
+stmt(w20082214_s1209, virtual_reality_erp, instance_of, procedure).
+stmt(w20082214_s1210, virtual_reality_erp, subclass_of, exposure_and_response_prevention).
+stmt(w20082214_s1211, virtual_reality_erp, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1212, unguided_computer_assisted_erp, instance_of, procedure).
+stmt(w20082214_s1213, unguided_computer_assisted_erp, subclass_of, exposure_and_response_prevention).
+stmt(w20082214_s1214, unguided_computer_assisted_erp, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1215, telehealth_erp, instance_of, procedure).
+stmt(w20082214_s1216, telehealth_erp, subclass_of, exposure_and_response_prevention).
+stmt(w20082214_s1217, telehealth_erp, as_effective_as, in_person_erp).
+stmt(w20082214_s1218, in_person_erp, instance_of, procedure).
+stmt(w20082214_s1219, in_person_erp, subclass_of, exposure_and_response_prevention).
+stmt(w20082214_s1220, children_and_adolescents, instance_of, population_group).
+stmt(w20082214_s1221, systematic_review_2024_telehealth_erp, instance_of, study).
+stmt(w20082214_s1222, systematic_review_2024_telehealth_erp, year_published, 2024).
+stmt(w20082214_s1223, exposure_and_response_prevention, method, "After succeeding at one stage of treatment, the patient's level of discomfort in the exposure phase can be increased.").
+stmt(w20082214_s1224, exposure_and_response_prevention, decreases, anxiety).
+stmt(w20082214_s1225, exposure_and_response_prevention, superlative, most_effective_ocd_treatment).
+stmt(w20082214_s1226, most_effective_ocd_treatment, instance_of, concept).
+stmt(w20082214_s1227, exposure_and_response_prevention, criticized_by, researchers_in_2000).
+stmt(w20082214_s1228, researchers_in_2000, instance_of, population_group).
+stmt(w20082214_s1229, exposure_and_response_prevention, limitation, "While ERP can lead a majority of clients to improvements, many do not reach remission or become asymptomatic; some therapists are also hesitant to use this approach.").
+stmt(w20082214_s1230, digital_cognitive_behavioral_therapy, instance_of, procedure).
+stmt(w20082214_s1231, digital_cognitive_behavioral_therapy, subclass_of, cognitive_behavioral_therapy).
+stmt(w20082214_s1232, digital_cognitive_behavioral_therapy, as_effective_as, in_person_treatment).
+stmt(w20082214_s1233, in_person_treatment, instance_of, procedure).
+stmt(w20082214_s1235, telehealth, as_effective_as, in_person_treatment).
+stmt(w20082214_s1237, acceptance_and_commitment_therapy, also_known_as, "ACT").
+stmt(w20082214_s1238, acceptance_and_commitment_therapy, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1239, acceptance_and_commitment_therapy, treats, anxiety).
+stmt(w20082214_s1240, acceptance_and_commitment_therapy, treats, depression).
+stmt(w20082214_s1241, acceptance_and_commitment_therapy, described_as, newer_therapy).
+stmt(w20082214_s1242, newer_therapy, instance_of, concept).
+stmt(w20082214_s1243, acceptance_and_commitment_therapy, uses, acceptance_strategy).
+stmt(w20082214_s1244, acceptance_strategy, instance_of, concept).
+stmt(w20082214_s1245, acceptance_and_commitment_therapy, uses, mindfulness).
+stmt(w20082214_s1247, acceptance_and_commitment_therapy, goal, "Teach patients not to overreact to or avoid unpleasant thoughts and feelings but rather to \"move toward valued behavior\".").
+stmt(w20082214_s1248, inference_based_therapy, instance_of, procedure).
+stmt(w20082214_s1249, inference_based_therapy, also_known_as, "IBT").
+stmt(w20082214_s1250, inference_based_therapy, subclass_of, cognitive_therapy).
+stmt(w20082214_s1252, inference_based_therapy, developed_for, obsessive_compulsive_disorder).
+stmt(w20082214_s1253, inference_based_therapy, claim, "Individuals with OCD put a greater emphasis on an imagined possibility than on what can be perceived with the senses, and confuse the imagined possibility with reality.").
+stmt(w20082214_s1254, inferential_confusion, instance_of, concept).
+stmt(w20082214_s1255, inferential_confusion, definition, "Inferential confusion is the process of confusing an imagined possibility with reality.").
+stmt(w20082214_s1256, obsessional_thinking, instance_of, symptom).
+stmt(w20082214_s1257, obsessional_thinking, caused_by, inferential_confusion).
+stmt(w20082214_s1258, inference_based_therapy, goal, "Reorient clients towards trusting the senses and relating to reality in a normal, non-effortful way.").
+stmt(w20082214_s1259, inference_based_therapy, method, "Differences between normal and obsessional doubts are explained and clients are encouraged to use their senses and reasoning as they do in non-obsessive-compulsive situations.").
+stmt(w20082214_s1260, inference_based_cognitive_behavior_therapy, instance_of, procedure).
+stmt(w20082214_s1261, inference_based_cognitive_behavior_therapy, also_known_as, "I-CBT").
+stmt(w20082214_s1262, inference_based_cognitive_behavior_therapy, same_as, inference_based_therapy).
+stmt(w20082214_s1263, inference_based_cognitive_behavior_therapy, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1264, habit_reversal_training, instance_of, procedure).
+stmt(w20082214_s1265, habit_reversal_training, treats, body_focused_repetitive_behavior).
+stmt(w20082214_s1266, decoupling, instance_of, procedure).
+stmt(w20082214_s1267, decoupling, treats, body_focused_repetitive_behavior).
+stmt(w20082214_s1268, trichotillomania, subclass_of, body_focused_repetitive_behavior).
+stmt(w20082214_s1269, excessive_skin_picking, same_as, dermatillomania).
+stmt(w20082214_s1270, onychophagia, instance_of, behavior).
+stmt(w20082214_s1271, onychophagia, also_known_as, "nail biting").
+stmt(w20082214_s1272, onychophagia, same_as, nail_biting).
+stmt(w20082214_s1273, onychophagia, subclass_of, body_focused_repetitive_behavior).
+stmt(w20082214_s1274, cochrane_review_2007_ocd_psychological_interventions, instance_of, study).
+stmt(w20082214_s1275, cochrane_review_2007_ocd_psychological_interventions, year_published, 2007).
+stmt(w20082214_s1276, cochrane_review_2007_ocd_psychological_interventions, published_by, cochrane).
+stmt(w20082214_s1278, cbt_derived_intervention, instance_of, procedure).
+stmt(w20082214_s1279, cbt_derived_intervention, more_effective_than, non_cbt_intervention).
+stmt(w20082214_s1280, non_cbt_intervention, instance_of, procedure).
+stmt(w20082214_s1281, exposure_and_response_prevention, subclass_of, cbt_derived_intervention).
+stmt(w20082214_s1282, acceptance_and_commitment_therapy, subclass_of, cbt_derived_intervention).
+stmt(w20082214_s1283, inference_based_therapy, subclass_of, cbt_derived_intervention).
+stmt(w20082214_s1284, psychodynamic_therapy, instance_of, procedure).
+stmt(w20082214_s1285, psychodynamic_therapy, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1287, psychoanalysis, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1289, american_psychiatric_association, also_known_as, "APA").
+stmt(w20082214_s1290, psychodynamic_therapy, evidence_status, insufficient).
+stmt(w20082214_s1291, psychoanalysis, evidence_status, insufficient).
+stmt(w20082214_s1292, psychotherapy_plus_medication, instance_of, procedure).
+stmt(w20082214_s1293, psychotherapy_plus_medication, more_effective_than, psychotherapy).
+stmt(w20082214_s1295, psychotherapy_plus_medication, more_effective_than, medication).
+stmt(w20082214_s1296, erp_with_weight_restoration_and_ssri, instance_of, procedure).
+stmt(w20082214_s1297, erp_with_weight_restoration_and_ssri, superlative, most_effective_treatment_for_ocd_with_eating_disorder).
+stmt(w20082214_s1298, most_effective_treatment_for_ocd_with_eating_disorder, instance_of, concept).
+stmt(w20082214_s1299, erp_with_weight_restoration_and_ssri, has_part, exposure_and_response_prevention).
+stmt(w20082214_s1300, erp_with_weight_restoration_and_ssri, has_part, weight_restoration).
+stmt(w20082214_s1301, weight_restoration, instance_of, procedure).
+stmt(w20082214_s1302, erp_with_weight_restoration_and_ssri, has_part, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1303, antidepressant, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1304, selective_serotonin_reuptake_inhibitor, subclass_of, antidepressant).
+stmt(w20082214_s1306, sertraline, subclass_of, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1307, sertraline, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1309, fluoxetine, subclass_of, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1310, fluoxetine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1311, exposure_and_response_prevention, as_effective_as, erp_plus_ssri).
+stmt(w20082214_s1312, erp_plus_ssri, instance_of, procedure).
+stmt(w20082214_s1313, erp_plus_ssri, has_part, exposure_and_response_prevention).
+stmt(w20082214_s1314, erp_plus_ssri, has_part, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1315, network_meta_analysis_2025_pediatric_ocd, instance_of, study).
+stmt(w20082214_s1316, network_meta_analysis_2025_pediatric_ocd, year_published, 2025).
+stmt(w20082214_s1317, network_meta_analysis_2025_pediatric_ocd, trial_count, 71).
+stmt(w20082214_s1318, exposure_therapy_plus_ssri, instance_of, procedure).
+stmt(w20082214_s1319, exposure_therapy_plus_ssri, more_effective_than, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1320, selective_serotonin_reuptake_inhibitor, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1321, selective_serotonin_reuptake_inhibitor, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1322, selective_serotonin_reuptake_inhibitor, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1323, selective_serotonin_reuptake_inhibitor, side_effect, psychiatric_adverse_effect).
+stmt(w20082214_s1324, psychiatric_adverse_effect, instance_of, symptom).
+stmt(w20082214_s1325, selective_serotonin_reuptake_inhibitor, more_effective_than, placebo).
+stmt(w20082214_s1327, selective_serotonin_reuptake_inhibitor, effectiveness, efficacious).
+stmt(w20082214_s1328, efficacious, instance_of, concept).
+stmt(w20082214_s1329, higher_ssri_dose, instance_of, concept).
+stmt(w20082214_s1330, higher_ssri_dose, associated_with, greater_symptom_improvement).
+stmt(w20082214_s1331, greater_symptom_improvement, instance_of, concept).
+stmt(w20082214_s1332, meta_analyses, instance_of, study).
+stmt(w20082214_s1333, higher_ssri_dose, increases, adverse_effect).
+stmt(w20082214_s1334, adverse_effect, instance_of, symptom).
+stmt(w20082214_s1335, selective_serotonin_reuptake_inhibitor, treatment_duration_weeks, 6).
+stmt(w20082214_s1336, selective_serotonin_reuptake_inhibitor, treatment_duration_weeks, 28).
+stmt(w20082214_s1337, clomipramine, subclass_of, tricyclic_antidepressant).
+stmt(w20082214_s1339, tricyclic_antidepressant, subclass_of, antidepressant).
+stmt(w20082214_s1340, clomipramine, as_effective_as, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1341, clomipramine, more_side_effects_than, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1342, clomipramine, more_effective_than, placebo).
+stmt(w20082214_s1344, national_institute_for_health_and_care_excellence, also_known_as, "NICE").
+stmt(w20082214_s1345, atypical_antipsychotic, recommended_for, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s1346, atypical_antipsychotic, evidence_status, limited).
+stmt(w20082214_s1347, limited, instance_of, concept).
+stmt(w20082214_s1349, risperidone, subclass_of, atypical_antipsychotic).
+stmt(w20082214_s1350, risperidone, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1352, aripiprazole, subclass_of, atypical_antipsychotic).
+stmt(w20082214_s1353, aripiprazole, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1354, olanzapine, evidence_status, insufficient).
+stmt(w20082214_s1356, quetiapine, subclass_of, atypical_antipsychotic).
+stmt(w20082214_s1357, quetiapine, not_treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1358, atypical_antipsychotic, limitation, "Overall conclusions about antipsychotics for OCD are limited by a small number of studies.").
+stmt(w20082214_s1360, us_food_and_drug_administration, also_known_as, "FDA").
+stmt(w20082214_s1361, transcranial_magnetic_stimulation, approved_by, us_food_and_drug_administration).
+stmt(w20082214_s1363, repetitive_transcranial_magnetic_stimulation, also_known_as, "rTMS").
+stmt(w20082214_s1364, repetitive_transcranial_magnetic_stimulation, subclass_of, transcranial_magnetic_stimulation).
+stmt(w20082214_s1365, repetitive_transcranial_magnetic_stimulation, decreases, obsessive_compulsive_symptom).
+stmt(w20082214_s1366, repetitive_transcranial_magnetic_stimulation, targets, dorsolateral_prefrontal_cortex).
+stmt(w20082214_s1367, repetitive_transcranial_magnetic_stimulation, targets, supplementary_motor_area).
+stmt(w20082214_s1368, supplementary_motor_area, instance_of, anatomical_structure).
+stmt(w20082214_s1370, electroconvulsive_therapy, evidence_status, insufficient).
+stmt(w20082214_s1371, electroconvulsive_therapy, treats, treatment_resistant_obsessive_compulsive_disorder).
+stmt(w20082214_s1373, psychosurgery, subclass_of, surgery).
+stmt(w20082214_s1374, psychosurgery, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1375, psychosurgery, method, "A surgical lesion is made in an area of the brain (the cingulate cortex).").
+stmt(w20082214_s1376, psychosurgery, targets, cingulate_cortex).
+stmt(w20082214_s1377, cingulate_cortex, instance_of, anatomical_structure).
+stmt(w20082214_s1378, psychosurgery, response_rate_percent, 30).
+stmt(w20082214_s1379, deep_brain_stimulation, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1381, vagus_nerve_stimulation, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1382, deep_brain_stimulation, side_effect, identity_challenge).
+stmt(w20082214_s1383, identity_challenge, instance_of, symptom).
+stmt(w20082214_s1384, deep_brain_stimulation, approved_by, us_food_and_drug_administration).
+stmt(w20082214_s1385, deep_brain_stimulation, requires, specially_qualified_hospital).
+stmt(w20082214_s1386, specially_qualified_hospital, instance_of, organization).
+stmt(w20082214_s1387, psychosurgery, has_criterion, "In the United States, psychosurgery for OCD will not be performed until the person has failed several attempts at medication (at the full dosage) with augmentation, and many months of intensive cognitive behavioral therapy with exposure and ritual/response prevention.").
+stmt(w20082214_s1388, cognitive_behavioral_therapy, treats, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s1389, exposure_and_response_prevention, treats, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s1390, family_involvement, instance_of, procedure).
+stmt(w20082214_s1391, family_involvement, part_of, pediatric_ocd_treatment).
+stmt(w20082214_s1392, pediatric_ocd_treatment, instance_of, procedure).
+stmt(w20082214_s1393, parental_intervention, instance_of, procedure).
+stmt(w20082214_s1394, parental_intervention, part_of, pediatric_ocd_treatment).
+stmt(w20082214_s1395, parental_intervention, provides, positive_reinforcement).
+stmt(w20082214_s1396, positive_reinforcement, instance_of, concept).
+stmt(w20082214_s1397, family_focused_individual_cbt, instance_of, procedure).
+stmt(w20082214_s1398, family_focused_individual_cbt, subclass_of, cognitive_behavioral_therapy).
+stmt(w20082214_s1399, family_focused_individual_cbt, effectiveness, probably_efficacious).
+stmt(w20082214_s1400, probably_efficacious, instance_of, concept).
+stmt(w20082214_s1401, meta_analysis_of_pediatric_ocd_treatment, instance_of, study).
+stmt(w20082214_s1402, family_focused_individual_cbt, ranked_in, leading_psychosocial_treatments_for_youth_ocd).
+stmt(w20082214_s1403, leading_psychosocial_treatments_for_youth_ocd, instance_of, concept).
+stmt(w20082214_s1404, pediatric_ocd_treatment, has_outcome, larger_circle_of_friends).
+stmt(w20082214_s1405, larger_circle_of_friends, instance_of, concept).
+stmt(w20082214_s1406, pediatric_ocd_treatment, has_outcome, less_shyness).
+stmt(w20082214_s1407, less_shyness, instance_of, concept).
+stmt(w20082214_s1408, pediatric_ocd_treatment, has_outcome, less_self_criticism).
+stmt(w20082214_s1409, less_self_criticism, instance_of, concept).
+stmt(w20082214_s1410, cbt_plus_ssri, instance_of, procedure).
+stmt(w20082214_s1411, cbt_plus_ssri, recommended_for, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s1412, cognitive_behavioral_therapy, recommended_for, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s1413, selective_serotonin_reuptake_inhibitor, not_recommended_for, pediatric_obsessive_compulsive_disorder).
+stmt(w20082214_s1414, systematic_review_2024_pediatric_erp, instance_of, study).
+stmt(w20082214_s1415, systematic_review_2024_pediatric_erp, year_published, 2024).
+stmt(w20082214_s1416, erp_plus_ssri, more_effective_than, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1417, exposure_and_response_prevention, as_effective_as, erp_plus_ssri).
+stmt(w20082214_s1418, telehealth_erp, as_effective_as, in_person_erp).
+stmt(w20082214_s1420, agency_for_healthcare_research_and_quality, also_known_as, "AHRQ").
+stmt(w20082214_s1421, meta_analysis_2025_pediatric_ocd_treatments, instance_of, study).
+stmt(w20082214_s1422, meta_analysis_2025_pediatric_ocd_treatments, year_published, 2025).
+stmt(w20082214_s1423, meta_analysis_2025_pediatric_ocd_treatments, finding, "Exposure and response prevention and SSRIs are the most commonly studied treatments, with more limited evidence for newer approaches such as antipsychotic augmentation and neuromodulation.").
+stmt(w20082214_s1424, neuromodulation, instance_of, procedure).
+stmt(w20082214_s1425, neuromodulation, evidence_status, limited).
+stmt(w20082214_s1426, pediatric_obsessive_compulsive_disorder, caused_by, brain_structure_abnormality).
+stmt(w20082214_s1427, pediatric_obsessive_compulsive_disorder, caused_by, psychological_preoccupation).
+stmt(w20082214_s1428, psychological_preoccupation, instance_of, risk_factor).
+stmt(w20082214_s1429, pediatric_obsessive_compulsive_disorder, has_risk_factor, bullying).
+stmt(w20082214_s1431, pediatric_obsessive_compulsive_disorder, has_risk_factor, traumatic_familial_death).
+stmt(w20082214_s1432, traumatic_familial_death, instance_of, risk_factor).
+stmt(w20082214_s1433, pediatric_ocd_treatment, note, "Acknowledging life stressors such as bullying and traumatic familial deaths can play a role in treating childhood OCD.").
+stmt(w20082214_s1434, obsessive_compulsive_disorder, decreases, quality_of_life).
+stmt(w20082214_s1435, obsessive_compulsive_disorder, course, chronic).
+stmt(w20082214_s1436, obsessive_compulsive_disorder_treatment, decreases, obsessive_compulsive_symptom).
+stmt(w20082214_s1437, obsessive_compulsive_disorder_treatment, increases, quality_of_life).
+stmt(w20082214_s1438, obsessive_compulsive_disorder, prognosis, "Symptoms may persist at moderate levels even following adequate treatment courses, and completely symptom-free periods are uncommon.").
+stmt(w20082214_s1439, pediatric_obsessive_compulsive_disorder, persistence_percent, 40).
+stmt(w20082214_s1440, pediatric_obsessive_compulsive_disorder, remission_percent, 40).
+stmt(w20082214_s1441, obsessive_compulsive_disorder, comorbid_with, personality_disorder).
+stmt(w20082214_s1443, obsessive_compulsive_disorder, superlative, highest_personality_disorder_comorbidity_among_anxiety_disorders).
+stmt(w20082214_s1444, highest_personality_disorder_comorbidity_among_anxiety_disorders, instance_of, concept).
+stmt(w20082214_s1445, personality_disorder, worsens, obsessive_compulsive_disorder).
+stmt(w20082214_s1446, obsessive_compulsive_disorder, twelve_month_prevalence_percent, 1.2).
+stmt(w20082214_s1447, obsessive_compulsive_disorder, lifetime_prevalence_percent, 2.3).
+stmt(w20082214_s1448, obsessive_compulsive_disorder, located_in, worldwide).
+stmt(w20082214_s1449, worldwide, instance_of, place).
+stmt(w20082214_s1450, obsessive_compulsive_disorder, onset_age_years, 35).
+stmt(w20082214_s1451, obsessive_compulsive_disorder, onset_age_years, 20).
+stmt(w20082214_s1452, obsessive_compulsive_disorder, onset, early_adulthood).
+stmt(w20082214_s1454, obsessive_compulsive_disorder, male_to_female_ratio, 1).
+stmt(w20082214_s1455, men, earlier_onset_of, obsessive_compulsive_disorder).
+stmt(w20082214_s1456, plutarch, instance_of, person).
+stmt(w20082214_s1457, plutarch, occupation, philosopher).
+stmt(w20082214_s1459, plutarch, occupation, historian).
+stmt(w20082214_s1461, plutarch, nationality, ancient_greek).
+stmt(w20082214_s1462, ancient_greek, instance_of, concept).
+stmt(w20082214_s1463, ancient_roman_scrupulous_man, described_by, plutarch).
+stmt(w20082214_s1464, ancient_roman_scrupulous_man, instance_of, person).
+stmt(w20082214_s1465, ancient_roman_scrupulous_man, had_disease, scrupulosity).
+stmt(w20082214_s1466, ancient_roman_scrupulous_man, quote, "\"turning pale under his crown of flowers\", praying with a \"faltering voice\" and scattering \"incense with trembling hands\"").
+stmt(w20082214_s1467, obsessive_compulsive_personality_disorder, has_symptom, scrupulosity).
+stmt(w20082214_s1468, john_climacus, instance_of, person).
+stmt(w20082214_s1469, young_monk_blasphemy_case, described_by, john_climacus).
+stmt(w20082214_s1470, young_monk_blasphemy_case, instance_of, event).
+stmt(w20082214_s1471, young_monk_blasphemy_case, description, "A young monk plagued by constant and overwhelming \"temptations to blasphemy\" consulted an older monk, who told him to pay no attention to them whatsoever, taking upon himself all the sins the temptations might lead him to.").
+stmt(w20082214_s1472, young_monk_blasphemy_case, quote, "My son, I take upon myself all the sins which these temptations have led you, or may lead you, to commit. All I require of you is that for the future you pay no attention to them whatsoever.").
+stmt(w20082214_s1473, the_cloud_of_unknowing, instance_of, publication).
+stmt(w20082214_s1474, the_cloud_of_unknowing, described_as, christian_mystical_text).
+stmt(w20082214_s1475, christian_mystical_text, instance_of, concept).
+stmt(w20082214_s1476, the_cloud_of_unknowing, date_written, "late 14th century").
+stmt(w20082214_s1477, the_cloud_of_unknowing, advice, "Deal with recurring obsessions by attempting to ignore them, and, if that fails, to \"cower under them like a poor wretch and a coward overcome in battle, and reckon it to be a waste of your time for you to strive any longer against them\".").
+stmt(w20082214_s1478, emotional_flooding, instance_of, procedure).
+stmt(w20082214_s1479, the_cloud_of_unknowing, describes, emotional_flooding).
+stmt(w20082214_s1480, abu_zayd_al_balkhi, instance_of, person).
+stmt(w20082214_s1481, abu_zayd_al_balkhi, occupation, polymath).
+stmt(w20082214_s1482, polymath, instance_of, concept).
+stmt(w20082214_s1483, abu_zayd_al_balkhi, lived, "9th century").
+stmt(w20082214_s1484, obsessive_compulsive_disorder, classified_by, abu_zayd_al_balkhi).
+stmt(w20082214_s1485, abu_zayd_al_balkhi, pioneered, cognitive_behavioral_therapy).
+stmt(w20082214_s1486, sustenance_of_the_body_and_soul, instance_of, publication).
+stmt(w20082214_s1487, sustenance_of_the_body_and_soul, written_by, abu_zayd_al_balkhi).
+stmt(w20082214_s1488, sustenance_of_the_body_and_soul, about, obsessive_compulsive_disorder).
+stmt(w20082214_s1489, sustenance_of_the_body_and_soul, quote, "Annoying thoughts that are not real. These intrusive thoughts prevent enjoying life, and performing daily activities. They affect concentration and interfere with ability to carry out different tasks.").
+stmt(w20082214_s1490, abu_zayd_al_balkhi, advice, "treating obsessive thoughts with positive thoughts and mind-based therapy").
+stmt(w20082214_s1491, obsessive_compulsive_disorder, historical_belief, "From the 14th to the 16th century in Europe, it was believed that people who experienced blasphemous, sexual or other obsessive thoughts were possessed by the devil.").
+stmt(w20082214_s1494, exorcism, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1495, people_believed_possessed, instance_of, population_group).
+stmt(w20082214_s1496, people_believed_possessed, not_has_symptom, hallucination).
+stmt(w20082214_s1498, people_believed_possessed, has_symptom, anxiety).
+stmt(w20082214_s1499, people_believed_possessed, has_symptom, religious_fear).
+stmt(w20082214_s1500, religious_fear, instance_of, symptom).
+stmt(w20082214_s1501, people_believed_possessed, has_symptom, evil_thought).
+stmt(w20082214_s1502, evil_thought, instance_of, symptom).
+stmt(w20082214_s1503, mrs_davie, instance_of, person).
+stmt(w20082214_s1504, mrs_davie, name, "Mrs. Davie").
+stmt(w20082214_s1505, mrs_davie, located_in, kent).
+stmt(w20082214_s1506, kent, instance_of, place).
+stmt(w20082214_s1507, kent, located_in, england).
+stmt(w20082214_s1509, mrs_davie, described_as, good_wife).
+stmt(w20082214_s1510, good_wife, instance_of, concept).
+stmt(w20082214_s1511, justice_of_the_peace, instance_of, person).
+stmt(w20082214_s1512, mrs_davie, nearly_suffered, burned_at_the_stake).
+stmt(w20082214_s1513, burned_at_the_stake, instance_of, event).
+stmt(w20082214_s1514, karl_westphal, instance_of, person).
+stmt(w20082214_s1515, zwangsvorstellung, instance_of, concept).
+stmt(w20082214_s1516, zwangsvorstellung, also_known_as, "Zwangsvorstellung").
+stmt(w20082214_s1517, zwangsvorstellung, means, obsession).
+stmt(w20082214_s1518, zwangsvorstellung, used_by, karl_westphal).
+stmt(w20082214_s1519, obsessive_compulsive_disorder, etymology, "The English term obsessive-compulsive arose as a translation of German Zwangsvorstellung (obsession) used in the first conceptions of OCD by Karl Westphal.").
+stmt(w20082214_s1520, pierre_janet, influenced_by, karl_westphal).
+stmt(w20082214_s1521, pierre_janet, instance_of, person).
+stmt(w20082214_s1522, obsessive_compulsive_disorder, described_by, pierre_janet).
+stmt(w20082214_s1524, sigmund_freud, claim, "Obsessive-compulsive behavior is caused by unconscious conflicts that manifest as symptoms.").
+stmt(w20082214_s1525, obsessive_compulsive_disorder, caused_by, unconscious_conflict).
+stmt(w20082214_s1526, unconscious_conflict, instance_of, concept).
+stmt(w20082214_s1527, touching_phobia, instance_of, symptom).
+stmt(w20082214_s1528, touching_phobia, described_by, sigmund_freud).
+stmt(w20082214_s1529, touching_phobia, description, "Freud described the clinical history of a typical case of \"touching phobia\" as starting in early childhood with a strong desire to touch an item; the person develops an \"external prohibition\" against this touching, which cannot abolish the desire but only repress it and \"force it into the unconscious\".").
+stmt(w20082214_s1530, freudian_psychoanalysis, instance_of, procedure).
+stmt(w20082214_s1531, freudian_psychoanalysis, subclass_of, psychoanalysis).
+stmt(w20082214_s1532, freudian_psychoanalysis, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1533, freudian_psychoanalysis, reason, "It remained dominant even though medicinal and therapeutic treatments were known and available, because it was widely thought that these treatments would be detrimental to the effectiveness of the psychotherapy.").
+stmt(w20082214_s1534, obsessive_compulsive_disorder, history, "In the mid-1980s practitioners began treating OCD primarily with medicine and practical therapy rather than through psychoanalysis.").
+stmt(w20082214_s1535, exposure_and_response_prevention, developed_by, vic_meyer).
+stmt(w20082214_s1536, vic_meyer, instance_of, person).
+stmt(w20082214_s1537, vic_meyer, occupation, psychologist).
+stmt(w20082214_s1538, exposure_and_response_prevention, history, "One of the first successful treatments of OCD; it emerged during the 1960s, when psychologist Vic Meyer exposed two hospitalized patients to anxiety-inducing situations while preventing them from performing any compulsions, and both patients' anxiety dropped to manageable levels.").
+stmt(w20082214_s1539, vic_meyer, influenced_by, flooding_in_animals).
+stmt(w20082214_s1540, flooding_in_animals, instance_of, study).
+stmt(w20082214_s1541, stanley_rachman, instance_of, person).
+stmt(w20082214_s1542, stanley_rachman, described_as, prominent_ocd_researcher).
+stmt(w20082214_s1543, prominent_ocd_researcher, instance_of, concept).
+stmt(w20082214_s1544, exposure_and_response_prevention, described_by, stanley_rachman).
+stmt(w20082214_s1545, juan_jose_lopez_ibor, instance_of, person).
+stmt(w20082214_s1546, juan_jose_lopez_ibor, occupation, psychiatrist).
+stmt(w20082214_s1547, clomipramine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1548, clomipramine, succeeded_by, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1549, clomipramine, succeeded_by, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1550, fluoxetine, developed_in, "1970s").
+stmt(w20082214_s1551, sertraline, developed_in, "1970s").
+stmt(w20082214_s1553, covid_19_pandemic, worsens, obsessive_compulsive_disorder).
+stmt(w20082214_s1554, contamination_related_obsessive_compulsive_disorder, instance_of, disease).
+stmt(w20082214_s1555, contamination_related_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
+stmt(w20082214_s1556, covid_19_pandemic, worsens, contamination_related_obsessive_compulsive_disorder).
+stmt(w20082214_s1558, john_bunyan, born, 1628).
+stmt(w20082214_s1559, john_bunyan, died, 1688).
+stmt(w20082214_s1560, the_pilgrims_progress, instance_of, publication).
+stmt(w20082214_s1561, the_pilgrims_progress, written_by, john_bunyan).
+stmt(w20082214_s1562, john_bunyan, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1563, john_bunyan, has_symptom, repeated_muttering).
+stmt(w20082214_s1564, repeated_muttering, instance_of, behavior).
+stmt(w20082214_s1565, grace_abounding_to_the_chief_of_sinners, instance_of, publication).
+stmt(w20082214_s1566, grace_abounding_to_the_chief_of_sinners, written_by, john_bunyan).
+stmt(w20082214_s1567, grace_abounding_to_the_chief_of_sinners, described_as, autobiography).
+stmt(w20082214_s1568, autobiography, instance_of, concept).
+stmt(w20082214_s1569, grace_abounding_to_the_chief_of_sinners, quote, "These things may seem ridiculous to others, even as ridiculous as they were in themselves, but to me they were the most tormenting cogitations.").
+stmt(w20082214_s1570, john_bunyan, wrote_count, 2).
+stmt(w20082214_s1571, john_bunyan, advice, "Have care of putting off your trouble of spirit in the wrong way: by promising to reform yourself and lead a new life, by your performances or duties.").
+stmt(w20082214_s1573, samuel_johnson, born, 1709).
+stmt(w20082214_s1574, samuel_johnson, died, 1784).
+stmt(w20082214_s1575, samuel_johnson, nationality, british).
+stmt(w20082214_s1576, british, instance_of, concept).
+stmt(w20082214_s1577, samuel_johnson, occupation, poet).
+stmt(w20082214_s1578, poet, instance_of, concept).
+stmt(w20082214_s1579, samuel_johnson, occupation, essayist).
+stmt(w20082214_s1580, essayist, instance_of, concept).
+stmt(w20082214_s1581, samuel_johnson, occupation, lexicographer).
+stmt(w20082214_s1582, lexicographer, instance_of, concept).
+stmt(w20082214_s1583, samuel_johnson, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1584, samuel_johnson, has_symptom, doorway_threshold_ritual).
+stmt(w20082214_s1585, doorway_threshold_ritual, instance_of, behavior).
+stmt(w20082214_s1586, samuel_johnson, has_symptom, counting_compulsion).
+stmt(w20082214_s1587, samuel_johnson, has_symptom, touching_compulsion).
+stmt(w20082214_s1588, touching_compulsion, instance_of, behavior).
+stmt(w20082214_s1589, touching_compulsion, subclass_of, compulsion).
+stmt(w20082214_s1590, samuel_johnson, has_symptom, repeating_compulsion).
+stmt(w20082214_s1591, ernst_lanzer, instance_of, person).
+stmt(w20082214_s1592, ernst_lanzer, also_known_as, "Rat Man").
+stmt(w20082214_s1593, sigmund_freud, treats, ernst_lanzer).
+stmt(w20082214_s1594, ernst_lanzer, had_disease, obsessional_neurosis).
+stmt(w20082214_s1595, obsessional_neurosis, instance_of, disease).
+stmt(w20082214_s1596, obsessional_neurosis, same_as, obsessive_compulsive_disorder).
+stmt(w20082214_s1597, ernst_lanzer, has_symptom, intrusive_thought).
+stmt(w20082214_s1598, howard_hughes, instance_of, person).
+stmt(w20082214_s1599, howard_hughes, nationality, american).
+stmt(w20082214_s1601, howard_hughes, occupation, aviator).
+stmt(w20082214_s1602, aviator, instance_of, concept).
+stmt(w20082214_s1603, howard_hughes, occupation, filmmaker).
+stmt(w20082214_s1604, filmmaker, instance_of, concept).
+stmt(w20082214_s1605, howard_hughes, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1606, howard_hughes, has_symptom, fear_of_germs).
+stmt(w20082214_s1607, howard_hughes, has_symptom, fear_of_contamination).
+stmt(w20082214_s1608, howard_hughes, has_symptom, obsession_with_clothing_flaws).
+stmt(w20082214_s1609, obsession_with_clothing_flaws, instance_of, symptom).
+stmt(w20082214_s1610, friends_of_howard_hughes, instance_of, population_group).
+stmt(w20082214_s1611, the_aviator, instance_of, publication).
+stmt(w20082214_s1612, the_aviator, film_release_year, 2004).
+stmt(w20082214_s1613, the_aviator, about, howard_hughes).
+stmt(w20082214_s1614, the_aviator, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1615, the_aviator, directed_by, martin_scorsese).
+stmt(w20082214_s1616, martin_scorsese, instance_of, person).
+stmt(w20082214_s1617, the_aviator, description, "A biographical drama film portraying the life of Howard Hughes from 1927 to 1947, when he became a successful film producer and an aviation magnate while simultaneously growing more unstable due to severe OCD.").
+stmt(w20082214_s1618, george_ezra, instance_of, person).
+stmt(w20082214_s1619, george_ezra, occupation, singer_songwriter).
+stmt(w20082214_s1620, singer_songwriter, instance_of, concept).
+stmt(w20082214_s1621, george_ezra, nationality, english).
+stmt(w20082214_s1622, english, instance_of, concept).
+stmt(w20082214_s1623, george_ezra, had_disease, primarily_obsessional_obsessive_compulsive_disorder).
+stmt(w20082214_s1624, greta_thunberg, instance_of, person).
+stmt(w20082214_s1625, greta_thunberg, occupation, climate_activist).
+stmt(w20082214_s1626, climate_activist, instance_of, concept).
+stmt(w20082214_s1627, greta_thunberg, nationality, swedish).
+stmt(w20082214_s1628, swedish, instance_of, concept).
+stmt(w20082214_s1629, greta_thunberg, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1630, passing_for_normal, instance_of, publication).
+stmt(w20082214_s1631, passing_for_normal, also_known_as, "Passing for Normal: A Memoir of Compulsion").
+stmt(w20082214_s1632, passing_for_normal, year_published, 2000).
+stmt(w20082214_s1633, passing_for_normal, written_by, amy_wilensky).
+stmt(w20082214_s1634, amy_wilensky, instance_of, person).
+stmt(w20082214_s1635, passing_for_normal, about, obsessive_compulsive_disorder).
+stmt(w20082214_s1636, passing_for_normal, about, tourette_syndrome).
+stmt(w20082214_s1637, amy_wilensky, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1638, amy_wilensky, had_disease, tourette_syndrome).
+stmt(w20082214_s1639, james_spader, instance_of, person).
+stmt(w20082214_s1640, james_spader, occupation, actor).
+stmt(w20082214_s1641, actor, instance_of, concept).
+stmt(w20082214_s1642, james_spader, nationality, american).
+stmt(w20082214_s1643, james_spader, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1644, james_spader, quote, "I'm obsessive-compulsive. I have very, very strong obsessive-compulsive issues. I'm very particular. It's very hard for me, you know? It makes you very addictive in behavior, because routine and ritual become entrenched. But in work, it manifests itself in obsessive attention to detail and fixation. It serves my work very well: Things don't slip by. But I'm not very easygoing.").
+stmt(w20082214_s1645, rolling_stone, instance_of, publication).
+stmt(w20082214_s1646, gabriel_boric, instance_of, person).
+stmt(w20082214_s1647, gabriel_boric, held_position, president_of_chile).
+stmt(w20082214_s1648, president_of_chile, instance_of, concept).
+stmt(w20082214_s1649, gabriel_boric, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1650, gabriel_boric, quote, "I have an obsessive-compulsive disorder that's completely under control. Thank God I've been able to undergo treatment and it doesn't make me unable to carry out my responsibilities as the President of the Republic.").
+stmt(w20082214_s1651, david_beckham, instance_of, person).
+stmt(w20082214_s1652, david_beckham, occupation, footballer).
+stmt(w20082214_s1653, footballer, instance_of, concept).
+stmt(w20082214_s1654, david_beckham, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1655, david_beckham, has_symptom, cleaning_compulsion).
+stmt(w20082214_s1656, david_beckham, has_symptom, obsession_with_symmetry).
+stmt(w20082214_s1657, nf_rapper, instance_of, person).
+stmt(w20082214_s1658, nf_rapper, name, "NF").
+stmt(w20082214_s1659, nf_rapper, occupation, rapper).
+stmt(w20082214_s1660, rapper, instance_of, concept).
+stmt(w20082214_s1661, nf_rapper, nationality, american).
+stmt(w20082214_s1662, nf_rapper, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1663, hope_album, instance_of, publication).
+stmt(w20082214_s1664, hope_album, name, "Hope").
+stmt(w20082214_s1665, hope_album, year_published, 2023).
+stmt(w20082214_s1666, hope_album, created_by, nf_rapper).
+stmt(w20082214_s1667, hope_album, about, mental_disorder).
+stmt(w20082214_s1668, jenna_ortega, instance_of, person).
+stmt(w20082214_s1669, jenna_ortega, occupation, actor).
+stmt(w20082214_s1670, jenna_ortega, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1671, jenna_ortega, has_symptom, counting_compulsion).
+stmt(w20082214_s1672, jenna_ortega, has_symptom, repeating_compulsion).
+stmt(w20082214_s1673, jenna_ortega, quote, "[I have] pretty intense OCD. Repetitive thoughts and counting everything multiple times and having to do the same action over and over... Sometimes my nights consist of just being really exhausted and going up and down the stairs six times because that's what I think I need to do to make sure no one breaks into my home.").
+stmt(w20082214_s1674, media_portrayal_of_ocd, instance_of, concept).
+stmt(w20082214_s1675, media_portrayal_of_ocd, described_as, idealized_or_incomplete).
+stmt(w20082214_s1676, idealized_or_incomplete, instance_of, concept).
+stmt(w20082214_s1677, accurate_depiction_of_ocd, instance_of, concept).
+stmt(w20082214_s1678, accurate_depiction_of_ocd, decreases, ocd_stigma).
+stmt(w20082214_s1679, ocd_stigma, instance_of, concept).
+stmt(w20082214_s1680, accurate_depiction_of_ocd, increases, public_awareness_of_ocd).
+stmt(w20082214_s1681, public_awareness_of_ocd, instance_of, concept).
+stmt(w20082214_s1682, the_odd_couple, instance_of, publication).
+stmt(w20082214_s1683, the_odd_couple, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1684, felix_ungar, instance_of, person).
+stmt(w20082214_s1685, felix_ungar, name, "Felix").
+stmt(w20082214_s1686, felix_ungar, featured_in, the_odd_couple).
+stmt(w20082214_s1687, as_good_as_it_gets, instance_of, publication).
+stmt(w20082214_s1688, as_good_as_it_gets, film_release_year, 1997).
+stmt(w20082214_s1689, as_good_as_it_gets, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1690, jack_nicholson, instance_of, person).
+stmt(w20082214_s1691, jack_nicholson, featured_in, as_good_as_it_gets).
+stmt(w20082214_s1692, matchstick_men, instance_of, publication).
+stmt(w20082214_s1693, matchstick_men, film_release_year, 2003).
+stmt(w20082214_s1694, matchstick_men, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1695, nicolas_cage, instance_of, person).
+stmt(w20082214_s1696, nicolas_cage, featured_in, matchstick_men).
+stmt(w20082214_s1697, monk_tv_series, instance_of, publication).
+stmt(w20082214_s1698, monk_tv_series, name, "Monk").
+stmt(w20082214_s1699, monk_tv_series, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1700, adrian_monk, instance_of, person).
+stmt(w20082214_s1701, adrian_monk, featured_in, monk_tv_series).
+stmt(w20082214_s1702, adrian_monk, has_symptom, fear_of_contamination).
+stmt(w20082214_s1703, the_life_and_slimes_of_marc_summers, instance_of, publication).
+stmt(w20082214_s1704, the_life_and_slimes_of_marc_summers, year_published, 2016).
+stmt(w20082214_s1705, the_life_and_slimes_of_marc_summers, based_on, marc_summers_memoir_1999).
+stmt(w20082214_s1706, marc_summers_memoir_1999, instance_of, publication).
+stmt(w20082214_s1707, marc_summers_memoir_1999, year_published, 1999).
+stmt(w20082214_s1708, marc_summers_memoir_1999, written_by, marc_summers).
+stmt(w20082214_s1709, marc_summers, instance_of, person).
+stmt(w20082214_s1710, marc_summers, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1711, turtles_all_the_way_down, instance_of, publication).
+stmt(w20082214_s1712, turtles_all_the_way_down, year_published, 2017).
+stmt(w20082214_s1713, turtles_all_the_way_down, written_by, john_green).
+stmt(w20082214_s1714, john_green, instance_of, person).
+stmt(w20082214_s1715, turtles_all_the_way_down, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1716, aza_holmes, instance_of, person).
+stmt(w20082214_s1717, aza_holmes, featured_in, turtles_all_the_way_down).
+stmt(w20082214_s1718, aza_holmes, has_symptom, fear_of_human_microbiome).
+stmt(w20082214_s1719, fear_of_human_microbiome, instance_of, symptom).
+stmt(w20082214_s1720, fear_of_human_microbiome, subclass_of, fear_of_contamination).
+stmt(w20082214_s1721, aza_holmes, has_symptom, callus_reopening).
+stmt(w20082214_s1722, callus_reopening, instance_of, behavior).
+stmt(w20082214_s1723, turtles_all_the_way_down, based_on, john_green).
+stmt(w20082214_s1724, john_green, had_disease, obsessive_compulsive_disorder).
+stmt(w20082214_s1725, john_green, quote, "most people with chronic mental illnesses also live long, fulfilling lives").
+stmt(w20082214_s1726, the_house_that_jack_built, instance_of, publication).
+stmt(w20082214_s1727, the_house_that_jack_built, film_release_year, 2018).
+stmt(w20082214_s1728, the_house_that_jack_built, depicts, obsessive_compulsive_disorder).
+stmt(w20082214_s1729, pure_tv_series, instance_of, publication).
+stmt(w20082214_s1730, pure_tv_series, name, "Pure").
+stmt(w20082214_s1731, pure_tv_series, year_published, 2019).
+stmt(w20082214_s1732, pure_tv_series, depicts, primarily_obsessional_obsessive_compulsive_disorder).
+stmt(w20082214_s1733, charly_clive, instance_of, person).
+stmt(w20082214_s1734, charly_clive, featured_in, pure_tv_series).
+stmt(w20082214_s1735, obsessive_compulsive_disorder, associated_with, cortical_thickness_difference).
+stmt(w20082214_s1736, cortical_thickness_difference, instance_of, concept).
+stmt(w20082214_s1737, cortical_thickness_difference, associated_with, developmentally_expressed_brain_genes).
+stmt(w20082214_s1738, developmentally_expressed_brain_genes, instance_of, gene).
+stmt(w20082214_s1739, obsessive_compulsive_disorder, imaging_finding, thicker_precentral_region).
+stmt(w20082214_s1740, thicker_precentral_region, instance_of, concept).
+stmt(w20082214_s1741, obsessive_compulsive_disorder, imaging_finding, thicker_paracentral_region).
+stmt(w20082214_s1742, thicker_paracentral_region, instance_of, concept).
+stmt(w20082214_s1744, thinner_precentral_area, instance_of, concept).
+stmt(w20082214_s1745, thinner_precentral_area, predictor_of, transcranial_direct_current_stimulation_response).
+stmt(w20082214_s1746, transcranial_direct_current_stimulation_response, instance_of, measurement).
+stmt(w20082214_s1747, transcranial_direct_current_stimulation, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1748, thicker_precentral_region, biomarker_of, treatment_response).
+stmt(w20082214_s1749, n_acetylcysteine, instance_of, drug).
+stmt(w20082214_s1750, n_acetylcysteine, also_known_as, "NAC").
+stmt(w20082214_s1751, n_acetylcysteine, subclass_of, glutamatergic_drug).
+stmt(w20082214_s1752, n_acetylcysteine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1754, memantine, subclass_of, glutamatergic_drug).
+stmt(w20082214_s1755, memantine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1756, n_acetylcysteine, combined_with, selective_serotonin_reuptake_inhibitor).
+stmt(w20082214_s1758, ketamine, subclass_of, nmda_receptor_antagonist).
+stmt(w20082214_s1760, ketamine, inhibits, nmda_receptor).
+stmt(w20082214_s1762, nmda_receptor, also_known_as, "N-methyl-D-aspartate glutamate receptor").
+stmt(w20082214_s1763, ketamine, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1764, psychedelic, instance_of, drug_class).
+stmt(w20082214_s1765, psychedelic, under_investigation_for, obsessive_compulsive_disorder).
+stmt(w20082214_s1767, psilocybin, subclass_of, psychedelic).
+stmt(w20082214_s1768, psilocybin, treats, obsessive_compulsive_disorder).
+stmt(w20082214_s1769, psilocybin, safety, "Psilocybin is generally well-tolerated in OCD.").
 stmt(w23312_s2, penicillin, name, "Penicillin").
 stmt(w23312_s3, penicillin, also_known_as, "Penicillins").
 stmt(w23312_s4, penicillin, also_known_as, "P").
@@ -46788,7 +48435,6 @@ stmt(w23312_s634, penicillin, side_effect, vomiting).
 stmt(w23312_s636, penicillin, side_effect, erythema).
 stmt(w23312_s637, erythema, instance_of, symptom).
 stmt(w23312_s638, penicillin, side_effect, dermatitis).
-stmt(w23312_s639, dermatitis, instance_of, disease).
 stmt(w23312_s640, penicillin, side_effect, angioedema).
 stmt(w23312_s641, angioedema, instance_of, symptom).
 stmt(w23312_s642, penicillin, side_effect, seizure).
@@ -47570,7 +49216,6 @@ stmt(w25107_s79, polio, described_by, michael_underwood).
 stmt(w25107_s80, michael_underwood, instance_of, person).
 stmt(w25107_s81, michael_underwood, occupation, physician).
 stmt(w25107_s83, michael_underwood, nationality, english).
-stmt(w25107_s84, english, instance_of, concept).
 stmt(w25107_s85, poliovirus, discovered_by, karl_landsteiner).
 stmt(w25107_s86, karl_landsteiner, instance_of, person).
 stmt(w25107_s87, karl_landsteiner, occupation, immunologist).
@@ -48815,7 +50460,6 @@ stmt(w26383679_s12, selective_serotonin_reuptake_inhibitor, treats, eating_disor
 stmt(w26383679_s13, selective_serotonin_reuptake_inhibitor, treats, obsessive_compulsive_disorder).
 stmt(w26383679_s14, selective_serotonin_reuptake_inhibitor, treats, psychiatric_disorder).
 stmt(w26383679_s15, selective_serotonin_reuptake_inhibitor, targets, serotonin_transporter).
-stmt(w26383679_s16, serotonin_transporter, instance_of, protein).
 stmt(w26383679_s17, serotonin_transporter, also_known_as, "SERT").
 stmt(w26383679_s18, selective_serotonin_reuptake_inhibitor, inhibits, serotonin_reuptake).
 stmt(w26383679_s19, serotonin_reuptake, instance_of, biological_process).
@@ -48894,7 +50538,6 @@ stmt(w26383679_s110, children_and_young_people_depression, affects, children).
 stmt(w26383679_s111, fluoxetine, recommended_for, children_and_young_people_depression).
 stmt(w26383679_s113, selective_serotonin_reuptake_inhibitor, approved_for, children).
 stmt(w26383679_s114, selective_serotonin_reuptake_inhibitor, increases_risk_of, suicidality).
-stmt(w26383679_s115, suicidality, instance_of, symptom).
 stmt(w26383679_s116, people_under_25, instance_of, population_group).
 stmt(w26383679_s117, fda_black_box_warning_ssri, instance_of, guideline).
 stmt(w26383679_s118, us_food_and_drug_administration, issued, fda_black_box_warning_ssri).
@@ -48931,7 +50574,6 @@ stmt(w26383679_s151, selective_serotonin_reuptake_inhibitor, recommended_for, ob
 stmt(w26383679_s153, selective_serotonin_reuptake_inhibitor, recommended_for, obsessive_compulsive_disorder).
 stmt(w26383679_s154, selective_serotonin_reuptake_inhibitor, recommended_for, obsessive_compulsive_disorder).
 stmt(w26383679_s155, selective_serotonin_reuptake_inhibitor, more_effective_than, placebo).
-stmt(w26383679_s156, children_and_adolescents, instance_of, population_group).
 stmt(w26383679_s157, selective_serotonin_reuptake_inhibitor, combined_with, exposure_therapy).
 stmt(w26383679_s158, exposure_therapy, instance_of, procedure).
 stmt(w26383679_s159, selective_serotonin_reuptake_inhibitor, approved_for, panic_disorder).
@@ -49300,7 +50942,6 @@ stmt(w26383679_s580, monoamine_oxidase_inhibitor, inhibits, monoamine_oxidase).
 stmt(w26383679_s582, monoamine_oxidase, function, "An enzyme needed to break down serotonin and other neurotransmitters; without it, the body is unable to eliminate excess neurotransmitters, allowing them to build up to dangerous levels.").
 stmt(w26383679_s583, monoamine_oxidase, degrades, serotonin).
 stmt(w26383679_s584, monoamine_oxidase, degrades, neurotransmitter).
-stmt(w26383679_s585, neurotransmitter, instance_of, chemical).
 stmt(w26383679_s586, serotonin, subclass_of, neurotransmitter).
 stmt(w26383679_s587, serotonin_syndrome, management, "Discontinue any serotonergic drugs and provide supportive care to manage agitation and hyperthermia, usually with benzodiazepines.").
 stmt(w26383679_s588, benzodiazepine, treats, agitation).
@@ -50779,6 +52420,1624 @@ stmt(w26538695_s727, shogun_2024_adaptation, year, 2024).
 stmt(w26538695_s728, shogun_2024_adaptation, based_on, shogun_novel).
 stmt(w26538695_s729, seppuku, mentioned_in, shogun_2024_adaptation).
 stmt(w26538695_s730, unsuccessful, instance_of, concept).
+stmt(w28764_s2, serotonin, subclass_of, neurotransmitter).
+stmt(w28764_s4, serotonin, subclass_of, monoamine_neurotransmitter).
+stmt(w28764_s5, monoamine_neurotransmitter, instance_of, chemical).
+stmt(w28764_s6, monoamine_neurotransmitter, subclass_of, neurotransmitter).
+stmt(w28764_s7, serotonin, name, "Serotonin").
+stmt(w28764_s8, serotonin, also_known_as, "5-hydroxytryptamine").
+stmt(w28764_s9, serotonin, also_known_as, "5-HT").
+stmt(w28764_s10, serotonin, also_known_as, "enteramine").
+stmt(w28764_s11, serotonin, also_known_as, "thrombocytin").
+stmt(w28764_s12, serotonin, also_known_as, "thrombotonin").
+stmt(w28764_s13, serotonin, also_known_as, "substance DS").
+stmt(w28764_s14, serotonin, also_known_as, "5-hydroxytriptamine").
+stmt(w28764_s15, serotonin, also_known_as, "3-(beta-aminoethyl)-5-hydroxyindole").
+stmt(w28764_s16, serotonin, also_known_as, "3-(2-aminoethyl)indol-5-ol").
+stmt(w28764_s17, serotonin, also_known_as, "3-(2-Aminoethyl)-1H-indol-5-ol").
+stmt(w28764_s18, serotonin, definition, "Serotonin, also known as 5-hydroxytryptamine (5-HT), is a monoamine neurotransmitter with a wide range of functions in both the central nervous system (CNS) and also peripheral tissues.").
+stmt(w28764_s19, serotonin, produced_by, raphe_nuclei).
+stmt(w28764_s20, raphe_nuclei, instance_of, anatomical_structure).
+stmt(w28764_s21, serotonin, produced_by, enterochromaffin_cell).
+stmt(w28764_s22, enterochromaffin_cell, instance_of, cell_type).
+stmt(w28764_s23, serotonin, targets, whole_body).
+stmt(w28764_s24, whole_body, instance_of, anatomical_structure).
+stmt(w28764_s25, serotonin, binds, v_5_ht1_receptor).
+stmt(w28764_s26, serotonin, binds, v_5_ht2_receptor).
+stmt(w28764_s27, serotonin, binds, v_5_ht3_receptor).
+stmt(w28764_s28, serotonin, binds, v_5_ht4_receptor).
+stmt(w28764_s29, serotonin, binds, v_5_ht5_receptor).
+stmt(w28764_s30, serotonin, binds, v_5_ht6_receptor).
+stmt(w28764_s31, serotonin, binds, v_5_ht7_receptor).
+stmt(w28764_s32, selective_serotonin_reuptake_inhibitor, increases, serotonin).
+stmt(w28764_s33, monoamine_oxidase_inhibitor, increases, serotonin).
+stmt(w28764_s35, monoamine_oxidase_inhibitor, also_known_as, "MAOI").
+stmt(w28764_s36, v_5_hydroxytryptophan, precursor_of, serotonin).
+stmt(w28764_s38, v_5_hydroxytryptophan, also_known_as, "5-HTP").
+stmt(w28764_s39, v_5_hydroxytryptophan, also_known_as, "5-hydroxytryptophan").
+stmt(w28764_s40, aromatic_l_amino_acid_decarboxylase, produces, serotonin).
+stmt(w28764_s42, aromatic_l_amino_acid_decarboxylase, also_known_as, "DDC").
+stmt(w28764_s43, aromatic_l_amino_acid_decarboxylase, also_known_as, "aromatic amino acid decarboxylase").
+stmt(w28764_s44, serotonin, metabolized_by, monoamine_oxidase).
+stmt(w28764_s46, monoamine_oxidase, also_known_as, "MAO").
+stmt(w28764_s47, serotonin, metabolized_by, aralkylamine_n_acetyltransferase).
+stmt(w28764_s48, aralkylamine_n_acetyltransferase, instance_of, protein).
+stmt(w28764_s49, aralkylamine_n_acetyltransferase, also_known_as, "AANAT").
+stmt(w28764_s50, serotonin, molar_mass_g_per_mol, 176.215).
+stmt(w28764_s51, serotonin, appearance, white_powder).
+stmt(w28764_s52, white_powder, instance_of, concept).
+stmt(w28764_s53, serotonin, pka, 10.16).
+stmt(w28764_s54, serotonin, solubility, slightly_soluble).
+stmt(w28764_s55, slightly_soluble, instance_of, concept).
+stmt(w28764_s56, serotonin, melting_point_celsius, 167.7).
+stmt(w28764_s57, serotonin, boiling_point_celsius, 416).
+stmt(w28764_s58, serotonin, dipole_moment_debye, 2.98).
+stmt(w28764_s59, serotonin, lethal_dose_mg_per_kg, 750).
+stmt(w28764_s61, serotonin, lethal_dose_mg_per_kg, 4500).
+stmt(w28764_s62, serotonin, lethal_dose_mg_per_kg, 60).
+stmt(w28764_s63, serotonin, acts_in, central_nervous_system).
+stmt(w28764_s65, central_nervous_system, also_known_as, "CNS").
+stmt(w28764_s66, serotonin, acts_in, peripheral_tissue).
+stmt(w28764_s67, peripheral_tissue, instance_of, anatomical_structure).
+stmt(w28764_s68, mood, involves, serotonin).
+stmt(w28764_s70, cognition, involves, serotonin).
+stmt(w28764_s72, reward, involves, serotonin).
+stmt(w28764_s74, learning, involves, serotonin).
+stmt(w28764_s76, memory, involves, serotonin).
+stmt(w28764_s78, vomiting, involves, serotonin).
+stmt(w28764_s80, vasoconstriction, involves, serotonin).
+stmt(w28764_s82, serotonin, regulates, mood).
+stmt(w28764_s83, serotonin, regulates, appetite).
+stmt(w28764_s85, serotonin, regulates, sleep).
+stmt(w28764_s87, serotonin, produced_in, gastrointestinal_tract).
+stmt(w28764_s89, enterochromaffin_cell, located_in, gastrointestinal_tract).
+stmt(w28764_s90, serotonin, regulates, intestinal_movement).
+stmt(w28764_s91, intestinal_movement, instance_of, biological_process).
+stmt(w28764_s92, serotonin, produced_in, raphe_nuclei).
+stmt(w28764_s93, raphe_nuclei, located_in, brainstem).
+stmt(w28764_s95, serotonin, produced_in, merkel_cell).
+stmt(w28764_s96, merkel_cell, instance_of, cell_type).
+stmt(w28764_s97, merkel_cell, located_in, skin).
+stmt(w28764_s99, serotonin, produced_in, pulmonary_neuroendocrine_cell).
+stmt(w28764_s100, pulmonary_neuroendocrine_cell, instance_of, cell_type).
+stmt(w28764_s101, serotonin, produced_in, taste_receptor_cell).
+stmt(w28764_s102, taste_receptor_cell, instance_of, cell_type).
+stmt(w28764_s103, taste_receptor_cell, located_in, tongue).
+stmt(w28764_s105, platelet, absorbs, serotonin).
+stmt(w28764_s107, serotonin, released_by, platelet).
+stmt(w28764_s108, vasoconstriction, caused_by, serotonin).
+stmt(w28764_s109, platelet_aggregation, caused_by, serotonin).
+stmt(w28764_s111, platelet, stores, serotonin).
+stmt(w28764_s112, serotonin, located_in, central_nervous_system).
+stmt(w28764_s113, serotonin, subclass_of, vasoconstrictor).
+stmt(w28764_s114, vasoconstrictor, instance_of, drug_class).
+stmt(w28764_s115, serotonin, subclass_of, vasodilator).
+stmt(w28764_s117, serotonin, influences, hemostasis).
+stmt(w28764_s119, serotonin, influences, blood_pressure).
+stmt(w28764_s121, serotonin, activates, myenteric_neuron).
+stmt(w28764_s122, myenteric_neuron, instance_of, cell_type).
+stmt(w28764_s123, serotonin, increases, gastrointestinal_motility).
+stmt(w28764_s124, gastrointestinal_motility, instance_of, biological_process).
+stmt(w28764_s125, serotonin, subclass_of, indoleamine).
+stmt(w28764_s126, indoleamine, instance_of, chemical).
+stmt(w28764_s127, serotonin, made_from, tryptophan).
+stmt(w28764_s129, tryptophan, subclass_of, amino_acid).
+stmt(w28764_s130, amino_acid, instance_of, chemical).
+stmt(w28764_s131, serotonin, metabolized_by, liver).
+stmt(w28764_s133, serotonin, has_metabolite, v_5_hydroxyindoleacetic_acid).
+stmt(w28764_s135, v_5_hydroxyindoleacetic_acid, also_known_as, "5-HIAA").
+stmt(w28764_s136, v_5_hydroxyindoleacetic_acid, also_known_as, "5-hydroxyindoleacetic acid").
+stmt(w28764_s137, antidepressant, targets, serotonin).
+stmt(w28764_s140, selective_serotonin_reuptake_inhibitor, also_known_as, "SSRI").
+stmt(w28764_s141, selective_serotonin_reuptake_inhibitor, subclass_of, antidepressant).
+stmt(w28764_s142, selective_serotonin_reuptake_inhibitor, mechanism_of_action, "Blocks reabsorption of serotonin in the synapse to elevate its levels.").
+stmt(w28764_s144, serotonin_norepinephrine_reuptake_inhibitor, also_known_as, "SNRI").
+stmt(w28764_s145, serotonin_norepinephrine_reuptake_inhibitor, subclass_of, antidepressant).
+stmt(w28764_s146, serotonin_norepinephrine_reuptake_inhibitor, mechanism_of_action, "Blocks reabsorption of serotonin in the synapse to elevate its levels.").
+stmt(w28764_s147, serotonin, found_in, bilateral_animal).
+stmt(w28764_s148, bilateral_animal, instance_of, organism).
+stmt(w28764_s149, serotonin, found_in, insect).
+stmt(w28764_s151, insect, subclass_of, bilateral_animal).
+stmt(w28764_s152, serotonin, found_in, spider).
+stmt(w28764_s153, spider, instance_of, organism).
+stmt(w28764_s154, spider, subclass_of, bilateral_animal).
+stmt(w28764_s155, serotonin, found_in, worm).
+stmt(w28764_s156, worm, instance_of, organism).
+stmt(w28764_s157, worm, subclass_of, bilateral_animal).
+stmt(w28764_s158, serotonin, found_in, fungus).
+stmt(w28764_s160, serotonin, found_in, plant).
+stmt(w28764_s162, pain, caused_by, serotonin).
+stmt(w28764_s164, serotonin, found_in, insect_venom).
+stmt(w28764_s165, insect_venom, instance_of, chemical).
+stmt(w28764_s166, pathogenic_amoeba, instance_of, pathogen).
+stmt(w28764_s167, serotonin, released_by, pathogenic_amoeba).
+stmt(w28764_s168, diarrhea, caused_by, serotonin).
+stmt(w28764_s170, serotonin, found_in, seed).
+stmt(w28764_s172, serotonin, found_in, fruit).
+stmt(w28764_s174, serotonin, used_for, "stimulating digestion and facilitating seed dispersal").
+stmt(w28764_s175, serotonin, derived_from, tryptophan).
+stmt(w28764_s176, serotonin_biosynthesis, instance_of, biological_process).
+stmt(w28764_s177, serotonin_biosynthesis, produces, serotonin).
+stmt(w28764_s178, serotonin_biosynthesis, has_step, tryptophan_hydroxylation_step).
+stmt(w28764_s179, tryptophan_hydroxylation_step, instance_of, biological_process).
+stmt(w28764_s180, tryptophan_hydroxylation_step, step_text, "Hydroxylation of the 5 position on the ring of tryptophan, forming the intermediate 5-hydroxytryptophan.").
+stmt(w28764_s181, tryptophan_hydroxylation_step, superlative, rate_limiting_step).
+stmt(w28764_s182, rate_limiting_step, instance_of, concept).
+stmt(w28764_s183, serotonin_biosynthesis, has_step, decarboxylation_step).
+stmt(w28764_s184, decarboxylation_step, instance_of, biological_process).
+stmt(w28764_s185, decarboxylation_step, step_text, "Decarboxylation of 5-hydroxytryptophan to produce serotonin.").
+stmt(w28764_s186, decarboxylation_step, preceded_by, tryptophan_hydroxylation_step).
+stmt(w28764_s187, serotonin, conformation_count, 6).
+stmt(w28764_s188, serotonin, crystallizes_in, p212121_space_group).
+stmt(w28764_s189, p212121_space_group, instance_of, concept).
+stmt(w28764_s190, p212121_space_group, name, "P212121").
+stmt(w28764_s191, serotonin, forms, intermolecular_hydrogen_bond).
+stmt(w28764_s192, intermolecular_hydrogen_bond, instance_of, concept).
+stmt(w28764_s193, serotonin, forms, serotonin_adipate).
+stmt(w28764_s194, serotonin_adipate, instance_of, chemical).
+stmt(w28764_s195, thermoregulation, involves, serotonin).
+stmt(w28764_s196, thermoregulation, instance_of, biological_process).
+stmt(w28764_s197, pain, involves, serotonin).
+stmt(w28764_s198, social_behavior, involves, serotonin).
+stmt(w28764_s199, social_behavior, instance_of, behavior).
+stmt(w28764_s200, sexual_activity, involves, serotonin).
+stmt(w28764_s202, feeding, involves, serotonin).
+stmt(w28764_s203, feeding, instance_of, behavior).
+stmt(w28764_s204, motor_activity, involves, serotonin).
+stmt(w28764_s205, motor_activity, instance_of, biological_process).
+stmt(w28764_s206, neural_development, involves, serotonin).
+stmt(w28764_s207, neural_development, instance_of, biological_process).
+stmt(w28764_s208, biological_rhythm, involves, serotonin).
+stmt(w28764_s209, biological_rhythm, instance_of, biological_process).
+stmt(w28764_s210, serotonin, regulates, feeding).
+stmt(w28764_s212, serotonin_biosynthesis, associated_with, stress_signal).
+stmt(w28764_s213, stress_signal, instance_of, biological_process).
+stmt(w28764_s215, low_serotonin, causes_not, depression).
+stmt(w28764_s217, serotonin, misconception, "Low serotonin levels cause depression. Despite its longstanding prominence in pharmaceutical advertising, this claim is not supported by scientific evidence.").
+stmt(w28764_s218, serotonin, acts_through, serotonin_receptor).
+stmt(w28764_s219, serotonin_receptor, instance_of, protein).
+stmt(w28764_s220, serotonin, effect, "Its effects depend on which cells and tissues express serotonin receptors.").
+stmt(w28764_s221, serotonin_metabolism, instance_of, biological_process).
+stmt(w28764_s222, serotonin_metabolism, has_step, serotonin_oxidation_by_mao_step).
+stmt(w28764_s223, serotonin_oxidation_by_mao_step, instance_of, biological_process).
+stmt(w28764_s224, serotonin_oxidation_by_mao_step, step_text, "Oxidation of serotonin by monoamine oxidase to 5-hydroxyindoleacetaldehyde (5-HIAL).").
+stmt(w28764_s225, serotonin_oxidation_by_mao_step, agent, monoamine_oxidase).
+stmt(w28764_s226, serotonin_oxidation_by_mao_step, produces, v_5_hydroxyindoleacetaldehyde).
+stmt(w28764_s227, v_5_hydroxyindoleacetaldehyde, instance_of, chemical).
+stmt(w28764_s228, v_5_hydroxyindoleacetaldehyde, also_known_as, "5-HIAL").
+stmt(w28764_s229, serotonin_metabolism, rate_limiting_step, "hydride transfer from serotonin to the flavin cofactor").
+stmt(w28764_s230, serotonin_metabolism, has_step, aldehyde_oxidation_step).
+stmt(w28764_s231, aldehyde_oxidation_step, instance_of, biological_process).
+stmt(w28764_s232, aldehyde_oxidation_step, step_text, "Oxidation by aldehyde dehydrogenase (ALDH) to 5-hydroxyindoleacetic acid (5-HIAA), the indole acetic-acid derivative.").
+stmt(w28764_s233, aldehyde_oxidation_step, agent, aldehyde_dehydrogenase).
+stmt(w28764_s234, aldehyde_dehydrogenase, instance_of, protein).
+stmt(w28764_s235, aldehyde_dehydrogenase, also_known_as, "ALDH").
+stmt(w28764_s236, aldehyde_oxidation_step, produces, v_5_hydroxyindoleacetic_acid).
+stmt(w28764_s237, serotonin_metabolism, has_step, renal_excretion_step).
+stmt(w28764_s238, renal_excretion_step, instance_of, biological_process).
+stmt(w28764_s239, renal_excretion_step, step_text, "5-HIAA is excreted by the kidneys.").
+stmt(w28764_s240, v_5_hydroxyindoleacetic_acid, excreted_by, kidney).
+stmt(w28764_s242, serotonin_receptor, also_known_as, "5-HT receptor").
+stmt(w28764_s243, serotonin_receptor, located_in, cell_membrane).
+stmt(w28764_s244, cell_membrane, instance_of, anatomical_structure).
+stmt(w28764_s245, serotonin_receptor, found_in, neuron).
+stmt(w28764_s246, neuron, instance_of, cell_type).
+stmt(w28764_s247, serotonin_receptor, found_in, animal).
+stmt(w28764_s249, serotonin_receptor, mediates, serotonin).
+stmt(w28764_s250, serotonin_receptor, mediates, pharmaceutical_drug).
+stmt(w28764_s251, pharmaceutical_drug, instance_of, drug_class).
+stmt(w28764_s252, serotonin_receptor, mediates, psychedelic).
+stmt(w28764_s254, psychedelic, also_known_as, "psychedelic drug").
+stmt(w28764_s255, serotonin_receptor, subtype_count, 14).
+stmt(w28764_s256, v_5_ht1_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s257, v_5_ht1_receptor, instance_of, protein).
+stmt(w28764_s258, v_5_ht1_receptor, also_known_as, "5-HT1 receptor").
+stmt(w28764_s259, v_5_ht1_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s260, v_5_ht1a_receptor, subclass_of, v_5_ht1_receptor).
+stmt(w28764_s262, v_5_ht1a_receptor, also_known_as, "5-HT1A receptor").
+stmt(w28764_s263, v_5_ht1b_receptor, subclass_of, v_5_ht1_receptor).
+stmt(w28764_s264, v_5_ht1b_receptor, instance_of, protein).
+stmt(w28764_s265, v_5_ht1b_receptor, also_known_as, "5-HT1B receptor").
+stmt(w28764_s266, v_5_ht1d_receptor, subclass_of, v_5_ht1_receptor).
+stmt(w28764_s267, v_5_ht1d_receptor, instance_of, protein).
+stmt(w28764_s268, v_5_ht1d_receptor, also_known_as, "5-HT1D receptor").
+stmt(w28764_s269, v_5_ht1e_receptor, subclass_of, v_5_ht1_receptor).
+stmt(w28764_s270, v_5_ht1e_receptor, instance_of, protein).
+stmt(w28764_s271, v_5_ht1e_receptor, also_known_as, "5-HT1E receptor").
+stmt(w28764_s272, v_5_ht1f_receptor, subclass_of, v_5_ht1_receptor).
+stmt(w28764_s273, v_5_ht1f_receptor, instance_of, protein).
+stmt(w28764_s274, v_5_ht1f_receptor, also_known_as, "5-HT1F receptor").
+stmt(w28764_s275, v_5_ht2_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s276, v_5_ht2_receptor, instance_of, protein).
+stmt(w28764_s277, v_5_ht2_receptor, also_known_as, "5-HT2 receptor").
+stmt(w28764_s278, v_5_ht2_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s279, v_5_ht2a_receptor, subclass_of, v_5_ht2_receptor).
+stmt(w28764_s281, v_5_ht2a_receptor, also_known_as, "5-HT2A receptor").
+stmt(w28764_s282, v_5_ht2b_receptor, subclass_of, v_5_ht2_receptor).
+stmt(w28764_s283, v_5_ht2b_receptor, instance_of, protein).
+stmt(w28764_s284, v_5_ht2b_receptor, also_known_as, "5-HT2B receptor").
+stmt(w28764_s285, v_5_ht2c_receptor, subclass_of, v_5_ht2_receptor).
+stmt(w28764_s287, v_5_ht2c_receptor, also_known_as, "5-HT2C receptor").
+stmt(w28764_s288, v_5_ht3_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s290, v_5_ht3_receptor, also_known_as, "5-HT3 receptor").
+stmt(w28764_s291, v_5_ht3_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s292, v_5_ht4_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s293, v_5_ht4_receptor, instance_of, protein).
+stmt(w28764_s294, v_5_ht4_receptor, also_known_as, "5-HT4 receptor").
+stmt(w28764_s295, v_5_ht4_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s296, v_5_ht5_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s297, v_5_ht5_receptor, instance_of, protein).
+stmt(w28764_s298, v_5_ht5_receptor, also_known_as, "5-HT5 receptor").
+stmt(w28764_s299, v_5_ht5_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s300, v_5_ht5a_receptor, subclass_of, v_5_ht5_receptor).
+stmt(w28764_s301, v_5_ht5a_receptor, instance_of, protein).
+stmt(w28764_s302, v_5_ht5a_receptor, also_known_as, "5-HT5A receptor").
+stmt(w28764_s303, v_5_ht5b_receptor, subclass_of, v_5_ht5_receptor).
+stmt(w28764_s304, v_5_ht5b_receptor, instance_of, protein).
+stmt(w28764_s305, v_5_ht5b_receptor, also_known_as, "5-HT5B receptor").
+stmt(w28764_s306, v_5_ht6_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s307, v_5_ht6_receptor, instance_of, protein).
+stmt(w28764_s308, v_5_ht6_receptor, also_known_as, "5-HT6 receptor").
+stmt(w28764_s309, v_5_ht6_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s310, v_5_ht7_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s312, v_5_ht7_receptor, also_known_as, "5-HT7 receptor").
+stmt(w28764_s313, v_5_ht7_receptor, subclass_of, serotonin_receptor).
+stmt(w28764_s314, v_5_ht3_receptor, instance_of, ligand_gated_ion_channel).
+stmt(w28764_s315, ligand_gated_ion_channel, instance_of, protein).
+stmt(w28764_s316, v_5_ht3_receptor, exception_to, serotonin_receptor_g_protein_coupling).
+stmt(w28764_s317, serotonin_receptor_g_protein_coupling, instance_of, concept).
+stmt(w28764_s318, serotonin_receptor_g_protein_coupling, definition, "Except for the serotonin 5-HT3 receptor, a ligand-gated ion channel, all other 5-HT receptors are G-protein-coupled receptors that activate an intracellular second messenger cascade.").
+stmt(w28764_s319, v_5_ht1_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s320, v_5_ht2_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s321, v_5_ht4_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s322, v_5_ht5_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s323, v_5_ht6_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s324, v_5_ht7_receptor, instance_of, g_protein_coupled_receptor).
+stmt(w28764_s325, g_protein_coupled_receptor, instance_of, protein).
+stmt(w28764_s326, g_protein_coupled_receptor, also_known_as, "GPCR").
+stmt(w28764_s327, g_protein_coupled_receptor, also_known_as, "seven-transmembrane receptor").
+stmt(w28764_s328, g_protein_coupled_receptor, also_known_as, "heptahelical receptor").
+stmt(w28764_s329, g_protein_coupled_receptor, activates, second_messenger_cascade).
+stmt(w28764_s330, second_messenger_cascade, instance_of, biological_process).
+stmt(w28764_s331, v_5_ht5b_receptor, found_in, rodent).
+stmt(w28764_s333, v_5_ht5b_receptor, not_found_in, human).
+stmt(w28764_s335, serotonin, agonist_of, trace_amine_associated_receptor_1).
+stmt(w28764_s336, trace_amine_associated_receptor_1, instance_of, protein).
+stmt(w28764_s337, trace_amine_associated_receptor_1, also_known_as, "TAAR1").
+stmt(w28764_s338, trace_amine_associated_receptor_1, differs_from, serotonin_receptor).
+stmt(w28764_s339, serotonin, partial_agonist_of, trace_amine_associated_receptor_1).
+stmt(w28764_s340, serotonin, inactive_at, trace_amine_associated_receptor_1).
+stmt(w28764_s341, serotonin, inactive_at, trace_amine_associated_receptor_1).
+stmt(w28764_s342, v_5_ht2a_receptor_cryo_em_structure, instance_of, concept).
+stmt(w28764_s343, v_5_ht2a_receptor_cryo_em_structure, definition, "The cryo-EM structures of the serotonin 5-HT2A receptor with serotonin, as well as with various serotonergic psychedelics.").
+stmt(w28764_s344, v_5_ht2a_receptor_cryo_em_structure, describes, v_5_ht2a_receptor).
+stmt(w28764_s345, v_5_ht2a_receptor_cryo_em_structure, describes, serotonin).
+stmt(w28764_s346, v_5_ht2a_receptor_cryo_em_structure, describes, serotonergic_psychedelic).
+stmt(w28764_s347, v_5_ht2a_receptor_cryo_em_structure, solved_by, bryan_l_roth).
+stmt(w28764_s348, bryan_l_roth, instance_of, person).
+stmt(w28764_s349, bryan_l_roth, name, "Bryan L. Roth").
+stmt(w28764_s350, v_5_ht2a_receptor_cryo_em_structure, depends_on, cryogenic_electron_microscopy).
+stmt(w28764_s351, cryogenic_electron_microscopy, instance_of, procedure).
+stmt(w28764_s352, cryogenic_electron_microscopy, also_known_as, "cryo-EM").
+stmt(w28764_s353, study_2025_human_rat_receptor_distribution, instance_of, study).
+stmt(w28764_s354, study_2025_human_rat_receptor_distribution, year_published, 2025).
+stmt(w28764_s355, study_2025_human_rat_receptor_distribution, definition, "A 2025 study comparing human and rat brains that examined the distribution of two serotonin receptors, 5-HT1A and 5-HT2, in regions involved in emotion regulation.").
+stmt(w28764_s356, study_2025_human_rat_receptor_distribution, compares, human).
+stmt(w28764_s357, study_2025_human_rat_receptor_distribution, compares, rat).
+stmt(w28764_s358, study_2025_human_rat_receptor_distribution, measures, v_5_ht1a_receptor).
+stmt(w28764_s359, study_2025_human_rat_receptor_distribution, measures, v_5_ht2_receptor).
+stmt(w28764_s360, emotion_regulation, studied_by, study_2025_human_rat_receptor_distribution).
+stmt(w28764_s361, emotion_regulation, instance_of, biological_process).
+stmt(w28764_s362, study_2025_human_rat_receptor_distribution, finding, "Receptor densities varied across different brain regions, including the hippocampus and cingulate cortex.").
+stmt(w28764_s363, serotonin_receptor, density_varies_in, hippocampus).
+stmt(w28764_s364, serotonin_receptor, density_varies_in, cingulate_cortex).
+stmt(w28764_s366, human, differs_from, rat).
+stmt(w28764_s367, study_2025_human_rat_receptor_distribution, finding, "Differences between humans and rats suggest that species differences should be considered when using rats to study the serotonin systems.").
+stmt(w28764_s368, study_2025_serotonin_emotional_processing, instance_of, study).
+stmt(w28764_s369, study_2025_serotonin_emotional_processing, year_published, 2025).
+stmt(w28764_s370, study_2025_serotonin_emotional_processing, definition, "A 2025 neuroimaging study involving 153 participants that investigated how serotonin signaling relates to emotional processing in the human brain.").
+stmt(w28764_s371, study_2025_serotonin_emotional_processing, participants_count, 153).
+stmt(w28764_s372, study_2025_serotonin_emotional_processing, used_for, emotional_processing).
+stmt(w28764_s373, emotional_processing, instance_of, biological_process).
+stmt(w28764_s374, study_2025_serotonin_emotional_processing, uses, neuroimaging).
+stmt(w28764_s375, neuroimaging, instance_of, procedure).
+stmt(w28764_s377, citalopram, affects, serotonin_signaling).
+stmt(w28764_s378, serotonin_signaling, instance_of, biological_process).
+stmt(w28764_s379, citalopram, decreases, brain_activation_to_fearful_faces).
+stmt(w28764_s380, brain_activation_to_fearful_faces, instance_of, measurement).
+stmt(w28764_s381, brain_activation_to_fearful_faces, located_in, anterior_cingulate_cortex).
+stmt(w28764_s383, anterior_cingulate_cortex, part_of, cingulate_cortex).
+stmt(w28764_s384, serotonin_transporter_availability, associated_with, brain_activity).
+stmt(w28764_s385, serotonin_transporter_availability, instance_of, measurement).
+stmt(w28764_s386, brain_activity, instance_of, measurement).
+stmt(w28764_s387, emotional_processing, involves, serotonin_system).
+stmt(w28764_s388, serotonin_system, instance_of, concept).
+stmt(w28764_s389, serotonylation, instance_of, biological_process).
+stmt(w28764_s390, serotonylation, also_known_as, "protein serotonylation").
+stmt(w28764_s391, serotonylation, definition, "Protein serotonylation is the post-translational modification in which serotonin is covalently attached to glutamine residues on substrate proteins via a transamidation reaction catalyzed by TGM2.").
+stmt(w28764_s392, serotonylation, subclass_of, post_translational_modification).
+stmt(w28764_s393, post_translational_modification, instance_of, biological_process).
+stmt(w28764_s394, serotonylation, attaches, serotonin).
+stmt(w28764_s395, serotonylation, targets, glutamine).
+stmt(w28764_s396, glutamine, instance_of, chemical).
+stmt(w28764_s397, serotonylation, mechanism_of_action, transamidation).
+stmt(w28764_s398, transamidation, instance_of, biological_process).
+stmt(w28764_s399, transglutaminase_2, catalyzes, serotonylation).
+stmt(w28764_s400, transglutaminase_2, instance_of, protein).
+stmt(w28764_s401, transglutaminase_2, also_known_as, "TGM2").
+stmt(w28764_s402, serotonylation, subclass_of, monoaminylation).
+stmt(w28764_s403, monoaminylation, instance_of, biological_process).
+stmt(w28764_s404, monoaminylation, subclass_of, post_translational_modification).
+stmt(w28764_s405, monoaminylation, definition, "Monoaminylation is the overall class of post-translational modifications involving monoamines, further classified by the individual monoamine reactant they describe.").
+stmt(w28764_s406, serotonylation, subclass_of, monoaminylation).
+stmt(w28764_s407, dopaminylation, subclass_of, monoaminylation).
+stmt(w28764_s408, dopaminylation, instance_of, biological_process).
+stmt(w28764_s409, dopaminylation, subclass_of, monoaminylation).
+stmt(w28764_s410, histaminylation, subclass_of, monoaminylation).
+stmt(w28764_s411, histaminylation, instance_of, biological_process).
+stmt(w28764_s412, histaminylation, subclass_of, monoaminylation).
+stmt(w28764_s413, histone, substrate_of, serotonylation).
+stmt(w28764_s414, histone, instance_of, protein).
+stmt(w28764_s415, non_histone_protein, substrate_of, serotonylation).
+stmt(w28764_s416, non_histone_protein, instance_of, protein).
+stmt(w28764_s417, serotonylation, instance_of, neuroepigenetic_mechanism).
+stmt(w28764_s418, neuroepigenetic_mechanism, instance_of, concept).
+stmt(w28764_s419, serotonylation, instance_of, neuroproteomic_mechanism).
+stmt(w28764_s420, neuroproteomic_mechanism, instance_of, concept).
+stmt(w28764_s421, serotonylation, mediates, physiological_processes).
+stmt(w28764_s422, physiological_processes, instance_of, biological_process).
+stmt(w28764_s423, serotonylation, contributes_to, neuropsychiatric_disorder).
+stmt(w28764_s424, neuropsychiatric_disorder, instance_of, disease).
+stmt(w28764_s425, serotonylation, contributes_to, depression).
+stmt(w28764_s426, depression, subclass_of, neuropsychiatric_disorder).
+stmt(w28764_s427, serotonylation, contributes_to, schizophrenia).
+stmt(w28764_s429, schizophrenia, subclass_of, neuropsychiatric_disorder).
+stmt(w28764_s430, serotonylation, contributes_to, cancer).
+stmt(w28764_s432, metabolic_enzyme, substrate_of, serotonylation).
+stmt(w28764_s433, metabolic_enzyme, instance_of, protein).
+stmt(w28764_s434, glyceraldehyde_3_phosphate_dehydrogenase, substrate_of, serotonylation).
+stmt(w28764_s435, glyceraldehyde_3_phosphate_dehydrogenase, instance_of, protein).
+stmt(w28764_s436, glyceraldehyde_3_phosphate_dehydrogenase, also_known_as, "GAPDH").
+stmt(w28764_s437, glyceraldehyde_3_phosphate_dehydrogenase, subclass_of, metabolic_enzyme).
+stmt(w28764_s438, mtor, substrate_of, serotonylation).
+stmt(w28764_s440, mtor, name, "mTOR").
+stmt(w28764_s441, mtor, subclass_of, metabolic_enzyme).
+stmt(w28764_s442, rab_gtpase, substrate_of, serotonylation).
+stmt(w28764_s443, rab_gtpase, instance_of, protein).
+stmt(w28764_s444, rab3a, substrate_of, serotonylation).
+stmt(w28764_s445, rab3a, instance_of, protein).
+stmt(w28764_s446, rab3a, subclass_of, rab_gtpase).
+stmt(w28764_s447, rab27a, substrate_of, serotonylation).
+stmt(w28764_s448, rab27a, instance_of, protein).
+stmt(w28764_s449, rab27a, subclass_of, rab_gtpase).
+stmt(w28764_s450, rho_gtpase, substrate_of, serotonylation).
+stmt(w28764_s451, rho_gtpase, instance_of, protein).
+stmt(w28764_s452, rhoa, substrate_of, serotonylation).
+stmt(w28764_s453, rhoa, instance_of, protein).
+stmt(w28764_s454, rhoa, subclass_of, rho_gtpase).
+stmt(w28764_s455, rac1, substrate_of, serotonylation).
+stmt(w28764_s456, rac1, instance_of, protein).
+stmt(w28764_s457, rac1, subclass_of, rho_gtpase).
+stmt(w28764_s458, cdc42, substrate_of, serotonylation).
+stmt(w28764_s459, cdc42, instance_of, protein).
+stmt(w28764_s460, cdc42, subclass_of, rho_gtpase).
+stmt(w28764_s461, alpha_actinin, substrate_of, serotonylation).
+stmt(w28764_s462, alpha_actinin, instance_of, protein).
+stmt(w28764_s463, alpha_actinin, also_known_as, "⍺-actinin").
+stmt(w28764_s464, serca2a, substrate_of, serotonylation).
+stmt(w28764_s465, serca2a, instance_of, protein).
+stmt(w28764_s466, serca2a, name, "SERCA2a").
+stmt(w28764_s467, fibronectin, substrate_of, serotonylation).
+stmt(w28764_s468, fibronectin, instance_of, protein).
+stmt(w28764_s469, neural_surface_protein, substrate_of, serotonylation).
+stmt(w28764_s470, neural_surface_protein, instance_of, protein).
+stmt(w28764_s471, ras, substrate_of, serotonylation).
+stmt(w28764_s472, ras, instance_of, protein).
+stmt(w28764_s473, ras, name, "Ras").
+stmt(w28764_s474, histone_h3, substrate_of, serotonylation).
+stmt(w28764_s475, histone_h3, instance_of, protein).
+stmt(w28764_s476, histone_h3, subclass_of, histone).
+stmt(w28764_s477, serotonylation, found_in, serotonergic_neuron).
+stmt(w28764_s478, serotonylation, found_in, dopaminergic_neuron).
+stmt(w28764_s479, dopaminergic_neuron, instance_of, cell_type).
+stmt(w28764_s480, serotonylation, found_in, enterochromaffin_cell).
+stmt(w28764_s481, serotonylation, found_in, cancer_associated_fibroblast).
+stmt(w28764_s482, cancer_associated_fibroblast, instance_of, cell_type).
+stmt(w28764_s483, serotonylation, found_in, pancreatic_beta_cell).
+stmt(w28764_s484, pancreatic_beta_cell, instance_of, cell_type).
+stmt(w28764_s485, pancreatic_beta_cell, also_known_as, "pancreatic 𝛽-cell").
+stmt(w28764_s486, serotonylation, found_in, cd8_t_cell).
+stmt(w28764_s488, cd8_t_cell, also_known_as, "CD8+ T cell").
+stmt(w28764_s489, serotonylation, found_in, pulmonary_endothelial_cell).
+stmt(w28764_s490, pulmonary_endothelial_cell, instance_of, cell_type).
+stmt(w28764_s491, serotonylation, found_in, platelet).
+stmt(w28764_s492, serotonylation, found_in, neutrophil).
+stmt(w28764_s494, serotonylation, found_in, mammary_epithelial_cell).
+stmt(w28764_s495, mammary_epithelial_cell, instance_of, cell_type).
+stmt(w28764_s496, serotonylation, found_in, vascular_smooth_muscle).
+stmt(w28764_s497, vascular_smooth_muscle, instance_of, anatomical_structure).
+stmt(w28764_s498, serotonylation, found_in, intestine).
+stmt(w28764_s500, serotonylation, affects, tumorigenesis).
+stmt(w28764_s501, tumorigenesis, instance_of, biological_process).
+stmt(w28764_s502, serotonylation, affects, metastasis).
+stmt(w28764_s504, metastasis, also_known_as, "cancer metastasis").
+stmt(w28764_s505, serotonylation, implicated_in, colorectal_cancer).
+stmt(w28764_s507, colorectal_cancer, subclass_of, cancer).
+stmt(w28764_s508, serotonylation, implicated_in, neuroendocrine_prostate_cancer).
+stmt(w28764_s509, neuroendocrine_prostate_cancer, instance_of, disease).
+stmt(w28764_s510, neuroendocrine_prostate_cancer, subclass_of, cancer).
+stmt(w28764_s511, serotonylation, implicated_in, pancreatic_cancer).
+stmt(w28764_s513, pancreatic_cancer, subclass_of, cancer).
+stmt(w28764_s514, serotonylation, implicated_in, hepatocellular_carcinoma).
+stmt(w28764_s516, hepatocellular_carcinoma, subclass_of, cancer).
+stmt(w28764_s517, serotonylation, implicated_in, ependymoma).
+stmt(w28764_s518, ependymoma, instance_of, disease).
+stmt(w28764_s519, ependymoma, subclass_of, brain_tumor).
+stmt(w28764_s520, ependymoma, also_known_as, "brain cancer").
+stmt(w28764_s522, brain_tumor, subclass_of, cancer).
+stmt(w28764_s523, serotonergic_transmission, instance_of, biological_process).
+stmt(w28764_s524, serotonergic_transmission, terminated_by, serotonin_reuptake).
+stmt(w28764_s526, serotonin_reuptake, definition, "Uptake of 5-HT from the synapse through the specific monoamine transporter for 5-HT, SERT, on the presynaptic neuron.").
+stmt(w28764_s528, serotonin_transporter, also_known_as, "SERT").
+stmt(w28764_s529, serotonin_transporter, located_in, presynaptic_neuron).
+stmt(w28764_s530, presynaptic_neuron, instance_of, cell_type).
+stmt(w28764_s531, serotonin_transporter, transports, serotonin).
+stmt(w28764_s532, cocaine, inhibits, serotonin_reuptake).
+stmt(w28764_s534, dextromethorphan, inhibits, serotonin_reuptake).
+stmt(w28764_s536, dextromethorphan, subclass_of, antitussive).
+stmt(w28764_s537, antitussive, instance_of, drug_class).
+stmt(w28764_s538, tricyclic_antidepressant, inhibits, serotonin_reuptake).
+stmt(w28764_s540, selective_serotonin_reuptake_inhibitor, inhibits, serotonin_reuptake).
+stmt(w28764_s541, plasma_membrane_monoamine_transporter, instance_of, protein).
+stmt(w28764_s542, plasma_membrane_monoamine_transporter, also_known_as, "PMAT").
+stmt(w28764_s543, plasma_membrane_monoamine_transporter, transports, serotonin).
+stmt(w28764_s544, plasma_membrane_monoamine_transporter, contributes_to, serotonin_reuptake).
+stmt(w28764_s545, study_2006_pmat, instance_of, study).
+stmt(w28764_s546, study_2006_pmat, year_published, 2006).
+stmt(w28764_s547, plasma_membrane_monoamine_transporter, km_micromol_per_l, 114).
+stmt(w28764_s548, plasma_membrane_monoamine_transporter, km_fold_vs_sert, 230).
+stmt(w28764_s549, plasma_membrane_monoamine_transporter, higher_capacity_than, serotonin_transporter).
+stmt(w28764_s550, serotonin_transporter, higher_affinity_than, plasma_membrane_monoamine_transporter).
+stmt(w28764_s551, fluoxetine, inhibits, plasma_membrane_monoamine_transporter).
+stmt(w28764_s553, fluoxetine, subclass_of, selective_serotonin_reuptake_inhibitor).
+stmt(w28764_s554, sertraline, inhibits, plasma_membrane_monoamine_transporter).
+stmt(w28764_s556, sertraline, subclass_of, selective_serotonin_reuptake_inhibitor).
+stmt(w28764_s557, study_2006_pmat, note, "IC50 test values used in trials were 3-4 fold higher than typical prescriptive dosage.").
+stmt(w28764_s558, v_5_ht1_receptor, acts_through, gi_o_protein).
+stmt(w28764_s559, gi_o_protein, instance_of, protein).
+stmt(w28764_s560, gi_o_protein, inhibits, adenylyl_cyclase).
+stmt(w28764_s562, serotonin, ki_nm, 3.17).
+stmt(w28764_s563, v_5_ht1a_receptor, regulates, memory).
+stmt(w28764_s564, v_5_ht1a_receptor, regulates, learning).
+stmt(w28764_s565, v_5_ht1a_receptor, regulates, anxiety).
+stmt(w28764_s567, v_5_ht1a_receptor, regulates, depression).
+stmt(w28764_s568, v_5_ht1a_receptor, regulates, schizophrenia).
+stmt(w28764_s569, v_5_ht1a_receptor, regulates, analgesia).
+stmt(w28764_s570, analgesia, instance_of, biological_process).
+stmt(w28764_s571, v_5_ht1a_receptor, regulates, aggression).
+stmt(w28764_s573, v_5_ht1a_receptor, regulates, dopamine_release).
+stmt(w28764_s574, dopamine_release, instance_of, biological_process).
+stmt(w28764_s575, v_5_ht1a_receptor, regulates, serotonin_release).
+stmt(w28764_s576, serotonin_release, instance_of, biological_process).
+stmt(w28764_s577, serotonin, ki_nm, 4.32).
+stmt(w28764_s578, v_5_ht1b_receptor, regulates, vasoconstriction).
+stmt(w28764_s579, v_5_ht1b_receptor, regulates, aggression).
+stmt(w28764_s580, v_5_ht1b_receptor, decreases, bone_mass).
+stmt(w28764_s581, bone_mass, instance_of, measurement).
+stmt(w28764_s582, v_5_ht1b_receptor, instance_of, autoreceptor).
+stmt(w28764_s583, autoreceptor, instance_of, concept).
+stmt(w28764_s584, serotonin, ki_nm, 5.03).
+stmt(w28764_s585, v_5_ht1d_receptor, regulates, vasoconstriction).
+stmt(w28764_s586, serotonin, ki_nm, 7.53).
+stmt(w28764_s587, serotonin, ki_nm, 10).
+stmt(w28764_s588, v_5_ht2_receptor, acts_through, gq_protein).
+stmt(w28764_s589, gq_protein, instance_of, protein).
+stmt(w28764_s590, gq_protein, activates, phospholipase_c).
+stmt(w28764_s591, phospholipase_c, instance_of, protein).
+stmt(w28764_s592, serotonin, ki_nm, 11.55).
+stmt(w28764_s593, v_5_ht2a_receptor, regulates, psychedelia).
+stmt(w28764_s594, psychedelia, instance_of, biological_process).
+stmt(w28764_s595, v_5_ht2a_receptor, regulates, depression).
+stmt(w28764_s596, v_5_ht2a_receptor, regulates, anxiety).
+stmt(w28764_s597, v_5_ht2a_receptor, regulates, schizophrenia).
+stmt(w28764_s598, v_5_ht2a_receptor, regulates, norepinephrine_release).
+stmt(w28764_s599, norepinephrine_release, instance_of, biological_process).
+stmt(w28764_s600, v_5_ht2a_receptor, regulates, glutamate_release).
+stmt(w28764_s602, v_5_ht2a_receptor, regulates, dopamine_release).
+stmt(w28764_s603, v_5_ht2a_receptor, regulates, urinary_bladder_contraction).
+stmt(w28764_s604, urinary_bladder_contraction, instance_of, biological_process).
+stmt(w28764_s605, serotonin, ki_nm, 8.71).
+stmt(w28764_s606, v_5_ht2b_receptor, regulates, cardiovascular_function).
+stmt(w28764_s607, cardiovascular_function, instance_of, biological_process).
+stmt(w28764_s608, v_5_ht2b_receptor_agonist, instance_of, drug_class).
+stmt(w28764_s609, v_5_ht2b_receptor_agonist, increases_risk_of, pulmonary_hypertension).
+stmt(w28764_s611, v_5_ht2b_receptor, regulates, empathy).
+stmt(w28764_s613, serotonin, ki_nm, 5.02).
+stmt(w28764_s614, v_5_ht2c_receptor, regulates, dopamine_release).
+stmt(w28764_s615, v_5_ht2c_receptor, regulates, acetylcholine_release).
+stmt(w28764_s616, acetylcholine_release, instance_of, biological_process).
+stmt(w28764_s617, v_5_ht2c_receptor, regulates, appetite).
+stmt(w28764_s618, v_5_ht2c_receptor, regulates, antipsychotic_effect).
+stmt(w28764_s619, antipsychotic_effect, instance_of, biological_process).
+stmt(w28764_s620, v_5_ht2c_receptor, regulates, antidepressant_effect).
+stmt(w28764_s621, antidepressant_effect, instance_of, biological_process).
+stmt(w28764_s622, serotonin, ki_nm, 593).
+stmt(w28764_s623, v_5_ht3_receptor, regulates, vomiting).
+stmt(w28764_s624, v_5_ht3_receptor, regulates, anxiolysis).
+stmt(w28764_s625, anxiolysis, instance_of, biological_process).
+stmt(w28764_s626, serotonin, ki_nm, 125.89).
+stmt(w28764_s627, v_5_ht4_receptor, regulates, gastrointestinal_motility).
+stmt(w28764_s628, v_5_ht4_receptor, regulates, memory).
+stmt(w28764_s629, v_5_ht4_receptor, regulates, antidepressant_effect).
+stmt(w28764_s630, v_5_ht4_receptor, acts_through, gs_protein).
+stmt(w28764_s631, gs_protein, instance_of, protein).
+stmt(w28764_s632, gs_protein, activates, adenylyl_cyclase).
+stmt(w28764_s633, serotonin, ki_nm, 251.2).
+stmt(w28764_s634, v_5_ht5a_receptor, regulates, memory_consolidation).
+stmt(w28764_s636, v_5_ht5a_receptor, acts_through, gi_o_protein).
+stmt(w28764_s637, serotonin, ki_nm, 98.41).
+stmt(w28764_s638, v_5_ht6_receptor, regulates, cognition).
+stmt(w28764_s639, v_5_ht6_receptor, regulates, antidepressant_effect).
+stmt(w28764_s640, v_5_ht6_receptor, regulates, anxiogenic_effect).
+stmt(w28764_s641, anxiogenic_effect, instance_of, biological_process).
+stmt(w28764_s642, v_5_ht6_receptor, acts_through, gs_protein).
+stmt(w28764_s643, serotonin, ki_nm, 8.11).
+stmt(w28764_s644, v_5_ht7_receptor, regulates, cognition).
+stmt(w28764_s645, v_5_ht7_receptor, regulates, antidepressant_effect).
+stmt(w28764_s646, v_5_ht7_receptor, acts_through, gs_protein).
+stmt(w28764_s647, raphe_nuclei, superlative, principal_source_of_brain_serotonin).
+stmt(w28764_s648, principal_source_of_brain_serotonin, instance_of, concept).
+stmt(w28764_s649, raphe_nuclei, count, 9).
+stmt(w28764_s650, raphe_nuclei, contains, serotonergic_neuron).
+stmt(w28764_s651, serotonergic_neuron, instance_of, cell_type).
+stmt(w28764_s652, raphe_nuclei, located_in, brainstem).
+stmt(w28764_s653, raphe_nuclei, lies_near, reticular_formation).
+stmt(w28764_s655, raphe_nuclei, projects_to, central_nervous_system).
+stmt(w28764_s656, lower_raphe_nuclei, instance_of, anatomical_structure).
+stmt(w28764_s657, lower_raphe_nuclei, part_of, raphe_nuclei).
+stmt(w28764_s658, lower_raphe_nuclei, projects_to, cerebellum).
+stmt(w28764_s660, lower_raphe_nuclei, projects_to, spinal_cord).
+stmt(w28764_s662, higher_raphe_nuclei, instance_of, anatomical_structure).
+stmt(w28764_s663, higher_raphe_nuclei, part_of, raphe_nuclei).
+stmt(w28764_s664, higher_raphe_nuclei, projects_to, brain).
+stmt(w28764_s666, dorsal_raphe_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s667, dorsal_raphe_nucleus, part_of, raphe_nuclei).
+stmt(w28764_s668, dorsal_raphe_nucleus, projects_to, central_nervous_system).
+stmt(w28764_s669, dorsal_raphe_nucleus, receives_from, prefrontal_cortex).
+stmt(w28764_s671, dorsal_raphe_nucleus, receives_from, lateral_habenula).
+stmt(w28764_s672, lateral_habenula, instance_of, anatomical_structure).
+stmt(w28764_s673, dorsal_raphe_nucleus, receives_from, preoptic_area).
+stmt(w28764_s674, preoptic_area, instance_of, anatomical_structure).
+stmt(w28764_s675, dorsal_raphe_nucleus, receives_from, substantia_nigra).
+stmt(w28764_s677, dorsal_raphe_nucleus, receives_from, amygdala).
+stmt(w28764_s679, dorsal_raphe_nucleus, encodes, state_value).
+stmt(w28764_s680, state_value, instance_of, concept).
+stmt(w28764_s681, state_value, definition, "In reinforcement learning, state value is the expectation of rewards in the near future.").
+stmt(w28764_s682, rostral_raphe_group, instance_of, anatomical_structure).
+stmt(w28764_s683, rostral_raphe_group, part_of, raphe_nuclei).
+stmt(w28764_s684, rostral_raphe_group, nucleus_count, 3).
+stmt(w28764_s685, rostral_raphe_group, has_part, caudal_linear_nucleus).
+stmt(w28764_s686, caudal_linear_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s687, rostral_raphe_group, has_part, dorsal_raphe_nucleus).
+stmt(w28764_s688, rostral_raphe_group, has_part, median_raphe_nucleus).
+stmt(w28764_s689, median_raphe_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s690, rostral_raphe_group, projects_to, cortical_structure).
+stmt(w28764_s691, cortical_structure, instance_of, anatomical_structure).
+stmt(w28764_s692, rostral_raphe_group, projects_to, subcortical_structure).
+stmt(w28764_s693, subcortical_structure, instance_of, anatomical_structure).
+stmt(w28764_s694, caudal_raphe_group, instance_of, anatomical_structure).
+stmt(w28764_s695, caudal_raphe_group, part_of, raphe_nuclei).
+stmt(w28764_s696, caudal_raphe_group, nucleus_count, 4).
+stmt(w28764_s697, caudal_raphe_group, has_part, nucleus_raphe_magnus).
+stmt(w28764_s698, nucleus_raphe_magnus, instance_of, anatomical_structure).
+stmt(w28764_s699, caudal_raphe_group, has_part, raphe_obscurus_nucleus).
+stmt(w28764_s700, raphe_obscurus_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s701, caudal_raphe_group, has_part, raphe_pallidus_nucleus).
+stmt(w28764_s702, raphe_pallidus_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s703, caudal_raphe_group, has_part, lateral_medullary_reticular_formation).
+stmt(w28764_s704, lateral_medullary_reticular_formation, instance_of, anatomical_structure).
+stmt(w28764_s705, caudal_raphe_group, projects_to, brainstem).
+stmt(w28764_s706, serotonergic_pathway, instance_of, biological_process).
+stmt(w28764_s707, sensorimotor_function, involves, serotonergic_pathway).
+stmt(w28764_s708, sensorimotor_function, instance_of, biological_process).
+stmt(w28764_s709, serotonergic_pathway, projects_to, spinal_cord).
+stmt(w28764_s710, serotonergic_activity, instance_of, biological_process).
+stmt(w28764_s711, serotonergic_activity, correlates_with, motor_activity).
+stmt(w28764_s712, serotonergic_neuron, firing_increased_by, intense_visual_stimulus).
+stmt(w28764_s713, intense_visual_stimulus, instance_of, concept).
+stmt(w28764_s714, kainate_signaling, instance_of, biological_process).
+stmt(w28764_s715, kainate_signaling, inhibits, serotonin).
+stmt(w28764_s717, descending_inhibitory_pathway, instance_of, biological_process).
+stmt(w28764_s718, descending_inhibitory_pathway, inhibits, pain).
+stmt(w28764_s719, descending_inhibitory_pathway, related_to, fibromyalgia).
+stmt(w28764_s721, descending_inhibitory_pathway, related_to, migraine).
+stmt(w28764_s723, descending_inhibitory_pathway, related_to, pain_disorder).
+stmt(w28764_s724, pain_disorder, instance_of, disease).
+stmt(w28764_s725, descending_inhibitory_pathway, explains, antidepressant_efficacy_in_pain).
+stmt(w28764_s726, antidepressant_efficacy_in_pain, instance_of, concept).
+stmt(w28764_s727, caudal_raphe_group, regulates, mood).
+stmt(w28764_s728, caudal_raphe_group, regulates, emotion).
+stmt(w28764_s730, serotonergic_imbalance, instance_of, concept).
+stmt(w28764_s731, serotonergic_imbalance, also_known_as, "hypo- or hyper-serotonergic state").
+stmt(w28764_s732, serotonergic_imbalance, associated_with, depression).
+stmt(w28764_s733, serotonergic_imbalance, associated_with, sickness_behavior).
+stmt(w28764_s734, sickness_behavior, instance_of, behavior).
+stmt(w28764_s735, serotonin, released_into, synapse).
+stmt(w28764_s737, synapse, definition, "The synapse is the space between neurons.").
+stmt(w28764_s738, serotonin, diffusion_gap_nm, 20).
+stmt(w28764_s739, serotonin, activates, serotonin_receptor).
+stmt(w28764_s740, food_smell, instance_of, concept).
+stmt(w28764_s741, dopamine_release, caused_by, food_smell).
+stmt(w28764_s742, serotonin, not_increases, anticipatory_behavior).
+stmt(w28764_s743, anticipatory_behavior, instance_of, behavior).
+stmt(w28764_s744, serotonin, activates, v_5_ht2c_receptor).
+stmt(w28764_s745, v_5_ht2c_receptor, inhibits, dopamine_release).
+stmt(w28764_s746, serotonin, decreases, appetite).
+stmt(w28764_s747, v_5_ht2c_receptor_blocker, instance_of, drug_class).
+stmt(w28764_s748, v_5_ht2c_receptor_blocker, impairs, satiety_recognition).
+stmt(w28764_s749, satiety_recognition, instance_of, biological_process).
+stmt(w28764_s750, v_5_ht2c_receptor_blocker, side_effect, weight_gain).
+stmt(w28764_s752, v_5_ht2c_receptor, located_in, hippocampus).
+stmt(w28764_s754, serotonin_release, located_in, ventromedial_nucleus).
+stmt(w28764_s755, ventromedial_nucleus, instance_of, anatomical_structure).
+stmt(w28764_s756, alpha_male_macaque, instance_of, population_group).
+stmt(w28764_s757, alpha_male_macaque, serotonin_level_fold, 2).
+stmt(w28764_s759, alpha_male_macaque, subclass_of, macaque).
+stmt(w28764_s760, dominance_status, instance_of, concept).
+stmt(w28764_s761, dominance_status, correlates_with, csf_serotonin_level).
+stmt(w28764_s762, csf_serotonin_level, instance_of, measurement).
+stmt(w28764_s763, v_5_hydroxyindoleacetic_acid, measures, csf_serotonin_level).
+stmt(w28764_s765, macaque_dominance_change, instance_of, event).
+stmt(w28764_s766, macaque_dominance_change, description, "When dominant males were removed, subordinate males began competing for dominance; once new hierarchies were established, the new dominant individuals' serotonin levels also increased to double those of subordinate males and females.").
+stmt(w28764_s767, serotonin, evidence_gap, "Why serotonin levels are high in only dominant males, but not dominant females, has not yet been established.").
+stmt(w28764_s768, v_5_ht1a_receptor_inhibition, instance_of, measurement).
+stmt(w28764_s769, v_5_ht1a_receptor_inhibition, correlates_with, aggression).
+stmt(w28764_s770, htr2a_gene_mutation, instance_of, gene).
+stmt(w28764_s771, htr2a_gene_mutation, description, "A mutation in the gene that codes for the 5-HT2A receptor.").
+stmt(w28764_s772, htr2a_gene_mutation, increases_risk_of, suicide).
+stmt(w28764_s774, serotonin, note, "Serotonin in the brain is not usually degraded after use, but is collected by serotonergic neurons through serotonin transporters on their cell surfaces.").
+stmt(w28764_s775, serotonergic_neuron, reabsorbs, serotonin).
+stmt(w28764_s776, serotonin_transporter_deployment, instance_of, concept).
+stmt(w28764_s777, serotonin_transporter_deployment, description, "where, when and how many serotonin transporters neurons should deploy").
+stmt(w28764_s778, anxiety_related_personality, instance_of, concept).
+stmt(w28764_s779, anxiety_related_personality, depends_on, serotonin_transporter_deployment).
+stmt(w28764_s780, serotonin, regulates, gastrointestinal_function).
+stmt(w28764_s781, gastrointestinal_function, instance_of, biological_process).
+stmt(w28764_s782, enterochromaffin_cell, surrounds, gut).
+stmt(w28764_s784, gut, same_as, gastrointestinal_tract).
+stmt(w28764_s785, serotonin, released_by, enterochromaffin_cell).
+stmt(w28764_s786, gut_contraction, caused_by, serotonin).
+stmt(w28764_s787, gut_contraction, instance_of, biological_process).
+stmt(w28764_s788, platelet, absorbs, serotonin).
+stmt(w28764_s789, constipation, instance_of, disease).
+stmt(w28764_s790, constipation, associated_with, serotonin_abnormality).
+stmt(w28764_s791, serotonin_abnormality, instance_of, concept).
+stmt(w28764_s793, irritable_bowel_syndrome, associated_with, serotonin_abnormality).
+stmt(w28764_s794, food_irritant, instance_of, chemical).
+stmt(w28764_s795, serotonin_release, caused_by, food_irritant).
+stmt(w28764_s796, diarrhea, caused_by, serotonin_release).
+stmt(w28764_s797, free_blood_serotonin, instance_of, measurement).
+stmt(w28764_s798, free_blood_serotonin, caused_by, serotonin_release).
+stmt(w28764_s799, free_blood_serotonin, activates, v_5_ht3_receptor).
+stmt(w28764_s800, chemoreceptor_trigger_zone, instance_of, anatomical_structure).
+stmt(w28764_s801, vomiting, caused_by, v_5_ht3_receptor).
+stmt(w28764_s803, vomiting, caused_by, toxin).
+stmt(w28764_s804, vomiting, caused_by, drug).
+stmt(w28764_s806, enterochromaffin_cell, sensitive_to, irradiation).
+stmt(w28764_s807, irradiation, instance_of, procedure).
+stmt(w28764_s808, enterochromaffin_cell, sensitive_to, chemotherapy).
+stmt(w28764_s810, v_5_ht3_receptor_antagonist, instance_of, drug_class).
+stmt(w28764_s811, v_5_ht3_receptor_antagonist, inhibits, v_5_ht3_receptor).
+stmt(w28764_s812, v_5_ht3_receptor_antagonist, treats, chemotherapy_induced_nausea_and_vomiting).
+stmt(w28764_s813, chemotherapy_induced_nausea_and_vomiting, instance_of, disease).
+stmt(w28764_s814, chemotherapy_induced_nausea_and_vomiting, caused_by, chemotherapy).
+stmt(w28764_s815, neuroepithelial_body, instance_of, cell_type).
+stmt(w28764_s816, neuroepithelial_body, also_known_as, "bronchial Kulchitsky cell").
+stmt(w28764_s817, neuroepithelial_body, also_known_as, "K cell").
+stmt(w28764_s818, neuroepithelial_body, located_in, lung).
+stmt(w28764_s820, neuroepithelial_body, subclass_of, enterochromaffin_cell).
+stmt(w28764_s821, serotonin, released_by, neuroepithelial_body).
+stmt(w28764_s822, neuroepithelial_body, function, "probably vasoconstriction during hypoxia").
+stmt(w28764_s823, vasoconstriction, caused_by, neuroepithelial_body).
+stmt(w28764_s824, merkel_cell, produces, serotonin).
+stmt(w28764_s825, merkel_cell, part_of, somatosensory_system).
+stmt(w28764_s826, somatosensory_system, instance_of, anatomical_structure).
+stmt(w28764_s827, serotonin, regulates, bone_mass).
+stmt(w28764_s828, mouse_lacking_brain_serotonin, instance_of, organism).
+stmt(w28764_s829, mouse_lacking_brain_serotonin, has_symptom, osteopenia).
+stmt(w28764_s830, osteopenia, instance_of, disease).
+stmt(w28764_s831, mouse_lacking_gut_serotonin, instance_of, organism).
+stmt(w28764_s832, mouse_lacking_gut_serotonin, has_symptom, high_bone_density).
+stmt(w28764_s833, high_bone_density, instance_of, measurement).
+stmt(w28764_s834, blood_serotonin_level, instance_of, measurement).
+stmt(w28764_s835, blood_serotonin_level, predictor_of, low_bone_density).
+stmt(w28764_s836, low_bone_density, instance_of, measurement).
+stmt(w28764_s837, serotonin, produced_in, bone_cell).
+stmt(w28764_s838, bone_cell, instance_of, cell_type).
+stmt(w28764_s839, serotonin, acts_on, bone_cell).
+stmt(w28764_s840, v_5_ht2b_receptor, increases, bone_mass).
+stmt(w28764_s841, v_5_ht2c_receptor, increases, bone_mass).
+stmt(w28764_s842, gut_serotonin, instance_of, chemical).
+stmt(w28764_s843, gut_serotonin, subclass_of, serotonin).
+stmt(w28764_s844, gut_serotonin, regulates, bone_mass).
+stmt(w28764_s845, extracellular_serotonin, instance_of, chemical).
+stmt(w28764_s846, extracellular_serotonin, activates, osteoblast_signaling).
+stmt(w28764_s847, osteoblast_signaling, instance_of, biological_process).
+stmt(w28764_s848, osteoblast, instance_of, cell_type).
+stmt(w28764_s849, osteoblast_signaling, occurs_in, osteoblast).
+stmt(w28764_s850, piezo1, instance_of, protein).
+stmt(w28764_s851, piezo1, name, "Piezo1").
+stmt(w28764_s852, piezo1, senses, single_stranded_rna).
+stmt(w28764_s854, single_stranded_rna, also_known_as, "ssRNA").
+stmt(w28764_s855, piezo1, regulates, gut_serotonin).
+stmt(w28764_s856, piezo1_intestinal_deletion, instance_of, procedure).
+stmt(w28764_s857, piezo1_intestinal_deletion, performed_in, mouse).
+stmt(w28764_s858, piezo1_intestinal_deletion, impairs, gut_peristalsis).
+stmt(w28764_s859, gut_peristalsis, instance_of, biological_process).
+stmt(w28764_s860, piezo1_intestinal_deletion, decreases, experimental_colitis).
+stmt(w28764_s861, experimental_colitis, instance_of, disease).
+stmt(w28764_s862, piezo1_intestinal_deletion, decreases, serum_serotonin).
+stmt(w28764_s863, serum_serotonin, instance_of, measurement).
+stmt(w28764_s864, piezo1_intestinal_deletion, increases, bone_formation).
+stmt(w28764_s865, bone_formation, instance_of, biological_process).
+stmt(w28764_s866, fecal_single_stranded_rna, instance_of, chemical).
+stmt(w28764_s867, fecal_single_stranded_rna, activates, piezo1).
+stmt(w28764_s868, fecal_single_stranded_rna, increases, gut_serotonin).
+stmt(w28764_s869, colonic_rnase_a_infusion, instance_of, procedure).
+stmt(w28764_s870, colonic_rnase_a_infusion, decreases, gastrointestinal_motility).
+stmt(w28764_s871, colonic_rnase_a_infusion, increases, bone_mass).
+stmt(w28764_s872, single_stranded_rna, determines, serum_serotonin).
+stmt(w28764_s873, ssrna_piezo1_axis, instance_of, concept).
+stmt(w28764_s874, ssrna_piezo1_axis, potential_target_for, bone_disorder).
+stmt(w28764_s875, bone_disorder, instance_of, disease).
+stmt(w28764_s876, ssrna_piezo1_axis, potential_target_for, gut_disorder).
+stmt(w28764_s877, gut_disorder, instance_of, disease).
+stmt(w28764_s878, serotonin_research, instance_of, concept).
+stmt(w28764_s879, serotonin_research, potential_target_for, bone_disorder).
+stmt(w28764_s880, serotonin, signals, resource_availability).
+stmt(w28764_s881, resource_availability, instance_of, concept).
+stmt(w28764_s882, serotonin, affects, organ_development).
+stmt(w28764_s883, organ_development, instance_of, biological_process).
+stmt(w28764_s884, early_life_nutrition, instance_of, risk_factor).
+stmt(w28764_s885, early_life_nutrition, affects, body_fatness).
+stmt(w28764_s886, body_fatness, instance_of, measurement).
+stmt(w28764_s887, early_life_nutrition, affects, blood_lipid).
+stmt(w28764_s889, early_life_nutrition, affects, blood_pressure).
+stmt(w28764_s890, early_life_nutrition, affects, atherosclerosis).
+stmt(w28764_s892, early_life_nutrition, affects, behavior).
+stmt(w28764_s893, behavior, instance_of, concept).
+stmt(w28764_s894, early_life_nutrition, affects, learning).
+stmt(w28764_s895, early_life_nutrition, affects, longevity).
+stmt(w28764_s897, neonatal_ssri_exposure, instance_of, risk_factor).
+stmt(w28764_s898, persistent_serotonergic_change, caused_by, neonatal_ssri_exposure).
+stmt(w28764_s899, persistent_serotonergic_change, instance_of, concept).
+stmt(w28764_s900, antidepressant, reverses, persistent_serotonergic_change).
+stmt(w28764_s901, serotonin_transporter_knockout_mouse_study, instance_of, study).
+stmt(w28764_s902, serotonin_transporter_knockout_mouse_study, finding, "Normal emotional reactions in adulthood, like a short latency to escape foot shocks and inclination to explore new environments, depended on active serotonin transporters during the neonatal period.").
+stmt(w28764_s903, serotonin_transporter_knockout_mouse_study, uses, fluoxetine).
+stmt(w28764_s904, normal_adult_emotional_reaction, instance_of, behavior).
+stmt(w28764_s905, normal_adult_emotional_reaction, depends_on, serotonin_transporter).
+stmt(w28764_s906, serotonin, instance_of, growth_factor).
+stmt(w28764_s907, growth_factor, instance_of, concept).
+stmt(w28764_s909, liver_damage, increases, v_5_ht2a_receptor).
+stmt(w28764_s910, liver_damage, increases, v_5_ht2b_receptor).
+stmt(w28764_s911, v_5_ht2a_receptor, mediates, liver_regrowth).
+stmt(w28764_s912, liver_regrowth, instance_of, biological_process).
+stmt(w28764_s913, v_5_ht2b_receptor, mediates, liver_regrowth).
+stmt(w28764_s914, serotonin, increases, liver_regrowth).
+stmt(w28764_s915, v_5_ht2b_receptor, activates, osteocyte).
+stmt(w28764_s916, osteocyte, instance_of, cell_type).
+stmt(w28764_s917, osteocyte, function, "builds up bone").
+stmt(w28764_s918, serotonin, inhibits, osteoblast).
+stmt(w28764_s919, serotonin, activates, endothelial_nitric_oxide_synthase).
+stmt(w28764_s920, endothelial_nitric_oxide_synthase, instance_of, protein).
+stmt(w28764_s921, serotonin, activates, p44_p42_mitogen_activated_protein_kinase).
+stmt(w28764_s922, p44_p42_mitogen_activated_protein_kinase, instance_of, protein).
+stmt(w28764_s923, platelet, stores, serotonin).
+stmt(w28764_s924, serotonin, acts_in, damaged_tissue).
+stmt(w28764_s925, damaged_tissue, instance_of, anatomical_structure).
+stmt(w28764_s926, serotonin, prevents, bleeding).
+stmt(w28764_s928, serotonin, increases, wound_healing).
+stmt(w28764_s930, serotonin, regulates, white_adipose_tissue).
+stmt(w28764_s931, white_adipose_tissue, instance_of, anatomical_structure).
+stmt(w28764_s932, serotonin, regulates, brown_adipose_tissue).
+stmt(w28764_s933, brown_adipose_tissue, instance_of, anatomical_structure).
+stmt(w28764_s934, adipocyte, instance_of, cell_type).
+stmt(w28764_s935, adipocyte, produces, serotonin).
+stmt(w28764_s936, serotonin, increases, lipogenesis).
+stmt(w28764_s937, lipogenesis, instance_of, biological_process).
+stmt(w28764_s938, serotonin, decreases, thermogenesis).
+stmt(w28764_s939, thermogenesis, instance_of, biological_process).
+stmt(w28764_s940, antidepressant, targets, serotonin_system).
+stmt(w28764_s941, serotonin_system, instance_of, biological_process).
+stmt(w28764_s943, anxiolytic, targets, serotonin_system).
+stmt(w28764_s945, antipsychotic, targets, serotonin_system).
+stmt(w28764_s947, analgesic, targets, serotonin_system).
+stmt(w28764_s948, antimigraine_drug, instance_of, drug_class).
+stmt(w28764_s949, antimigraine_drug, targets, serotonin_system).
+stmt(w28764_s950, oxytocic, instance_of, drug_class).
+stmt(w28764_s951, oxytocic, targets, serotonin_system).
+stmt(w28764_s953, antiemetic, targets, serotonin_system).
+stmt(w28764_s954, appetite_suppressant, instance_of, drug_class).
+stmt(w28764_s955, appetite_suppressant, targets, serotonin_system).
+stmt(w28764_s957, anticonvulsant, targets, serotonin_system).
+stmt(w28764_s958, psychedelic, targets, serotonin_system).
+stmt(w28764_s959, entactogen, instance_of, drug_class).
+stmt(w28764_s960, entactogen, targets, serotonin_system).
+stmt(w28764_s961, synaptic_vesicle, stores, serotonin).
+stmt(w28764_s962, synaptic_vesicle, instance_of, anatomical_structure).
+stmt(w28764_s963, serotonin_neurotransmission, instance_of, biological_process).
+stmt(w28764_s964, serotonin_neurotransmission, has_step, serotonin_release_step).
+stmt(w28764_s965, serotonin_release_step, instance_of, biological_process).
+stmt(w28764_s966, serotonin_release_step, step_text, "When stimulated by nerve impulses, serotonin is released as a neurotransmitter into the synapse.").
+stmt(w28764_s967, serotonin_neurotransmission, has_step, postsynaptic_binding_step).
+stmt(w28764_s968, postsynaptic_binding_step, instance_of, biological_process).
+stmt(w28764_s969, postsynaptic_binding_step, step_text, "Serotonin reversibly binds to the postsynaptic receptor to induce a nerve impulse on the postsynaptic neuron.").
+stmt(w28764_s970, serotonin_neurotransmission, has_step, reuptake_step).
+stmt(w28764_s971, reuptake_step, instance_of, biological_process).
+stmt(w28764_s972, reuptake_step, step_text, "Serotonin is normally taken back into the presynaptic neuron to stop its action, then reused or broken down by monoamine oxidase.").
+stmt(w28764_s973, serotonin, binds, presynaptic_autoreceptor).
+stmt(w28764_s974, presynaptic_autoreceptor, instance_of, protein).
+stmt(w28764_s976, serotonergic_drug, treats, depression).
+stmt(w28764_s977, serotonergic_drug, treats, generalized_anxiety_disorder).
+stmt(w28764_s979, serotonergic_drug, treats, social_phobia).
+stmt(w28764_s981, monoamine_oxidase_inhibitor, inhibits, monoamine_oxidase).
+stmt(w28764_s982, monoamine_oxidase_inhibitor, increases, serotonin).
+stmt(w28764_s983, monoamine_oxidase_inhibitor, side_effect, adverse_drug_reaction).
+stmt(w28764_s984, adverse_drug_reaction, instance_of, symptom).
+stmt(w28764_s985, monoamine_oxidase_inhibitor, increases_risk_of, hypertensive_emergency).
+stmt(w28764_s987, monoamine_oxidase_inhibitor, interacts_with, tyramine).
+stmt(w28764_s988, tyramine, instance_of, chemical).
+stmt(w28764_s990, serotonin_reuptake_inhibitor, increases, serotonin).
+stmt(w28764_s991, synaptic_cleft, instance_of, anatomical_structure).
+stmt(w28764_s992, tricyclic_antidepressant, also_known_as, "TCA").
+stmt(w28764_s993, tricyclic_antidepressant, inhibits, norepinephrine_reuptake).
+stmt(w28764_s995, selective_serotonin_reuptake_inhibitor, safer_than, tricyclic_antidepressant).
+stmt(w28764_s996, selective_serotonin_reuptake_inhibitor, decreases, serotonin).
+stmt(w28764_s998, v_5_httlpr, also_known_as, "5-HTTLPR").
+stmt(w28764_s999, v_5_httlpr, regulates, serotonin_transporter).
+stmt(w28764_s1000, serotonin_transporter, decreases, serotonergic_signaling).
+stmt(w28764_s1001, serotonergic_signaling, instance_of, biological_process).
+stmt(w28764_s1002, v_5_httlpr_l_l_polymorphism, instance_of, gene).
+stmt(w28764_s1003, v_5_httlpr_l_l_polymorphism, part_of, v_5_httlpr).
+stmt(w28764_s1004, v_5_httlpr_l_l_polymorphism, increases, serotonin_transporter).
+stmt(w28764_s1005, v_5_httlpr_l_l_polymorphism, protects_against, depression).
+stmt(w28764_s1006, v_5_httlpr_l_l_polymorphism, protects_against, anxiety).
+stmt(w28764_s1007, serotonergic_antidepressant, instance_of, drug_class).
+stmt(w28764_s1008, serotonergic_antidepressant, subclass_of, antidepressant).
+stmt(w28764_s1009, serotonergic_antidepressant, treats, fibromyalgia).
+stmt(w28764_s1010, serotonergic_antidepressant, treats, neuropathic_pain).
+stmt(w28764_s1011, neuropathic_pain, instance_of, disease).
+stmt(w28764_s1012, serotonergic_antidepressant, treats, chronic_fatigue_syndrome).
+stmt(w28764_s1014, azapirone, instance_of, drug_class).
+stmt(w28764_s1015, azapirone, subclass_of, anxiolytic).
+stmt(w28764_s1017, buspirone, subclass_of, azapirone).
+stmt(w28764_s1018, buspirone, activates, v_5_ht1a_receptor).
+stmt(w28764_s1019, tandospirone, instance_of, drug).
+stmt(w28764_s1020, tandospirone, subclass_of, azapirone).
+stmt(w28764_s1021, tandospirone, activates, v_5_ht1a_receptor).
+stmt(w28764_s1022, antipsychotic, binds, v_5_ht1a_receptor).
+stmt(w28764_s1023, antipsychotic, binds, v_5_ht2a_receptor).
+stmt(w28764_s1024, antipsychotic, binds, v_5_ht2b_receptor).
+stmt(w28764_s1025, antipsychotic, binds, v_5_ht2c_receptor).
+stmt(w28764_s1026, antipsychotic, binds, v_5_ht6_receptor).
+stmt(w28764_s1027, antipsychotic, binds, v_5_ht7_receptor).
+stmt(w28764_s1028, v_5_ht1a_receptor_activation, instance_of, biological_process).
+stmt(w28764_s1029, v_5_ht1a_receptor_activation, contributes_to, antipsychotic_effect).
+stmt(w28764_s1030, v_5_ht2a_receptor_blockade, instance_of, biological_process).
+stmt(w28764_s1031, v_5_ht2a_receptor_blockade, contributes_to, antipsychotic_effect).
+stmt(w28764_s1032, v_5_ht2c_receptor_antagonism, instance_of, biological_process).
+stmt(w28764_s1033, antipsychotic_side_effect, caused_by, v_5_ht2c_receptor_antagonism).
+stmt(w28764_s1034, antipsychotic_side_effect, instance_of, symptom).
+stmt(w28764_s1036, triptan, subclass_of, antimigraine_drug).
+stmt(w28764_s1038, sumatriptan, subclass_of, triptan).
+stmt(w28764_s1039, triptan, activates, v_5_ht1b_receptor).
+stmt(w28764_s1040, triptan, activates, v_5_ht1d_receptor).
+stmt(w28764_s1041, triptan, activates, v_5_ht1f_receptor).
+stmt(w28764_s1042, ergot_related_drug, instance_of, drug_class).
+stmt(w28764_s1043, ergot_related_drug, subclass_of, antimigraine_drug).
+stmt(w28764_s1044, ergot_related_drug, activates, serotonin_receptor).
+stmt(w28764_s1046, ergotamine, subclass_of, ergot_related_drug).
+stmt(w28764_s1047, dihydroergotamine, instance_of, drug).
+stmt(w28764_s1048, dihydroergotamine, subclass_of, ergot_related_drug).
+stmt(w28764_s1050, methysergide, subclass_of, ergot_related_drug).
+stmt(w28764_s1051, ergot_related_drug, succeeded_by, triptan).
+stmt(w28764_s1052, lysergamide, instance_of, drug_class).
+stmt(w28764_s1053, ergometrine, instance_of, drug).
+stmt(w28764_s1054, ergometrine, subclass_of, lysergamide).
+stmt(w28764_s1055, ergometrine, subclass_of, oxytocic).
+stmt(w28764_s1056, methylergometrine, instance_of, drug).
+stmt(w28764_s1057, methylergometrine, subclass_of, lysergamide).
+stmt(w28764_s1058, methylergometrine, subclass_of, oxytocic).
+stmt(w28764_s1059, oxytocic, activates, v_5_ht2_receptor).
+stmt(w28764_s1062, ondansetron, subclass_of, v_5_ht3_receptor_antagonist).
+stmt(w28764_s1063, granisetron, instance_of, drug).
+stmt(w28764_s1064, granisetron, subclass_of, v_5_ht3_receptor_antagonist).
+stmt(w28764_s1065, tropisetron, instance_of, drug).
+stmt(w28764_s1066, tropisetron, subclass_of, v_5_ht3_receptor_antagonist).
+stmt(w28764_s1067, v_5_ht3_receptor_antagonist, subclass_of, antiemetic).
+stmt(w28764_s1068, v_5_ht3_receptor_antagonist, treats, chemotherapy_induced_nausea_and_vomiting).
+stmt(w28764_s1069, v_5_ht3_receptor_antagonist, treats, postoperative_nausea_and_vomiting).
+stmt(w28764_s1070, postoperative_nausea_and_vomiting, instance_of, disease).
+stmt(w28764_s1071, serotonin_releasing_agent, instance_of, drug_class).
+stmt(w28764_s1072, v_5_ht2c_receptor_agonist, instance_of, drug_class).
+stmt(w28764_s1073, fenfluramine, instance_of, drug).
+stmt(w28764_s1074, fenfluramine, subclass_of, appetite_suppressant).
+stmt(w28764_s1075, dexfenfluramine, instance_of, drug).
+stmt(w28764_s1076, dexfenfluramine, subclass_of, appetite_suppressant).
+stmt(w28764_s1077, chlorphentermine, instance_of, drug).
+stmt(w28764_s1078, chlorphentermine, subclass_of, appetite_suppressant).
+stmt(w28764_s1080, sibutramine, subclass_of, appetite_suppressant).
+stmt(w28764_s1081, lorcaserin, instance_of, drug).
+stmt(w28764_s1082, lorcaserin, subclass_of, appetite_suppressant).
+stmt(w28764_s1083, lorcaserin, subclass_of, v_5_ht2c_receptor_agonist).
+stmt(w28764_s1084, appetite_suppressant, treats, obesity).
+stmt(w28764_s1086, appetite_suppressant, treats, overweight).
+stmt(w28764_s1087, overweight, instance_of, disease).
+stmt(w28764_s1088, appetite_suppressant, status, withdrawn_from_market).
+stmt(w28764_s1090, fenfluramine, used_as, anticonvulsant).
+stmt(w28764_s1091, fenfluramine, treats, dravet_syndrome).
+stmt(w28764_s1092, dravet_syndrome, instance_of, disease).
+stmt(w28764_s1093, dravet_syndrome, subclass_of, epilepsy).
+stmt(w28764_s1095, fenfluramine, treats, lennox_gastaut_syndrome).
+stmt(w28764_s1096, lennox_gastaut_syndrome, instance_of, disease).
+stmt(w28764_s1097, lennox_gastaut_syndrome, subclass_of, epilepsy).
+stmt(w28764_s1098, lorcaserin, under_investigation_for, epilepsy).
+stmt(w28764_s1099, bexicaserin, instance_of, drug).
+stmt(w28764_s1100, bexicaserin, subclass_of, v_5_ht2c_receptor_agonist).
+stmt(w28764_s1101, bexicaserin, under_investigation_for, epilepsy).
+stmt(w28764_s1102, bmb_101, instance_of, drug).
+stmt(w28764_s1103, bmb_101, name, "BMB-101").
+stmt(w28764_s1104, bmb_101, subclass_of, v_5_ht2c_receptor_agonist).
+stmt(w28764_s1105, bmb_101, under_investigation_for, epilepsy).
+stmt(w28764_s1106, serotonin_releasing_agent, used_as, appetite_suppressant).
+stmt(w28764_s1107, serotonin_reuptake_inhibitor, used_as, appetite_suppressant).
+stmt(w28764_s1108, v_5_ht2c_receptor_agonist, used_as, appetite_suppressant).
+stmt(w28764_s1110, serotonergic_psychedelic, subclass_of, psychedelic).
+stmt(w28764_s1112, psilocybin, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1113, psilocybin, found_in, psilocybin_mushroom).
+stmt(w28764_s1114, psilocybin_mushroom, instance_of, organism).
+stmt(w28764_s1115, dimethyltryptamine, instance_of, drug).
+stmt(w28764_s1116, dimethyltryptamine, also_known_as, "DMT").
+stmt(w28764_s1117, dimethyltryptamine, also_known_as, "N,N-dimethyltryptamine").
+stmt(w28764_s1118, dimethyltryptamine, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1119, dimethyltryptamine, found_in, ayahuasca).
+stmt(w28764_s1120, ayahuasca, instance_of, chemical).
+stmt(w28764_s1121, lsd, instance_of, drug).
+stmt(w28764_s1122, lsd, also_known_as, "lysergic acid diethylamide").
+stmt(w28764_s1123, lsd, also_known_as, "LSD").
+stmt(w28764_s1124, lsd, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1125, mescaline, instance_of, drug).
+stmt(w28764_s1126, mescaline, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1127, mescaline, found_in, peyote).
+stmt(w28764_s1128, peyote, instance_of, organism).
+stmt(w28764_s1129, v_5_meo_dmt, instance_of, drug).
+stmt(w28764_s1130, v_5_meo_dmt, also_known_as, "5-MeO-DMT").
+stmt(w28764_s1131, v_5_meo_dmt, also_known_as, "N,N,O-trimethylserotonin").
+stmt(w28764_s1132, v_5_meo_dmt, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1133, v_5_meo_dmt, found_in, anadenanthera).
+stmt(w28764_s1134, anadenanthera, instance_of, organism).
+stmt(w28764_s1135, v_5_meo_dmt, found_in, bufo_alvarius).
+stmt(w28764_s1136, bufo_alvarius, instance_of, organism).
+stmt(w28764_s1137, serotonergic_psychedelic, activates, serotonin_receptor).
+stmt(w28764_s1138, serotonergic_psychedelic, activates, v_5_ht2a_receptor).
+stmt(w28764_s1139, serotonergic_psychedelic, has_effect, hallucination).
+stmt(w28764_s1141, v_5_ht2a_receptor_antagonist, instance_of, drug_class).
+stmt(w28764_s1142, v_5_ht2a_receptor_antagonist, inhibits, v_5_ht2a_receptor).
+stmt(w28764_s1143, v_5_ht2a_receptor_antagonist, blocks_effect_of, serotonergic_psychedelic).
+stmt(w28764_s1144, ketanserin, instance_of, drug).
+stmt(w28764_s1145, ketanserin, subclass_of, v_5_ht2a_receptor_antagonist).
+stmt(w28764_s1146, ketanserin, also_known_as, "trip killer").
+stmt(w28764_s1147, psilocin, instance_of, drug).
+stmt(w28764_s1148, psilocin, subclass_of, substituted_tryptamine).
+stmt(w28764_s1149, substituted_tryptamine, instance_of, drug_class).
+stmt(w28764_s1150, dimethyltryptamine, subclass_of, substituted_tryptamine).
+stmt(w28764_s1151, v_5_meo_dmt, subclass_of, substituted_tryptamine).
+stmt(w28764_s1152, substituted_tryptamine, similar_to, serotonin).
+stmt(w28764_s1153, serotonin, activates, v_5_ht2a_receptor).
+stmt(w28764_s1154, serotonin, causes_not, hallucination).
+stmt(w28764_s1155, mpfc_intracellular_v_5_ht2a_receptor, instance_of, protein).
+stmt(w28764_s1156, mpfc_intracellular_v_5_ht2a_receptor, subclass_of, v_5_ht2a_receptor).
+stmt(w28764_s1157, mpfc_intracellular_v_5_ht2a_receptor, located_in, medial_prefrontal_cortex).
+stmt(w28764_s1159, medial_prefrontal_cortex, also_known_as, "mPFC").
+stmt(w28764_s1160, mpfc_intracellular_v_5_ht2a_receptor, mediates, hallucination).
+stmt(w28764_s1161, mpfc_v_5_ht2a_neuron, instance_of, cell_type).
+stmt(w28764_s1162, mpfc_v_5_ht2a_neuron, lacks, serotonin_transporter).
+stmt(w28764_s1163, serotonin_transporter, transports, serotonin).
+stmt(w28764_s1164, serotonin, described_as, hydrophilic).
+stmt(w28764_s1165, hydrophilic, instance_of, concept).
+stmt(w28764_s1166, serotonin, not_activates, mpfc_intracellular_v_5_ht2a_receptor).
+stmt(w28764_s1167, serotonergic_psychedelic, described_as, lipophilic).
+stmt(w28764_s1168, lipophilic, instance_of, concept).
+stmt(w28764_s1169, serotonergic_psychedelic, activates, mpfc_intracellular_v_5_ht2a_receptor).
+stmt(w28764_s1170, selective_serotonin_reuptake_inhibitor, causes_not, psychedelic_effect).
+stmt(w28764_s1171, psychedelic_effect, instance_of, biological_process).
+stmt(w28764_s1172, para_chloroamphetamine, instance_of, drug).
+stmt(w28764_s1173, para_chloroamphetamine, also_known_as, "PCA").
+stmt(w28764_s1174, para_chloroamphetamine, subclass_of, serotonin_releasing_agent).
+stmt(w28764_s1175, psychedelic_effect, caused_by, para_chloroamphetamine).
+stmt(w28764_s1176, psychedelic_effect, caused_by, tryptophan).
+stmt(w28764_s1177, psychedelic_effect, caused_by, v_5_hydroxytryptophan).
+stmt(w28764_s1178, intracerebroventricular_serotonin, instance_of, procedure).
+stmt(w28764_s1179, psychedelic_effect, caused_by, intracerebroventricular_serotonin).
+stmt(w28764_s1180, indolethylamine_n_methyltransferase, instance_of, protein).
+stmt(w28764_s1181, indolethylamine_n_methyltransferase, also_known_as, "INMT").
+stmt(w28764_s1182, indolethylamine_n_methyltransferase, converts, serotonin).
+stmt(w28764_s1183, inmt_inhibitor, instance_of, drug_class).
+stmt(w28764_s1184, inmt_inhibitor, inhibits, indolethylamine_n_methyltransferase).
+stmt(w28764_s1185, inmt_inhibitor, inhibits, psychedelic_effect).
+stmt(w28764_s1186, n_methyltryptamine_class, instance_of, chemical).
+stmt(w28764_s1187, n_methyltryptamine_class, also_known_as, "N-methylated tryptamines").
+stmt(w28764_s1188, n_methylserotonin, instance_of, chemical).
+stmt(w28764_s1189, n_methylserotonin, also_known_as, "NMS").
+stmt(w28764_s1190, n_methylserotonin, also_known_as, "norbufotenin").
+stmt(w28764_s1191, n_methylserotonin, subclass_of, n_methyltryptamine_class).
+stmt(w28764_s1192, bufotenin, instance_of, chemical).
+stmt(w28764_s1193, bufotenin, also_known_as, "5-hydroxy-N,N-dimethyltryptamine").
+stmt(w28764_s1194, bufotenin, also_known_as, "5-HO-DMT").
+stmt(w28764_s1195, bufotenin, also_known_as, "N,N-dimethylserotonin").
+stmt(w28764_s1196, bufotenin, subclass_of, n_methyltryptamine_class).
+stmt(w28764_s1197, n_methyltryptamine, instance_of, chemical).
+stmt(w28764_s1198, n_methyltryptamine, also_known_as, "NMT").
+stmt(w28764_s1199, n_methyltryptamine, subclass_of, n_methyltryptamine_class).
+stmt(w28764_s1200, dimethyltryptamine, subclass_of, n_methyltryptamine_class).
+stmt(w28764_s1201, n_methyltryptamine_class, described_as, lipophilic).
+stmt(w28764_s1202, n_methyltryptamine_class, activates, mpfc_intracellular_v_5_ht2a_receptor).
+stmt(w28764_s1203, v_5_methoxytryptamine, instance_of, chemical).
+stmt(w28764_s1204, v_5_methoxytryptamine, also_known_as, "5-MT").
+stmt(w28764_s1205, serotonin, has_metabolite, v_5_methoxytryptamine).
+stmt(w28764_s1206, psychedelic_effect, caused_by, v_5_methoxytryptamine).
+stmt(w28764_s1207, dimethyltryptamine, described_as, endogenous_compound).
+stmt(w28764_s1208, endogenous_compound, instance_of, concept).
+stmt(w28764_s1209, dimethyltryptamine, hypothesis, "DMT might be the endogenous ligand of intracellular serotonin 5-HT2A receptors rather than serotonin.").
+stmt(w28764_s1211, mdma, subclass_of, entactogen).
+stmt(w28764_s1212, mdma, subclass_of, serotonin_releasing_agent).
+stmt(w28764_s1213, mdma, increases, norepinephrine_release).
+stmt(w28764_s1214, mdma, increases, dopamine_release).
+stmt(w28764_s1215, mdma, activates, v_5_ht2_receptor).
+stmt(w28764_s1216, mdma, mechanism_of_action, "Its serotonin release plays a key role in its unique entactogenic effects.").
+stmt(w28764_s1217, entactogen, differs_from, stimulant).
+stmt(w28764_s1220, amphetamine, subclass_of, stimulant).
+stmt(w28764_s1221, entactogen, differs_from, psychedelic).
+stmt(w28764_s1222, mdma, similar_to, amphetamine).
+stmt(w28764_s1223, mdma, similar_to, lsd).
+stmt(w28764_s1224, selective_serotonin_reuptake_inhibitor, interacts_with, mdma).
+stmt(w28764_s1225, serotonin_releasing_agent, more_effective_than, selective_serotonin_reuptake_inhibitor).
+stmt(w28764_s1226, entactogen, note, "Besides MDMA, many other entactogens exist and are known.").
+stmt(w28764_s1227, serotonin_syndrome, instance_of, disease).
+stmt(w28764_s1228, serotonin_syndrome, caused_by, high_serotonin_level).
+stmt(w28764_s1229, high_serotonin_level, instance_of, risk_factor).
+stmt(w28764_s1230, serotonin_syndrome, caused_by, serotonin_receptor_activation).
+stmt(w28764_s1231, serotonin_receptor_activation, instance_of, biological_process).
+stmt(w28764_s1232, serotonin_syndrome, has_complication, death).
+stmt(w28764_s1234, antidepressant_overdose, instance_of, event).
+stmt(w28764_s1235, antidepressant_overdose, causes_not, serotonin_syndrome).
+stmt(w28764_s1236, serotonin_syndrome, caused_by, serotonergic_drug_combination).
+stmt(w28764_s1237, serotonergic_drug_combination, instance_of, risk_factor).
+stmt(w28764_s1238, serotonergic_drug_combination, example, "an SSRI with a MAOI").
+stmt(w28764_s1239, selective_serotonin_reuptake_inhibitor, interacts_with, monoamine_oxidase_inhibitor).
+stmt(w28764_s1240, nbome, instance_of, drug_class).
+stmt(w28764_s1241, nbome, also_known_as, "NBOMe series").
+stmt(w28764_s1242, nbome, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1243, nbome, subclass_of, serotonin_receptor_agonist).
+stmt(w28764_s1244, serotonin_receptor_agonist, instance_of, drug_class).
+stmt(w28764_s1245, serotonin_syndrome, caused_by, nbome).
+stmt(w28764_s1246, serotonin_syndrome, severity, "Intensity of symptoms varies over a wide spectrum; milder forms are seen even at nontoxic levels.").
+stmt(w28764_s1247, serotonin_syndrome, share_of_cases_percent, 14).
+stmt(w28764_s1248, serotonin_syndrome, mortality_percent, 2).
+stmt(w28764_s1249, serotonergic_agonist_drug, instance_of, drug_class).
+stmt(w28764_s1250, serotonergic_agonist_drug, side_effect, fibrosis).
+stmt(w28764_s1251, fibrosis, instance_of, disease).
+stmt(w28764_s1252, serotonergic_agonist_drug, side_effect, retroperitoneal_fibrosis).
+stmt(w28764_s1253, retroperitoneal_fibrosis, instance_of, syndrome).
+stmt(w28764_s1254, retroperitoneal_fibrosis, subclass_of, fibrosis).
+stmt(w28764_s1255, serotonergic_agonist_drug, side_effect, cardiac_valve_fibrosis).
+stmt(w28764_s1256, cardiac_valve_fibrosis, instance_of, disease).
+stmt(w28764_s1257, cardiac_valve_fibrosis, subclass_of, fibrosis).
+stmt(w28764_s1259, cardiac_fibrosis, subclass_of, fibrosis).
+stmt(w28764_s1260, serotonergic_vasoconstrictive_antimigraine_drug, instance_of, drug_class).
+stmt(w28764_s1261, serotonergic_vasoconstrictive_antimigraine_drug, associated_with, fibrosis).
+stmt(w28764_s1262, ergotamine, subclass_of, serotonergic_vasoconstrictive_antimigraine_drug).
+stmt(w28764_s1263, methysergide, subclass_of, serotonergic_vasoconstrictive_antimigraine_drug).
+stmt(w28764_s1264, serotonergic_appetite_suppressant, instance_of, drug_class).
+stmt(w28764_s1265, serotonergic_appetite_suppressant, associated_with, fibrosis).
+stmt(w28764_s1266, fenfluramine, subclass_of, serotonergic_appetite_suppressant).
+stmt(w28764_s1267, chlorphentermine, subclass_of, serotonergic_appetite_suppressant).
+stmt(w28764_s1268, aminorex, instance_of, drug).
+stmt(w28764_s1269, aminorex, subclass_of, serotonergic_appetite_suppressant).
+stmt(w28764_s1270, anti_parkinsonian_dopamine_agonist, instance_of, drug_class).
+stmt(w28764_s1271, anti_parkinsonian_dopamine_agonist, associated_with, fibrosis).
+stmt(w28764_s1272, anti_parkinsonian_dopamine_agonist, activates, v_5_ht2b_receptor).
+stmt(w28764_s1273, pergolide, instance_of, drug).
+stmt(w28764_s1274, pergolide, subclass_of, anti_parkinsonian_dopamine_agonist).
+stmt(w28764_s1275, cabergoline, instance_of, drug).
+stmt(w28764_s1276, cabergoline, subclass_of, anti_parkinsonian_dopamine_agonist).
+stmt(w28764_s1277, lisuride, instance_of, drug).
+stmt(w28764_s1278, lisuride, not_associated_with, fibrosis).
+stmt(w28764_s1279, fenfluramine, status, withdrawn_from_market).
+stmt(w28764_s1280, pergolide, status, withdrawn_from_market).
+stmt(w28764_s1283, us_food_and_drug_administration, also_known_as, "FDA").
+stmt(w28764_s1284, pergolide, associated_with, cardiac_fibrosis).
+stmt(w28764_s1285, nejm_2007_valvular_studies, instance_of, study).
+stmt(w28764_s1286, nejm_2007_valvular_studies, description, "Two independent studies published in January 2007.").
+stmt(w28764_s1287, nejm_2007_valvular_studies, published_in, new_england_journal_of_medicine).
+stmt(w28764_s1289, valvular_heart_disease, caused_by, pergolide).
+stmt(w28764_s1291, valvular_heart_disease, caused_by, cabergoline).
+stmt(w28764_s1292, cabergoline, approved_for, hyperprolactinemia).
+stmt(w28764_s1294, cabergoline, not_approved_for, parkinson_s_disease).
+stmt(w28764_s1296, cabergoline, status, on_market).
+stmt(w28764_s1297, on_market, instance_of, concept).
+stmt(w28764_s1298, unicellular_organism, instance_of, organism).
+stmt(w28764_s1299, unicellular_organism, uses, serotonin).
+stmt(w28764_s1300, selective_serotonin_reuptake_inhibitor, toxic_to, algae).
+stmt(w28764_s1301, algae, instance_of, organism).
+stmt(w28764_s1302, entamoeba_histolytica, instance_of, pathogen).
+stmt(w28764_s1303, entamoeba_histolytica, also_known_as, "E. histolytica").
+stmt(w28764_s1304, entamoeba_histolytica, secretes, serotonin).
+stmt(w28764_s1305, secretory_diarrhea, caused_by, entamoeba_histolytica).
+stmt(w28764_s1306, secretory_diarrhea, instance_of, symptom).
+stmt(w28764_s1307, secretory_diarrhea, subclass_of, diarrhea).
+stmt(w28764_s1308, entamoeba_histolytica_infection, instance_of, disease).
+stmt(w28764_s1309, entamoeba_histolytica_infection, caused_by, entamoeba_histolytica).
+stmt(w28764_s1310, entamoeba_histolytica_infection, increases, serum_serotonin).
+stmt(w28764_s1311, serotonin, increases, entamoeba_histolytica_virulence).
+stmt(w28764_s1312, entamoeba_histolytica_virulence, instance_of, concept).
+stmt(w28764_s1313, entamoeba_histolytica, uses_for, quorum_sensing).
+stmt(w28764_s1314, quorum_sensing, instance_of, biological_process).
+stmt(w28764_s1315, entamoeba_histolytica, description, "Outside a host, serotonin concentration is very low, signalling the entamoebas to become less virulent to conserve energy; in a new host they multiply in the gut and become more virulent as enterochromaffin cells are provoked and serotonin increases.").
+stmt(w28764_s1316, drying_seed, instance_of, food).
+stmt(w28764_s1317, drying_seed, produces, serotonin).
+stmt(w28764_s1319, plant_serotonin_synthesis, instance_of, biological_process).
+stmt(w28764_s1320, plant_serotonin_synthesis, produces, serotonin).
+stmt(w28764_s1321, plant_serotonin_synthesis, has_step, ammonia_capture_step).
+stmt(w28764_s1322, ammonia_capture_step, instance_of, biological_process).
+stmt(w28764_s1323, ammonia_capture_step, step_text, "Ammonia is collected and placed in the indole part of L-tryptophan.").
+stmt(w28764_s1324, plant_serotonin_synthesis, has_step, tryptophan_decarboxylation_step).
+stmt(w28764_s1325, tryptophan_decarboxylation_step, instance_of, biological_process).
+stmt(w28764_s1326, tryptophan_decarboxylation_step, step_text, "L-tryptophan is decarboxylated by tryptophan decarboxylase to give tryptamine.").
+stmt(w28764_s1327, tryptophan_decarboxylation_step, agent, tryptophan_decarboxylase).
+stmt(w28764_s1328, tryptophan_decarboxylase, instance_of, protein).
+stmt(w28764_s1329, tryptophan_decarboxylation_step, produces, tryptamine).
+stmt(w28764_s1330, tryptamine, instance_of, chemical).
+stmt(w28764_s1331, plant_serotonin_synthesis, has_step, tryptamine_hydroxylation_step).
+stmt(w28764_s1332, tryptamine_hydroxylation_step, instance_of, biological_process).
+stmt(w28764_s1333, tryptamine_hydroxylation_step, step_text, "Tryptamine is hydroxylated by a cytochrome P450 monooxygenase, yielding serotonin.").
+stmt(w28764_s1334, tryptamine_hydroxylation_step, agent, cytochrome_p450_monooxygenase).
+stmt(w28764_s1335, cytochrome_p450_monooxygenase, instance_of, protein).
+stmt(w28764_s1336, serotonin, described_as, gastrointestinal_tract_modulator).
+stmt(w28764_s1337, gastrointestinal_tract_modulator, instance_of, concept).
+stmt(w28764_s1338, fruit, produces, serotonin).
+stmt(w28764_s1339, serotonin, found_in, mushroom).
+stmt(w28764_s1340, mushroom, instance_of, food).
+stmt(w28764_s1341, serotonin, found_in, vegetable).
+stmt(w28764_s1343, serotonin, found_in, walnut).
+stmt(w28764_s1345, serotonin, found_in, hickory).
+stmt(w28764_s1346, hickory, instance_of, food).
+stmt(w28764_s1347, serotonin, found_in, plantain).
+stmt(w28764_s1348, plantain, instance_of, food).
+stmt(w28764_s1349, serotonin, found_in, pineapple).
+stmt(w28764_s1350, pineapple, instance_of, food).
+stmt(w28764_s1351, serotonin, found_in, banana).
+stmt(w28764_s1352, banana, instance_of, food).
+stmt(w28764_s1353, serotonin, found_in, kiwifruit).
+stmt(w28764_s1354, kiwifruit, instance_of, food).
+stmt(w28764_s1355, serotonin, found_in, plum).
+stmt(w28764_s1356, plum, instance_of, food).
+stmt(w28764_s1357, serotonin, found_in, tomato).
+stmt(w28764_s1359, serotonin, found_in, vegetable).
+stmt(w28764_s1360, stinging_nettle, instance_of, organism).
+stmt(w28764_s1361, stinging_nettle, also_known_as, "Urtica dioica").
+stmt(w28764_s1362, serotonin, part_of, stinging_nettle_poison).
+stmt(w28764_s1363, stinging_nettle_poison, instance_of, chemical).
+stmt(w28764_s1364, stinging_nettle_poison, found_in, stinging_nettle).
+stmt(w28764_s1365, pain, caused_by, serotonin).
+stmt(w28764_s1366, serotonin, found_in, paramuricea_clavata).
+stmt(w28764_s1367, paramuricea_clavata, instance_of, organism).
+stmt(w28764_s1368, paramuricea_clavata, also_known_as, "Red Sea Fan").
+stmt(w28764_s1369, serotonin, found_in, chocolate).
+stmt(w28764_s1370, chocolate, instance_of, food).
+stmt(w28764_s1371, chocolate_85_percent_cocoa, instance_of, food).
+stmt(w28764_s1372, chocolate_85_percent_cocoa, subclass_of, chocolate).
+stmt(w28764_s1373, chocolate_85_percent_cocoa, serotonin_content_micrograms_per_g, 2.93).
+stmt(w28764_s1374, chocolate, tryptophan_content_micrograms_per_g, 13.27).
+stmt(w28764_s1375, v_5_hydroxytryptophan, not_found_in, chocolate).
+stmt(w28764_s1376, serotonin, regulates, root_development).
+stmt(w28764_s1377, root_development, instance_of, biological_process).
+stmt(w28764_s1378, arabidopsis_thaliana, instance_of, organism).
+stmt(w28764_s1379, serotonin, used_for, "plant defense against fungi").
+stmt(w28764_s1380, wheat, instance_of, organism).
+stmt(w28764_s1381, wheat, also_known_as, "Triticum aestivum").
+stmt(w28764_s1382, fusarium_crown_rot, instance_of, disease).
+stmt(w28764_s1383, fusarium_crown_rot, caused_by, fusarium_pseudograminearum).
+stmt(w28764_s1384, fusarium_pseudograminearum, instance_of, pathogen).
+stmt(w28764_s1385, wheat, produces, serotonin).
+stmt(w28764_s1386, stagonospora_nodorum, instance_of, pathogen).
+stmt(w28764_s1387, wheat, produces, serotonin).
+stmt(w28764_s1388, brachypodium_distachyon, instance_of, organism).
+stmt(w28764_s1389, brachypodium_distachyon, used_as, research_substitute_for_wheat).
+stmt(w28764_s1390, research_substitute_for_wheat, instance_of, concept).
+stmt(w28764_s1391, fusarium_graminearum, instance_of, pathogen).
+stmt(w28764_s1392, brachypodium_distachyon, produces, serotonin).
+stmt(w28764_s1393, brachypodium_distachyon, produces, coumaroyl_serotonin).
+stmt(w28764_s1394, coumaroyl_serotonin, instance_of, chemical).
+stmt(w28764_s1395, brachypodium_distachyon, produces, feruloyl_serotonin).
+stmt(w28764_s1396, feruloyl_serotonin, instance_of, chemical).
+stmt(w28764_s1397, brachypodium_distachyon, produces, serotonin).
+stmt(w28764_s1398, deoxynivalenol, instance_of, chemical).
+stmt(w28764_s1399, deoxynivalenol, also_known_as, "DON").
+stmt(w28764_s1400, tomato_plant, instance_of, organism).
+stmt(w28764_s1401, tomato_plant, also_known_as, "Solanum lycopersicum").
+stmt(w28764_s1402, ralstonia_solanacearum, instance_of, pathogen).
+stmt(w28764_s1403, tomato_plant, produces, serotonin_conjugate).
+stmt(w28764_s1404, serotonin_conjugate, instance_of, chemical).
+stmt(w28764_s1405, serotonin, found_in, panaeolus).
+stmt(w28764_s1406, panaeolus, instance_of, organism).
+stmt(w28764_s1407, serotonin, subclass_of, neurotransmitter).
+stmt(w28764_s1408, caenorhabditis_elegans, instance_of, organism).
+stmt(w28764_s1409, caenorhabditis_elegans, also_known_as, "C. elegans").
+stmt(w28764_s1410, caenorhabditis_elegans, feeds_on, bacteria).
+stmt(w28764_s1412, serotonin, released_by, caenorhabditis_elegans).
+stmt(w28764_s1413, dopamine, released_by, caenorhabditis_elegans).
+stmt(w28764_s1415, serotonin, slows, caenorhabditis_elegans).
+stmt(w28764_s1416, serotonin, activates, feeding_muscle).
+stmt(w28764_s1417, feeding_muscle, instance_of, anatomical_structure).
+stmt(w28764_s1418, octopamine, instance_of, chemical).
+stmt(w28764_s1419, octopamine, inhibits, feeding_muscle).
+stmt(w28764_s1420, serotonin, regulates, perception_of_nutrient_availability).
+stmt(w28764_s1421, perception_of_nutrient_availability, instance_of, biological_process).
+stmt(w28764_s1422, lobster, instance_of, organism).
+stmt(w28764_s1423, dominant_behavior, caused_by, serotonin).
+stmt(w28764_s1424, dominant_behavior, instance_of, behavior).
+stmt(w28764_s1425, subordinate_behavior, caused_by, octopamine).
+stmt(w28764_s1426, subordinate_behavior, instance_of, behavior).
+stmt(w28764_s1427, crayfish, instance_of, organism).
+stmt(w28764_s1428, serotonin, inhibits, tail_flip_escape).
+stmt(w28764_s1429, tail_flip_escape, instance_of, behavior).
+stmt(w28764_s1430, serotonin, increases, tail_flip_escape).
+stmt(w28764_s1431, tail_flip_escape, depends_on, social_status).
+stmt(w28764_s1432, social_status, instance_of, concept).
+stmt(w28764_s1433, v_5_ht1_receptor, dominant_in, subordinate_animal).
+stmt(w28764_s1434, subordinate_animal, instance_of, population_group).
+stmt(w28764_s1435, v_5_ht2_receptor, dominant_in, dominant_animal).
+stmt(w28764_s1436, dominant_animal, instance_of, population_group).
+stmt(w28764_s1437, serotonin, found_in, invertebrate_venom).
+stmt(w28764_s1438, invertebrate_venom, instance_of, chemical).
+stmt(w28764_s1439, serotonin, found_in, mollusc).
+stmt(w28764_s1440, mollusc, instance_of, organism).
+stmt(w28764_s1441, serotonin, found_in, crustacean).
+stmt(w28764_s1442, crustacean, instance_of, organism).
+stmt(w28764_s1443, serotonin, found_in, scorpion).
+stmt(w28764_s1444, scorpion, instance_of, organism).
+stmt(w28764_s1445, serotonin, found_in, jellyfish).
+stmt(w28764_s1446, jellyfish, instance_of, organism).
+stmt(w28764_s1447, rhodnius_prolixus, instance_of, organism).
+stmt(w28764_s1448, rhodnius_prolixus, feeds_on, blood).
+stmt(w28764_s1450, rhodnius_prolixus, secretes, lipocalin).
+stmt(w28764_s1451, lipocalin, instance_of, protein).
+stmt(w28764_s1452, lipocalin, binds, serotonin).
+stmt(w28764_s1453, serotonin, described_as, evolutionarily_conserved).
+stmt(w28764_s1454, evolutionarily_conserved, instance_of, concept).
+stmt(w28764_s1455, serotonin, regulates, memory).
+stmt(w28764_s1456, serotonin, regulates, appetite).
+stmt(w28764_s1457, serotonin, regulates, sleep).
+stmt(w28764_s1458, serotonin, regulates, behavior).
+stmt(w28764_s1459, mushroom_body, instance_of, anatomical_structure).
+stmt(w28764_s1460, mushroom_body, contains, serotonergic_circuit).
+stmt(w28764_s1461, serotonergic_circuit, instance_of, anatomical_structure).
+stmt(w28764_s1462, locust, instance_of, organism).
+stmt(w28764_s1463, locust_swarming, caused_by, serotonin).
+stmt(w28764_s1464, locust_swarming, instance_of, behavior).
+stmt(w28764_s1465, tactile_contact, instance_of, concept).
+stmt(w28764_s1466, serotonin_release, caused_by, tactile_contact).
+stmt(w28764_s1467, serotonin, changes, social_preference).
+stmt(w28764_s1468, social_preference, instance_of, behavior).
+stmt(w28764_s1469, serotonin, affects, learning).
+stmt(w28764_s1470, fly, instance_of, organism).
+stmt(w28764_s1471, serotonin, affects, learning).
+stmt(w28764_s1472, honeybee, instance_of, organism).
+stmt(w28764_s1473, insect_v_5_ht_receptor, instance_of, protein).
+stmt(w28764_s1474, insect_v_5_ht_receptor, similar_to, serotonin_receptor).
+stmt(w28764_s1475, insect_v_5_ht_receptor, potential_target_for, species_selective_insecticide).
+stmt(w28764_s1476, species_selective_insecticide, instance_of, chemical).
+stmt(w28764_s1477, wasp, instance_of, organism).
+stmt(w28764_s1478, hornet, instance_of, organism).
+stmt(w28764_s1479, serotonin, found_in, wasp_venom).
+stmt(w28764_s1480, wasp_venom, instance_of, chemical).
+stmt(w28764_s1481, wasp_venom, found_in, wasp).
+stmt(w28764_s1482, wasp_venom, found_in, hornet).
+stmt(w28764_s1483, pain, caused_by, wasp_venom).
+stmt(w28764_s1484, inflammation, caused_by, wasp_venom).
+stmt(w28764_s1485, inflammation, instance_of, symptom).
+stmt(w28764_s1486, pheidole_dentata, instance_of, organism).
+stmt(w28764_s1487, pheidole_dentata, has_feature, olfactory_response_broadening).
+stmt(w28764_s1488, olfactory_response_broadening, instance_of, biological_process).
+stmt(w28764_s1489, olfactory_response_broadening, associated_with, serotonin).
+stmt(w28764_s1490, serotonin, increases, aggression).
+stmt(w28764_s1491, serotonin_depletion, instance_of, concept).
+stmt(w28764_s1492, serotonin_depletion, decreases, aggression).
+stmt(w28764_s1493, serotonin, regulates, crop_motility).
+stmt(w28764_s1494, crop_motility, instance_of, biological_process).
+stmt(w28764_s1495, crop_serotonin, instance_of, chemical).
+stmt(w28764_s1496, crop_serotonin, originated_in, thoracic_abdominal_synganglion).
+stmt(w28764_s1497, thoracic_abdominal_synganglion, instance_of, anatomical_structure).
+stmt(w28764_s1498, drosophila, instance_of, organism).
+stmt(w28764_s1499, drosophila_serotonergic_mushroom_body, instance_of, anatomical_structure).
+stmt(w28764_s1500, memory_formation, involves, drosophila_serotonergic_mushroom_body).
+stmt(w28764_s1501, memory_formation, instance_of, biological_process).
+stmt(w28764_s1502, amnesiac, instance_of, protein).
+stmt(w28764_s1503, amnesiac, name, "Amnesiac").
+stmt(w28764_s1504, serotonin, increases, aggression).
+stmt(w28764_s1505, diptera, instance_of, organism).
+stmt(w28764_s1506, neuropeptide_f, instance_of, protein).
+stmt(w28764_s1507, neuropeptide_f, decreases, aggression).
+stmt(w28764_s1508, serotonin, increases, courtship).
+stmt(w28764_s1509, courtship, instance_of, behavior).
+stmt(w28764_s1510, neuropeptide_f, increases, courtship).
+stmt(w28764_s1511, serotonin, associated_with, mood_disorder).
+stmt(w28764_s1513, serotonin, instance_of, neuromodulator).
+stmt(w28764_s1514, neuromodulator, instance_of, concept).
+stmt(w28764_s1516, vertebrate, definition, "Vertebrates are multicellular organisms in the phylum Chordata that possess a backbone and a nervous system, including mammals, fish, reptiles and birds.").
+stmt(w28764_s1517, serotonin, associated_with, cardiovascular_function).
+stmt(w28764_s1518, serotonin, associated_with, thermoregulation).
+stmt(w28764_s1519, serotonin, associated_with, circadian_rhythm).
+stmt(w28764_s1520, circadian_rhythm, instance_of, biological_process).
+stmt(w28764_s1521, serotonin, associated_with, appetite).
+stmt(w28764_s1522, serotonin, associated_with, aggression).
+stmt(w28764_s1523, serotonin, associated_with, sexual_behavior).
+stmt(w28764_s1524, sexual_behavior, instance_of, behavior).
+stmt(w28764_s1525, serotonin, associated_with, sensorimotor_reactivity).
+stmt(w28764_s1526, sensorimotor_reactivity, instance_of, biological_process).
+stmt(w28764_s1527, serotonin, associated_with, learning).
+stmt(w28764_s1528, serotonin, associated_with, pain_sensitivity).
+stmt(w28764_s1529, pain_sensitivity, instance_of, measurement).
+stmt(w28764_s1530, serotonin, located_in, substantia_nigra).
+stmt(w28764_s1532, serotonin, located_in, ventral_tegmental_area).
+stmt(w28764_s1533, ventral_tegmental_area, instance_of, anatomical_structure).
+stmt(w28764_s1534, serotonin, located_in, raphe_nuclei).
+stmt(w28764_s1535, serotonin, located_in, spinal_cord).
+stmt(w28764_s1536, serotonergic_neuron, described_as, highly_branched).
+stmt(w28764_s1537, highly_branched, instance_of, concept).
+stmt(w28764_s1538, stress_response, involves, serotonin).
+stmt(w28764_s1539, stress_response, instance_of, biological_process).
+stmt(w28764_s1540, cognition, involves, serotonin).
+stmt(w28764_s1541, serotonergic_neuron, located_in, hindbrain).
+stmt(w28764_s1542, hindbrain, instance_of, anatomical_structure).
+stmt(w28764_s1543, non_placental_vertebrate, instance_of, organism).
+stmt(w28764_s1544, serotonin, located_in, basal_forebrain).
+stmt(w28764_s1545, basal_forebrain, instance_of, anatomical_structure).
+stmt(w28764_s1546, serotonin, located_in, pretectum).
+stmt(w28764_s1547, pretectum, instance_of, anatomical_structure).
+stmt(w28764_s1548, non_placental_vertebrate, has_feature, specific_serotonergic_pathway).
+stmt(w28764_s1549, specific_serotonergic_pathway, instance_of, biological_process).
+stmt(w28764_s1550, teleost_fish, instance_of, organism).
+stmt(w28764_s1551, teleost_fish, model_for, serotonin_and_vertebrate_behavior).
+stmt(w28764_s1552, serotonin_and_vertebrate_behavior, instance_of, concept).
+stmt(w28764_s1554, mouse, model_for, serotonin_and_vertebrate_behavior).
+stmt(w28764_s1555, teleost_fish, similar_to, mouse).
+stmt(w28764_s1557, dog, note, "Few studies of serotonin in dogs exist.").
+stmt(w28764_s1558, serotonin, higher_in, dawn).
+stmt(w28764_s1559, dawn, instance_of, concept).
+stmt(w28764_s1560, serum_serotonin, not_associated_with, stress_response).
+stmt(w28764_s1561, urinary_serotonin_creatinine_ratio, instance_of, measurement).
+stmt(w28764_s1562, urinary_serotonin_creatinine_ratio, increased_after, ovariohysterectomy).
+stmt(w28764_s1563, ovariohysterectomy, instance_of, procedure).
+stmt(w28764_s1564, serotonin, correlates_with, cortisol).
+stmt(w28764_s1566, serotonin, correlates_with, progesterone).
+stmt(w28764_s1568, serotonin, not_correlates_with, testosterone).
+stmt(w28764_s1570, serotonergic_neuron, located_in, basal_forebrain).
+stmt(w28764_s1571, zebrafish, instance_of, organism).
+stmt(w28764_s1572, zebrafish, also_known_as, "Danio rerio").
+stmt(w28764_s1573, zebrafish, subclass_of, teleost_fish).
+stmt(w28764_s1574, zebrafish, model_for, serotonin_and_vertebrate_behavior).
+stmt(w28764_s1575, serotonin, regulates, stress_response).
+stmt(w28764_s1576, serotonin, regulates, social_interaction).
+stmt(w28764_s1577, social_interaction, instance_of, behavior).
+stmt(w28764_s1578, arginine_vasotocin, instance_of, protein).
+stmt(w28764_s1579, arginine_vasotocin, also_known_as, "AVT").
+stmt(w28764_s1580, corticotropin_releasing_factor, instance_of, protein).
+stmt(w28764_s1581, corticotropin_releasing_factor, also_known_as, "CRF").
+stmt(w28764_s1582, arginine_vasotocin, interacts_with, serotonin).
+stmt(w28764_s1583, corticotropin_releasing_factor, interacts_with, serotonin).
+stmt(w28764_s1584, hypothalamic_pituitary_interrenal_axis, instance_of, anatomical_structure).
+stmt(w28764_s1585, subordinate_fish, instance_of, population_group).
+stmt(w28764_s1586, subordinate_fish, has_feature, high_serotonin_level).
+stmt(w28764_s1587, high_serotonin_level, instance_of, concept).
+stmt(w28764_s1588, high_serotonin_level, decreases, aggression).
+stmt(w28764_s1589, isolated_mouse_aggression_study, instance_of, study).
+stmt(w28764_s1590, isolated_mouse_aggression_study, conducted_by, department_of_pharmacology_and_medical_chemistry).
+stmt(w28764_s1591, department_of_pharmacology_and_medical_chemistry, instance_of, organization).
+stmt(w28764_s1592, isolation, instance_of, concept).
+stmt(w28764_s1593, isolation, increases, agonistic_behavior).
+stmt(w28764_s1594, agonistic_behavior, instance_of, behavior).
+stmt(w28764_s1595, serotonergic_drug, decreases, aggression).
+stmt(w28764_s1596, serotonergic_drug, increases, social_interaction).
+stmt(w28764_s1597, isolated_mouse_aggression_study, limitation, "It does not show the mechanisms that affect behavior; aggressive mice kept out of isolation may respond differently to changes in serotonin reuptake.").
+stmt(w28764_s1598, serotonin, regulates, behavior).
+stmt(w28764_s1599, serotonin, regulates, mood).
+stmt(w28764_s1600, serotonin_pathway_defect, instance_of, concept).
+stmt(w28764_s1601, mood_disorder, caused_by, serotonin_pathway_defect).
+stmt(w28764_s1602, serotonin, regulates, aggression).
+stmt(w28764_s1603, crab, instance_of, organism).
+stmt(w28764_s1604, serotonin, evidence_gap, "It is unknown whether serotonin interacts directly or indirectly with brain parts influencing aggression, and the exact mechanism of serotonin influencing social behaviors is unknown.").
+stmt(w28764_s1605, auditory_processing, involves, serotonin).
+stmt(w28764_s1606, auditory_processing, instance_of, biological_process).
+stmt(w28764_s1607, inferior_colliculus, instance_of, anatomical_structure).
+stmt(w28764_s1608, inferior_colliculus, also_known_as, "IC").
+stmt(w28764_s1609, inferior_colliculus, part_of, midbrain).
+stmt(w28764_s1610, midbrain, instance_of, anatomical_structure).
+stmt(w28764_s1611, serotonin, located_in, inferior_colliculus).
+stmt(w28764_s1612, inferior_colliculus, processes, social_vocalization).
+stmt(w28764_s1613, social_vocalization, instance_of, behavior).
+stmt(w28764_s1614, serotonin, shapes, auditory_information).
+stmt(w28764_s1615, auditory_information, instance_of, concept).
+stmt(w28764_s1616, mood, definition, "Mood is associated with a relatively long-lasting emotional state rather than a specific emotional status.").
+stmt(w28764_s1617, serotonin, associated_with, depression).
+stmt(w28764_s1618, serotonin, associated_with, bipolar_disorder).
+stmt(w28764_s1620, serotonergic_dysfunction, instance_of, concept).
+stmt(w28764_s1621, serotonergic_dysfunction, contributes_to, major_depressive_disorder).
+stmt(w28764_s1623, selective_serotonin_reuptake_inhibitor, treats, major_depressive_disorder).
+stmt(w28764_s1624, selective_serotonin_reuptake_inhibitor, superlative, most_prescribed_antidepressant_class).
+stmt(w28764_s1625, most_prescribed_antidepressant_class, instance_of, concept).
+stmt(w28764_s1626, forced_swim_test, instance_of, diagnostic_test).
+stmt(w28764_s1627, forced_swim_test, also_known_as, "FST").
+stmt(w28764_s1628, forced_swim_test, measures, antidepressant_activity).
+stmt(w28764_s1629, antidepressant_activity, instance_of, measurement).
+stmt(w28764_s1630, forced_swim_test, method, "Rats are placed in an inescapable container of water; time spent immobile and active behaviors such as splashing or climbing are compared before and after antidepressants are given.").
+stmt(w28764_s1631, norepinephrine_reuptake_inhibitor, instance_of, drug_class).
+stmt(w28764_s1632, norepinephrine_reuptake_inhibitor, decreases, immobility).
+stmt(w28764_s1633, immobility, instance_of, behavior).
+stmt(w28764_s1634, norepinephrine_reuptake_inhibitor, increases, climbing).
+stmt(w28764_s1635, climbing, instance_of, behavior).
+stmt(w28764_s1636, selective_serotonin_reuptake_inhibitor, decreases, immobility).
+stmt(w28764_s1637, selective_serotonin_reuptake_inhibitor, increases, swimming).
+stmt(w28764_s1639, low_food_behavior, caused_by, serotonin_depletion).
+stmt(w28764_s1640, low_food_behavior, instance_of, behavior).
+stmt(w28764_s1641, male_mating_behavior, requires, serotonin).
+stmt(w28764_s1642, male_mating_behavior, instance_of, behavior).
+stmt(w28764_s1643, serotonergic_signaling, affects, insulin_like_signaling).
+stmt(w28764_s1644, insulin_like_signaling, instance_of, biological_process).
+stmt(w28764_s1645, serotonergic_signaling, affects, tgf_beta_signaling_pathway).
+stmt(w28764_s1647, serotonergic_neuron, regulates, adult_body_size).
+stmt(w28764_s1648, adult_body_size, instance_of, measurement).
+stmt(w28764_s1649, fruit_fly, instance_of, organism).
+stmt(w28764_s1650, fruit_fly, same_as, drosophila).
+stmt(w28764_s1651, serotonin, regulates, insulin_release).
+stmt(w28764_s1652, insulin_release, instance_of, biological_process).
+stmt(w28764_s1653, serotonin, regulates, igf_release).
+stmt(w28764_s1654, igf_release, instance_of, biological_process).
+stmt(w28764_s1655, ssri_exposure_during_pregnancy, instance_of, risk_factor).
+stmt(w28764_s1656, ssri_exposure_during_pregnancy, decreases, fetal_growth).
+stmt(w28764_s1658, serotonin_lacking_c_elegans, instance_of, organism).
+stmt(w28764_s1659, serotonin_lacking_c_elegans, has_feature, increased_reproductive_lifespan).
+stmt(w28764_s1660, increased_reproductive_lifespan, instance_of, concept).
+stmt(w28764_s1661, serotonin_lacking_c_elegans, has_symptom, obesity).
+stmt(w28764_s1662, serotonin_lacking_c_elegans, has_symptom, arrested_development).
+stmt(w28764_s1663, arrested_development, instance_of, symptom).
+stmt(w28764_s1664, serotonin, regulates, aging).
+stmt(w28764_s1666, aging, increases, early_aging_serotonin_level).
+stmt(w28764_s1667, early_aging_serotonin_level, instance_of, measurement).
+stmt(w28764_s1668, mianserin, instance_of, drug).
+stmt(w28764_s1669, mianserin, inhibits, serotonin_receptor).
+stmt(w28764_s1670, methiothepin, instance_of, drug).
+stmt(w28764_s1671, methiothepin, inhibits, serotonin_receptor).
+stmt(w28764_s1672, mianserin, reverses, early_aging_serotonin_level).
+stmt(w28764_s1673, methiothepin, reverses, early_aging_serotonin_level).
+stmt(w28764_s1674, serotonin, decreases_in, late_aging).
+stmt(w28764_s1675, late_aging, instance_of, concept).
+stmt(w28764_s1676, serotonin, made_from, l_tryptophan).
+stmt(w28764_s1677, l_tryptophan, instance_of, chemical).
+stmt(w28764_s1678, l_tryptophan, same_as, tryptophan).
+stmt(w28764_s1679, serotonin_biosynthesis, enzyme_count, 2).
+stmt(w28764_s1680, serotonin_biosynthesis, uses, tryptophan_hydroxylase).
+stmt(w28764_s1681, tryptophan_hydroxylase, instance_of, protein).
+stmt(w28764_s1682, tryptophan_hydroxylase, also_known_as, "TPH").
+stmt(w28764_s1683, serotonin_biosynthesis, uses, aromatic_l_amino_acid_decarboxylase).
+stmt(w28764_s1684, serotonin_biosynthesis, uses, pyridoxal_phosphate).
+stmt(w28764_s1685, pyridoxal_phosphate, instance_of, chemical).
+stmt(w28764_s1686, tryptophan_hydroxylase, catalyzes, tryptophan_hydroxylation_step).
+stmt(w28764_s1687, tryptophan_hydroxylase_1, instance_of, protein).
+stmt(w28764_s1688, tryptophan_hydroxylase_1, also_known_as, "TPH1").
+stmt(w28764_s1689, tryptophan_hydroxylase_1, subclass_of, tryptophan_hydroxylase).
+stmt(w28764_s1690, tryptophan_hydroxylase_1, found_in, tissue).
+stmt(w28764_s1692, tryptophan_hydroxylase_2, instance_of, protein).
+stmt(w28764_s1693, tryptophan_hydroxylase_2, also_known_as, "TPH2").
+stmt(w28764_s1694, tryptophan_hydroxylase_2, subclass_of, tryptophan_hydroxylase).
+stmt(w28764_s1695, tryptophan_hydroxylase_2, found_in, neuron).
+stmt(w28764_s1696, laboratory_serotonin_synthesis, instance_of, procedure).
+stmt(w28764_s1697, laboratory_serotonin_synthesis, produces, serotonin).
+stmt(w28764_s1698, laboratory_serotonin_synthesis, made_from, tryptophan).
+stmt(w28764_s1699, laboratory_serotonin_synthesis, uses, aspergillus_niger).
+stmt(w28764_s1700, aspergillus_niger, instance_of, organism).
+stmt(w28764_s1701, laboratory_serotonin_synthesis, uses, psilocybe_coprophila).
+stmt(w28764_s1702, psilocybe_coprophila, instance_of, organism).
+stmt(w28764_s1703, laboratory_serotonin_synthesis, description, "A two-phase laboratory synthesis from tryptophan via a 5-hydroxytryptophan intermediate, using Aspergillus niger as catalyst for the first phase and Psilocybe coprophila for the second.").
+stmt(w28764_s1704, serotonin, not_crosses, blood_brain_barrier).
+stmt(w28764_s1706, tryptophan, crosses, blood_brain_barrier).
+stmt(w28764_s1707, v_5_hydroxytryptophan, crosses, blood_brain_barrier).
+stmt(w28764_s1708, tryptophan, has_metabolite, v_5_hydroxytryptophan).
+stmt(w28764_s1709, tryptophan, available_as, dietary_supplement).
+stmt(w28764_s1710, dietary_supplement, instance_of, concept).
+stmt(w28764_s1711, v_5_hydroxytryptophan, available_as, dietary_supplement).
+stmt(w28764_s1712, tryptophan, found_in, food).
+stmt(w28764_s1714, tryptophan, described_as, serotonergic_agent).
+stmt(w28764_s1715, serotonergic_agent, instance_of, concept).
+stmt(w28764_s1716, v_5_hydroxytryptophan, described_as, serotonergic_agent).
+stmt(w28764_s1717, v_5_hydroxyindoleacetic_acid, excreted_by, urine).
+stmt(w28764_s1719, serotonin_producing_tumor, instance_of, disease).
+stmt(w28764_s1720, serotonin_producing_tumor, produces, serotonin).
+stmt(w28764_s1721, serotonin_producing_tumor, produces, v_5_hydroxyindoleacetic_acid).
+stmt(w28764_s1722, urine_v_5_hiaa_test, instance_of, diagnostic_test).
+stmt(w28764_s1723, urine_v_5_hiaa_test, measures, v_5_hydroxyindoleacetic_acid).
+stmt(w28764_s1724, urine_v_5_hiaa_test, detects, serotonin_producing_tumor).
+stmt(w28764_s1725, indium_tin_oxide, instance_of, chemical).
+stmt(w28764_s1726, indium_tin_oxide, recommended_for, electrochemical_serotonin_measurement).
+stmt(w28764_s1727, electrochemical_serotonin_measurement, instance_of, diagnostic_test).
+stmt(w28764_s1728, serotonin_mass_spectrometry, instance_of, diagnostic_test).
+stmt(w28764_s1729, serotonin_mass_spectrometry, year_introduced, 1994).
+stmt(w28764_s1730, serotonin_mass_spectrometry, measures, serotonin).
+stmt(w28764_s1731, serotonin, history, "For over a century physiologists knew that a vasoconstrictor material appears in serum when blood is allowed to clot.").
+stmt(w28764_s1732, vittorio_erspamer, instance_of, person).
+stmt(w28764_s1733, vittorio_erspamer, nationality, italian).
+stmt(w28764_s1734, italian, instance_of, concept).
+stmt(w28764_s1735, vittorio_erspamer, located_in, pavia).
+stmt(w28764_s1736, pavia, instance_of, place).
+stmt(w28764_s1737, vittorio_erspamer, demonstrated, enterochromaffin_extract_contracts_intestines).
+stmt(w28764_s1738, enterochromaffin_extract_contracts_intestines, instance_of, event).
+stmt(w28764_s1739, enterochromaffin_extract_contracts_intestines, description, "An extract from enterochromaffin cells made intestines contract.").
+stmt(w28764_s1740, enterochromaffin_extract_contracts_intestines, historical_belief, "Some believed the extract contained adrenaline.").
+stmt(w28764_s1741, enteramine, instance_of, chemical).
+stmt(w28764_s1742, enteramine, named_by, vittorio_erspamer).
+stmt(w28764_s1743, enteramine, discovered_by, vittorio_erspamer).
+stmt(w28764_s1744, serotonin, discovered_by, maurice_m_rapport).
+stmt(w28764_s1745, serotonin, discovered_by, arda_green).
+stmt(w28764_s1746, serotonin, discovered_by, irvine_page).
+stmt(w28764_s1747, maurice_m_rapport, instance_of, person).
+stmt(w28764_s1748, arda_green, instance_of, person).
+stmt(w28764_s1749, irvine_page, instance_of, person).
+stmt(w28764_s1751, serotonin, named_after, "a serum agent affecting vascular tone").
+stmt(w28764_s1752, serotonin, named_by, maurice_m_rapport).
+stmt(w28764_s1753, enteramine, same_as, serotonin).
+stmt(w28764_s1754, serotonin, name_status, "The abbreviation 5-HT of the proper chemical name 5-hydroxytryptamine became the preferred name in the pharmacological field.").
+stmt(w28764_s1755, serotonin, discovered_in, central_nervous_system).
+stmt(w28764_s1756, betty_twarog, instance_of, person).
+stmt(w28764_s1757, serotonin, discovered_by, betty_twarog).
+stmt(w28764_s1758, irvine_page, praised, vittorio_erspamer).
+stmt(w28764_s1759, vittorio_erspamer, criticized_by, irvine_page).
+stmt(w28764_s1760, oral_serotonin, instance_of, procedure).
+stmt(w28764_s1761, oral_serotonin, dose_mg, 100).
+stmt(w28764_s1762, blood_pressure_change, caused_by, oral_serotonin).
+stmt(w28764_s1763, blood_pressure_change, instance_of, symptom).
+stmt(w28764_s1764, abdominal_cramp, caused_by, oral_serotonin).
+stmt(w28764_s1766, muscle_ache, caused_by, oral_serotonin).
+stmt(w28764_s1767, muscle_ache, instance_of, symptom).
+stmt(w28764_s1768, sedation, caused_by, oral_serotonin).
+stmt(w28764_s1770, oral_serotonin, causes_not, hallucination).
+stmt(w28764_s1771, intravenous_serotonin, instance_of, procedure).
+stmt(w28764_s1772, intravenous_serotonin, dose_mg, 2).
+stmt(w28764_s1773, intravenous_serotonin, no_effect_on, electroencephalogram).
+stmt(w28764_s1774, electroencephalogram, instance_of, diagnostic_test).
+stmt(w28764_s1775, electroencephalogram, also_known_as, "EEG").
+stmt(w28764_s1776, serotonin, causes_not, psychoactive_effect).
+stmt(w28764_s1777, psychoactive_effect, instance_of, biological_process).
+stmt(w28764_s1778, intracerebroventricular_serotonin, evidence_gap, "It has been studied in patients with severe psychiatric conditions, but little information about its psychoactive effects is provided.").
+stmt(w28764_s1779, exogenous_serotonin, instance_of, chemical).
+stmt(w28764_s1780, exogenous_serotonin, causes_not, central_effect).
+stmt(w28764_s1781, central_effect, instance_of, biological_process).
+stmt(w28764_s1782, serotonin_analogue, instance_of, drug_class).
+stmt(w28764_s1783, serotonin_analogue, described_as, lipophilic).
+stmt(w28764_s1784, central_effect, caused_by, serotonin_analogue).
+stmt(w28764_s1785, bufotenin, subclass_of, serotonin_analogue).
+stmt(w28764_s1786, v_5_meo_dmt, subclass_of, serotonin_analogue).
+stmt(w28764_s1787, v_5_meo_amt, instance_of, drug).
+stmt(w28764_s1788, v_5_meo_amt, also_known_as, "5-MeO-AMT").
+stmt(w28764_s1789, v_5_meo_amt, also_known_as, "alpha,O-dimethylserotonin").
+stmt(w28764_s1790, v_5_meo_amt, subclass_of, serotonin_analogue).
+stmt(w28764_s1791, serotonin_analogue, activates, v_5_ht2a_receptor).
+stmt(w28764_s1792, serotonin_analogue, subclass_of, serotonergic_psychedelic).
+stmt(w28764_s1793, alpha_methylserotonin, instance_of, chemical).
+stmt(w28764_s1794, alpha_methylserotonin, also_known_as, "alpha-Methylserotonin").
+stmt(w28764_s1795, alpha_methylserotonin, studied_in, preclinical_research).
+stmt(w28764_s1796, preclinical_research, instance_of, concept).
 stmt(w29113700_s2, autism, definition, "Autism, also known as autism spectrum disorder (ASD), is a condition characterized by impairment in social communication and interaction, as well as a need or strong preference for predictability and routine, sensory processing differences, focused interests, or repetitive behaviors.").
 stmt(w29113700_s3, autism, also_known_as, autism_spectrum_disorder).
 stmt(w29113700_s4, autism, also_known_as, "autism spectrum disorder").
@@ -50904,7 +54163,6 @@ stmt(w29113700_s144, autism, associated_gene, many_genes).
 stmt(w29113700_s145, many_genes, instance_of, gene).
 stmt(w29113700_s146, autism, caused_by, environmental_factor).
 stmt(w29113700_s148, autism, more_common_in, boys).
-stmt(w29113700_s149, boys, instance_of, population_group).
 stmt(w29113700_s151, girls, reason, "Girls are better at hiding autistic traits.").
 stmt(w29113700_s152, autism, associated_with, anxiety).
 stmt(w29113700_s153, autism, associated_with, depression).
@@ -51105,7 +54363,6 @@ stmt(w29113700_s356, communication_difficulty, instance_of, symptom).
 stmt(w29113700_s357, self_harm, used_for, "regulating sensory input or modulating pain perception, particularly with chronic discomfort or medical conditions").
 stmt(w29113700_s358, self_harm, caused_by, atypical_basal_ganglia_connectivity).
 stmt(w29113700_s359, atypical_basal_ganglia_connectivity, instance_of, biological_process).
-stmt(w29113700_s360, basal_ganglia, instance_of, anatomical_structure).
 stmt(w29113700_s361, atypical_basal_ganglia_connectivity, affects, basal_ganglia).
 stmt(w29113700_s362, elopement, instance_of, behavior).
 stmt(w29113700_s363, elopement, definition, "Elopement (wandering) is when an autistic person wanders off and puts themselves in danger.").
@@ -51370,7 +54627,6 @@ stmt(w29113700_s639, vaccine_overload, instance_of, concept).
 stmt(w29113700_s640, andrew_wakefield, instance_of, person).
 stmt(w29113700_s641, andrew_wakefield, nationality, british).
 stmt(w29113700_s642, andrew_wakefield, occupation, physician).
-stmt(w29113700_s643, british, instance_of, concept).
 stmt(w29113700_s645, wakefield_study_1998, instance_of, study).
 stmt(w29113700_s646, wakefield_study_1998, led_by, andrew_wakefield).
 stmt(w29113700_s647, wakefield_study_1998, finding, "Suggested that the MMR vaccine may cause autism.").
@@ -51526,7 +54782,6 @@ stmt(w29113700_s807, applied_behavior_analysis, also_known_as, "ABA").
 stmt(w29113700_s808, applied_behavior_analysis, subclass_of, behavior_therapy).
 stmt(w29113700_s809, applied_behavior_analysis, definition, "Applied behavior analysis (ABA) is a behavioral therapy that aims to teach autistic children social and other behaviors by prompting and rewarding desired responses (positive reinforcement).").
 stmt(w29113700_s810, applied_behavior_analysis, uses, positive_reinforcement).
-stmt(w29113700_s811, positive_reinforcement, instance_of, concept).
 stmt(w29113700_s812, applied_behavior_analysis, note, "May include learning fine and gross motor and language skills through play, expressive labeling, and requesting.").
 stmt(w29113700_s813, applied_behavior_analysis, decreases, aggression).
 stmt(w29113700_s814, applied_behavior_analysis, decreases, self_harm).
@@ -51803,7 +55058,6 @@ stmt(w29113700_s1117, gastrointestinal_problem, caused_by, stress_response).
 stmt(w29113700_s1118, gastrointestinal_problem, caused_by, gut_brain_axis).
 stmt(w29113700_s1120, gut_motility, instance_of, biological_process).
 stmt(w29113700_s1121, sensory_sensitivity, instance_of, symptom).
-stmt(w29113700_s1122, stress_response, instance_of, biological_process).
 stmt(w29113700_s1123, gut_brain_axis, instance_of, biological_process).
 stmt(w29113700_s1124, sleep_problem, instance_of, symptom).
 stmt(w29113700_s1125, sleep_problem, prevalence_percent, 67).
@@ -51903,7 +55157,6 @@ stmt(w29113700_s1227, autistic_pride_day, about, autism).
 stmt(w29113700_s1228, autreat, instance_of, event).
 stmt(w29113700_s1229, autreat, about, autism).
 stmt(w29113700_s1230, focused_interest, example, "activism").
-stmt(w29113700_s1231, greta_thunberg, instance_of, person).
 stmt(w29113700_s1232, greta_thunberg, occupation, environmental_activist).
 stmt(w29113700_s1233, environmental_activist, instance_of, concept).
 stmt(w29113700_s1234, greta_thunberg, had_disease, autism).
@@ -52533,7 +55786,6 @@ stmt(w2965_s679, alcohol_dehydrogenase, instance_of, protein).
 stmt(w2965_s680, alcoholism, associated_gene, aldh2).
 stmt(w2965_s681, aldh2, instance_of, gene).
 stmt(w2965_s682, aldh2, encodes, aldehyde_dehydrogenase).
-stmt(w2965_s683, aldehyde_dehydrogenase, instance_of, protein).
 stmt(w2965_s684, alcohol_dehydrogenase, part_of, alcohol_metabolism).
 stmt(w2965_s685, aldehyde_dehydrogenase, part_of, alcohol_metabolism).
 stmt(w2965_s686, adh1b, affects, alcohol_metabolism).
@@ -52988,7 +56240,6 @@ stmt(w2965_s1177, disulfiram, contraindicated_in, liver_disease).
 stmt(w2965_s1178, disulfiram, side_effect, hepatotoxicity).
 stmt(w2965_s1179, disulfiram, side_effect, drowsiness).
 stmt(w2965_s1181, disulfiram, evidence_status, limited).
-stmt(w2965_s1182, limited, instance_of, concept).
 stmt(w2965_s1183, alcoholism, note, "Several other drugs are also used off label and many are under investigation.").
 stmt(w2965_s1185, topiramate, legal_status, off_label_use).
 stmt(w2965_s1187, topiramate, subclass_of, anticonvulsant).
@@ -53142,7 +56393,6 @@ stmt(w2965_s1355, dipsomania, succeeded_by, alcoholism).
 stmt(w2965_s1356, dipsomania, succeeded_by, alcoholism).
 stmt(w2965_s1357, magnus_huss, instance_of, person).
 stmt(w2965_s1358, magnus_huss, nationality, swedish).
-stmt(w2965_s1359, swedish, instance_of, concept).
 stmt(w2965_s1360, magnus_huss, occupation, physician).
 stmt(w2965_s1361, alcoholism, named_by, magnus_huss).
 stmt(w2965_s1362, temperance_movement, instance_of, organization).
@@ -53218,7 +56468,6 @@ stmt(w2965_s1434, hormesis, definition, "Hormesis is the idea that low concentra
 stmt(w2965_s1435, hormesis, reason, "The evolutionary explanation is based on the assumption that natural selection maximises relative fitness; it explains why organisms developed the metabolic machinery to consume ethanol to maximise its benefits.").
 stmt(w2965_s1436, hormesis, not_studied_in, human).
 stmt(w2965_s1437, hormesis, studied_in, drosophila).
-stmt(w2965_s1438, drosophila, instance_of, organism).
 stmt(w2965_s1439, drosophila, also_known_as, "fruit fly").
 stmt(w2965_s1440, ethanol, increases, drosophila_longevity).
 stmt(w2965_s1441, drosophila_longevity, instance_of, measurement).
@@ -53325,7 +56574,6 @@ stmt(w2965_s1551, baclofen, under_investigation_for, alcoholism).
 stmt(w2965_s1552, baclofen, evidence_status, insufficient).
 stmt(w2965_s1553, baclofen, effect_uncertain_for, alcohol_withdrawal_syndrome).
 stmt(w2965_s1554, psychedelic_drug, instance_of, drug_class).
-stmt(w2965_s1555, lsd, instance_of, drug).
 stmt(w2965_s1556, lsd, name, "LSD").
 stmt(w2965_s1557, lsd, subclass_of, psychedelic_drug).
 stmt(w2965_s1558, psychedelic_drug, treats, alcohol_use_disorder).
@@ -53451,7 +56699,6 @@ stmt(w318049_s102, pregabalin, treats, fibromyalgia).
 stmt(w318049_s103, fibromyalgia, prognosis, "Symptoms of fibromyalgia persist long-term in most patients.").
 stmt(w318049_s104, fibromyalgia, economic_impact, "Associated with a significant economic and social burden.").
 stmt(w318049_s105, functional_impairment, caused_by, fibromyalgia).
-stmt(w318049_s106, functional_impairment, instance_of, concept).
 stmt(w318049_s107, fibromyalgia, associated_with, stigma).
 stmt(w318049_s109, fibromyalgia, associated_with, suicide).
 stmt(w318049_s111, fibromyalgia, etymology, "Neo-Latin fibro- ('fibrous tissues'), Greek myo- ('muscle'), and Greek algos ('pain'); literally 'muscle and fibrous connective tissue pain'.").
@@ -53561,7 +56808,6 @@ stmt(w318049_s222, sleep_metrics_meta_analysis, finding, "Individuals with fibro
 stmt(w318049_s223, fibromyalgia, decreases, sleep_quality).
 stmt(w318049_s224, sleep_quality, instance_of, measurement).
 stmt(w318049_s225, fibromyalgia, decreases, sleep_efficiency).
-stmt(w318049_s226, sleep_efficiency, instance_of, measurement).
 stmt(w318049_s227, fibromyalgia, increases, wake_after_sleep_onset).
 stmt(w318049_s228, wake_after_sleep_onset, instance_of, measurement).
 stmt(w318049_s229, fibromyalgia, decreases, sleep_duration).
@@ -53882,7 +57128,6 @@ stmt(w318049_s585, neurochemical_abnormality, regulates, mood).
 stmt(w318049_s586, neurochemical_abnormality, regulates, sleep).
 stmt(w318049_s587, neurochemical_abnormality, regulates, energy).
 stmt(w318049_s588, neurochemical_abnormality, instance_of, concept).
-stmt(w318049_s589, mood, instance_of, biological_process).
 stmt(w318049_s591, serotonin, superlative, most_widely_studied_neurotransmitter_in_fibromyalgia).
 stmt(w318049_s592, serotonin, subclass_of, neurotransmitter).
 stmt(w318049_s593, fibromyalgia, caused_by, serotonergic_system_imbalance).
@@ -53937,7 +57182,6 @@ stmt(w318049_s647, fibromyalgia, increases, interleukin_1_receptor_antagonist).
 stmt(w318049_s648, interleukin_1_receptor_antagonist, instance_of, protein).
 stmt(w318049_s649, interleukin_1_receptor_antagonist, also_known_as, "IL-1 receptor antagonist").
 stmt(w318049_s650, pro_inflammatory_cytokine, increases, pain_sensitivity).
-stmt(w318049_s652, pain_sensitivity, instance_of, measurement).
 stmt(w318049_s653, mood_problems, caused_by, pro_inflammatory_cytokine).
 stmt(w318049_s654, mood_problems, instance_of, symptom).
 stmt(w318049_s655, interleukin_10, associated_with, fibromyalgia).
@@ -54517,7 +57761,6 @@ stmt(w318049_s1326, healthy_fat, instance_of, food).
 stmt(w318049_s1327, vegetarian_diet, used_for, fibromyalgia).
 stmt(w318049_s1329, vegan_diet, used_for, fibromyalgia).
 stmt(w318049_s1330, vegan_diet, instance_of, behavior).
-stmt(w318049_s1331, dietary_supplement, instance_of, concept).
 stmt(w318049_s1332, dietary_supplement, evidence_status, insufficient).
 stmt(w318049_s1334, coenzyme_q10, also_known_as, "Q10 coenzyme").
 stmt(w318049_s1335, coenzyme_q10, subclass_of, dietary_supplement).
@@ -54718,7 +57961,6 @@ stmt(w318049_s1551, lack_of_knowledge_among_health_professionals, instance_of, c
 stmt(w318049_s1552, negative_attitudes_of_health_professionals, instance_of, concept).
 stmt(w318049_s1553, fibromyalgia_patients, note, "Many people with fibromyalgia feel that healthcare providers believe they are faking or exaggerating.").
 stmt(w318049_s1554, stigma, affects, social_interaction).
-stmt(w318049_s1555, social_interaction, instance_of, behavior).
 stmt(w318049_s1556, stigma, affects, trust_in_healthcare).
 stmt(w318049_s1557, trust_in_healthcare, instance_of, concept).
 stmt(w318049_s1558, stigma, affects, mental_health).
@@ -55317,7 +58559,6 @@ stmt(w36808_s502, few_myofibrils, instance_of, concept).
 stmt(w36808_s503, pacemaker_cell, has_feature, limited_contractility).
 stmt(w36808_s504, limited_contractility, instance_of, concept).
 stmt(w36808_s505, pacemaker_cell, similar_to, neuron).
-stmt(w36808_s506, neuron, instance_of, cell_type).
 stmt(w36808_s507, cardiac_muscle, has_feature, autorhythmicity).
 stmt(w36808_s508, autorhythmicity, instance_of, biological_process).
 stmt(w36808_s509, autorhythmicity, definition, "Autorhythmicity is the unique ability of cardiac muscle tissue to initiate a cardiac action potential at a fixed rate, spreading the impulse rapidly from cell to cell to trigger the contraction of the entire heart.").
@@ -55488,7 +58729,6 @@ stmt(w36808_s680, sympathetic_trunk, innervates, ventricle).
 stmt(w36808_s681, ventricle, more_richly_innervated_by, sympathetic_nerve).
 stmt(w36808_s682, sympathetic_stimulation, instance_of, biological_process).
 stmt(w36808_s683, norepinephrine_release, caused_by, sympathetic_stimulation).
-stmt(w36808_s684, norepinephrine_release, instance_of, biological_process).
 stmt(w36808_s685, neuromuscular_junction, instance_of, anatomical_structure).
 stmt(w36808_s687, norepinephrine, also_known_as, noradrenaline).
 stmt(w36808_s688, norepinephrine, also_known_as, "noradrenaline").
@@ -55497,7 +58737,6 @@ stmt(w36808_s691, norepinephrine, decreases, repolarisation_period).
 stmt(w36808_s692, repolarisation_period, instance_of, measurement).
 stmt(w36808_s693, norepinephrine, increases, heart_rate).
 stmt(w36808_s694, norepinephrine, opens, ligand_gated_ion_channel).
-stmt(w36808_s695, ligand_gated_ion_channel, instance_of, protein).
 stmt(w36808_s696, norepinephrine, binds, beta_1_adrenergic_receptor).
 stmt(w36808_s698, beta_1_adrenergic_receptor, also_known_as, "beta-1 receptor").
 stmt(w36808_s699, heart, superlative, first_functional_organ_to_develop).
@@ -57199,7 +60438,6 @@ stmt(w36808_s2589, sinus_venosus, status, vestigial).
 stmt(w36808_s2590, open_circulatory_system, instance_of, concept).
 stmt(w36808_s2591, arthropod, instance_of, organism).
 stmt(w36808_s2592, arthropod, has_feature, open_circulatory_system).
-stmt(w36808_s2593, mollusc, instance_of, organism).
 stmt(w36808_s2594, mollusc, has_feature, open_circulatory_system).
 stmt(w36808_s2595, open_circulatory_system, definition, "In an open circulatory system, deoxygenated blood collects around the heart in cavities (sinuses), slowly permeates the heart through many small one-way channels, and is pumped into the hemocoel, a cavity between the organs.").
 stmt(w36808_s2596, hemocoel, instance_of, anatomical_structure).
@@ -58570,7 +61808,6 @@ stmt(w3726299_s736, people_under_35, instance_of, population_group).
 stmt(w3726299_s737, physical_trauma, has_complication, disability).
 stmt(w3726299_s739, physical_trauma, has_complication, death).
 stmt(w3726299_s740, blunt_trauma, superlative, most_common_type_of_trauma_causing_disability_and_death_under_35).
-stmt(w3726299_s741, worldwide, instance_of, place).
 stmt(w3726299_s742, most_common_type_of_trauma_causing_disability_and_death_under_35, instance_of, concept).
 stmt(w39669_s2, dengue_fever, definition, "Dengue fever is a mosquito-borne disease caused by dengue virus.").
 stmt(w39669_s3, dengue_fever, also_known_as, "Dengue").
@@ -58916,7 +62153,6 @@ stmt(w39669_s402, dengue_virus, transmitted_by, aedes_aegypti).
 stmt(w39669_s403, aedes_aegypti, feeding_time, dusk).
 stmt(w39669_s404, aedes_aegypti, feeding_time, dawn).
 stmt(w39669_s405, dusk, instance_of, concept).
-stmt(w39669_s406, dawn, instance_of, concept).
 stmt(w39669_s407, aedes_aegypti, note, "Prefers to feed at dusk and dawn, but may bite and thus spread infection at any time of day.").
 stmt(w39669_s408, dengue_virus, transmitted_by, aedes_albopictus).
 stmt(w39669_s409, aedes_albopictus, instance_of, organism).
@@ -60004,7 +63240,6 @@ stmt(w4781_s532, obsessive_compulsive_disorder, also_known_as, "OCD").
 stmt(w4781_s533, benzodiazepine, used_for, obsessive_compulsive_disorder).
 stmt(w4781_s534, benzodiazepine, not_treats, obsessive_compulsive_disorder).
 stmt(w4781_s535, benzodiazepine, recommended_for, treatment_resistant_obsessive_compulsive_disorder).
-stmt(w4781_s536, treatment_resistant_obsessive_compulsive_disorder, instance_of, disease).
 stmt(w4781_s537, treatment_resistant_obsessive_compulsive_disorder, subclass_of, obsessive_compulsive_disorder).
 stmt(w4781_s538, antipsychotic, treats, delirium).
 stmt(w4781_s539, benzodiazepine, treats, delirium).
@@ -60295,7 +63530,6 @@ stmt(w4781_s881, dose_escalation, increases_risk_of, death).
 stmt(w4781_s882, anxiety_disorder, duration, "Symptoms persist for at least several months in most patients, making tolerance to therapeutic effects a distinct problem.").
 stmt(w4781_s883, post_traumatic_stress_disorder, duration, "Symptoms persist for at least several months in most patients.").
 stmt(w4781_s884, psychotherapy, recommended_for, anxiety_disorder).
-stmt(w4781_s885, serotonergic_antidepressant, instance_of, drug_class).
 stmt(w4781_s886, serotonergic_antidepressant, recommended_for, anxiety_disorder).
 stmt(w4781_s887, rebound_symptom, caused_by, benzodiazepine_discontinuation).
 stmt(w4781_s888, rebound_symptom, instance_of, symptom).
@@ -61110,7 +64344,6 @@ stmt(w490620_s101, corpus_callosum, subclass_of, commissural_nerve_tract).
 stmt(w490620_s102, corpus_callosum, superlative, largest_commissure_of_the_brain).
 stmt(w490620_s103, cerebrum, connected_to, spinal_cord).
 stmt(w490620_s104, brainstem, has_part, midbrain).
-stmt(w490620_s105, midbrain, instance_of, anatomical_structure).
 stmt(w490620_s106, brainstem, has_part, pons).
 stmt(w490620_s107, pons, instance_of, anatomical_structure).
 stmt(w490620_s108, brainstem, has_part, medulla_oblongata).
@@ -61140,7 +64373,6 @@ stmt(w490620_s140, claustrum, located_in, cerebral_cortex).
 stmt(w490620_s141, claustrum, instance_of, anatomical_structure).
 stmt(w490620_s142, basal_ganglia, located_in, cerebral_cortex).
 stmt(w490620_s144, basal_forebrain, located_in, cerebral_cortex).
-stmt(w490620_s145, basal_forebrain, instance_of, anatomical_structure).
 stmt(w490620_s146, circumventricular_organ, located_in, cerebral_cortex).
 stmt(w490620_s147, circumventricular_organ, instance_of, anatomical_structure).
 stmt(w490620_s148, brain, note, "Brain structures that are not on the midplane exist in pairs; for example, there are two hippocampi and two amygdalae.").
@@ -61333,7 +64565,6 @@ stmt(w490620_s363, auditory_cortex, instance_of, anatomical_structure).
 stmt(w490620_s364, auditory_cortex, subclass_of, primary_sensory_area).
 stmt(w490620_s365, auditory_cortex, located_in, temporal_lobe).
 stmt(w490620_s366, auditory_cortex, located_in, insular_cortex).
-stmt(w490620_s367, insular_cortex, instance_of, anatomical_structure).
 stmt(w490620_s368, somatosensory_cortex, subclass_of, primary_sensory_area).
 stmt(w490620_s369, somatosensory_cortex, located_in, parietal_lobe).
 stmt(w490620_s370, association_area, definition, "The association areas are the remaining parts of the cortex, apart from the primary motor and sensory areas.").
@@ -61389,24 +64620,19 @@ stmt(w490620_s424, behavior, involves, basal_ganglia).
 stmt(w490620_s425, movement_regulation, involves, basal_ganglia).
 stmt(w490620_s426, movement_regulation, instance_of, biological_process).
 stmt(w490620_s427, basal_ganglia, has_part, striatum).
-stmt(w490620_s428, striatum, instance_of, anatomical_structure).
 stmt(w490620_s429, striatum, superlative, largest_component_of_the_basal_ganglia).
 stmt(w490620_s430, basal_ganglia, has_part, globus_pallidus).
 stmt(w490620_s432, basal_ganglia, has_part, substantia_nigra).
 stmt(w490620_s434, basal_ganglia, has_part, subthalamic_nucleus).
 stmt(w490620_s436, striatum, has_part, ventral_striatum).
-stmt(w490620_s437, ventral_striatum, instance_of, anatomical_structure).
 stmt(w490620_s438, striatum, has_part, dorsal_striatum).
 stmt(w490620_s439, dorsal_striatum, instance_of, anatomical_structure).
 stmt(w490620_s440, striatum, reason, "Its subdivisions into ventral and dorsal striatum are based upon function and connections.").
 stmt(w490620_s441, ventral_striatum, has_part, nucleus_accumbens).
-stmt(w490620_s442, nucleus_accumbens, instance_of, anatomical_structure).
 stmt(w490620_s443, ventral_striatum, has_part, olfactory_tubercle).
 stmt(w490620_s444, olfactory_tubercle, instance_of, anatomical_structure).
 stmt(w490620_s445, dorsal_striatum, has_part, caudate_nucleus).
-stmt(w490620_s446, caudate_nucleus, instance_of, anatomical_structure).
 stmt(w490620_s447, dorsal_striatum, has_part, putamen).
-stmt(w490620_s448, putamen, instance_of, anatomical_structure).
 stmt(w490620_s449, internal_capsule, instance_of, anatomical_structure).
 stmt(w490620_s450, internal_capsule, separates, putamen).
 stmt(w490620_s451, internal_capsule, separates, globus_pallidus).
@@ -61700,7 +64926,6 @@ stmt(w490620_s760, primary_brain_vesicle, precursor_of, midbrain).
 stmt(w490620_s761, primary_brain_vesicle, precursor_of, hindbrain).
 stmt(w490620_s763, forebrain, also_known_as, "prosencephalon").
 stmt(w490620_s764, midbrain, also_known_as, "mesencephalon").
-stmt(w490620_s765, hindbrain, instance_of, anatomical_structure).
 stmt(w490620_s766, hindbrain, also_known_as, "rhombencephalon").
 stmt(w490620_s767, two_organ_brain_development_study, instance_of, study).
 stmt(w490620_s768, two_organ_brain_development_study, finding, "The human brain develops as two separate organs that come to function as one.").
@@ -61831,7 +65056,6 @@ stmt(w490620_s898, premotor_area, instance_of, anatomical_structure).
 stmt(w490620_s899, motor_cortex, has_part, premotor_area).
 stmt(w490620_s900, premotor_area, anterior_to, primary_motor_cortex).
 stmt(w490620_s901, premotor_area, regulates, gross_movement).
-stmt(w490620_s902, supplementary_motor_area, instance_of, anatomical_structure).
 stmt(w490620_s903, motor_cortex, has_part, supplementary_motor_area).
 stmt(w490620_s904, supplementary_motor_area, anterior_to, primary_motor_cortex).
 stmt(w490620_s905, supplementary_motor_area, regulates, gross_movement).
@@ -62059,7 +65283,6 @@ stmt(w490620_s1164, hypothalamus, located_in, diencephalon).
 stmt(w490620_s1165, hypothalamus, regulates, neuroendocrine_regulation).
 stmt(w490620_s1166, neuroendocrine_regulation, instance_of, biological_process).
 stmt(w490620_s1167, hypothalamus, regulates, circadian_rhythm).
-stmt(w490620_s1168, circadian_rhythm, instance_of, biological_process).
 stmt(w490620_s1169, hypothalamus, regulates, autonomic_nervous_system).
 stmt(w490620_s1171, hypothalamus, regulates, fluid_intake).
 stmt(w490620_s1173, hypothalamus, regulates, food_intake).
@@ -62112,7 +65335,6 @@ stmt(w490620_s1224, hypothalamus, regulates, respiration).
 stmt(w490620_s1225, hypothalamus, regulates, sweating).
 stmt(w490620_s1227, hypothalamus, regulates, homeostasis).
 stmt(w490620_s1228, hypothalamus, regulates, thermoregulation).
-stmt(w490620_s1229, thermoregulation, instance_of, biological_process).
 stmt(w490620_s1230, fever, caused_by, hypothalamus).
 stmt(w490620_s1233, hypothalamus, influenced_by, kidney).
 stmt(w490620_s1235, renin, instance_of, chemical).
@@ -62190,7 +65412,6 @@ stmt(w490620_s1309, split_brain_patient, note, "These patients do not show unusu
 stmt(w490620_s1310, split_brain_patient, note, "In some cases they can behave almost like two different people in the same body, with the right hand taking an action and then the left hand undoing it.").
 stmt(w490620_s1311, split_brain_patient, finding, "When briefly shown a picture on the right side of the point of visual fixation, they are able to describe it verbally.").
 stmt(w490620_s1312, split_brain_patient, finding, "When the picture is shown on the left, they are unable to describe it, but may be able to give an indication with the left hand of the nature of the object shown.").
-stmt(w490620_s1313, emotion, instance_of, biological_process).
 stmt(w490620_s1314, emotion, definition, "Emotions are generally defined as two-step multicomponent processes involving elicitation, followed by psychological feelings, appraisal, expression, autonomic responses, and action tendencies.").
 stmt(w490620_s1315, emotion, has_step, elicitation).
 stmt(w490620_s1316, elicitation, instance_of, biological_process).
@@ -62208,13 +65429,11 @@ stmt(w490620_s1327, emotion_localisation, instance_of, concept).
 stmt(w490620_s1328, emotion_localisation, status, "controversial").
 stmt(w490620_s1329, emotion_localisation, finding, "Some research found no evidence for specific locations corresponding to emotions, but instead found circuitry involved in general emotional processes.").
 stmt(w490620_s1330, emotion, involves, amygdala).
-stmt(w490620_s1331, orbitofrontal_cortex, instance_of, anatomical_structure).
 stmt(w490620_s1332, emotion, involves, orbitofrontal_cortex).
 stmt(w490620_s1333, emotion, involves, insular_cortex).
 stmt(w490620_s1334, lateral_prefrontal_cortex, instance_of, anatomical_structure).
 stmt(w490620_s1335, emotion, involves, lateral_prefrontal_cortex).
 stmt(w490620_s1336, incentive_salience, instance_of, biological_process).
-stmt(w490620_s1337, ventral_tegmental_area, instance_of, anatomical_structure).
 stmt(w490620_s1338, incentive_salience, involves, ventral_tegmental_area).
 stmt(w490620_s1339, ventral_pallidum, instance_of, anatomical_structure).
 stmt(w490620_s1340, incentive_salience, involves, ventral_pallidum).
@@ -62232,7 +65451,6 @@ stmt(w490620_s1352, cognition, involves, executive_functions).
 stmt(w490620_s1353, executive_functions, has_part, attentional_control).
 stmt(w490620_s1354, attentional_control, instance_of, biological_process).
 stmt(w490620_s1355, executive_functions, has_part, cognitive_inhibition).
-stmt(w490620_s1356, cognitive_inhibition, instance_of, biological_process).
 stmt(w490620_s1357, executive_functions, has_part, working_memory).
 stmt(w490620_s1359, executive_functions, has_part, cognitive_flexibility).
 stmt(w490620_s1360, cognitive_flexibility, instance_of, biological_process).
@@ -62251,7 +65469,6 @@ stmt(w490620_s1373, fluid_intelligence, has_part, problem_solving).
 stmt(w490620_s1375, prefrontal_cortex, mediates, executive_functions).
 stmt(w490620_s1377, dorsolateral_prefrontal_cortex, also_known_as, "DLPFC").
 stmt(w490620_s1378, planning, involves, dorsolateral_prefrontal_cortex).
-stmt(w490620_s1379, anterior_cingulate_cortex, instance_of, anatomical_structure).
 stmt(w490620_s1380, planning, involves, anterior_cingulate_cortex).
 stmt(w490620_s1381, angular_prefrontal_cortex, instance_of, anatomical_structure).
 stmt(w490620_s1382, planning, involves, angular_prefrontal_cortex).
@@ -62722,7 +65939,6 @@ stmt(w490620_s1915, chemotherapy, treats, brain_tumor).
 stmt(w490620_s1916, mental_disorder, associated_with, brain).
 stmt(w490620_s1918, bipolar_disorder, subclass_of, mental_disorder).
 stmt(w490620_s1920, attention_deficit_hyperactivity_disorder, subclass_of, mental_disorder).
-stmt(w490620_s1921, tourette_syndrome, instance_of, disease).
 stmt(w490620_s1922, tourette_syndrome, subclass_of, mental_disorder).
 stmt(w490620_s1924, addiction, subclass_of, mental_disorder).
 stmt(w490620_s1926, psychotherapy, treats, mental_disorder).
@@ -63594,7 +66810,6 @@ stmt(w54176_s477, digestive_system, function, "Converts food into small, nutriti
 stmt(w54176_s478, digestive_system, converts, food).
 stmt(w54176_s480, digestive_system, produces, protein).
 stmt(w54176_s481, protein, broken_down_into, amino_acid).
-stmt(w54176_s482, amino_acid, instance_of, chemical).
 stmt(w54176_s483, digestive_system, produces, fat).
 stmt(w54176_s485, digestive_system, produces, vitamin).
 stmt(w54176_s486, vitamin, instance_of, chemical).
@@ -65931,7 +69146,6 @@ stmt(w62750956_s942, novavax, submitted, fda_fast_track_application).
 stmt(w62750956_s943, fda_fast_track_application, instance_of, concept).
 stmt(w62750956_s944, public_health_england, instance_of, organization).
 stmt(w62750956_s945, alpha_variant, discovered_by, public_health_england).
-stmt(w62750956_s946, kent, instance_of, place).
 stmt(w62750956_s947, kent, located_in, united_kingdom).
 stmt(w62750956_s948, alpha_variant, has_mutation, spike_protein_change).
 stmt(w62750956_s949, spike_protein_change, instance_of, concept).
@@ -66707,7 +69921,6 @@ stmt(w62750956_s1771, tripledemic, has_part, seasonal_influenza).
 stmt(w62750956_s1772, tripledemic, has_part, respiratory_syncytial_virus).
 stmt(w62750956_s1774, respiratory_syncytial_virus, also_known_as, "RSV").
 stmt(w62750956_s1775, tripledemic, has_part, sars_cov_2).
-stmt(w62750956_s1776, group_a_streptococcal_infection, instance_of, disease).
 stmt(w62750956_s1777, group_a_streptococcal_infection, also_known_as, "Strep A").
 stmt(w62750956_s1778, group_a_streptococcal_infection, located_in, united_kingdom).
 stmt(w62750956_s1779, group_a_streptococcal_infection, has_complication, scarlet_fever).
@@ -66970,7 +70183,6 @@ stmt(w64976_s18, attention_deficit_hyperactivity_disorder, has_symptom, hyperact
 stmt(w64976_s20, attention_deficit_hyperactivity_disorder, has_symptom, disinhibition).
 stmt(w64976_s22, attention_deficit_hyperactivity_disorder, has_symptom, executive_dysfunction).
 stmt(w64976_s24, attention_deficit_hyperactivity_disorder, has_symptom, emotional_dysregulation).
-stmt(w64976_s25, emotional_dysregulation, instance_of, symptom).
 stmt(w64976_s26, attention_deficit_hyperactivity_disorder, has_symptom, impulsivity).
 stmt(w64976_s28, attention_deficit_hyperactivity_disorder, has_symptom, impaired_working_memory).
 stmt(w64976_s29, impaired_working_memory, instance_of, symptom).
@@ -67257,7 +70469,6 @@ stmt(w64976_s340, hyperfocus, related_to, flow).
 stmt(w64976_s341, flow, instance_of, concept).
 stmt(w64976_s342, flow, definition, "Flow is an enjoyable experience of deep engagement in an activity.").
 stmt(w64976_s343, hyperfocus, related_to, perseveration).
-stmt(w64976_s344, perseveration, instance_of, symptom).
 stmt(w64976_s345, perseveration, definition, "Perseveration is difficulty disengaging or switching from an activity.").
 stmt(w64976_s346, mind_wandering, instance_of, symptom).
 stmt(w64976_s347, mind_wandering, definition, "Mind wandering is a situation in which attention drifts from the main task to personal inner thoughts.").
@@ -67383,7 +70594,6 @@ stmt(w64976_s474, dopamine_induced_inhibition, instance_of, biological_process).
 stmt(w64976_s475, drd4_7r, associated_with, attention_deficit_hyperactivity_disorder).
 stmt(w64976_s476, drd4_receptor, instance_of, protein).
 stmt(w64976_s477, drd4_receptor, subclass_of, g_protein_coupled_receptor).
-stmt(w64976_s478, g_protein_coupled_receptor, instance_of, protein).
 stmt(w64976_s479, drd4_receptor, inhibits, adenylyl_cyclase).
 stmt(w64976_s481, split_attention, caused_by, drd4_7r).
 stmt(w64976_s482, split_attention, instance_of, symptom).
@@ -67400,7 +70610,6 @@ stmt(w64976_s493, cdh13, associated_with, major_depressive_disorder).
 stmt(w64976_s494, attention_deficit_hyperactivity_disorder, associated_gene, adgrl3).
 stmt(w64976_s495, adgrl3, instance_of, gene).
 stmt(w64976_s496, adgrl3, finding, "In zebrafish, knockout of this gene causes a loss of dopaminergic function in the ventral diencephalon and the fish display a hyperactive/impulsive phenotype.").
-stmt(w64976_s497, zebrafish, instance_of, organism).
 stmt(w64976_s498, genetic_testing, not_diagnoses, attention_deficit_hyperactivity_disorder).
 stmt(w64976_s500, catecholaminergic_gene_polymorphism, predictor_of, stimulant_response).
 stmt(w64976_s501, catecholaminergic_gene_polymorphism, instance_of, gene).
@@ -67928,7 +71137,6 @@ stmt(w64976_s1099, attention_deficit_hyperactivity_disorder, comorbid_with, oppo
 stmt(w64976_s1100, tantrum, differs_from, intermittent_explosive_disorder).
 stmt(w64976_s1101, tantrum, instance_of, symptom).
 stmt(w64976_s1102, fidgeting, differs_from, tic).
-stmt(w64976_s1103, tic, instance_of, symptom).
 stmt(w64976_s1104, tourette_syndrome, has_symptom, tic).
 stmt(w64976_s1105, fidgeting, differs_from, stereotypy).
 stmt(w64976_s1107, autism_spectrum_disorder, has_symptom, stereotypy).
@@ -68031,7 +71239,6 @@ stmt(w64976_s1214, attention_deficit_hyperactivity_disorder, comorbid_with, rest
 stmt(w64976_s1215, restless_legs_syndrome, caused_by, iron_deficiency_anemia).
 stmt(w64976_s1217, restless_legs_syndrome, diagnosis_note, "Restless legs can simply be a part of ADHD and requires careful assessment to differentiate between the two disorders.").
 stmt(w64976_s1218, attention_deficit_hyperactivity_disorder, comorbid_with, delayed_sleep_phase_disorder).
-stmt(w64976_s1219, delayed_sleep_phase_disorder, instance_of, disease).
 stmt(w64976_s1220, attention_deficit_hyperactivity_disorder, increases_risk_of, substance_use_disorder).
 stmt(w64976_s1221, attention_deficit_hyperactivity_disorder, increases_risk_of, alcohol).
 stmt(w64976_s1223, attention_deficit_hyperactivity_disorder, increases_risk_of, cannabis).
@@ -69306,7 +72513,6 @@ stmt(w8221_s821, fear_of_death, part_of, survival_instinct).
 stmt(w8221_s822, survival_instinct, instance_of, behavior).
 stmt(w8221_s823, discussing_own_death, instance_of, behavior).
 stmt(w8221_s824, discomfort, caused_by, discussing_own_death).
-stmt(w8221_s825, discomfort, instance_of, symptom).
 stmt(w8221_s826, postponement_of_financial_planning, caused_by, fear_of_death).
 stmt(w8221_s827, postponement_of_financial_planning, instance_of, behavior).
 stmt(w8221_s828, postponement_of_will_preparation, caused_by, fear_of_death).
@@ -69992,7 +73198,6 @@ stmt(w9028799_s241, eukaryote, engulfed, cyanobacteria).
 stmt(w9028799_s243, cyanobacteria, subclass_of, bacteria).
 stmt(w9028799_s244, chloroplast, derived_from, cyanobacteria).
 stmt(w9028799_s246, chloroplast, found_in, algae).
-stmt(w9028799_s247, algae, instance_of, organism).
 stmt(w9028799_s248, chloroplast, found_in, plant).
 stmt(w9028799_s249, primary_endosymbiosis, instance_of, biological_process).
 stmt(w9028799_s250, primary_endosymbiosis, definition, "Primary endosymbiosis is the engulfment of cyanobacteria-like organisms by eukaryotes already containing mitochondria, leading to the formation of chloroplasts in algae and plants.").
@@ -70169,7 +73374,6 @@ stmt(w9028799_s425, specific_conditions, instance_of, concept).
 stmt(w9028799_s426, myxobacteria, forms, fruiting_body).
 stmt(w9028799_s427, fruiting_body, instance_of, anatomical_structure).
 stmt(w9028799_s428, myxobacteria, uses, quorum_sensing).
-stmt(w9028799_s429, quorum_sensing, instance_of, biological_process).
 stmt(w9028799_s430, fruiting_body, length_micrometres, 500).
 stmt(w9028799_s431, fruiting_body, cell_count, 100000).
 stmt(w9028799_s432, fruiting_body, has_feature, division_of_labour).
@@ -70202,7 +73406,6 @@ stmt(w9028799_s460, biofilm, increases, antibacterial_resistance).
 stmt(w9028799_s461, antibacterial_resistance, instance_of, concept).
 stmt(w9028799_s462, bacterial_cell, instance_of, cell_type).
 stmt(w9028799_s463, bacterial_cell, has_part, cell_membrane).
-stmt(w9028799_s464, cell_membrane, instance_of, anatomical_structure).
 stmt(w9028799_s465, cell_membrane, made_from, phospholipid).
 stmt(w9028799_s466, phospholipid, instance_of, chemical).
 stmt(w9028799_s467, cell_membrane, function, "Encloses the contents of the cell and acts as a barrier to hold nutrients, proteins and other essential components within the cell.").
@@ -99645,6 +102848,846 @@ meta(w19356_s1818, condition, captive).
 meta(w19356_s1822, qualifier, "careful, individually tailored").
 meta(w19356_s1827, qualifier, "on rare occasions").
 meta(w19356_s1828, population, disturbed_chimpanzees).
+meta(w20082214_s20, reason, "caused by the obsession").
+meta(w20082214_s30, qualifier, before).
+meta(w20082214_s39, qualifier, "certain drugs and medications").
+meta(w20082214_s41, qualifier, "clinically based on symptoms").
+meta(w20082214_s43, role, gold_standard).
+meta(w20082214_s43, qualifier, "to assess severity").
+meta(w20082214_s46, condition, obsessive_compulsive_disorder).
+meta(w20082214_s60, qualifier, first_line).
+meta(w20082214_s70, qualifier, first_line).
+meta(w20082214_s75, qualifier, adjunctive).
+meta(w20082214_s82, relation_as_written, causes).
+meta(w20082214_s84, relation_as_written, causes).
+meta(w20082214_s86, relation_as_written, causes).
+meta(w20082214_s94, qualifier, common).
+meta(w20082214_s97, qualifier, common).
+meta(w20082214_s100, qualifier, common).
+meta(w20082214_s103, qualifier, common).
+meta(w20082214_s106, qualifier, common).
+meta(w20082214_s109, qualifier, temporarily).
+meta(w20082214_s125, qualifier, at_least).
+meta(w20082214_s125, condition, "typically").
+meta(w20082214_s125, relation_as_written, duration_hours_per_day).
+meta(w20082214_s128, qualifier, temporarily).
+meta(w20082214_s129, qualifier, "over time").
+meta(w20082214_s130, qualifier, usually).
+meta(w20082214_s130, reason, "Many adults with OCD recognize their rituals as irrational yet continue them to reduce anxiety.").
+meta(w20082214_s139, qualifier, "such as childhood trauma").
+meta(w20082214_s146, qualifier, "certain medications or drugs").
+meta(w20082214_s147, population, children).
+meta(w20082214_s147, qualifier, "in some children").
+meta(w20082214_s147, certainty, possible).
+meta(w20082214_s150, certainty, possible).
+meta(w20082214_s150, qualifier, "influencing compulsive behaviors").
+meta(w20082214_s154, qualifier, abnormalities).
+meta(w20082214_s158, qualifier, dysregulation).
+meta(w20082214_s160, qualifier, dysregulation).
+meta(w20082214_s162, qualifier, dysregulation).
+meta(w20082214_s164, qualifier, "general increase").
+meta(w20082214_s167, qualifier, "long-lasting, with periods of severe symptoms followed by periods of improvement").
+meta(w20082214_s173, reason, "Treatment response is usually reflected by improved Y-BOCS scores.").
+meta(w20082214_s174, qualifier, first_line).
+meta(w20082214_s178, qualifier, first_line).
+meta(w20082214_s178, condition, "either alone or both in combination").
+meta(w20082214_s184, qualifier, second_line).
+meta(w20082214_s185, qualifier, second_line).
+meta(w20082214_s185, role, augmentation).
+meta(w20082214_s187, qualifier, last_resort).
+meta(w20082214_s190, reason, "Certain groups of symptoms usually occur together as dimensions or clusters, which may reflect an underlying process.").
+meta(w20082214_s193, qualifier, between).
+meta(w20082214_s193, low, 3).
+meta(w20082214_s193, high, 5).
+meta(w20082214_s194, claimed_by, meta_analytic_review_of_ocd_symptom_structure).
+meta(w20082214_s194, qualifier, "four-factor structure found most reliable").
+meta(w20082214_s196, claimed_by, meta_analytic_review_of_ocd_symptom_structure).
+meta(w20082214_s198, claimed_by, meta_analytic_review_of_ocd_symptom_structure).
+meta(w20082214_s200, claimed_by, meta_analytic_review_of_ocd_symptom_structure).
+meta(w20082214_s202, claimed_by, meta_analytic_review_of_ocd_symptom_structure).
+meta(w20082214_s204, qualifier, highly).
+meta(w20082214_s207, qualifier, highly).
+meta(w20082214_s210, qualifier, highly).
+meta(w20082214_s211, qualifier, highly).
+meta(w20082214_s214, qualifier, highly).
+meta(w20082214_s217, qualifier, highly).
+meta(w20082214_s220, qualifier, highly).
+meta(w20082214_s223, qualifier, highly).
+meta(w20082214_s224, qualifier, highly).
+meta(w20082214_s227, qualifier, "only hoarding-related obsessions and compulsions").
+meta(w20082214_s232, population, boys).
+meta(w20082214_s232, qualifier, average).
+meta(w20082214_s232, claimed_by, one_study).
+meta(w20082214_s235, population, girls).
+meta(w20082214_s235, qualifier, average).
+meta(w20082214_s235, claimed_by, one_study).
+meta(w20082214_s237, population, children).
+meta(w20082214_s237, qualifier, often).
+meta(w20082214_s239, population, children).
+meta(w20082214_s239, qualifier, often).
+meta(w20082214_s241, population, children).
+meta(w20082214_s241, qualifier, often).
+meta(w20082214_s242, population, children).
+meta(w20082214_s242, qualifier, often).
+meta(w20082214_s244, population, children).
+meta(w20082214_s244, qualifier, "children with OCD are more likely to struggle in school").
+meta(w20082214_s246, population, children).
+meta(w20082214_s246, qualifier, "children with OCD are more likely to experience difficulties in social situations").
+meta(w20082214_s248, population, men).
+meta(w20082214_s248, qualifier, average).
+meta(w20082214_s248, condition, "study of both adults and children").
+meta(w20082214_s250, population, women).
+meta(w20082214_s250, qualifier, average).
+meta(w20082214_s250, condition, "study of both adults and children").
+meta(w20082214_s252, certainty, uncertain).
+meta(w20082214_s252, qualifier, "Some studies have shown it; other studies have not been able to validate this finding.").
+meta(w20082214_s256, population, women).
+meta(w20082214_s256, value, 62).
+meta(w20082214_s256, unit, percent_of_participants).
+meta(w20082214_s256, claimed_by, one_study).
+meta(w20082214_s258, qualifier, under).
+meta(w20082214_s258, condition, "mean age of onset across all demographics and studies").
+meta(w20082214_s261, qualifier, "associated with improved performance").
+meta(w20082214_s265, qualifier, "associated with improved performance").
+meta(w20082214_s269, qualifier, "neuroimaging studies have not been comprehensive enough to draw conclusions").
+meta(w20082214_s276, qualifier, consistently).
+meta(w20082214_s278, condition, "from a neuropsychological perspective").
+meta(w20082214_s281, population, adults).
+meta(w20082214_s281, qualifier, "adults with OCD have exhibited more ADHD symptoms than adults without OCD").
+meta(w20082214_s283, population, adults).
+meta(w20082214_s283, qualifier, "adults with OCD have exhibited more ASD symptoms than adults without OCD").
+meta(w20082214_s287, qualifier, "thoughts that recur and persist despite efforts to ignore or confront them").
+meta(w20082214_s290, qualifier, "within and among individuals").
+meta(w20082214_s307, qualifier, "intrusive thoughts related to relationship rightness").
+meta(w20082214_s318, qualifier, common).
+meta(w20082214_s324, qualifier, "for example going to Hell").
+meta(w20082214_s326, qualifier, common).
+meta(w20082214_s334, qualifier, "can appear so to the affected individual and to those around them").
+meta(w20082214_s338, relation_as_written, causes).
+meta(w20082214_s340, relation_as_written, causes).
+meta(w20082214_s342, relation_as_written, causes).
+meta(w20082214_s354, qualifier, "some act compulsively to mitigate the anxiety that stems from obsessive thoughts").
+meta(w20082214_s356, relation_as_written, has_subtype).
+meta(w20082214_s359, relation_as_written, has_subtype).
+meta(w20082214_s363, reason, "The reasoning behind compulsions is so idiosyncratic or distorted that it results in significant distress, personally or for those around the affected individual.").
+meta(w20082214_s363, relation_as_written, causes).
+meta(w20082214_s374, qualifier, "some individuals are aware that their behaviors are not rational but feel compelled to follow through with them").
+meta(w20082214_s378, qualifier, often).
+meta(w20082214_s379, qualifier, common).
+meta(w20082214_s384, qualifier, common).
+meta(w20082214_s388, qualifier, usually).
+meta(w20082214_s390, qualifier, usually).
+meta(w20082214_s392, qualifier, usually).
+meta(w20082214_s394, qualifier, "whether behaviors qualify as compulsions or mere habit depends on the context in which they are performed").
+meta(w20082214_s398, reason, "Habits tend to bring efficiency to one's life, while compulsions tend to disrupt it.").
+meta(w20082214_s403, reason, "Tics are usually not as complex and not precipitated by obsessions.").
+meta(w20082214_s405, reason, "Stereotyped movements are usually not as complex and not precipitated by obsessions.").
+meta(w20082214_s408, qualifier, "it can sometimes be difficult to tell the difference").
+meta(w20082214_s411, qualifier, lifetime).
+meta(w20082214_s411, value, 10).
+meta(w20082214_s411, low, 10).
+meta(w20082214_s411, high, 40).
+meta(w20082214_s411, unit, percent).
+meta(w20082214_s412, qualifier, "people with OCD are aware that the relief is only temporary and that intrusive thoughts will return").
+meta(w20082214_s413, qualifier, "some affected individuals").
+meta(w20082214_s415, qualifier, "a compulsion directly related to the obsession: someone obsessed with contamination compulsively washing their hands; compulsions can also be unrelated to the obsession").
+meta(w20082214_s425, condition, "washing hands obsessively with antibacterial soap and hot water").
+meta(w20082214_s425, qualifier, "can make the skin red and raw").
+meta(w20082214_s425, relation_as_written, causes).
+meta(w20082214_s430, qualifier, often).
+meta(w20082214_s433, qualifier, "can continue for as long as the affected person needs it to in order to feel safe").
+meta(w20082214_s443, qualifier, excessive).
+meta(w20082214_s446, low, 50).
+meta(w20082214_s446, high, 60).
+meta(w20082214_s446, qualifier, "as many as").
+meta(w20082214_s446, claimed_by, "one estimate").
+meta(w20082214_s446, condition, "OCD without overt compulsions").
+meta(w20082214_s451, qualifier, "identifies a continuum for the level of insight in OCD, from good insight (least severe) to no insight (most severe)").
+meta(w20082214_s452, claimed_by, dsm_5).
+meta(w20082214_s454, order, 1).
+meta(w20082214_s460, order, 2).
+meta(w20082214_s463, order, 3).
+meta(w20082214_s471, qualifier, about).
+meta(w20082214_s471, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s473, qualifier, at_most).
+meta(w20082214_s473, condition, "diagnosed as absent/delusional").
+meta(w20082214_s474, condition, "when cases of OCD with no insight become severe, affected individuals have an unshakable belief in the reality of their delusions").
+meta(w20082214_s479, qualifier, "in some people").
+meta(w20082214_s482, reason, "People with overvalued ideas may be unwilling to cooperate, at least initially.").
+meta(w20082214_s482, relation_as_written, hampers).
+meta(w20082214_s484, qualifier, "characterized on a spectrum ranging from obsessive doubt to delusional conviction").
+meta(w20082214_s486, place, united_states).
+meta(w20082214_s486, qualifier, "considered most akin, especially when considering belief strength as one of an idea's key identifiers").
+meta(w20082214_s488, condition, "severe and frequent overvalued ideas").
+meta(w20082214_s491, population, adolescents).
+meta(w20082214_s494, qualifier, "currently considered a poor indicator of prognosis").
+meta(w20082214_s498, qualifier, "reliable quantitative method").
+meta(w20082214_s498, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s501, certainty, uncertain).
+meta(w20082214_s501, qualifier, "once believed, but this does not appear to necessarily be the case").
+meta(w20082214_s503, qualifier, "mild but wide-ranging; sometimes").
+meta(w20082214_s503, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s507, qualifier, "most significantly").
+meta(w20082214_s507, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s509, qualifier, "to a lesser extent").
+meta(w20082214_s509, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s511, qualifier, "to a lesser extent").
+meta(w20082214_s511, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s513, qualifier, "to a lesser extent").
+meta(w20082214_s513, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s515, qualifier, "to a lesser extent").
+meta(w20082214_s515, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s517, qualifier, "not significantly affected").
+meta(w20082214_s517, claimed_by, review_2013_ocd_cognition).
+meta(w20082214_s519, qualifier, "formulating an organizational strategy for coding information").
+meta(w20082214_s527, qualifier, "specific subtypes of symptom dimensions are associated with specific cognitive deficits").
+meta(w20082214_s529, value, 8).
+meta(w20082214_s529, unit, "out of ten cognitive tests").
+meta(w20082214_s529, claimed_by, meta_analysis_washing_vs_checking).
+meta(w20082214_s533, certainty, possible).
+meta(w20082214_s535, certainty, possible).
+meta(w20082214_s540, population, children).
+meta(w20082214_s540, low, 1).
+meta(w20082214_s540, high, 2).
+meta(w20082214_s540, qualifier, about).
+meta(w20082214_s541, qualifier, "most often develops during childhood or adolescence").
+meta(w20082214_s541, claimed_by, international_ocd_onset_study).
+meta(w20082214_s544, claimed_by, international_ocd_onset_study).
+meta(w20082214_s546, condition, "symptoms developed during childhood (age 12 and under)").
+meta(w20082214_s546, claimed_by, international_ocd_onset_study).
+meta(w20082214_s547, condition, "symptoms developed during adolescence (ages 13-17)").
+meta(w20082214_s547, claimed_by, international_ocd_onset_study).
+meta(w20082214_s552, qualifier, "clinical presentation in children shares many similarities with that observed in adults").
+meta(w20082214_s555, qualifier, about).
+meta(w20082214_s555, condition, "phenotypic heritability").
+meta(w20082214_s556, low, 10).
+meta(w20082214_s556, high, 14).
+meta(w20082214_s556, qualifier, "symptoms tend to develop more frequently at these ages").
+meta(w20082214_s557, population, children).
+meta(w20082214_s557, qualifier, "males display symptoms at an earlier age and at a more severe level than females").
+meta(w20082214_s557, relation_as_written, earlier_onset_in).
+meta(w20082214_s558, population, children).
+meta(w20082214_s559, relation_as_written, has_subtype).
+meta(w20082214_s561, relation_as_written, has_subtype).
+meta(w20082214_s563, qualifier, at_least).
+meta(w20082214_s567, role, gold_standard).
+meta(w20082214_s568, qualifier, "follows the Y-BOCS format with a Symptom Checklist adapted for developmental appropriateness").
+meta(w20082214_s569, condition, "in the rating of overall severity").
+meta(w20082214_s571, qualifier, good).
+meta(w20082214_s571, condition, "with clinician-rated OCD severity").
+meta(w20082214_s573, qualifier, "good to fair").
+meta(w20082214_s573, condition, "from measures of closely related anxiety, depression and tic severity").
+meta(w20082214_s579, unit, percent_reduction).
+meta(w20082214_s579, condition, "reduction in CY-BOCS total score").
+meta(w20082214_s581, unit, percent_reduction).
+meta(w20082214_s581, low, 45).
+meta(w20082214_s581, high, 50).
+meta(w20082214_s581, condition, "reduction in CY-BOCS Total Severity score").
+meta(w20082214_s582, unit, cy_bocs_score).
+meta(w20082214_s582, qualifier, "score below 15, as an alternative criterion").
+meta(w20082214_s586, population, children).
+meta(w20082214_s586, qualifier, "sufficient accuracy in identifying children and adolescents who may require additional evaluation for OCD").
+meta(w20082214_s590, population, children).
+meta(w20082214_s590, qualifier, "dichotomous tool for whether obsessions and compulsions are present or absent").
+meta(w20082214_s593, qualifier, first_line).
+meta(w20082214_s593, condition, "mild to moderate cases").
+meta(w20082214_s594, condition, "moderate to severe cases of OCD in children").
+meta(w20082214_s594, modality, recommended).
+meta(w20082214_s595, qualifier, first_line).
+meta(w20082214_s595, claimed_by, american_academy_of_child_and_adolescent_psychiatry).
+meta(w20082214_s602, population, children).
+meta(w20082214_s602, qualifier, "medication in addition to a CBT intervention like ERP is more beneficial than only using medication").
+meta(w20082214_s605, qualifier, frequently).
+meta(w20082214_s628, value, 50).
+meta(w20082214_s628, unit, percent).
+meta(w20082214_s628, qualifier, over).
+meta(w20082214_s631, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s631, qualifier, "future suicide attempts").
+meta(w20082214_s633, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s634, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s637, population, women).
+meta(w20082214_s637, value, 18).
+meta(w20082214_s637, low, 18).
+meta(w20082214_s637, high, 34).
+meta(w20082214_s637, unit, percent).
+meta(w20082214_s637, qualifier, "scored positively on an inventory measuring disordered eating").
+meta(w20082214_s638, value, 7).
+meta(w20082214_s638, unit, percent).
+meta(w20082214_s638, qualifier, "likely to have an eating disorder").
+meta(w20082214_s638, claimed_by, another_study).
+meta(w20082214_s640, population, men).
+meta(w20082214_s640, value, 5).
+meta(w20082214_s640, unit, percent).
+meta(w20082214_s640, qualifier, "fewer than").
+meta(w20082214_s641, qualifier, "substantially higher rate than the general public").
+meta(w20082214_s645, qualifier, "consistently associated with greater sleep disturbance").
+meta(w20082214_s655, qualifier, "some research has demonstrated a link").
+meta(w20082214_s657, reason, "likely as a way of coping with the heightened levels of anxiety").
+meta(w20082214_s659, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s659, certainty, possible).
+meta(w20082214_s660, qualifier, "extremely prevalent").
+meta(w20082214_s661, claimed_by, mineka_watson_and_clark_1998).
+meta(w20082214_s661, reason, "One explanation for the high depression rate among OCD populations: people with OCD, or any other anxiety disorder, may feel out of control.").
+meta(w20082214_s669, reason, "disorder in which perseveration is a possible feature").
+meta(w20082214_s670, reason, "disorder in which perseveration is a possible feature").
+meta(w20082214_s673, reason, "disorder in which perseveration is a possible feature").
+meta(w20082214_s675, reason, "disorder in which perseveration is a possible feature").
+meta(w20082214_s678, certainty, possible).
+meta(w20082214_s679, certainty, possible).
+meta(w20082214_s685, qualifier, lifetime).
+meta(w20082214_s685, value, 60).
+meta(w20082214_s685, low, 60).
+meta(w20082214_s685, high, 80).
+meta(w20082214_s685, unit, percent).
+meta(w20082214_s687, low, 19).
+meta(w20082214_s687, high, 90).
+meta(w20082214_s687, reason, "range reflects methodological differences").
+meta(w20082214_s687, condition, "comorbidity with bipolar disorder and major depressive disorder").
+meta(w20082214_s688, value, 9).
+meta(w20082214_s688, low, 9).
+meta(w20082214_s688, high, 35).
+meta(w20082214_s688, unit, percent).
+meta(w20082214_s688, qualifier, "of those with bipolar disorder also have OCD").
+meta(w20082214_s689, population, general_population).
+meta(w20082214_s689, low, 1).
+meta(w20082214_s689, high, 2).
+meta(w20082214_s689, qualifier, "compared with 9-35% in bipolar disorder").
+meta(w20082214_s691, value, 50).
+meta(w20082214_s691, unit, percent).
+meta(w20082214_s691, qualifier, about).
+meta(w20082214_s693, value, 50).
+meta(w20082214_s693, unit, percent).
+meta(w20082214_s693, qualifier, about).
+meta(w20082214_s696, value, 22).
+meta(w20082214_s696, unit, percent).
+meta(w20082214_s696, qualifier, lifetime).
+meta(w20082214_s698, value, 18).
+meta(w20082214_s698, unit, percent).
+meta(w20082214_s698, qualifier, lifetime).
+meta(w20082214_s699, value, 12).
+meta(w20082214_s699, unit, percent).
+meta(w20082214_s699, qualifier, lifetime).
+meta(w20082214_s701, value, 30).
+meta(w20082214_s701, unit, percent).
+meta(w20082214_s701, qualifier, lifetime).
+meta(w20082214_s702, value, 51).
+meta(w20082214_s702, unit, percent).
+meta(w20082214_s702, qualifier, "as high as").
+meta(w20082214_s703, certainty, probable).
+meta(w20082214_s703, qualifier, "both environmental and genetic factors are believed to play a role").
+meta(w20082214_s705, certainty, probable).
+meta(w20082214_s709, qualifier, "other stress-inducing events").
+meta(w20082214_s714, qualifier, some).
+meta(w20082214_s726, qualifier, "in some people").
+meta(w20082214_s727, qualifier, "in some people, particularly individuals with schizophrenia").
+meta(w20082214_s730, qualifier, "in some people, particularly individuals with schizophrenia").
+meta(w20082214_s734, population, schizophrenia).
+meta(w20082214_s735, order, 1).
+meta(w20082214_s736, order, 2).
+meta(w20082214_s737, order, 3).
+meta(w20082214_s738, order, 4).
+meta(w20082214_s739, qualifier, about).
+meta(w20082214_s739, condition, "symptoms should last a substantial period of time").
+meta(w20082214_s742, qualifier, "some genetic components appear to be involved").
+meta(w20082214_s745, condition, "both twins affected by OCD").
+meta(w20082214_s747, qualifier, "individuals with OCD are more likely than matched controls to have first-degree family members with the same disorders").
+meta(w20082214_s751, qualifier, "much stronger familial link").
+meta(w20082214_s754, qualifier, about).
+meta(w20082214_s754, condition, "estimated heritability").
+meta(w20082214_s755, certainty, probable).
+meta(w20082214_s761, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s761, qualifier, significant).
+meta(w20082214_s762, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s763, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s763, qualifier, "likely causal gene").
+meta(w20082214_s766, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s766, qualifier, "likely causal gene").
+meta(w20082214_s769, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s769, qualifier, "likely causal gene").
+meta(w20082214_s772, qualifier, about).
+meta(w20082214_s772, claimed_by, ocd_genome_wide_association_study).
+meta(w20082214_s772, condition, "variants explaining most of its heritability").
+meta(w20082214_s772, relation_as_written, genetic_variant_count).
+meta(w20082214_s775, place, hippocampus).
+meta(w20082214_s777, place, cerebral_cortex).
+meta(w20082214_s788, qualifier, "suggesting a strong etiology").
+meta(w20082214_s788, relation_as_written, genetic_correlation_with).
+meta(w20082214_s790, qualifier, "greater risk as genetic relatedness increases; first- and second-degree relatives").
+meta(w20082214_s797, qualifier, "in unrelated families with OCD").
+meta(w20082214_s799, population, caucasians).
+meta(w20082214_s799, claimed_by, systematic_review_of_serotonin_transporter_alleles).
+meta(w20082214_s804, claimed_by, another_meta_analysis).
+meta(w20082214_s807, claimed_by, another_meta_analysis).
+meta(w20082214_s810, qualifier, "SNPs near BTBD3 in a trio-based analysis; no SNP reached significance with case-control data").
+meta(w20082214_s810, certainty, uncertain).
+meta(w20082214_s813, qualifier, "two SNPs in DLGAP1 in a trio-based analysis; no SNP reached significance with case-control data").
+meta(w20082214_s813, certainty, uncertain).
+meta(w20082214_s816, qualifier, "small but significant association with a polymorphism").
+meta(w20082214_s816, claimed_by, one_meta_analysis).
+meta(w20082214_s820, population, men).
+meta(w20082214_s820, claimed_by, one_meta_analysis).
+meta(w20082214_s820, certainty, uncertain).
+meta(w20082214_s821, claimed_by, another_meta_analysis).
+meta(w20082214_s821, certainty, uncertain).
+meta(w20082214_s824, claimed_by, evolutionary_psychologists).
+meta(w20082214_s824, certainty, possible).
+meta(w20082214_s828, claimed_by, evolutionary_psychologists).
+meta(w20082214_s828, certainty, possible).
+meta(w20082214_s829, claimed_by, evolutionary_psychologists).
+meta(w20082214_s836, certainty, uncertain).
+meta(w20082214_s836, qualifier, "there appears to be a connection, but such a connection is not clear").
+meta(w20082214_s838, qualifier, "in some people, in certain areas").
+meta(w20082214_s840, qualifier, "in some people").
+meta(w20082214_s845, certainty, probable).
+meta(w20082214_s847, certainty, probable).
+meta(w20082214_s849, certainty, probable).
+meta(w20082214_s851, certainty, probable).
+meta(w20082214_s855, certainty, possible).
+meta(w20082214_s858, certainty, possible).
+meta(w20082214_s858, qualifier, "controversial hypothesis; some cases of rapid onset in children and adolescents").
+meta(w20082214_s858, population, children).
+meta(w20082214_s859, certainty, possible).
+meta(w20082214_s859, qualifier, "hypothesized in a subset of children").
+meta(w20082214_s861, certainty, possible).
+meta(w20082214_s861, qualifier, "hypothesized in a subset of children").
+meta(w20082214_s862, qualifier, "currently unsupported by sufficient data").
+meta(w20082214_s866, reason, "proposed because the PANDAS hypothesis is unsupported by sufficient data").
+meta(w20082214_s871, certainty, possible).
+meta(w20082214_s871, qualifier, "does not exclude GABHS infections as a cause in a subset of individuals").
+meta(w20082214_s872, certainty, possible).
+meta(w20082214_s872, qualifier, "does not exclude GABHS infections as a cause in a subset of individuals").
+meta(w20082214_s874, qualifier, "focus of clinical and laboratory research").
+meta(w20082214_s880, qualifier, "increased risk of having anti-basal ganglia antibodies in those with OCD versus the general population").
+meta(w20082214_s880, claimed_by, review_of_anti_basal_ganglia_antibody_studies).
+meta(w20082214_s884, certainty, possible).
+meta(w20082214_s886, certainty, possible).
+meta(w20082214_s888, certainty, possible).
+meta(w20082214_s890, qualifier, sometimes).
+meta(w20082214_s892, qualifier, sometimes).
+meta(w20082214_s894, qualifier, sometimes).
+meta(w20082214_s896, claimed_by, some_studies).
+meta(w20082214_s896, qualifier, "more research is needed to understand this relationship better").
+meta(w20082214_s900, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s903, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s903, qualifier, left).
+meta(w20082214_s906, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s906, qualifier, right).
+meta(w20082214_s908, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s908, qualifier, left).
+meta(w20082214_s910, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s912, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s913, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s913, qualifier, right).
+meta(w20082214_s915, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s915, qualifier, "left; weaker focus").
+meta(w20082214_s917, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s917, qualifier, "weaker focus").
+meta(w20082214_s919, claimed_by, symptom_provocation_neuroimaging).
+meta(w20082214_s919, qualifier, "weaker focus").
+meta(w20082214_s922, claimed_by, older_ocd_neuroimaging_meta_analysis).
+meta(w20082214_s922, qualifier, "the only consistent functional neuroimaging finding").
+meta(w20082214_s924, claimed_by, older_ocd_neuroimaging_meta_analysis).
+meta(w20082214_s924, qualifier, "the only consistent functional neuroimaging finding").
+meta(w20082214_s927, claimed_by, older_ocd_neuroimaging_meta_analysis).
+meta(w20082214_s927, certainty, uncertain).
+meta(w20082214_s927, qualifier, "activation abnormalities too inconsistent").
+meta(w20082214_s932, condition, "nonaffective tasks").
+meta(w20082214_s932, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s935, condition, "nonaffective tasks").
+meta(w20082214_s935, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s936, condition, "nonaffective tasks").
+meta(w20082214_s936, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s937, condition, "nonaffective tasks").
+meta(w20082214_s937, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s939, condition, "nonaffective tasks").
+meta(w20082214_s939, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s942, condition, "nonaffective tasks").
+meta(w20082214_s942, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s945, condition, "affective tasks").
+meta(w20082214_s945, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s947, condition, "affective tasks").
+meta(w20082214_s947, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s948, condition, "affective tasks").
+meta(w20082214_s948, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s950, condition, "affective tasks").
+meta(w20082214_s950, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s952, condition, "affective tasks").
+meta(w20082214_s952, claimed_by, affective_vs_nonaffective_task_meta_analysis).
+meta(w20082214_s953, certainty, possible).
+meta(w20082214_s953, reason, "The involvement of the cortico-striato-thalamo-cortical loop and high comorbidity have led some to draw a link; observed similarities include dysfunction of the anterior cingulate cortex and prefrontal cortex and shared deficits in executive functions.").
+meta(w20082214_s954, qualifier, dysfunction).
+meta(w20082214_s955, qualifier, dysfunction).
+meta(w20082214_s957, qualifier, dysfunction).
+meta(w20082214_s958, reason, "Involvement of the orbitofrontal cortex and dorsolateral prefrontal cortex is shared with bipolar disorder and may explain the high degree of comorbidity.").
+meta(w20082214_s961, qualifier, "related to executive function").
+meta(w20082214_s963, place, lenticular_nucleus).
+meta(w20082214_s963, qualifier, "bilateral, extending to the caudate nuclei").
+meta(w20082214_s966, place, dorsal_medial_frontal_anterior_cingulate_gyri).
+meta(w20082214_s966, qualifier, bilateral).
+meta(w20082214_s969, place, lenticular_nucleus).
+meta(w20082214_s969, qualifier, "bilateral lenticular/caudate nuclei; contrasts with the increase seen in OCD").
+meta(w20082214_s970, place, dorsal_medial_frontal_anterior_cingulate_gyri).
+meta(w20082214_s970, qualifier, bilateral).
+meta(w20082214_s971, reason, "People with OCD show increased grey matter volumes in bilateral lenticular nuclei, whereas people with other anxiety disorders show decreased volumes there.").
+meta(w20082214_s972, place, anterior_midline_tracts).
+meta(w20082214_s975, place, anterior_midline_tracts).
+meta(w20082214_s975, qualifier, "possibly indicating increased fiber crossings").
+meta(w20082214_s978, order, 1).
+meta(w20082214_s979, qualifier, "observed structural and functional abnormalities").
+meta(w20082214_s985, order, 2).
+meta(w20082214_s986, qualifier, "observed functional and structural differences").
+meta(w20082214_s990, claimed_by, "one proposed model").
+meta(w20082214_s990, relation_as_written, causes).
+meta(w20082214_s992, claimed_by, "one proposed model").
+meta(w20082214_s992, relation_as_written, causes).
+meta(w20082214_s995, claimed_by, "one proposed model").
+meta(w20082214_s995, relation_as_written, causes).
+meta(w20082214_s997, claimed_by, "one proposed model").
+meta(w20082214_s997, relation_as_written, causes).
+meta(w20082214_s1001, qualifier, hyperactivity).
+meta(w20082214_s1002, qualifier, hyperactivity).
+meta(w20082214_s1018, partner, insular_cortex).
+meta(w20082214_s1019, reason, "Neuroimaging differentiating content of intrusive thoughts has found differences between aggressive and taboo thoughts.").
+meta(w20082214_s1023, condition, "when anticipating monetary reward").
+meta(w20082214_s1026, partner, orbitofrontal_cortex).
+meta(w20082214_s1029, condition, "to fearful stimuli").
+meta(w20082214_s1031, condition, "when exposed to positively valenced stimuli").
+meta(w20082214_s1034, qualifier, "effectively alleviates").
+meta(w20082214_s1035, qualifier, "effectively alleviates").
+meta(w20082214_s1041, reason, "formulated from the observation of the efficacy of antidepressants in OCD").
+meta(w20082214_s1045, certainty, possible).
+meta(w20082214_s1049, certainty, uncertain).
+meta(w20082214_s1049, qualifier, "conflicting results: higher and lower binding potentials, normalized by SSRI treatment").
+meta(w20082214_s1050, certainty, uncertain).
+meta(w20082214_s1050, qualifier, "conflicting results: higher and lower binding potentials, normalized by SSRI treatment").
+meta(w20082214_s1051, qualifier, "evidence points towards it despite inconsistencies in the types of abnormalities found").
+meta(w20082214_s1053, condition, "in people who have successfully responded to SSRI medication").
+meta(w20082214_s1053, reason, "believed to be caused by increased stimulation of serotonin receptors 5-HT2A and 5-HT2C").
+meta(w20082214_s1055, certainty, probable).
+meta(w20082214_s1056, certainty, probable).
+meta(w20082214_s1061, qualifier, implicated).
+meta(w20082214_s1061, relation_as_written, causes).
+meta(w20082214_s1063, qualifier, implicated).
+meta(w20082214_s1063, relation_as_written, causes).
+meta(w20082214_s1065, qualifier, implicated).
+meta(w20082214_s1065, relation_as_written, causes).
+meta(w20082214_s1069, claimed_by, review_2020_ocd_dopamine).
+meta(w20082214_s1071, claimed_by, review_2020_ocd_dopamine).
+meta(w20082214_s1074, place, nucleus_accumbens).
+meta(w20082214_s1074, qualifier, "increased dopamine release correlates with improvement in symptoms").
+meta(w20082214_s1076, certainty, possible).
+meta(w20082214_s1076, reason, "Increased dopamine release in the nucleus accumbens after deep brain stimulation correlates with improvement in symptoms.").
+meta(w20082214_s1076, relation_as_written, causes).
+meta(w20082214_s1078, place, medial_prefrontal_cortex).
+meta(w20082214_s1079, certainty, possible).
+meta(w20082214_s1079, qualifier, "thought to reflect neuron density or functionality, although the exact interpretation has not been established").
+meta(w20082214_s1087, qualifier, "some glutamatergic drugs are effective").
+meta(w20082214_s1088, reason, "Increased cerebrospinal glutamate, inconsistently observed neuroimaging abnormalities, and the efficacy of some glutamatergic drugs such as riluzole have implicated glutamate in OCD.").
+meta(w20082214_s1100, qualifier, "like other mental and behavioral health disorders, it cannot be diagnosed by a medical exam, nor can any medical exam predict it").
+meta(w20082214_s1105, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1106, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1107, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1109, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1110, reason, "Many people without OCD perform actions often associated with OCD, such as ordering items in a pantry by height; the person with clinically significant OCD must perform these actions to avoid significant psychological distress.").
+meta(w20082214_s1112, qualifier, "these activities are not logically or practically connected to the issue, or they are excessive").
+meta(w20082214_s1113, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1114, unit, hours_per_day).
+meta(w20082214_s1114, qualifier, "often more than one hour per day spent on obsessions or compulsions").
+meta(w20082214_s1125, condition, obsessive_compulsive_disorder).
+meta(w20082214_s1129, claimed_by, systematic_review_2025_cbcl_ocs).
+meta(w20082214_s1129, qualifier, "in identifying children likely to have OCD; may help guide referrals for specialist evaluation").
+meta(w20082214_s1139, qualifier, "common type of obsessive thought").
+meta(w20082214_s1142, qualifier, "common type of obsessive thought").
+meta(w20082214_s1145, qualifier, "common type of obsessive thought").
+meta(w20082214_s1148, qualifier, "common type of obsessive thought").
+meta(w20082214_s1151, qualifier, "common type of obsessive thought").
+meta(w20082214_s1155, qualifier, sometimes).
+meta(w20082214_s1156, claimed_by, diagnostic_and_statistical_manual_of_mental_disorders).
+meta(w20082214_s1157, qualifier, "if the obsessions and compulsions could be better described by trichotillomania, it would not be diagnosed as OCD").
+meta(w20082214_s1158, qualifier, "often goes hand in hand with other mental disorders; one may be diagnosed with multiple mental disorders at once").
+meta(w20082214_s1159, qualifier, "three levels: good/fair, poor and absent/delusional").
+meta(w20082214_s1160, qualifier, lifetime).
+meta(w20082214_s1160, value, 30).
+meta(w20082214_s1160, unit, percent).
+meta(w20082214_s1160, condition, "as many as").
+meta(w20082214_s1161, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s1164, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s1164, qualifier, "jerking body parts").
+meta(w20082214_s1167, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s1167, qualifier, "shrugging body parts").
+meta(w20082214_s1170, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s1173, population, people_with_obsessive_compulsive_disorder).
+meta(w20082214_s1177, year, 2022).
+meta(w20082214_s1178, qualifier, "participants under the age of 27.25 had a significantly faster time between onset of OCD tendencies and formal diagnosis").
+meta(w20082214_s1178, value, 27.25).
+meta(w20082214_s1178, unit, years_of_age).
+meta(w20082214_s1178, claimed_by, one_study).
+meta(w20082214_s1180, qualifier, "often confused with the separate condition").
+meta(w20082214_s1181, reason, "OCD is egodystonic, experienced as inconsistent with the individual's self-concept; OCPD is egosyntonic, accepted as compatible with the person's self-image.").
+meta(w20082214_s1183, qualifier, "much distress, as egodystonic disorders go against a person's self-concept").
+meta(w20082214_s1183, relation_as_written, causes).
+meta(w20082214_s1190, qualifier, first_line).
+meta(w20082214_s1192, qualifier, "the more often compulsions are repeated, the more weakened memory trust becomes").
+meta(w20082214_s1194, qualifier, "increases compulsion frequency, continuing the cycle").
+meta(w20082214_s1196, order, 1).
+meta(w20082214_s1199, order, 2).
+meta(w20082214_s1202, qualifier, "patients gradually learn to tolerate the discomfort and anxiety associated with not performing their compulsions").
+meta(w20082214_s1204, role, add_on).
+meta(w20082214_s1204, condition, "when SSRI medication does not effectively treat OCD symptoms, or vice versa for individuals who begin with psychotherapy").
+meta(w20082214_s1204, qualifier, "add-on treatment of choice for many patients").
+meta(w20082214_s1205, reason, "it does not rely on medication").
+meta(w20082214_s1205, qualifier, some).
+meta(w20082214_s1207, qualifier, "up to").
+meta(w20082214_s1207, reason, "due to symptom severity").
+meta(w20082214_s1208, low, 12).
+meta(w20082214_s1208, high, 16).
+meta(w20082214_s1208, condition, "for OCD, with homework assigned between meetings with a therapist").
+meta(w20082214_s1211, qualifier, "shown effective results").
+meta(w20082214_s1214, qualifier, "shown effective results").
+meta(w20082214_s1217, population, children_and_adolescents).
+meta(w20082214_s1217, claimed_by, systematic_review_2024_telehealth_erp).
+meta(w20082214_s1217, certainty, "high strength of evidence").
+meta(w20082214_s1224, condition, "when the therapy is successful, the patient quickly habituates to an anxiety-producing situation").
+meta(w20082214_s1224, qualifier, "considerable drop in anxiety level").
+meta(w20082214_s1225, qualifier, "has a strong evidence base and is considered the most effective treatment for OCD").
+meta(w20082214_s1227, year, 2000).
+meta(w20082214_s1227, reason, "criticized the quality of many studies").
+meta(w20082214_s1232, claimed_by, some_studies).
+meta(w20082214_s1232, condition, "OCD").
+meta(w20082214_s1235, claimed_by, some_studies).
+meta(w20082214_s1235, condition, "OCD").
+meta(w20082214_s1238, qualifier, "found to be effective").
+meta(w20082214_s1257, claimed_by, inference_based_therapy).
+meta(w20082214_s1257, reason, "Obsessional thinking occurs when the person replaces reality and real probabilities with imagined possibilities.").
+meta(w20082214_s1263, certainty, probable).
+meta(w20082214_s1263, qualifier, "research suggests it can lead to improvements").
+meta(w20082214_s1265, modality, recommended).
+meta(w20082214_s1267, modality, recommended).
+meta(w20082214_s1279, claimed_by, cochrane_review_2007_ocd_psychological_interventions).
+meta(w20082214_s1279, condition, "OCD").
+meta(w20082214_s1285, certainty, possible).
+meta(w20082214_s1285, qualifier, "may help in managing some aspects of the disorder").
+meta(w20082214_s1287, certainty, possible).
+meta(w20082214_s1287, qualifier, "may help in managing some aspects of the disorder").
+meta(w20082214_s1290, claimed_by, american_psychiatric_association).
+meta(w20082214_s1290, year, 2007).
+meta(w20082214_s1290, qualifier, "lack of controlled studies showing efficacy \"in dealing with the core symptoms of OCD\"").
+meta(w20082214_s1291, claimed_by, american_psychiatric_association).
+meta(w20082214_s1291, year, 2007).
+meta(w20082214_s1291, qualifier, "lack of controlled studies showing efficacy \"in dealing with the core symptoms of OCD\"").
+meta(w20082214_s1293, population, severe_obsessive_compulsive_disorder).
+meta(w20082214_s1293, certainty, possible).
+meta(w20082214_s1295, population, severe_obsessive_compulsive_disorder).
+meta(w20082214_s1295, certainty, possible).
+meta(w20082214_s1297, condition, "treating OCD and an eating disorder simultaneously").
+meta(w20082214_s1303, qualifier, "most frequently used medications").
+meta(w20082214_s1307, population, children_and_adolescents).
+meta(w20082214_s1310, population, children_and_adolescents).
+meta(w20082214_s1311, certainty, possible).
+meta(w20082214_s1311, condition, "for OCD symptoms").
+meta(w20082214_s1319, population, children).
+meta(w20082214_s1319, claimed_by, network_meta_analysis_2025_pediatric_ocd).
+meta(w20082214_s1319, condition, "SSRI by itself").
+meta(w20082214_s1320, qualifier, second_line).
+meta(w20082214_s1320, population, adults).
+meta(w20082214_s1320, condition, "mild functional impairment").
+meta(w20082214_s1321, qualifier, first_line).
+meta(w20082214_s1321, population, adults).
+meta(w20082214_s1321, condition, "moderate or severe impairment").
+meta(w20082214_s1322, qualifier, second_line).
+meta(w20082214_s1322, population, children).
+meta(w20082214_s1322, condition, "moderate to severe impairment, with close monitoring for psychiatric adverse effects").
+meta(w20082214_s1323, population, children).
+meta(w20082214_s1325, value, 2).
+meta(w20082214_s1325, qualifier, "patients are about twice as likely to respond to treatment").
+meta(w20082214_s1325, condition, obsessive_compulsive_disorder).
+meta(w20082214_s1327, condition, obsessive_compulsive_disorder).
+meta(w20082214_s1330, certainty, possible).
+meta(w20082214_s1330, claimed_by, meta_analyses).
+meta(w20082214_s1335, low, 6).
+meta(w20082214_s1335, high, 24).
+meta(w20082214_s1335, qualifier, "efficacy demonstrated in short-term treatment trials").
+meta(w20082214_s1336, low, 28).
+meta(w20082214_s1336, high, 52).
+meta(w20082214_s1336, qualifier, "efficacy demonstrated in discontinuation trials").
+meta(w20082214_s1340, qualifier, "appears to work as well").
+meta(w20082214_s1340, condition, obsessive_compulsive_disorder).
+meta(w20082214_s1342, condition, obsessive_compulsive_disorder).
+meta(w20082214_s1345, claimed_by, national_institute_for_health_and_care_excellence).
+meta(w20082214_s1345, year, 2006).
+meta(w20082214_s1345, role, augmentation).
+meta(w20082214_s1346, condition, "as monotherapy in OCD").
+meta(w20082214_s1350, certainty, possible).
+meta(w20082214_s1350, qualifier, "tentative short-term evidence").
+meta(w20082214_s1353, certainty, possible).
+meta(w20082214_s1353, qualifier, "tentative short-term evidence").
+meta(w20082214_s1354, condition, "OCD treatment").
+meta(w20082214_s1357, qualifier, "no significant benefit versus placebo").
+meta(w20082214_s1361, year, 2018).
+meta(w20082214_s1361, condition, treatment_resistant_obsessive_compulsive_disorder).
+meta(w20082214_s1365, qualifier, "effectively reduces").
+meta(w20082214_s1366, qualifier, particularly).
+meta(w20082214_s1367, qualifier, particularly).
+meta(w20082214_s1370, condition, "OCD").
+meta(w20082214_s1370, qualifier, "limited to low-quality case reports/series; no randomized trials; efficacy unproven").
+meta(w20082214_s1371, certainty, possible).
+meta(w20082214_s1371, qualifier, "possible benefit in some severe, treatment-resistant cases").
+meta(w20082214_s1374, qualifier, last_resort).
+meta(w20082214_s1374, condition, "people who do not improve with other treatments").
+meta(w20082214_s1378, claimed_by, one_study).
+meta(w20082214_s1378, qualifier, "participants benefitted significantly").
+meta(w20082214_s1379, certainty, possible).
+meta(w20082214_s1379, qualifier, "surgical option that does not require destruction of brain tissue").
+meta(w20082214_s1381, certainty, possible).
+meta(w20082214_s1381, qualifier, "surgical option that does not require destruction of brain tissue").
+meta(w20082214_s1382, reason, "deep brain stimulation can produce rapid and intense changes").
+meta(w20082214_s1384, condition, "treatment of OCD under a humanitarian device exemption").
+meta(w20082214_s1384, place, united_states).
+meta(w20082214_s1385, place, united_states).
+meta(w20082214_s1387, place, united_states).
+meta(w20082214_s1388, qualifier, "effective and validated first line, along with ERP").
+meta(w20082214_s1389, qualifier, first_line).
+meta(w20082214_s1391, qualifier, "key component to success, in the form of behavioral observations and reports").
+meta(w20082214_s1395, condition, "for a child who exhibits appropriate behaviors as alternatives to compulsive responses").
+meta(w20082214_s1399, claimed_by, meta_analysis_of_pediatric_ocd_treatment).
+meta(w20082214_s1404, condition, "after one or two years of therapy").
+meta(w20082214_s1406, condition, "after one or two years of therapy").
+meta(w20082214_s1408, condition, "after one or two years of therapy").
+meta(w20082214_s1411, qualifier, "children and adolescents should begin treatment with CBT plus an SSRI or CBT alone, rather than only an SSRI").
+meta(w20082214_s1412, qualifier, "CBT alone is an alternative initial treatment").
+meta(w20082214_s1413, condition, "as the only initial treatment").
+meta(w20082214_s1416, claimed_by, systematic_review_2024_pediatric_erp).
+meta(w20082214_s1416, population, children).
+meta(w20082214_s1417, claimed_by, systematic_review_2024_pediatric_erp).
+meta(w20082214_s1417, population, children).
+meta(w20082214_s1418, claimed_by, agency_for_healthcare_research_and_quality).
+meta(w20082214_s1418, qualifier, "no statistically significant difference in effectiveness").
+meta(w20082214_s1425, population, children).
+meta(w20082214_s1425, claimed_by, meta_analysis_2025_pediatric_ocd_treatments).
+meta(w20082214_s1429, qualifier, "life stress that may contribute").
+meta(w20082214_s1431, qualifier, "life stress that may contribute").
+meta(w20082214_s1434, qualifier, "reduced across all domains").
+meta(w20082214_s1435, qualifier, "vastly chronic").
+meta(w20082214_s1436, qualifier, "psychological or pharmacological treatment").
+meta(w20082214_s1437, qualifier, "increase in reported quality of life").
+meta(w20082214_s1439, qualifier, about).
+meta(w20082214_s1439, condition, "still have the disorder in adulthood").
+meta(w20082214_s1440, qualifier, about).
+meta(w20082214_s1441, value, 52).
+meta(w20082214_s1441, unit, percent).
+meta(w20082214_s1441, qualifier, "risk of at least one comorbid personality disorder").
+meta(w20082214_s1445, qualifier, "greatly impacts its management and prognosis").
+meta(w20082214_s1446, qualifier, about).
+meta(w20082214_s1446, relation_as_written, annual_prevalence_percent).
+meta(w20082214_s1447, qualifier, about).
+meta(w20082214_s1448, qualifier, "occurs worldwide").
+meta(w20082214_s1450, qualifier, "unusual for symptoms to begin after").
+meta(w20082214_s1451, qualifier, before).
+meta(w20082214_s1451, condition, "half of people develop problems before 20").
+meta(w20082214_s1451, value, 50).
+meta(w20082214_s1451, unit, percent).
+meta(w20082214_s1452, qualifier, "over 80% of cases begin by early adulthood").
+meta(w20082214_s1452, value, 80).
+meta(w20082214_s1452, unit, percent).
+meta(w20082214_s1454, qualifier, "men and women are affected at roughly equal rates").
+meta(w20082214_s1455, qualifier, "earlier age of onset for males than females").
+meta(w20082214_s1455, relation_as_written, earlier_onset_in).
+meta(w20082214_s1465, certainty, possible).
+meta(w20082214_s1465, qualifier, "which could be a symptom of OCD or OCPD").
+meta(w20082214_s1467, certainty, possible).
+meta(w20082214_s1469, qualifier, "7th century AD").
+meta(w20082214_s1479, qualifier, "a technique now known as emotional flooding").
+meta(w20082214_s1484, certainty, probable).
+meta(w20082214_s1484, qualifier, "likely the first to classify OCD into different types").
+meta(w20082214_s1485, certainty, probable).
+meta(w20082214_s1485, qualifier, "in a fashion unique to his era and not popular in Greek medicine").
+meta(w20082214_s1491, place, europe).
+meta(w20082214_s1491, qualifier, "14th to 16th century").
+meta(w20082214_s1494, place, europe).
+meta(w20082214_s1494, qualifier, "historical treatment: banishing the \"evil\" from the \"possessed\" person").
+meta(w20082214_s1494, qualifier, "14th to 16th century").
+meta(w20082214_s1496, qualifier, "the vast majority did not have hallucinations or other \"spectacular symptoms\"").
+meta(w20082214_s1509, claimed_by, justice_of_the_peace).
+meta(w20082214_s1512, year, 1584).
+meta(w20082214_s1512, reason, "after she confessed that she experienced constant, unwanted urges to murder her family").
+meta(w20082214_s1518, qualifier, "in the first conceptions of OCD").
+meta(w20082214_s1522, qualifier, "further documented features of OCD").
+meta(w20082214_s1524, qualifier, "early 1910s").
+meta(w20082214_s1525, claimed_by, sigmund_freud).
+meta(w20082214_s1525, qualifier, "early 1910s").
+meta(w20082214_s1532, qualifier, "remained a dominant treatment until the mid-1980s").
+meta(w20082214_s1535, qualifier, "1960s").
+meta(w20082214_s1539, qualifier, "devised from his analysis of fear extinguishment in animals via flooding").
+meta(w20082214_s1544, quote, "spectacular").
+meta(w20082214_s1544, qualifier, "summarized its clinical and scientific success decades after Meyer created the method").
+meta(w20082214_s1547, claimed_by, juan_jose_lopez_ibor).
+meta(w20082214_s1547, year, 1967).
+meta(w20082214_s1547, qualifier, "first reported effective; several studies confirmed it by the 1980s").
+meta(w20082214_s1548, reason, "new SSRIs were shown to have fewer side effects").
+meta(w20082214_s1549, reason, "new SSRIs were shown to have fewer side effects").
+meta(w20082214_s1549, relation_as_written, succeeded).
+meta(w20082214_s1553, qualifier, "new or worsened symptoms during the first few months of the pandemic, particularly in contamination-related OCD").
+meta(w20082214_s1562, qualifier, "displayed symptoms of OCD, which had not yet been named").
+meta(w20082214_s1563, qualifier, "muttered the same phrase over and over while rocking back and forth during the most severe period").
+meta(w20082214_s1570, qualifier, "pamphlets advising those with similar anxieties").
+meta(w20082214_s1571, qualifier, "warning against indulging in compulsions").
+meta(w20082214_s1586, qualifier, "repeatedly walked up and down staircases counting the steps").
+meta(w20082214_s1587, qualifier, "touched every post on the street as he walked past").
+meta(w20082214_s1590, qualifier, "only stepped in the middle of paving stones and repeatedly performed tasks as though they had not been done properly the first time").
+meta(w20082214_s1593, relation_as_written, treated_by).
+meta(w20082214_s1596, qualifier, "what OCD was then called").
+meta(w20082214_s1597, qualifier, "feared his father or a female friend would be subjected to a purported Chinese method of torture in which rats gnaw their way out of a victim's body, encouraged by a hot poker").
+meta(w20082214_s1606, qualifier, "primarily an obsessive fear of germs and contamination").
+meta(w20082214_s1608, claimed_by, friends_of_howard_hughes).
+meta(w20082214_s1623, qualifier, "life-long struggle; has spoken about it").
+meta(w20082214_s1629, qualifier, "among other mental health conditions").
+meta(w20082214_s1644, year, 2014).
+meta(w20082214_s1644, place, rolling_stone).
+meta(w20082214_s1649, year, 2022).
+meta(w20082214_s1649, qualifier, "stated it is completely under control and treated").
+meta(w20082214_s1650, year, 2022).
+meta(w20082214_s1654, year, 2023).
+meta(w20082214_s1654, qualifier, "discussed in a documentary released in 2023").
+meta(w20082214_s1656, qualifier, "need for symmetry in the fridge").
+meta(w20082214_s1662, year, 2018).
+meta(w20082214_s1662, qualifier, diagnosed).
+meta(w20082214_s1667, qualifier, "addresses his experience with mental illness and therapy").
+meta(w20082214_s1670, year, 2025).
+meta(w20082214_s1673, year, 2025).
+meta(w20082214_s1675, qualifier, "movies and television shows may portray idealized or incomplete representations").
+meta(w20082214_s1678, certainty, possible).
+meta(w20082214_s1680, certainty, possible).
+meta(w20082214_s1680, qualifier, "awareness, understanding and sympathy").
+meta(w20082214_s1683, qualifier, "the character Felix shows some of the common symptoms of OCD").
+meta(w20082214_s1689, qualifier, "a man with OCD who performs ritualistic behaviors that disrupt his life").
+meta(w20082214_s1694, qualifier, "a con man named Roy with OCD who opens and closes doors three times while counting aloud before he can walk through them").
+meta(w20082214_s1699, start, 2002).
+meta(w20082214_s1699, end, 2009).
+meta(w20082214_s1702, qualifier, "fears both human contact and dirt").
+meta(w20082214_s1710, qualifier, "OCD affected his entertainment career").
+meta(w20082214_s1715, qualifier, "main character Aza Holmes has OCD manifesting as a fear of the human microbiome").
+meta(w20082214_s1721, qualifier, "repeatedly opens an unhealed callus on her finger to drain out what she believes are pathogens").
+meta(w20082214_s1723, qualifier, "based on Green's own experiences with OCD").
+meta(w20082214_s1725, qualifier, "what Turtles All the Way Down is intended to show").
+meta(w20082214_s1728, qualifier, "the titular serial killer compulsively cleans a crime scene after obsessing over leaving evidence").
+meta(w20082214_s1732, qualifier, "24-year-old Marnie is plagued by disturbing sexual thoughts").
+meta(w20082214_s1735, population, adults).
+meta(w20082214_s1737, qualifier, "linked to a network of brain-specific, developmentally expressed genes").
+meta(w20082214_s1745, qualifier, "those with thinner precentral areas showed greater improvement").
+meta(w20082214_s1747, qualifier, "under investigation").
+meta(w20082214_s1748, certainty, possible).
+meta(w20082214_s1748, qualifier, "may serve as neural biomarkers for predicting treatment response").
+meta(w20082214_s1752, certainty, possible).
+meta(w20082214_s1752, qualifier, "high heterogeneity and potential publication bias warrant cautious interpretation").
+meta(w20082214_s1755, certainty, possible).
+meta(w20082214_s1755, qualifier, "high heterogeneity and potential publication bias warrant cautious interpretation").
+meta(w20082214_s1756, role, augmentation).
+meta(w20082214_s1756, qualifier, "may modestly reduce OCD symptoms without increasing adverse events, though it may have limited efficacy").
+meta(w20082214_s1756, certainty, possible).
+meta(w20082214_s1763, certainty, possible).
+meta(w20082214_s1763, qualifier, "potential for rapid and tolerable symptom relief; evidence remains limited and inconsistent").
+meta(w20082214_s1768, certainty, possible).
+meta(w20082214_s1768, qualifier, "symptom reduction for some patients; repeated dosing may be needed to maintain effects").
 meta(w23312_s12, place, united_states).
 meta(w23312_s24, qualifier, between).
 meta(w23312_s24, low, 0.5).
@@ -102157,6 +106200,830 @@ meta(w26538695_s720, qualifier, "referenced and described multiple times").
 meta(w26538695_s720, relation_as_written, referenced_in).
 meta(w26538695_s729, qualifier, "in greater graphic detail").
 meta(w26538695_s729, relation_as_written, referenced_in).
+meta(w28764_s17, qualifier, "IUPAC preferred name").
+meta(w28764_s19, qualifier, "source tissue").
+meta(w28764_s21, qualifier, "source tissue").
+meta(w28764_s23, qualifier, "target tissues: system-wide").
+meta(w28764_s32, qualifier, "indirect agonist").
+meta(w28764_s33, qualifier, "indirect agonist").
+meta(w28764_s40, qualifier, "biosynthesis enzyme").
+meta(w28764_s53, condition, "in water at 23.5 degrees C").
+meta(w28764_s57, qualifier, "plus or minus 30").
+meta(w28764_s57, condition, "at 760 Torr").
+meta(w28764_s59, population, rat).
+meta(w28764_s59, condition, subcutaneous).
+meta(w28764_s59, measure, ld50).
+meta(w28764_s59, relation_as_written, ld50_mg_per_kg).
+meta(w28764_s61, population, rat).
+meta(w28764_s61, condition, intraperitoneal).
+meta(w28764_s61, measure, ld50).
+meta(w28764_s61, relation_as_written, ld50_mg_per_kg).
+meta(w28764_s62, population, rat).
+meta(w28764_s62, condition, oral).
+meta(w28764_s62, measure, ld50).
+meta(w28764_s62, relation_as_written, ld50_mg_per_kg).
+meta(w28764_s68, relation_as_written, involved_in).
+meta(w28764_s70, relation_as_written, involved_in).
+meta(w28764_s72, relation_as_written, involved_in).
+meta(w28764_s74, relation_as_written, involved_in).
+meta(w28764_s76, relation_as_written, involved_in).
+meta(w28764_s78, relation_as_written, involved_in).
+meta(w28764_s80, relation_as_written, involved_in).
+meta(w28764_s82, place, central_nervous_system).
+meta(w28764_s83, place, central_nervous_system).
+meta(w28764_s85, place, central_nervous_system).
+meta(w28764_s87, value, 90).
+meta(w28764_s87, unit, percent_of_body_serotonin).
+meta(w28764_s87, qualifier, about).
+meta(w28764_s87, condition, "synthesized by enterochromaffin cells").
+meta(w28764_s90, place, gastrointestinal_tract).
+meta(w28764_s92, qualifier, "smaller amounts").
+meta(w28764_s95, qualifier, "smaller amounts").
+meta(w28764_s99, qualifier, "smaller amounts").
+meta(w28764_s101, qualifier, "smaller amounts").
+meta(w28764_s105, condition, "once secreted, in the blood").
+meta(w28764_s107, condition, "during clotting").
+meta(w28764_s107, relation_as_written, releases).
+meta(w28764_s108, condition, "released by platelets during clotting").
+meta(w28764_s108, relation_as_written, causes).
+meta(w28764_s109, condition, "released by platelets during clotting").
+meta(w28764_s109, relation_as_written, causes).
+meta(w28764_s111, value, 8).
+meta(w28764_s111, unit, percent_of_body_serotonin).
+meta(w28764_s111, qualifier, around).
+meta(w28764_s111, relation_as_written, stored_in).
+meta(w28764_s112, value, 1).
+meta(w28764_s112, low, 1).
+meta(w28764_s112, high, 2).
+meta(w28764_s112, unit, percent_of_body_serotonin).
+meta(w28764_s113, condition, "depending on concentration and context").
+meta(w28764_s115, condition, "depending on concentration and context").
+meta(w28764_s119, qualifier, "blood pressure regulation").
+meta(w28764_s123, reason, "through uptake and release cycles in platelets and surrounding tissue").
+meta(w28764_s131, qualifier, primarily).
+meta(w28764_s137, qualifier, "several classes").
+meta(w28764_s147, qualifier, "nearly all").
+meta(w28764_s162, condition, "in plants and insect venom, where it serves a defensive function").
+meta(w28764_s162, relation_as_written, causes).
+meta(w28764_s167, relation_as_written, releases).
+meta(w28764_s168, certainty, possible).
+meta(w28764_s168, condition, "released by pathogenic amoebae in the human gut").
+meta(w28764_s168, relation_as_written, causes).
+meta(w28764_s174, certainty, probable).
+meta(w28764_s174, condition, "presence in seeds and fruits").
+meta(w28764_s175, qualifier, "indoleamine molecule derived from the amino acid tryptophan").
+meta(w28764_s178, order, 1).
+meta(w28764_s183, order, 2).
+meta(w28764_s186, relation_as_written, after).
+meta(w28764_s187, reason, "Preferable conformations are defined via the ethylamine chain.").
+meta(w28764_s188, qualifier, "chiral space group").
+meta(w28764_s191, qualifier, "N-H...O and O-H...N intermolecular bonds between serotonin molecules").
+meta(w28764_s193, qualifier, "one of several salts; a pharmaceutical formulation").
+meta(w28764_s195, relation_as_written, involved_in).
+meta(w28764_s197, relation_as_written, involved_in).
+meta(w28764_s198, relation_as_written, involved_in).
+meta(w28764_s200, relation_as_written, involved_in).
+meta(w28764_s202, relation_as_written, involved_in).
+meta(w28764_s204, relation_as_written, involved_in).
+meta(w28764_s206, relation_as_written, involved_in).
+meta(w28764_s208, relation_as_written, involved_in).
+meta(w28764_s210, population, invertebrate).
+meta(w28764_s210, qualifier, "in less complex animals, such as some invertebrates").
+meta(w28764_s212, population, plant).
+meta(w28764_s212, certainty, probable).
+meta(w28764_s215, qualifier, "the claim that low serotonin levels cause depression is not supported by scientific evidence, despite its longstanding prominence in pharmaceutical advertising").
+meta(w28764_s218, qualifier, primarily).
+meta(w28764_s222, order, 1).
+meta(w28764_s230, order, 2).
+meta(w28764_s237, order, 3).
+meta(w28764_s243, qualifier, "on the cell membrane of nerve cells and other cell types in animals").
+meta(w28764_s249, role, endogenous_ligand).
+meta(w28764_s249, qualifier, "mediate the effects of serotonin as the endogenous ligand").
+meta(w28764_s250, qualifier, "mediate the effects of a broad range of pharmaceutical drugs").
+meta(w28764_s252, qualifier, "mediate the effects of a broad range of psychedelic drugs").
+meta(w28764_s255, qualifier, "currently known").
+meta(w28764_s256, relation_as_written, has_subtype).
+meta(w28764_s260, relation_as_written, has_subtype).
+meta(w28764_s263, relation_as_written, has_subtype).
+meta(w28764_s266, relation_as_written, has_subtype).
+meta(w28764_s269, relation_as_written, has_subtype).
+meta(w28764_s272, relation_as_written, has_subtype).
+meta(w28764_s275, relation_as_written, has_subtype).
+meta(w28764_s279, relation_as_written, has_subtype).
+meta(w28764_s282, relation_as_written, has_subtype).
+meta(w28764_s285, relation_as_written, has_subtype).
+meta(w28764_s288, relation_as_written, has_subtype).
+meta(w28764_s292, relation_as_written, has_subtype).
+meta(w28764_s296, relation_as_written, has_subtype).
+meta(w28764_s300, relation_as_written, has_subtype).
+meta(w28764_s303, relation_as_written, has_subtype).
+meta(w28764_s306, relation_as_written, has_subtype).
+meta(w28764_s310, relation_as_written, has_subtype).
+meta(w28764_s329, qualifier, intracellular).
+meta(w28764_s335, qualifier, "in some species").
+meta(w28764_s338, qualifier, "in addition to the serotonin receptors").
+meta(w28764_s339, population, rat).
+meta(w28764_s339, qualifier, weak).
+meta(w28764_s340, population, mouse).
+meta(w28764_s341, population, human).
+meta(w28764_s345, qualifier, "receptor bound with serotonin").
+meta(w28764_s346, qualifier, "receptor bound with various serotonergic psychedelics").
+meta(w28764_s347, qualifier, "solved and published by Bryan L. Roth and colleagues").
+meta(w28764_s350, relation_as_written, determined_by).
+meta(w28764_s358, qualifier, "distribution in brain regions involved in emotion regulation").
+meta(w28764_s359, qualifier, "distribution in brain regions involved in emotion regulation").
+meta(w28764_s360, relation_as_written, studied).
+meta(w28764_s363, claimed_by, study_2025_human_rat_receptor_distribution).
+meta(w28764_s363, year, 2025).
+meta(w28764_s364, claimed_by, study_2025_human_rat_receptor_distribution).
+meta(w28764_s364, year, 2025).
+meta(w28764_s366, qualifier, "differences in serotonin receptor distribution in the brain").
+meta(w28764_s366, claimed_by, study_2025_human_rat_receptor_distribution).
+meta(w28764_s366, year, 2025).
+meta(w28764_s367, certainty, probable).
+meta(w28764_s374, relation_as_written, used).
+meta(w28764_s379, claimed_by, study_2025_serotonin_emotional_processing).
+meta(w28764_s379, year, 2025).
+meta(w28764_s379, qualifier, "reduced brain activation in areas involved in processing fearful facial expressions after receiving citalopram").
+meta(w28764_s384, claimed_by, study_2025_serotonin_emotional_processing).
+meta(w28764_s384, year, 2025).
+meta(w28764_s387, certainty, probable).
+meta(w28764_s387, qualifier, "involved in how the brain responds to emotional information").
+meta(w28764_s387, claimed_by, study_2025_serotonin_emotional_processing).
+meta(w28764_s387, relation_as_written, involved_in).
+meta(w28764_s394, qualifier, "covalently attached to glutamine residues on substrate proteins").
+meta(w28764_s406, relation_as_written, has_subtype).
+meta(w28764_s407, relation_as_written, has_subtype).
+meta(w28764_s410, relation_as_written, has_subtype).
+meta(w28764_s413, relation_as_written, substrate).
+meta(w28764_s415, relation_as_written, substrate).
+meta(w28764_s417, qualifier, "a distinct neuroepigenetic and neuroproteomic regulatory mechanism with various implications in health and disease").
+meta(w28764_s421, qualifier, "a critical role in mediating a wide range of physiological processes, both in the nervous system and beyond").
+meta(w28764_s421, start, 2003).
+meta(w28764_s421, claimed_by, "multiple studies since 2003").
+meta(w28764_s430, qualifier, "a variety of cancers").
+meta(w28764_s432, relation_as_written, substrate).
+meta(w28764_s434, relation_as_written, substrate).
+meta(w28764_s438, relation_as_written, substrate).
+meta(w28764_s442, relation_as_written, substrate).
+meta(w28764_s444, relation_as_written, substrate).
+meta(w28764_s447, relation_as_written, substrate).
+meta(w28764_s450, relation_as_written, substrate).
+meta(w28764_s452, relation_as_written, substrate).
+meta(w28764_s455, relation_as_written, substrate).
+meta(w28764_s458, relation_as_written, substrate).
+meta(w28764_s461, qualifier, "protein involved in muscle contractility").
+meta(w28764_s461, relation_as_written, substrate).
+meta(w28764_s464, qualifier, "protein involved in muscle contractility").
+meta(w28764_s464, relation_as_written, substrate).
+meta(w28764_s467, qualifier, "extracellular matrix protein").
+meta(w28764_s467, relation_as_written, substrate).
+meta(w28764_s469, relation_as_written, substrate).
+meta(w28764_s471, relation_as_written, substrate).
+meta(w28764_s474, relation_as_written, substrate).
+meta(w28764_s498, qualifier, "cells of the intestines").
+meta(w28764_s524, qualifier, primarily).
+meta(w28764_s543, qualifier, "actively transports it across the membrane back into the presynaptic cell").
+meta(w28764_s544, qualifier, "a significant portion of synaptic clearance").
+meta(w28764_s544, claimed_by, study_2006_pmat).
+meta(w28764_s547, condition, "apparent Km for serotonin").
+meta(w28764_s547, qualifier, "low-affinity transporter").
+meta(w28764_s548, qualifier, "approximately 230 times higher Km than SERT").
+meta(w28764_s549, qualifier, "considerably higher transport capacity, resulting in roughly comparable uptake efficiencies in heterologous expression systems").
+meta(w28764_s551, certainty, possible).
+meta(w28764_s551, condition, "at higher than normal dosages").
+meta(w28764_s551, claimed_by, study_2006_pmat).
+meta(w28764_s554, certainty, possible).
+meta(w28764_s554, condition, "at higher than normal dosages").
+meta(w28764_s554, claimed_by, study_2006_pmat).
+meta(w28764_s558, qualifier, "inhibition of adenylyl cyclase").
+meta(w28764_s558, relation_as_written, signals_via).
+meta(w28764_s562, partner, v_5_ht1a_receptor).
+meta(w28764_s563, qualifier, "agonists decrease").
+meta(w28764_s564, qualifier, "agonists decrease").
+meta(w28764_s565, qualifier, "agonists decrease").
+meta(w28764_s567, qualifier, "agonists decrease").
+meta(w28764_s568, qualifier, "partial agonists decrease positive, negative and cognitive symptoms").
+meta(w28764_s569, qualifier, "agonists increase").
+meta(w28764_s571, qualifier, "agonists decrease").
+meta(w28764_s573, qualifier, "agonists increase, in the prefrontal cortex").
+meta(w28764_s575, qualifier, "agonists decrease serotonin release and synthesis").
+meta(w28764_s577, partner, v_5_ht1b_receptor).
+meta(w28764_s578, qualifier, "agonists increase").
+meta(w28764_s579, qualifier, "agonists decrease").
+meta(w28764_s584, partner, v_5_ht1d_receptor).
+meta(w28764_s585, qualifier, "agonists increase").
+meta(w28764_s586, partner, v_5_ht1e_receptor).
+meta(w28764_s587, partner, v_5_ht1f_receptor).
+meta(w28764_s588, qualifier, "activation of phospholipase C").
+meta(w28764_s588, relation_as_written, signals_via).
+meta(w28764_s592, partner, v_5_ht2a_receptor).
+meta(w28764_s593, qualifier, "agonists increase").
+meta(w28764_s595, qualifier, "agonists and antagonists decrease").
+meta(w28764_s596, qualifier, "antagonists decrease").
+meta(w28764_s597, qualifier, "antagonists decrease positive and negative symptoms").
+meta(w28764_s598, qualifier, "antagonists increase, from the locus coeruleus").
+meta(w28764_s600, qualifier, "agonists increase, in the prefrontal cortex").
+meta(w28764_s602, qualifier, "agonists increase, in the prefrontal cortex").
+meta(w28764_s603, qualifier, "agonists increase").
+meta(w28764_s605, partner, v_5_ht2b_receptor).
+meta(w28764_s611, qualifier, "via von Economo neurons").
+meta(w28764_s613, partner, v_5_ht2c_receptor).
+meta(w28764_s614, qualifier, "agonists decrease, into the mesocorticolimbic pathway").
+meta(w28764_s615, qualifier, "agonists increase, in the prefrontal cortex").
+meta(w28764_s617, qualifier, "agonists decrease").
+meta(w28764_s618, qualifier, "agonists increase").
+meta(w28764_s620, qualifier, "agonists and antagonists increase").
+meta(w28764_s622, partner, v_5_ht3_receptor).
+meta(w28764_s623, qualifier, "agonists increase emesis").
+meta(w28764_s624, qualifier, "antagonists increase").
+meta(w28764_s626, partner, v_5_ht4_receptor).
+meta(w28764_s627, qualifier, "agonists increase movement of food across the GI tract").
+meta(w28764_s628, qualifier, "agonists increase memory and learning").
+meta(w28764_s629, qualifier, "agonists increase").
+meta(w28764_s630, qualifier, "activation of adenylyl cyclase").
+meta(w28764_s630, relation_as_written, signals_via).
+meta(w28764_s633, partner, v_5_ht5a_receptor).
+meta(w28764_s636, relation_as_written, signals_via).
+meta(w28764_s637, partner, v_5_ht6_receptor).
+meta(w28764_s638, qualifier, "antagonists increase").
+meta(w28764_s639, qualifier, "agonists and antagonists increase").
+meta(w28764_s640, qualifier, "antagonists increase").
+meta(w28764_s642, relation_as_written, signals_via).
+meta(w28764_s643, partner, v_5_ht7_receptor).
+meta(w28764_s644, qualifier, "antagonists increase").
+meta(w28764_s645, qualifier, "antagonists increase").
+meta(w28764_s646, relation_as_written, signals_via).
+meta(w28764_s649, qualifier, "designated B1-B9; some scientists group the nuclei raphes lineares into one nucleus").
+meta(w28764_s650, qualifier, "the majority of serotonin-containing neurons").
+meta(w28764_s652, qualifier, "along the midline, centered on the reticular formation").
+meta(w28764_s653, relation_as_written, located_near).
+meta(w28764_s655, qualifier, "axons reach almost every part of the CNS").
+meta(w28764_s664, qualifier, "spread out in the entire brain").
+meta(w28764_s679, certainty, probable).
+meta(w28764_s679, qualifier, "thought to communicate the expectation of rewards in the near future").
+meta(w28764_s685, qualifier, "B8").
+meta(w28764_s687, qualifier, "B6 and B7").
+meta(w28764_s688, qualifier, "B5, B8 and B9").
+meta(w28764_s697, qualifier, "B3").
+meta(w28764_s699, qualifier, "B2").
+meta(w28764_s701, qualifier, "B1").
+meta(w28764_s707, relation_as_written, involved_in).
+meta(w28764_s709, qualifier, "spinal areas involved in motor activity").
+meta(w28764_s711, qualifier, "increases with motor activity; suggested by pharmacological manipulation").
+meta(w28764_s715, place, retina).
+meta(w28764_s715, qualifier, "negatively regulates serotonin actions; shown in animal models").
+meta(w28764_s719, certainty, possible).
+meta(w28764_s721, certainty, possible).
+meta(w28764_s723, certainty, possible).
+meta(w28764_s725, certainty, possible).
+meta(w28764_s732, certainty, possible).
+meta(w28764_s733, certainty, possible).
+meta(w28764_s738, qualifier, over).
+meta(w28764_s738, condition, "diffuses over a relatively wide gap").
+meta(w28764_s739, place, "dendrites, cell bodies, and presynaptic terminals of adjacent neurons").
+meta(w28764_s741, population, human).
+meta(w28764_s741, reason, "to increase the appetite").
+meta(w28764_s741, relation_as_written, causes).
+meta(w28764_s742, population, human).
+meta(w28764_s742, qualifier, "unlike in worms").
+meta(w28764_s744, condition, "released while consuming food; receptors on dopamine-producing cells").
+meta(w28764_s745, condition, "on dopamine-producing cells, halting their dopamine release").
+meta(w28764_s746, reason, "activating 5-HT2C receptors on dopamine-producing cells halts their dopamine release").
+meta(w28764_s748, qualifier, "the body becomes unable to recognize when it is no longer hungry or otherwise in need of nutrients").
+meta(w28764_s750, qualifier, "especially in people with a low number of receptors").
+meta(w28764_s752, qualifier, "expression follows a diurnal rhythm").
+meta(w28764_s754, qualifier, "follows a diurnal rhythm with a peak in the morning, when the motivation to eat is strongest").
+meta(w28764_s757, qualifier, "twice the level of brain serotonin of subordinate males and females").
+meta(w28764_s757, condition, "measured by the concentration of 5-HIAA in the cerebrospinal fluid").
+meta(w28764_s761, population, macaque).
+meta(w28764_s761, qualifier, "positively correlated").
+meta(w28764_s763, place, cerebrospinal_fluid).
+meta(w28764_s763, relation_as_written, measured_by).
+meta(w28764_s767, population, macaque).
+meta(w28764_s769, population, human).
+meta(w28764_s769, qualifier, "negative correlation").
+meta(w28764_s772, value, 2).
+meta(w28764_s772, qualifier, "may double the risk").
+meta(w28764_s772, certainty, possible).
+meta(w28764_s774, qualifier, usually).
+meta(w28764_s775, reason, "collected through serotonin transporters on their cell surfaces").
+meta(w28764_s779, value, 10).
+meta(w28764_s779, unit, percent_of_total_variance).
+meta(w28764_s779, qualifier, nearly).
+meta(w28764_s785, condition, "in response to food in the lumen").
+meta(w28764_s785, relation_as_written, releases).
+meta(w28764_s786, qualifier, "makes the gut contract around the food").
+meta(w28764_s786, relation_as_written, causes).
+meta(w28764_s788, condition, "excess serotonin, in the veins draining the gut").
+meta(w28764_s790, qualifier, often).
+meta(w28764_s793, qualifier, often).
+meta(w28764_s795, place, enterochromaffin_cell).
+meta(w28764_s795, qualifier, "more serotonin, to make the gut move faster").
+meta(w28764_s795, relation_as_written, causes).
+meta(w28764_s796, condition, "when irritants are present in the food").
+meta(w28764_s796, reason, "so the gut is emptied of the noxious substance").
+meta(w28764_s796, relation_as_written, causes).
+meta(w28764_s798, condition, "serotonin released into the blood faster than the platelets can absorb it").
+meta(w28764_s799, place, chemoreceptor_trigger_zone).
+meta(w28764_s801, place, chemoreceptor_trigger_zone).
+meta(w28764_s801, relation_as_written, causes).
+meta(w28764_s803, reason, "stimulates serotonin release from enterochromaffin cells in the gut wall").
+meta(w28764_s803, relation_as_written, causes).
+meta(w28764_s804, reason, "stimulates serotonin release from enterochromaffin cells in the gut wall").
+meta(w28764_s804, qualifier, some).
+meta(w28764_s804, relation_as_written, causes).
+meta(w28764_s806, qualifier, very).
+meta(w28764_s808, qualifier, "very; cancer chemotherapy").
+meta(w28764_s812, qualifier, "very effective; considered the gold standard").
+meta(w28764_s818, qualifier, "specialized epithelial cells, solitary or in clusters; including in reptiles").
+meta(w28764_s821, relation_as_written, releases).
+meta(w28764_s823, condition, "during hypoxia").
+meta(w28764_s823, certainty, probable).
+meta(w28764_s823, relation_as_written, causes).
+meta(w28764_s827, population, "mice and humans").
+meta(w28764_s827, qualifier, "alterations in serotonin levels and signalling").
+meta(w28764_s835, population, human).
+meta(w28764_s835, qualifier, "increased levels are a significant negative predictor").
+meta(w28764_s837, qualifier, "very low levels").
+meta(w28764_s839, qualifier, "using three different receptors").
+meta(w28764_s844, year, 2008).
+meta(w28764_s844, qualifier, "2008 findings; mechanistic investigations followed").
+meta(w28764_s846, qualifier, "complex relay of signals culminating in FoxO1/Creb and ATF4 dependent transcriptional events").
+meta(w28764_s852, place, gut).
+meta(w28764_s855, qualifier, "relays information through serotonin synthesis to the bone, governing 5-HT production").
+meta(w28764_s858, qualifier, "profoundly disturbed").
+meta(w28764_s860, qualifier, impeded).
+meta(w28764_s864, reason, "because of systemic 5-HT deficiency").
+meta(w28764_s867, qualifier, "identified as a natural Piezo1 ligand").
+meta(w28764_s868, qualifier, "MyD88/TRIF-independent manner").
+meta(w28764_s872, certainty, possible).
+meta(w28764_s872, qualifier, "suggested as a master determinant of systemic 5-HT levels").
+meta(w28764_s874, qualifier, "potential prophylactic target").
+meta(w28764_s879, qualifier, "studies in 2008, 2010 and 2019 opened the potential to treat bone mass disorders").
+meta(w28764_s882, reason, "Since serotonin signals resource availability it is not surprising that it affects organ development.").
+meta(w28764_s885, condition, "in adulthood").
+meta(w28764_s887, condition, "in adulthood").
+meta(w28764_s889, condition, "in adulthood").
+meta(w28764_s890, condition, "in adulthood").
+meta(w28764_s892, condition, "in adulthood").
+meta(w28764_s894, condition, "in adulthood").
+meta(w28764_s895, condition, "in adulthood").
+meta(w28764_s898, population, rodent).
+meta(w28764_s898, qualifier, "persistent changes in the serotonergic transmission of the brain, resulting in behavioral changes").
+meta(w28764_s898, relation_as_written, causes).
+meta(w28764_s900, population, rodent).
+meta(w28764_s903, relation_as_written, used).
+meta(w28764_s905, condition, "active during the neonatal period").
+meta(w28764_s905, claimed_by, serotonin_transporter_knockout_mouse_study).
+meta(w28764_s906, population, human).
+meta(w28764_s906, qualifier, "can act as a growth factor directly").
+meta(w28764_s909, qualifier, "increases cellular expression").
+meta(w28764_s910, qualifier, "increases cellular expression").
+meta(w28764_s911, qualifier, "compensatory regrowth").
+meta(w28764_s913, qualifier, "compensatory regrowth").
+meta(w28764_s914, qualifier, "serotonin present in the blood stimulates cellular growth to repair liver damage").
+meta(w28764_s918, qualifier, "through 5-HT1B receptors").
+meta(w28764_s921, qualifier, "stimulates phosphorylation through a 5-HT1B receptor-mediated mechanism, in bovine aortic endothelial cell cultures").
+meta(w28764_s923, qualifier, "collected from plasma").
+meta(w28764_s924, condition, "wherever platelets bind").
+meta(w28764_s926, qualifier, "as a vasoconstrictor, in damaged tissue").
+meta(w28764_s928, qualifier, "as a fibrocyte mitotic growth factor").
+meta(w28764_s935, qualifier, "separately from the gut").
+meta(w28764_s936, place, white_adipose_tissue).
+meta(w28764_s936, qualifier, "through HTR2A").
+meta(w28764_s938, place, brown_adipose_tissue).
+meta(w28764_s938, qualifier, "via Htr3").
+meta(w28764_s940, qualifier, some).
+meta(w28764_s961, condition, "at rest, in presynaptic neurons").
+meta(w28764_s961, relation_as_written, stored_in).
+meta(w28764_s964, order, 1).
+meta(w28764_s967, order, 2).
+meta(w28764_s970, order, 3).
+meta(w28764_s973, reason, "to regulate the synthesis and release of serotonin").
+meta(w28764_s976, qualifier, "drugs that alter serotonin levels").
+meta(w28764_s981, qualifier, "prevents the breakdown of monoamine neurotransmitters including serotonin").
+meta(w28764_s982, place, brain).
+meta(w28764_s983, qualifier, many).
+meta(w28764_s985, condition, "triggered by foods with high tyramine content, and certain drugs").
+meta(w28764_s987, qualifier, "foods with high tyramine content").
+meta(w28764_s990, place, synaptic_cleft).
+meta(w28764_s990, qualifier, "makes it stay in the synaptic cleft longer").
+meta(w28764_s995, reason, "newer, with fewer side-effects and fewer interactions with other drugs").
+meta(w28764_s996, condition, "certain SSRIs after chronic use, below baseline, despite initial increases").
+meta(w28764_s999, qualifier, "codes for the number of serotonin transporters in the brain").
+meta(w28764_s1000, qualifier, "more transporters cause decreased duration and magnitude").
+meta(w28764_s1005, qualifier, "more resilient").
+meta(w28764_s1006, qualifier, "more resilient").
+meta(w28764_s1009, qualifier, "certain; approved and used").
+meta(w28764_s1010, qualifier, "certain; approved and used").
+meta(w28764_s1012, qualifier, "certain; approved and used").
+meta(w28764_s1018, qualifier, agonist).
+meta(w28764_s1021, qualifier, agonist).
+meta(w28764_s1022, qualifier, "many antipsychotics bind to and modulate").
+meta(w28764_s1029, certainty, possible).
+meta(w28764_s1031, certainty, possible).
+meta(w28764_s1033, qualifier, "especially implicated").
+meta(w28764_s1033, relation_as_written, causes).
+meta(w28764_s1039, qualifier, "agonist; and/or 5-HT1D and 5-HT1F").
+meta(w28764_s1043, qualifier, "earlier antimigraine agents, ergoline derivatives").
+meta(w28764_s1044, qualifier, "non-selective agonists").
+meta(w28764_s1051, relation_as_written, succeeded).
+meta(w28764_s1059, place, uterine_smooth_muscle).
+meta(w28764_s1059, certainty, probable).
+meta(w28764_s1059, qualifier, "oxytocic effects most likely mediated by agonism").
+meta(w28764_s1067, qualifier, "important antiemetic agents").
+meta(w28764_s1068, condition, "anticancer chemotherapy using cytotoxic drugs").
+meta(w28764_s1084, qualifier, "for weight loss, approved and used").
+meta(w28764_s1088, qualifier, "several of these agents").
+meta(w28764_s1088, reason, "toxicity, such as cardiac fibrosis or pulmonary hypertension").
+meta(w28764_s1090, qualifier, "reintroduced after earlier withdrawal as an appetite suppressant").
+meta(w28764_s1091, qualifier, "seizures in this rare form of epilepsy").
+meta(w28764_s1095, qualifier, "seizures in this rare form of epilepsy").
+meta(w28764_s1098, qualifier, "selective 5-HT2C agonists being developed for seizures").
+meta(w28764_s1106, qualifier, some).
+meta(w28764_s1107, qualifier, some).
+meta(w28764_s1108, qualifier, some).
+meta(w28764_s1137, qualifier, "non-selective agonists").
+meta(w28764_s1138, reason, "mediates their hallucinogenic effects specifically").
+meta(w28764_s1143, population, human).
+meta(w28764_s1143, qualifier, "blocks the hallucinogenic effects").
+meta(w28764_s1152, qualifier, "very similar in chemical structure; some serotonergic psychedelics").
+meta(w28764_s1153, qualifier, agonist).
+meta(w28764_s1154, certainty, probable).
+meta(w28764_s1154, qualifier, "thought to be non-hallucinogenic").
+meta(w28764_s1157, qualifier, "a population of cortical neurons; expressed intracellularly, unlike most serotonin and related receptors").
+meta(w28764_s1160, certainty, probable).
+meta(w28764_s1160, qualifier, "hallucinogenic effects of serotonergic psychedelics believed related to its activation").
+meta(w28764_s1163, qualifier, "from the extracellular space into neurons").
+meta(w28764_s1164, qualifier, "too hydrophilic to enter serotonergic neurons without SERT").
+meta(w28764_s1166, reason, "these receptors are inaccessible to serotonin because it cannot enter neurons lacking SERT").
+meta(w28764_s1167, qualifier, "more lipophilic than serotonin; readily enter these neurons").
+meta(w28764_s1170, reason, "may be explained by serotonin being unable to reach intracellular 5-HT2A receptors").
+meta(w28764_s1175, condition, "only after artificial expression of SERT in medial prefrontal cortex neurons, in animals").
+meta(w28764_s1175, relation_as_written, causes).
+meta(w28764_s1176, condition, "very high doses, in animals").
+meta(w28764_s1176, relation_as_written, causes).
+meta(w28764_s1177, condition, "very high doses, in animals").
+meta(w28764_s1177, relation_as_written, causes).
+meta(w28764_s1179, condition, "high doses injected directly into the brain, in animals").
+meta(w28764_s1179, relation_as_written, causes).
+meta(w28764_s1182, qualifier, "converts serotonin and other endogenous tryptamines into N-methylated tryptamines").
+meta(w28764_s1185, condition, "abolishes the psychedelic-like effects of high-dose serotonin precursors in animals").
+meta(w28764_s1201, qualifier, "much more lipophilic than serotonin; able to diffuse into serotonergic neurons").
+meta(w28764_s1206, certainty, possible).
+meta(w28764_s1206, condition, "in animals").
+meta(w28764_s1206, relation_as_written, causes).
+meta(w28764_s1207, qualifier, "naturally occurring in the body").
+meta(w28764_s1209, certainty, possible).
+meta(w28764_s1213, qualifier, concomitant).
+meta(w28764_s1214, qualifier, concomitant).
+meta(w28764_s1215, qualifier, "weak direct agonism").
+meta(w28764_s1222, qualifier, "has some characteristics of stimulants").
+meta(w28764_s1223, qualifier, "has some characteristics of psychedelics").
+meta(w28764_s1224, qualifier, "coadministration markedly reduces the subjective effects of MDMA by blocking SERT and preventing MDMA-induced serotonin release").
+meta(w28764_s1225, condition, "at increasing serotonin levels; with far more robust subjective effects").
+meta(w28764_s1228, qualifier, "extremely high levels").
+meta(w28764_s1230, qualifier, "activation of certain serotonin receptors").
+meta(w28764_s1232, qualifier, "toxic and potentially fatal effects").
+meta(w28764_s1235, qualifier, "toxic levels are essentially impossible to reach through overdose of a single antidepressant drug").
+meta(w28764_s1236, qualifier, "may occur at therapeutic doses").
+meta(w28764_s1239, qualifier, "combination can cause serotonin syndrome, even at therapeutic doses").
+meta(w28764_s1245, condition, overdose).
+meta(w28764_s1247, condition, "patients experiencing serotonin syndrome who overdose on SSRIs").
+meta(w28764_s1247, qualifier, estimated).
+meta(w28764_s1248, low, 2).
+meta(w28764_s1248, high, 12).
+meta(w28764_s1250, qualifier, "some; anywhere in the body").
+meta(w28764_s1252, qualifier, particularly).
+meta(w28764_s1261, qualifier, "epidemiologically linked in the past").
+meta(w28764_s1265, qualifier, "epidemiologically linked in the past").
+meta(w28764_s1271, qualifier, "certain ones; epidemiologically linked in the past").
+meta(w28764_s1272, qualifier, "certain ones also stimulate it").
+meta(w28764_s1278, qualifier, "more dopamine-specific").
+meta(w28764_s1279, reason, "groups taking it showed a statistical increase of one or more side effects").
+meta(w28764_s1280, place, united_states).
+meta(w28764_s1280, year, 2007).
+meta(w28764_s1280, month, 3).
+meta(w28764_s1280, claimed_by, us_food_and_drug_administration).
+meta(w28764_s1284, year, 2003).
+meta(w28764_s1284, qualifier, "reported in 2003; use declined after").
+meta(w28764_s1287, year, 2007).
+meta(w28764_s1287, month, 1).
+meta(w28764_s1289, claimed_by, nejm_2007_valvular_studies).
+meta(w28764_s1289, relation_as_written, causes).
+meta(w28764_s1291, claimed_by, nejm_2007_valvular_studies).
+meta(w28764_s1291, relation_as_written, causes).
+meta(w28764_s1292, place, united_states).
+meta(w28764_s1294, place, united_states).
+meta(w28764_s1296, place, united_states).
+meta(w28764_s1296, reason, "approved for hyperprolactinemia, which requires lower doses than Parkinson's disease, diminishing the risk of valvular heart disease").
+meta(w28764_s1299, qualifier, "a variety of single-cell organisms, for various purposes").
+meta(w28764_s1305, qualifier, "sustained, in some people").
+meta(w28764_s1305, relation_as_written, causes).
+meta(w28764_s1310, qualifier, "highly elevated; returned to normal after resolution of the infection").
+meta(w28764_s1313, qualifier, "serotonin secretion spreads entamoebas via host diarrhea and coordinates behaviour by population density").
+meta(w28764_s1317, reason, "a way to get rid of the buildup of poisonous ammonia").
+meta(w28764_s1321, order, 1).
+meta(w28764_s1324, order, 2).
+meta(w28764_s1331, order, 3).
+meta(w28764_s1336, qualifier, major).
+meta(w28764_s1338, certainty, possible).
+meta(w28764_s1338, reason, "speeding the passage of seeds through the digestive tract, like many seed and fruit associated laxatives").
+meta(w28764_s1343, qualifier, "highest values; nuts of the genus Juglans").
+meta(w28764_s1343, low, 25).
+meta(w28764_s1343, high, 400).
+meta(w28764_s1343, unit, mg_per_kg).
+meta(w28764_s1345, qualifier, "highest values; nuts of the genus Carya").
+meta(w28764_s1345, low, 25).
+meta(w28764_s1345, high, 400).
+meta(w28764_s1345, unit, mg_per_kg).
+meta(w28764_s1347, low, 3).
+meta(w28764_s1347, high, 30).
+meta(w28764_s1347, unit, mg_per_kg).
+meta(w28764_s1349, low, 3).
+meta(w28764_s1349, high, 30).
+meta(w28764_s1349, unit, mg_per_kg).
+meta(w28764_s1351, low, 3).
+meta(w28764_s1351, high, 30).
+meta(w28764_s1351, unit, mg_per_kg).
+meta(w28764_s1353, low, 3).
+meta(w28764_s1353, high, 30).
+meta(w28764_s1353, unit, mg_per_kg).
+meta(w28764_s1355, low, 3).
+meta(w28764_s1355, high, 30).
+meta(w28764_s1355, unit, mg_per_kg).
+meta(w28764_s1357, low, 3).
+meta(w28764_s1357, high, 30).
+meta(w28764_s1357, unit, mg_per_kg).
+meta(w28764_s1359, low, 0.1).
+meta(w28764_s1359, high, 3).
+meta(w28764_s1359, unit, mg_per_kg).
+meta(w28764_s1359, qualifier, "moderate levels in a wide range of tested vegetables").
+meta(w28764_s1365, condition, "on injection by stinging nettles, in the same manner as in insect venoms").
+meta(w28764_s1365, relation_as_written, causes).
+meta(w28764_s1369, qualifier, "with varying cocoa contents").
+meta(w28764_s1373, qualifier, "highest serotonin content found").
+meta(w28764_s1374, low, 13.27).
+meta(w28764_s1374, high, 13.34).
+meta(w28764_s1374, condition, "70-85% cocoa").
+meta(w28764_s1374, qualifier, "highest tryptophan content found").
+meta(w28764_s1376, population, arabidopsis_thaliana).
+meta(w28764_s1376, qualifier, "stimulated and modulated in various ways at various concentrations").
+meta(w28764_s1385, condition, "when infected with Fusarium crown rot; greatly increases tryptophan production to synthesize new serotonin").
+meta(w28764_s1385, qualifier, "function poorly understood").
+meta(w28764_s1387, condition, "when infected by Stagonospora nodorum").
+meta(w28764_s1387, reason, "to retard spore production").
+meta(w28764_s1392, condition, "in response to F. graminearum").
+meta(w28764_s1392, qualifier, "slight antimicrobial effect").
+meta(w28764_s1393, condition, "in response to F. graminearum").
+meta(w28764_s1395, condition, "in response to F. graminearum").
+meta(w28764_s1397, condition, "more in response to deoxynivalenol-producing than non-producing F. graminearum").
+meta(w28764_s1403, condition, "in leaves, stems and roots in response to Ralstonia solanacearum infection").
+meta(w28764_s1405, qualifier, "several hallucinogenic mushrooms of this genus").
+meta(w28764_s1407, population, animal).
+meta(w28764_s1407, qualifier, "in the nervous systems of most animals").
+meta(w28764_s1412, condition, "in response to positive events, such as finding food or, in males, finding a female to mate with").
+meta(w28764_s1412, relation_as_written, releases).
+meta(w28764_s1413, condition, "when a well-fed worm feels bacteria on its cuticle").
+meta(w28764_s1413, qualifier, "slows it down").
+meta(w28764_s1413, relation_as_written, releases).
+meta(w28764_s1415, condition, "when starved, serotonin is also released, slowing it further").
+meta(w28764_s1415, reason, "increases the time spent in the presence of food").
+meta(w28764_s1416, population, caenorhabditis_elegans).
+meta(w28764_s1419, population, caenorhabditis_elegans).
+meta(w28764_s1420, population, caenorhabditis_elegans).
+meta(w28764_s1420, qualifier, "diffuses to serotonin-sensitive neurons that control it").
+meta(w28764_s1423, population, lobster).
+meta(w28764_s1423, condition, "when injected").
+meta(w28764_s1423, relation_as_written, causes).
+meta(w28764_s1425, population, lobster).
+meta(w28764_s1425, relation_as_written, causes).
+meta(w28764_s1428, population, crayfish).
+meta(w28764_s1428, condition, "in subordinates").
+meta(w28764_s1430, population, crayfish).
+meta(w28764_s1430, condition, "in socially dominant or isolated individuals").
+meta(w28764_s1431, reason, "Social experience alters the proportion between 5-HT receptors that have opposing effects on the fight-or-flight response.").
+meta(w28764_s1433, population, crayfish).
+meta(w28764_s1433, relation_as_written, predominates_in).
+meta(w28764_s1435, population, crayfish).
+meta(w28764_s1435, relation_as_written, predominates_in).
+meta(w28764_s1437, qualifier, "common component; also salivary glands and nervous tissues").
+meta(w28764_s1448, qualifier, "hematophagous on vertebrates").
+meta(w28764_s1450, condition, "into the wound during feeding").
+meta(w28764_s1452, year, 2003).
+meta(w28764_s1452, reason, "to prevent vasoconstriction (and possibly coagulation) in the host").
+meta(w28764_s1453, qualifier, "appears across the animal kingdom").
+meta(w28764_s1455, population, insect).
+meta(w28764_s1456, population, insect).
+meta(w28764_s1457, population, insect).
+meta(w28764_s1458, population, insect).
+meta(w28764_s1460, qualifier, some).
+meta(w28764_s1463, qualifier, "initiates but does not maintain").
+meta(w28764_s1463, relation_as_written, causes).
+meta(w28764_s1466, population, locust).
+meta(w28764_s1466, qualifier, "between individuals").
+meta(w28764_s1466, relation_as_written, causes).
+meta(w28764_s1467, population, locust).
+meta(w28764_s1467, qualifier, "from aversion to a gregarious state enabling coherent groups").
+meta(w28764_s1469, population, fly).
+meta(w28764_s1471, population, honeybee).
+meta(w28764_s1474, qualifier, "similar sequences to vertebrate versions, but pharmacological differences").
+meta(w28764_s1475, qualifier, discussed).
+meta(w28764_s1483, relation_as_written, causes).
+meta(w28764_s1484, relation_as_written, causes).
+meta(w28764_s1487, condition, "with age, as it takes on more tasks in the colony").
+meta(w28764_s1489, year, 2006).
+meta(w28764_s1489, qualifier, "increased serotonin and dopamine, but not octopamine").
+meta(w28764_s1490, population, fly).
+meta(w28764_s1490, condition, "when flies are fed serotonin").
+meta(w28764_s1492, population, fly).
+meta(w28764_s1492, qualifier, "still aggressive, but much less frequently").
+meta(w28764_s1493, population, fly).
+meta(w28764_s1493, qualifier, "vital role in digestive motility produced by contraction").
+meta(w28764_s1496, year, 2012).
+meta(w28764_s1496, certainty, probable).
+meta(w28764_s1496, qualifier, "serotonin neural plexus; exogenous to the crop itself").
+meta(w28764_s1500, year, 2011).
+meta(w28764_s1500, qualifier, "works in concert with Amnesiac").
+meta(w28764_s1500, relation_as_written, involved_in).
+meta(w28764_s1504, population, diptera).
+meta(w28764_s1504, year, 2007).
+meta(w28764_s1507, population, diptera).
+meta(w28764_s1507, qualifier, "counteracts serotonin; surprising since both promote courtship").
+meta(w28764_s1508, population, diptera).
+meta(w28764_s1510, population, diptera).
+meta(w28764_s1511, population, human).
+meta(w28764_s1511, qualifier, "most known for its involvement").
+meta(w28764_s1513, qualifier, "widely present among vertebrates and invertebrates").
+meta(w28764_s1517, population, vertebrate).
+meta(w28764_s1518, population, vertebrate).
+meta(w28764_s1519, population, vertebrate).
+meta(w28764_s1521, population, vertebrate).
+meta(w28764_s1522, population, vertebrate).
+meta(w28764_s1523, population, vertebrate).
+meta(w28764_s1525, population, vertebrate).
+meta(w28764_s1527, population, vertebrate).
+meta(w28764_s1528, population, vertebrate).
+meta(w28764_s1530, population, mammal).
+meta(w28764_s1530, qualifier, "highly concentrated").
+meta(w28764_s1532, population, mammal).
+meta(w28764_s1532, qualifier, "highly concentrated").
+meta(w28764_s1534, population, mammal).
+meta(w28764_s1534, qualifier, "highly concentrated").
+meta(w28764_s1535, population, mammal).
+meta(w28764_s1535, qualifier, "lesser concentrated").
+meta(w28764_s1536, population, mammal).
+meta(w28764_s1536, reason, "structurally prominent for influencing multiple areas of the CNS at the same time; exclusive to mammals").
+meta(w28764_s1538, population, vertebrate).
+meta(w28764_s1538, relation_as_written, involved_in).
+meta(w28764_s1540, population, vertebrate).
+meta(w28764_s1540, qualifier, important).
+meta(w28764_s1540, relation_as_written, involved_in).
+meta(w28764_s1541, population, vertebrate).
+meta(w28764_s1541, qualifier, "most vertebrates").
+meta(w28764_s1544, population, non_placental_vertebrate).
+meta(w28764_s1544, qualifier, often).
+meta(w28764_s1546, population, non_placental_vertebrate).
+meta(w28764_s1546, qualifier, often).
+meta(w28764_s1548, certainty, possible).
+meta(w28764_s1548, qualifier, "pathways not present in amniotic organisms").
+meta(w28764_s1551, qualifier, "most often used, along with mice").
+meta(w28764_s1555, qualifier, "similar effect of serotonin on behavior, but different mechanisms").
+meta(w28764_s1558, population, dog).
+meta(w28764_s1558, qualifier, "than at dusk; one study").
+meta(w28764_s1558, relation_as_written, higher_at).
+meta(w28764_s1560, population, dog).
+meta(w28764_s1560, qualifier, "behavioural response to a stressful situation; another study").
+meta(w28764_s1562, population, dog).
+meta(w28764_s1562, qualifier, "tended to be higher 4 weeks after surgery, in bitches").
+meta(w28764_s1564, population, dog).
+meta(w28764_s1564, condition, "after ovariohysterectomy").
+meta(w28764_s1564, qualifier, positively).
+meta(w28764_s1566, population, dog).
+meta(w28764_s1566, condition, "after ovariohysterectomy").
+meta(w28764_s1566, qualifier, positively).
+meta(w28764_s1568, population, dog).
+meta(w28764_s1568, condition, "after ovariohysterectomy").
+meta(w28764_s1570, population, teleost_fish).
+meta(w28764_s1575, population, teleost_fish).
+meta(w28764_s1576, population, teleost_fish).
+meta(w28764_s1582, certainty, possible).
+meta(w28764_s1582, place, hypothalamic_pituitary_interrenal_axis).
+meta(w28764_s1583, certainty, possible).
+meta(w28764_s1583, place, hypothalamic_pituitary_interrenal_axis).
+meta(w28764_s1586, qualifier, "drastic increase in social settings").
+meta(w28764_s1588, population, subordinate_fish).
+meta(w28764_s1588, qualifier, "long term").
+meta(w28764_s1593, population, mouse).
+meta(w28764_s1595, population, "isolated male mice").
+meta(w28764_s1595, claimed_by, isolated_mouse_aggression_study).
+meta(w28764_s1596, population, "isolated male mice").
+meta(w28764_s1596, claimed_by, isolated_mouse_aggression_study).
+meta(w28764_s1598, population, vertebrate).
+meta(w28764_s1599, population, vertebrate).
+meta(w28764_s1601, qualifier, "intense variations in mood and symptoms of mood disorders, also in non-humans").
+meta(w28764_s1601, relation_as_written, causes).
+meta(w28764_s1602, qualifier, "can both induce or inhibit; seen in mice and crabs").
+meta(w28764_s1602, relation_as_written, regulated_by).
+meta(w28764_s1605, condition, "in social settings").
+meta(w28764_s1605, relation_as_written, involved_in).
+meta(w28764_s1614, place, inferior_colliculus).
+meta(w28764_s1614, certainty, possible).
+meta(w28764_s1617, population, human).
+meta(w28764_s1618, population, human).
+meta(w28764_s1621, certainty, possible).
+meta(w28764_s1621, qualifier, "overall mood, activity, suicidal thoughts and sexual and cognitive dysfunction").
+meta(w28764_s1623, qualifier, "demonstrated effective").
+meta(w28764_s1628, population, rat).
+meta(w28764_s1632, claimed_by, forced_swim_test).
+meta(w28764_s1634, claimed_by, forced_swim_test).
+meta(w28764_s1634, qualifier, "selectively, without affecting swimming").
+meta(w28764_s1636, claimed_by, forced_swim_test).
+meta(w28764_s1637, claimed_by, forced_swim_test).
+meta(w28764_s1637, qualifier, "without affecting climbing").
+meta(w28764_s1639, population, caenorhabditis_elegans).
+meta(w28764_s1639, qualifier, "also caused by increased octopamine: more active, mating and egg-laying suppressed").
+meta(w28764_s1639, relation_as_written, causes).
+meta(w28764_s1641, population, caenorhabditis_elegans).
+meta(w28764_s1641, relation_as_written, necessary_for).
+meta(w28764_s1643, population, caenorhabditis_elegans).
+meta(w28764_s1645, population, caenorhabditis_elegans).
+meta(w28764_s1647, population, fruit_fly).
+meta(w28764_s1647, reason, "by affecting insulin secretion").
+meta(w28764_s1651, population, human).
+meta(w28764_s1651, reason, "modulating insulin release from pancreatic beta cells through serotonylation of GTPase signaling proteins").
+meta(w28764_s1653, population, human).
+meta(w28764_s1661, certainty, possible).
+meta(w28764_s1662, qualifier, "sometimes, at a dormant larval state").
+meta(w28764_s1666, population, caenorhabditis_elegans).
+meta(w28764_s1666, qualifier, "level increases during early phase of aging, altering locomotory behaviors and associative memory").
+meta(w28764_s1672, population, caenorhabditis_elegans).
+meta(w28764_s1673, population, caenorhabditis_elegans).
+meta(w28764_s1674, population, mammal).
+meta(w28764_s1674, qualifier, "typically seen in late but not early phase of aging; also in humans").
+meta(w28764_s1676, population, "animals and humans").
+meta(w28764_s1684, role, coenzyme).
+meta(w28764_s1686, qualifier, "the rate-limiting step in the pathway").
+meta(w28764_s1690, qualifier, several).
+meta(w28764_s1695, qualifier, "neuron-specific isoform").
+meta(w28764_s1699, role, catalyst).
+meta(w28764_s1699, order, 1).
+meta(w28764_s1701, role, catalyst).
+meta(w28764_s1701, order, 2).
+meta(w28764_s1704, condition, "taken orally; does not pass into the serotonergic pathways of the CNS").
+meta(w28764_s1714, certainty, possible).
+meta(w28764_s1714, qualifier, "may be effective").
+meta(w28764_s1716, certainty, possible).
+meta(w28764_s1716, qualifier, "may be effective").
+meta(w28764_s1720, qualifier, "sometimes in excess amounts; certain tumors or cancers").
+meta(w28764_s1721, qualifier, "sometimes in excess amounts").
+meta(w28764_s1726, qualifier, "electrode material for concentrations produced, detected, or consumed by microbes").
+meta(w28764_s1730, qualifier, "molecular weight of both natural and synthetic serotonins").
+meta(w28764_s1737, year, 1935).
+meta(w28764_s1742, year, 1937).
+meta(w28764_s1742, qualifier, "two years later he showed it was a previously unknown amine").
+meta(w28764_s1743, year, 1937).
+meta(w28764_s1744, year, 1948).
+meta(w28764_s1744, place, cleveland_clinic).
+meta(w28764_s1744, qualifier, "a vasoconstrictor substance in blood serum").
+meta(w28764_s1745, year, 1948).
+meta(w28764_s1745, place, cleveland_clinic).
+meta(w28764_s1746, year, 1948).
+meta(w28764_s1746, place, cleveland_clinic).
+meta(w28764_s1752, year, 1948).
+meta(w28764_s1753, year, 1952).
+meta(w28764_s1753, qualifier, "shown to be the same substance").
+meta(w28764_s1755, year, 1953).
+meta(w28764_s1755, claimed_by, betty_twarog).
+meta(w28764_s1757, year, 1953).
+meta(w28764_s1757, condition, "in the central nervous system, with Page").
+meta(w28764_s1758, qualifier, "regarded his work on Octopus vulgaris, Discoglossus pictus, Hexaplex trunculus, Bolinus brandaris, Sepia, Mytilus and Ostrea as valid and fundamental").
+meta(w28764_s1759, qualifier, "regarded his earlier results, especially from rat blood, as too confounded by other bioactive chemicals including other vasoactives").
+meta(w28764_s1759, relation_as_written, criticized).
+meta(w28764_s1762, population, human).
+meta(w28764_s1762, relation_as_written, causes).
+meta(w28764_s1764, population, human).
+meta(w28764_s1764, relation_as_written, causes).
+meta(w28764_s1766, population, human).
+meta(w28764_s1766, relation_as_written, causes).
+meta(w28764_s1768, population, human).
+meta(w28764_s1768, qualifier, "a feeling of sedation").
+meta(w28764_s1768, relation_as_written, causes).
+meta(w28764_s1770, qualifier, "in contrast to psychedelic drugs like LSD").
+meta(w28764_s1772, low, 2).
+meta(w28764_s1772, high, 6).
+meta(w28764_s1773, population, human).
+meta(w28764_s1776, population, human).
+meta(w28764_s1776, qualifier, "none that cannot be attributed to anxiety from its profound peripheral adverse effects, including circulatory disturbance, other autonomic effects and vomiting").
+meta(w28764_s1780, condition, "with peripheral administration in humans").
+meta(w28764_s1780, reason, "too hydrophilic to cross the blood-brain barrier and too poor metabolic stability due to rapid metabolism by monoamine oxidase").
+meta(w28764_s1783, qualifier, "more lipophilic and metabolically stable than serotonin").
+meta(w28764_s1784, population, human).
+meta(w28764_s1784, qualifier, "active, producing pronounced centrally mediated effects").
+meta(w28764_s1784, relation_as_written, causes).
+meta(w28764_s1791, qualifier, "non-selective serotonin receptor agonists; serotonergic psychedelics due to 5-HT2A activation").
+meta(w28764_s1795, qualifier, "well-studied; not known to have been tested in humans").
 meta(w29113700_s7, qualifier, former_name).
 meta(w29113700_s8, qualifier, former_name).
 meta(w29113700_s9, qualifier, former_name).
