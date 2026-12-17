@@ -1,0 +1,33 @@
+# Runs the site in Docker, so nothing it does can touch the rest of the machine.
+#   docker compose up -d --build     start (and rebuild after changing docker/Dockerfile)
+#   docker compose restart           pick up new facts or code (they are mounted, not copied)
+#   docker compose logs -f           follow the log
+# Settings and secrets come from .env (see README). Ask needs CLAUDE_CODE_OAUTH_TOKEN there (from `claude setup-token`).
+name: openaristotle
+services:
+  server:
+    build: docker
+    image: openaristotle-server
+    container_name: openaristotle
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:8123:8123"        # only this machine (and the Cloudflare tunnel on it) can reach it
+    volumes:
+      - ./server:/app/server:ro
+      - ./web:/app/web:ro
+      - ./server/var:/data           # the database and uploads: the only folder it can write
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/node:uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256

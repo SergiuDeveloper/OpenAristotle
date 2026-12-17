@@ -7,7 +7,12 @@ here = Path(__file__).parent
 out = here.parent / "web" / "data"
 man = {m["id"]: m for m in json.loads((here / "manifest.json").read_text(encoding="utf-8"))}
 for f in sorted((here / "kb").glob("w*.json")):                  # articles added by pull request: one file each, so PRs never conflict
-    m = json.loads(f.read_text(encoding="utf-8")); man.setdefault(m["id"], m)
+    m = json.loads(f.read_text(encoding="utf-8"))
+    if m.get("id") != f.stem or not re.fullmatch(r"w\d+", f.stem): print("skipped, bad id:", f.name); continue
+    man.setdefault(m["id"], m)
+for a, m in man.items():                                         # the site links to these: only ever Wikipedia, as plain text
+    m["url"] = f"https://en.wikipedia.org/w/index.php?curid={a[1:]}" + (f"&oldid={m['revid']}" if isinstance(m.get("revid"), int) else "")
+    m["title"] = re.sub(r"[\x00-\x1f\x7f]", " ", str(m.get("title") or a))
 alias = json.loads((here / "aliases.json").read_text()) if (here / "aliases.json").exists() else {}
 ENT = {k: v for k, v in alias.get("entities", {}).items()}
 pl, js, seen = [], [], {}
