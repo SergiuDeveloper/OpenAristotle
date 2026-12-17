@@ -443,7 +443,6 @@
 - has_vein: heart > superior_vena_cava
 - anterior_to: right_vagus_nerve > right_subclavian_artery
 - arises_from: moderator_band > interventricular_septum
-- has_heart_type: amphibian > three_chambered_heart
 - tolerance_onset: sedative_effect > fast
 - drained_by: brain > internal_jugular_vein
 - count_per_brain: hippocampus > 2
@@ -477,6 +476,7 @@
 - made_by: pre_columbian_ceramic_figure > pre_columbian_cultures
 - end: italian_war_of_1494_1498 > 1498
 - blamed_on: syphilis > jews
+- has_theory: gyrification > mechanical_buckling
 - formed_by: capsid > self_assembly
 - determines: viral_attachment > host_range
 - helped_understand: virus > dna_replication
@@ -806,7 +806,6 @@
 - incidence_decrease_percent: genital_wart > 90
 - described_species_count: bacteria > 43000
 - english_plural: virus > "viruses"
-- has_hypothesis: origin_of_viruses > regressive_hypothesis
 - before: origin_of_viruses > divergence_of_life_into_three_domains
 - reproduces_by: life_form > cell_division
 - strandedness_type: viral_genome > single_stranded_genome
@@ -859,7 +858,6 @@
 - amplified_by: dengue_geographic_expansion > urbanization
 - held_in: international_anti_dengue_day > yangon
 - disrupts: benzodiazepine_long_term_use > sleep_architecture
-- has_theory: gyrification > mechanical_buckling
 - ends_at: brainstem > foramen_magnum
 - draws_from: neurolinguistics > cognitive_neuroscience
 - energy_source: brain > blood_glucose
