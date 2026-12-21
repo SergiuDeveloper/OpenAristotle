@@ -7,3 +7,6 @@ work/
 /.claude/
 .env
 node_modules/
+
+# the walkthrough video file: served by the site, kept out of git for its size
+web/video/*.mp4

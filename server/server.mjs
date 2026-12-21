@@ -436,7 +436,7 @@ if (!mailReady) console.warn("Contact messages are saved but not emailed: set MA
 emailMessages();
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".pl": "text/plain; charset=utf-8",
-  ".md": "text/plain; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".wasm": "application/wasm", ".data": "application/octet-stream", ".zip": "application/zip" };
+  ".md": "text/plain; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".wasm": "application/wasm", ".data": "application/octet-stream", ".zip": "application/zip", ".mp4": "video/mp4", ".jpg": "image/jpeg" };
 const zipped = new Map();
 // The site's version: changes whenever any file in web/ does. Pages ask for their scripts and styles with ?v=<version>,
 // so browsers fetch new code at once even when a proxy (Cloudflare) tells them to keep .js and .css for hours.
@@ -454,7 +454,8 @@ function servePage(req, res, file, type) {
   const v = siteVersion(), tag = `"${v}"`;
   res.setHeader("ETag", tag); res.setHeader("Cache-Control", "no-cache"); res.setHeader("Content-Type", type); res.setHeader("Vary", "Accept-Encoding");
   if (req.headers["if-none-match"] === tag) return res.writeHead(304).end();
-  const html = readFileSync(file, "utf8").replace(/\b(src|href)="([\w./-]+\.(?:js|css))"/g, `$1="$2?v=${v}"`);
+  const html = readFileSync(file, "utf8").replace(/\b(src|href)="([\w./-]+\.(?:js|css))"/g, `$1="$2?v=${v}"`)
+    .replace(/(video\/[\w-]+\.(?:mp4|jpg))(?=["`])/g, `$1?v=${v}`);
   const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? ""), data = zip ? gzipSync(html) : Buffer.from(html);
   res.writeHead(200, { ...zip ? { "Content-Encoding": "gzip" } : {}, "Content-Length": data.length });
   res.end(req.method === "HEAD" ? undefined : data);
@@ -477,6 +478,18 @@ function serveFile(req, res, pathname) {
     const data = zipped.get(file).data;
     res.writeHead(200, { "Content-Encoding": "gzip", "Content-Length": data.length });
     return res.end(req.method === "HEAD" ? undefined : data);
+  }
+  if (type === "video/mp4") {
+    // video is streamed in parts: Safari and iPhones only play it from a server that answers range requests
+    res.setHeader("Accept-Ranges", "bytes");
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+    if (m) {
+      const start = m[1] === "" ? Math.max(0, st.size - Number(m[2])) : Number(m[1]), end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), st.size - 1) : st.size - 1;
+      if (start > end || start >= st.size) return res.writeHead(416, { "Content-Range": `bytes */${st.size}` }).end();
+      res.writeHead(206, { "Content-Range": `bytes ${start}-${end}/${st.size}`, "Content-Length": end - start + 1 });
+      if (req.method === "HEAD") return res.end();
+      return createReadStream(file, { start, end }).on("error", () => res.destroy()).pipe(res);
+    }
   }
   res.writeHead(200, { "Content-Length": st.size });
   if (req.method === "HEAD") return res.end();
