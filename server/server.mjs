@@ -13,13 +13,16 @@ import { gzipSync } from "node:zlib";
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { toTurtle, PREFIXES } from "./rdf.mjs";
+import { createSparql, formOf, pickFormat, FORMATS, MAX_BYTES } from "./sparql.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url)), WEB = path.join(here, "..", "web");
 const PORT = +(process.env.PORT ?? 8123), HOST = process.env.HOST ?? "127.0.0.1";
 const DATA = process.env.DATA_DIR ?? path.join(here, "var");
 const DAY = 86400e3, CLAIM_DAYS = 7, MAX_OPEN_CLAIMS = 25;
 // requests allowed per visitor: [how many, per how many seconds]
-const LIMITS = { read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600], ask: [5, 600], report: [20, 3600] };
+const LIMITS = { sparql: [60, 60], read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600], ask: [5, 600], report: [20, 3600] };
 // Questions in plain English each start a paid model call. For each visitor: one at a time, 5 in a burst then one every
 // 2 minutes (LIMITS.ask), and ASKS_PER_VISITOR_DAY a day. For everyone together: MAX_ASKING at once, ASKS_PER_MINUTE a minute
 // and ASKS_PER_DAY a day (kept in the database, so a restart does not reset it).
@@ -43,7 +46,9 @@ db.exec(`PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;
   CREATE INDEX IF NOT EXISTS queries_at ON queries(at);
   CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, fact_id TEXT, fact TEXT, reason TEXT, email TEXT, received INTEGER, emailed INTEGER);
   CREATE TABLE IF NOT EXISTS gaps(id INTEGER PRIMARY KEY, at INTEGER, channel TEXT, term TEXT, kind TEXT, who TEXT);
-  CREATE INDEX IF NOT EXISTS gaps_term ON gaps(term);`);
+  CREATE INDEX IF NOT EXISTS gaps_term ON gaps(term);
+  CREATE TABLE IF NOT EXISTS answers(id INTEGER PRIMARY KEY, token TEXT UNIQUE, slug TEXT UNIQUE, question TEXT, clause TEXT,
+                                     result TEXT, said TEXT, created INTEGER, shared INTEGER, emailed INTEGER);`);
 if (!db.prepare("PRAGMA table_info(pages)").all().some(c => c.name === "importance")) db.exec("ALTER TABLE pages ADD COLUMN importance TEXT");
 if (!db.prepare("PRAGMA table_info(pages)").all().some(c => c.name === "atom")) db.exec("ALTER TABLE pages ADD COLUMN atom TEXT");
 if (!db.prepare("PRAGMA table_info(messages)").all().some(c => c.name === "emailed")) db.exec("ALTER TABLE messages ADD COLUMN emailed INTEGER");
@@ -72,7 +77,9 @@ const logQuery = (channel, tool, input) => {
   try { db.prepare("INSERT INTO queries(at, channel, tool, input) VALUES(?, ?, ?, ?)").run(Date.now(), channel, tool, JSON.stringify(input ?? {}).slice(0, 10000)); }
   catch (e) { console.error("could not store the query:", e.message); }
 };
-const pruneQueries = () => { for (const t of ["queries", "gaps"]) db.prepare(`DELETE FROM ${t} WHERE at < ?`).run(Date.now() - KEEP_QUERIES_MS); };
+const pruneQueries = () => {
+  for (const t of ["queries", "gaps"]) db.prepare(`DELETE FROM ${t} WHERE at < ?`).run(Date.now() - KEEP_QUERIES_MS);
+};
 pruneQueries(); setInterval(pruneQueries, 864e5).unref();
 
 // Once a day, from DIGEST_HOUR (local time, default 8), email MAIL_TO the searches and queries stored since the last email.
@@ -239,6 +246,7 @@ function claimed(pageId, claimId) {
   return p;
 }
 // A finished page is a pull request that adds its facts. GitHub is asked whether it is real and adds this page.
+const SITE = (process.env.SITE_URL ?? "https://open-aristotle.com").replace(/\/$/, "");
 const REPO = process.env.GITHUB_REPO ?? "SergiuDeveloper/OpenAristotle";
 async function github(p) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/${p}`, { headers: { "User-Agent": "OpenAristotle", Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(8000) })
@@ -355,6 +363,132 @@ function gapList() {
     });
 }
 
+// ------------------------------------------------------------ shared answers: /a/<slug>, and the sitemap
+// ------------------------------------------------------------ the knowledge base as RDF: /sparql, /data/kb.ttl, and its URIs
+const TURTLE = toTurtle(kb), TURTLE_GZ = gzipSync(TURTLE), TURTLE_TAG = `"ttl-${hash(TURTLE).slice(0, 16)}"`;
+const sparql = createSparql(TURTLE);
+async function rawBody(req, max = 64 * 1024) {
+  const parts = [];
+  let size = 0;
+  for await (const c of req) { if ((size += c.length) > max) throw new Problem(413, "The query is too big."); parts.push(c); }
+  return Buffer.concat(parts).toString("utf8");
+}
+const prefersHtml = req => /text\/html/.test(req.headers.accept ?? "") && !/sparql-results|turtle|n-triples|rdf\+xml|text\/csv|tab-separated/.test(req.headers.accept ?? "");
+async function sparqlRoute(req, res, url) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Expose-Headers", "Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining");
+  if (req.method === "OPTIONS") return res.writeHead(204, { "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type, Accept", "Access-Control-Max-Age": "86400" }).end();
+  let q = url.searchParams.get("query") ?? "", asked = url.searchParams.get("format") ?? "";
+  if (req.method === "POST") {
+    const type = (req.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase(), raw = await rawBody(req);
+    if (type === "application/sparql-query") q = raw;
+    else if (type === "application/x-www-form-urlencoded") { const f = new URLSearchParams(raw); q = f.get("query") ?? ""; asked ||= f.get("format") ?? ""; }
+    else if (type === "application/sparql-update" || new URLSearchParams(raw).has("update")) throw new Problem(403, "The SPARQL endpoint is read-only.");
+    else throw new Problem(415, "Send the query as application/sparql-query, or as a form with a query field.");
+  } else if (req.method !== "GET" && req.method !== "HEAD") throw new Problem(405, "Not allowed.");
+  if (url.searchParams.has("update")) throw new Problem(403, "The SPARQL endpoint is read-only.");
+  if (req.method !== "POST" && (!q.trim() || (!asked && prefersHtml(req)))) return servePage(req, res, path.join(WEB, "sparql.html"), "text/html; charset=utf-8");
+  if (!q.trim()) throw new Problem(400, "The query is missing.");
+  if (q.length > 20000) throw new Problem(413, "The query is too big.");
+  limit(req, res, "sparql");
+  const form = formOf(q);
+  if (!form) throw new Problem(400, "Expected a SELECT, ASK, CONSTRUCT or DESCRIBE query.");
+  const format = pickFormat(form, asked, req.headers.accept);
+  if (!format) throw new Problem(406, `That format does not fit a ${form} query. Use ${form === "SELECT" || form === "ASK" ? "json, xml, csv or tsv" : "turtle, ntriples or rdfxml"}.`);
+  logQuery("sparql", "sparql", { query: q });
+  let body;
+  try { body = await sparql.query(q, format); }
+  catch (e) { throw new Problem(e.status ?? 500, e.status === 400 ? `The query could not be run: ${e.message}` : e.message); }
+  if (body.length > MAX_BYTES) throw new Problem(413, "The result is too big. Add a LIMIT or select fewer variables.");
+  const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? ""), data = zip ? gzipSync(body) : Buffer.from(body);
+  res.writeHead(200, { "Content-Type": `${FORMATS[format]}; charset=utf-8`, "Cache-Control": "no-store", Vary: "Accept, Accept-Encoding", ...zip ? { "Content-Encoding": "gzip" } : {}, "Content-Length": data.length });
+  res.end(req.method === "HEAD" ? undefined : data);
+}
+// a URI of ours: in a browser, the page about it; for RDF clients, what the knowledge base says about it (DESCRIBE)
+async function uriRoute(req, res, url, kind, local) {
+  const iri = `${PREFIXES[kind === "ontology" ? "oa" : kind === "article" ? "art" : kind]}${kind === "ontology" ? "" : local}`;
+  const rdf = /turtle|n-triples|rdf\+xml/.exec(req.headers.accept ?? "");
+  if (!rdf) {
+    let to = "/sparql";
+    if (kind === "c" && concepts.has(local)) to = `/#/c/${encodeURIComponent(local)}`;
+    else if (kind === "s" && factIds.has(local)) to = `/#/c/${encodeURIComponent(factIds.get(local).s)}`;
+    else if (kind === "article" && kb.articles[local]) to = kb.articles[local].url;
+    else if (kind === "r" || kind === "d") to = `/sparql?query=${encodeURIComponent(`SELECT ?subject ?object WHERE {\n  ?subject ${kind}:${local} ?object\n}\nLIMIT 100`)}`;
+    else if (kind === "ontology") to = "/sparql#model";
+    return res.writeHead(303, { Location: to, Vary: "Accept" }).end();
+  }
+  url.searchParams.set("query", `DESCRIBE <${iri}>`);
+  url.searchParams.set("format", { turtle: "turtle", "n-triples": "ntriples", "rdf+xml": "rdfxml" }[rdf[0]]);
+  return sparqlRoute(req, res, url);
+}
+
+const OAProof = createRequire(import.meta.url)("../web/proof.js");
+// a question's address: its words, lowercased; questions that differ only in case, accents or punctuation share one
+function slugOf(q) {
+  const base = q.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+  return base.length >= 3 ? base : `q-${hash(q.trim().toLowerCase()).slice(0, 10)}`;
+}
+// pages made before that had a random ending: give each question one page, the newest answer
+for (const a of db.prepare("SELECT id, slug, question FROM answers WHERE slug GLOB '*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]' ORDER BY created DESC").all()) {
+  const clean = slugOf(a.question);
+  if (clean === a.slug) continue;
+  if (db.prepare("SELECT 1 FROM answers WHERE slug = ?").get(clean)) db.prepare("DELETE FROM answers WHERE id = ?").run(a.id);
+  else db.prepare("UPDATE answers SET slug = ? WHERE id = ?").run(clean, a.id);
+}
+const proofHtml = OAProof.make({
+  fact: id => { const f = factIds.get(id); return f && { s: f.s, p: f.p, type: f.type, o: f.o, meta: f.meta, source: kb.articles[id.split("_")[0]] }; },
+  name: a => concepts.has(a) ? concepts.get(a).name : null,
+  href: a => `/#/c/${encodeURIComponent(a)}`,
+});
+const esc = OAProof.esc;
+function sendText(req, res, type, body, page = false) {
+  const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? ""), data = zip ? gzipSync(body) : Buffer.from(body);
+  res.writeHead(200, { "Content-Type": type, "Cache-Control": page ? "no-cache" : "public, max-age=3600", Vary: "Accept-Encoding", ...zip ? { "Content-Encoding": "gzip" } : {}, "Content-Length": data.length });
+  res.end(req.method === "HEAD" ? undefined : data);
+}
+const STATIC_PAGES = ["", "sparql", "about.html", "results.html", "api.html", "contribute.html", "contact.html", "terms.html"];
+function sitemap() {
+  const day = t => new Date(t).toISOString().slice(0, 10), built = statSync(path.join(WEB, "data", "kb.json")).mtimeMs;
+  const urls = [...STATIC_PAGES.map(p => [`${SITE}/${p}`, day(Math.max(built, statSync(path.join(WEB, p === "sparql" ? "sparql.html" : p || "index.html")).mtimeMs))]),
+    ...db.prepare("SELECT slug, shared FROM answers WHERE shared IS NOT NULL ORDER BY shared DESC LIMIT 45000").all().map(a => [`${SITE}/a/${a.slug}`, day(a.shared)])];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${esc(u)}</loc><lastmod>${d}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+}
+// the answer, with its [[concept_id|words]] links, as paragraphs
+const saidHtml = t => t.split(/\n\s*\n/).filter(x => x.trim()).map(par => `<p>${esc(par.trim()).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, w) =>
+  concepts.has(id.trim()) ? `<a href="/#/c/${encodeURIComponent(id.trim())}">${w ?? esc(concepts.get(id.trim()).name)}</a>` : (w ?? esc(OAProof.plain(id))))}</p>`).join("");
+function answerPage(a) {
+  const { answers = [], more } = JSON.parse(a.result || "{}"), date = new Date(a.shared).toISOString().slice(0, 10);
+  const shown = v => v.type === "concept" ? (concepts.has(v.value) ? `<a href="/#/c/${encodeURIComponent(v.value)}">${esc(concepts.get(v.value).name)}</a>` : esc(OAProof.plain(v.value))) : esc(v.value);
+  const plainSaid = a.said.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, w) => w ?? OAProof.plain(id)).replace(/\s+/g, " ").trim();
+  const summary = plainSaid || `${answers.length}${more ? "+" : ""} answer${answers.length === 1 ? "" : "s"}: ${answers.slice(0, 8).map(v => OAProof.plain(v.value)).join(", ")}`;
+  const main = `<main class="answer-page">
+<p class="small"><a href="/">OpenAristotle</a> · Answer proved by a logic engine · ${date}</p>
+<h1>${esc(a.question)}</h1>
+${a.said ? `<div class="said">${saidHtml(a.said)}</div>` : ""}
+<h2>What the logic engine proved</h2>
+<p class="small">${more ? "The first 100 answers" : `${answers.length} answer${answers.length === 1 ? "" : "s"}`}, each with the rules and facts that prove it. Every fact links to the Wikipedia article it came from.</p>
+<div class="proofs">${answers.map((v, i) => `<details${i < 3 ? " open" : ""}><summary>${shown(v)}</summary>${v.tree ? proofHtml.full(v.tree, v.type === "concept" ? v.value : null) : proofHtml({ c: (v.facts ?? []).map(id => ({ k: "fact", id })) })}</details>`).join("")}</div>
+<h2>The query</h2>
+<p class="small">The question was translated into this Prolog query by Claude. The answers above come from running it, not from the model.</p>
+<pre><code>${esc(a.clause)}</code></pre>
+<p><a class="btn" href="/?query=${encodeURIComponent(a.clause)}">Run it yourself</a> <a class="btn" href="/">Ask your own question</a></p>
+<p class="small">Facts extracted by AI from Wikipedia. They may be wrong, incomplete or out of date, and the knowledge base may have changed since this answer. Not medical or any other advice. <a href="/terms.html">Terms</a></p>
+</main>`;
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "QAPage", mainEntity: { "@type": "Question", name: a.question, text: a.question, answerCount: 1, dateCreated: date,
+    acceptedAnswer: { "@type": "Answer", text: summary.slice(0, 2000), dateCreated: date, url: `${SITE}/a/${a.slug}` } } }).replace(/</g, "\\u003c");
+  const title = `${a.question} | OpenAristotle`, desc = summary.slice(0, 160);
+  return readFileSync(path.join(WEB, "about.html"), "utf8")
+    .replace("<head>", `<head>\n<base href="/">`)
+    .replace('<link rel="stylesheet" href="doc.css">', '<link rel="stylesheet" href="doc.css"><link rel="stylesheet" href="proof.css">')
+    .replace(/<title>.*?<\/title>/s, () => `<title>${esc(title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/a/${esc(a.slug)}">` +
+      `<meta property="og:title" content="${esc(a.question)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}/a/${esc(a.slug)}"><meta property="og:image" content="${SITE}/icon-512.png">` +
+      `<script type="application/ld+json">${ld}</script>`)
+    .replace(" aria-current=page", "")
+    .replace(/<main>[\s\S]*<\/main>/, () => main)
+    .replace(/\b(src|href)="(?!\/|https?:|#|\?|mailto:)([\w./-]+\.(?:js|css))"/g, `$1="/$2?v=${siteVersion()}"`);
+}
+
 // ------------------------------------------------------------ questions in plain English (the site's Ask box): POST /ask
 const asker = makeAsk({ search, relationNames: () => [...relations.keys()], runQuery, factById: id => { const f = factIds.get(id); return f && showFact(f); }, port: PORT });
 let asking = 0, askTimes = [];
@@ -377,7 +511,9 @@ async function askRoute(req, res) {
   askTimes.push(now); asking++; askingNow.add(who);
   askDays.set(who, [day, mine + 1]); setting("ask_day", day); setting("ask_count", all + 1);
   res.writeHead(200, { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
-  const emit = (ev, data) => res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`);
+  let proved = null, said = "";                         // kept so the visitor can share the answer as a page
+  const send = (ev, data) => res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`);
+  const emit = (ev, data) => { if (ev === "done") proved = data; if (ev === "say") said += data.text; send(ev, data); };
   const ac = new AbortController();
   res.on("close", () => ac.abort());
   const ping = setInterval(() => res.write(": ping\n\n"), 15e3);   // keeps proxies from closing a quiet stream
@@ -385,6 +521,16 @@ async function askRoute(req, res) {
     const r = await asker.ask(question, emit, ac.signal);
     logQuery("site", "ask", { q: question, clause: r.clause || undefined, status: r.status, answers: r.answers });
     if (r.status === "answered" && !r.answers && r.clause) recordGaps("site", req, r.clause);
+    if (r.status === "answered" && r.answers && proved && !ac.signal.aborted) {
+      // every answered question becomes a public page, listed in the sitemap
+      // (one page per question: asking it again updates the page; a page taken down stays down)
+      const slug = slugOf(question), now = Date.now();
+      db.prepare(`INSERT INTO answers(token, slug, question, clause, result, said, created, shared) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+                  ON CONFLICT(slug) DO UPDATE SET question = excluded.question, clause = excluded.clause, result = excluded.result,
+                  said = excluded.said, shared = CASE WHEN shared IS NULL THEN NULL ELSE excluded.shared END`)
+        .run(randomBytes(18).toString("base64url"), slug, question, r.clause, JSON.stringify({ answers: proved.answers, more: proved.more }), said.trim(), now, now);
+      if (db.prepare("SELECT shared FROM answers WHERE slug = ?").get(slug)?.shared) send("saved", { url: `${SITE}/a/${slug}` });
+    }
   } finally { clearInterval(ping); asking--; askingNow.delete(who); res.end(); }
 }
 // The model's own MCP server for one question: this machine only, never through the tunnel, with the secret token
@@ -598,7 +744,31 @@ const server = createServer({ requestTimeout: 120e3, headersTimeout: 15e3 }, asy
       const [status, data] = await r[1](req, url);
       return reply(status, data);
     }
+    if (pathname === "/sparql" || pathname === "/sparql/") return await sparqlRoute(req, res, url);
+    const uri = pathname.match(/^\/(c|r|s|d|article)\/([A-Za-z0-9_.-]+)$/) ?? (pathname === "/ontology" ? [, "ontology", ""] : null);
+    if (uri && (req.method === "GET" || req.method === "HEAD")) return await uriRoute(req, res, url, uri[1], uri[2]);
     if (req.method !== "GET" && req.method !== "HEAD") throw new Problem(405, "Not allowed.");
+    if (pathname === "/data/kb.ttl") {
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      if (req.headers["if-none-match"] === TURTLE_TAG) return res.writeHead(304).end();
+      const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? ""), data = zip ? TURTLE_GZ : Buffer.from(TURTLE);
+      res.writeHead(200, { "Content-Type": "text/turtle; charset=utf-8", ETag: TURTLE_TAG, "Cache-Control": "public, max-age=3600", Vary: "Accept-Encoding", "Content-Disposition": 'inline; filename="openaristotle.ttl"', ...zip ? { "Content-Encoding": "gzip" } : {}, "Content-Length": data.length });
+      return res.end(req.method === "HEAD" ? undefined : data);
+    }
+    if (pathname === "/sitemap.xml") return sendText(req, res, "application/xml; charset=utf-8", sitemap());
+    if (pathname === "/robots.txt") return sendText(req, res, "text/plain; charset=utf-8", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /internal/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+    if (pathname.startsWith("/a/")) {
+      const want = pathname.slice(3).replace(/\/$/, "");
+      const a = db.prepare("SELECT * FROM answers WHERE slug = ? AND shared IS NOT NULL").get(want);
+      if (!a) {                                         // an early address, with a random ending: its question's page
+        const old = want.match(/^(.+)-[0-9a-f]{6}$/)?.[1];
+        if (old && db.prepare("SELECT 1 FROM answers WHERE slug = ? AND shared IS NOT NULL").get(old)) return res.writeHead(301, { Location: `/a/${old}` }).end();
+        throw new Problem(404, "There is no such answer page.");
+      }
+      res.setHeader("X-Frame-Options", "DENY");
+      res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+      return sendText(req, res, "text/html; charset=utf-8", answerPage(a), true);
+    }
     if (pathname === "/.well-known/mcp-registry-auth") {  // public key proving this domain to the MCP Registry
       const proof = readFileSync(path.join(here, "mcp-registry-auth"));
       res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Content-Length": proof.length, "Cache-Control": "no-cache" });

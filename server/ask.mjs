@@ -202,7 +202,7 @@ export function makeAsk({ search, relationNames, runQuery, factById, port }) {
           const cell = ([t, v]) => ({ type: { e: "concept", n: "number", s: "text", t: "term", v: "unbound" }[t], value: t === "n" ? Number(v) : v });
           try {                                         // first with proofs (the facts behind each answer), else plainly
             let r = await runQuery(clause, 101, true).catch(e => ({ status: e.message }));
-            if (r.status === "ok") answers = r.rows.map(([c, ids]) => ({ ...cell(c), facts: ids }));
+            if (r.status === "ok") answers = r.rows.map(([c, ids, tree]) => ({ ...cell(c), facts: ids, tree: (() => { try { return JSON.parse(tree); } catch { return undefined; } })() }));
             else {
               r = await runQuery(clause, 101);
               if (r.status !== "ok") note = r.status;

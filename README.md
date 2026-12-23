@@ -23,6 +23,8 @@
 ---
 
 ## 📰 News
+- **2026-12-24** · A public [SPARQL endpoint](https://open-aristotle.com/sparql): the knowledge base as RDF, linked to Wikidata, with a Turtle download.
+- **2026-12-24** · Every answered question gets its own public page with the answer and its proof, listed in the sitemap. Proofs are now drawn as trees: the rules applied and the facts they matched, each with its source.
 - **2026-12-23** · The knowledge base is on [Hugging Face](https://huggingface.co/datasets/SergiuNistor/openaristotle), republished on every merge. New on the site: report a wrong fact, concepts linked to Wikidata, each article checked against it, and tabs for facts that contradict each other and for what people asked about that is still missing.
 - **2026-12-22** · Featured on Towards Data Science: [Fully Symbolic Reasoning with LLMs (OpenAristotle)](https://towardsdatascience.com/how-prolog-makes-llm-answers-checkable-openaristotle/).
 - **2026-12-21** · A [3-minute walkthrough video](https://open-aristotle.com/?video) of how it works.

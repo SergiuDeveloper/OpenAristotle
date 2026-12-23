@@ -9,6 +9,9 @@ RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} && npm cache
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8123 DATA_DIR=/data \
     CLAUDE_BIN=/usr/local/bin/claude DISABLE_AUTOUPDATER=1
 WORKDIR /app
+# Oxigraph answers the SPARQL endpoint (server/sparql.mjs). Pinned; installed in /app/node_modules, beside the mounted code.
+ARG OXIGRAPH_VERSION=0.5.14
+RUN npm install --no-save --omit=dev oxigraph@${OXIGRAPH_VERSION} && npm cache clean --force
 USER node
 EXPOSE 8123
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \

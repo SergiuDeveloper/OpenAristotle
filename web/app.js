@@ -750,7 +750,7 @@ function startEngine() {
   worker = new Worker("worker.js" + V);
   $("run").disabled = true;
   worker.onmessage = ({ data }) => {
-    if (data.type === "ready") { $("run").disabled = false; if ($("qstatus").textContent.startsWith("Loading")) say("Ctrl+Enter also runs it"); }
+    if (data.type === "ready") { $("run").disabled = false; if ($("qstatus").textContent.startsWith("Loading")) say("Ctrl+Enter also runs it"); if (runWhenReady) { runWhenReady = false; runQuery(); } }
     else if (data.type === "fatal") say("The engine could not start: " + data.message, true);
     else if (data.id === running) { finish(); showResults(data); }
   };
@@ -759,7 +759,9 @@ function startEngine() {
 function say(t, bad) { $("qstatus").textContent = t; $("qstatus").classList.toggle("error", !!bad); }
 function finish() { running = 0; clearTimeout(timer); $("stop").hidden = true; $("run").disabled = false; }
 function stopQuery(msg) { finish(); worker.terminate(); say(msg, true); startEngine(); }
+let runWhenReady = false;                                // a query asked for before the engine had loaded
 function runQuery() {
+  if ($("run").disabled && !running) { runWhenReady = true; return; }
   if (running || $("run").disabled) return;
   let text = $("code").value.trim();
   if (!text) return say("Type a query first.", true);
@@ -897,6 +899,20 @@ async function ask(q) {
       askSay(`Answered in ${Math.round(d.ms / 1000)} s`);
     },
     error: d => { got = true; current.remove(); askSay(d.message, true); },
+    saved: d => {                                        // the answer's public page
+      const icon = path => { const i = el("span", { className: "ico" }); i.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`; return i; };
+      const OPEN = '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>';
+      const COPY = '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>';
+      const DONE = '<path d="M5 12.5 10 17 19 7"/>';
+      const word = el("span", { textContent: "Copy link" }), mark = icon(COPY);
+      const copy = el("button", { type: "button", className: "btn", onclick: async () => {
+        try { await navigator.clipboard.writeText(d.url); } catch { return prompt("Copy this link:", d.url); }
+        mark.replaceWith(icon(DONE)); word.textContent = "Copied"; copy.classList.add("done");
+        setTimeout(() => { copy.querySelector(".ico").replaceWith(mark); word.textContent = "Copy link"; copy.classList.remove("done"); }, 2000);
+      } }, mark, word);
+      box.querySelector(".said")?.after(el("div", { className: "share-row" },
+        el("a", { className: "btn", href: d.url, target: "_blank", rel: "noopener" }, icon(OPEN), "Answer page"), copy));
+    },
   };
   try {
     const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }), signal: asking.signal });
@@ -921,7 +937,20 @@ async function ask(q) {
   } finally { clearInterval(tick); current.remove(); if (!steps.children.length) box.replaceChildren(); askDone(); }
 }
 // why an answer follows: the facts its proof used, each with its source article
+const drawProof = window.OAProof?.make({
+  fact: id => { const st = stmtById.get(id); return st && { ...st, source: articles[id.split("_")[0]] }; },
+  name: a => ents.has(a) ? label(a) : null,
+  href: a => `#/c/${encodeURIComponent(a)}`,
+});
 function proofOf(a) {
+  if (a.tree && drawProof && a.tree.c?.length) {           // the rules and facts, drawn as a tree
+    const div = el("div", { className: "proof-wrap" });
+    div.innerHTML = drawProof.full(a.tree, a.type === "concept" ? a.value : null);
+    div.querySelectorAll('a[href^="#/c/"]').forEach(x => x.onclick = e => { e.preventDefault(); go(decodeURIComponent(x.getAttribute("href").slice(4))); });
+    const sts = (a.facts ?? []).map(id => stmtById.get(id)).filter(Boolean);
+    if (sts.length) div.append(el("details", { className: "proof-facts" }, el("summary", { textContent: `The ${sts.length} fact${sts.length === 1 ? "" : "s"} in full` }), el("ul", { className: "facts proof" }, ...sts.map(fullFact))));
+    return div;
+  }
   const sts = (a.facts ?? []).map(id => stmtById.get(id)).filter(Boolean);
   if (sts.length && a.type === "number") return el("div", {}, el("p", { className: "hint", textContent: `Computed over these facts${sts.length >= 20 ? " (the first 20)" : ""}:` }), el("ul", { className: "facts proof" }, ...sts.map(fullFact)));
   return sts.length ? el("ul", { className: "facts proof" }, ...sts.map(fullFact))
@@ -978,5 +1007,7 @@ loadData().then(() => {
   initGraph();
   addEventListener("hashchange", route);
   route();
+  const q = new URLSearchParams(location.search).get("query");   // from a shared answer page: "Run it yourself"
+  if (q) { history.replaceState(null, "", location.pathname + location.hash); setQuery(q); }
   startEngine();
 }).catch(e => { $("concept").replaceChildren(el("p", { className: "error", textContent: "The knowledge base could not be loaded: " + e.message })); });

@@ -85,6 +85,14 @@ pre.out.error { color: var(--error); white-space: pre-wrap; }
 footer { padding: 32px 20px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 footer a { color: inherit; }
 footer p + p { margin-top: 10px; }
+/* narrower desktops: the outside links as icons only, then the page links on a row of their own */
+@media (max-width: 1180px) { header .links.out a { font-size: 0; gap: 0; padding: 8px; } }
+@media (max-width: 960px) {
+  header.top { flex-wrap: wrap; height: auto; gap: 0 12px; padding: 10px 16px 8px; }
+  header .links:not(.out) { order: 3; width: calc(100% + 18px); margin: 4px -9px 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  header .theme { margin-left: 4px; }
+  [id] { scroll-margin-top: 116px; }
+}
 @media (max-width: 800px) {
   header.top { flex-wrap: wrap; height: auto; gap: 0 12px; padding: 10px 16px 8px; }
   header .links:not(.out) { order: 3; width: calc(100% + 18px); margin: 4px -9px 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }

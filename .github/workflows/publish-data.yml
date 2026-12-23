@@ -5,7 +5,7 @@ name: Publish data
 on:
   push:
     branches: [main]
-    paths: ["pilot/kb/**", "pilot/manifest.json", "pilot/aliases.json", "pilot/rules.pl", "pilot/*.py", "pilot/wikidata.json"]
+    paths: ["pilot/kb/**", "pilot/manifest.json", "pilot/aliases.json", "pilot/rules.pl", "pilot/*.py", "pilot/wikidata.json", "server/rdf.mjs"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,10 @@ jobs:
           python-version: "3.12"
       - run: python pilot/build.py
       - run: python pilot/export_hf.py dist/hf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node server/rdf.mjs web/data/kb.json > dist/hf/kb.ttl      # the same RDF as the SPARQL endpoint
       - name: Upload to Hugging Face
         if: env.HF_TOKEN != ''
         run: |

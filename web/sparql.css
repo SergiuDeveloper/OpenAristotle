@@ -1,0 +1,19 @@
+/* the SPARQL page: editor, results */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+form.sq { display: grid; gap: 12px; margin: 0; padding: 0; background: none; border: 0; }
+form.sq textarea { width: 100%; box-sizing: border-box; padding: 14px 16px; font: 13.5px/1.6 var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; resize: vertical; tab-size: 2; }
+form.sq textarea:focus { outline: none; border-color: var(--accent); }
+form.sq .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+form.sq .row { display: flex; gap: 12px; align-items: center; }
+form.sq button { min-height: 38px; padding: 6px 18px; border-radius: 11px; font: 600 14px var(--sans); cursor: pointer; border: 1px solid var(--line); }
+#sqout { margin-top: 16px; }
+#sqout .tablewrap { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+#sqout table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#sqout th { position: sticky; top: 0; background: var(--wash); text-align: left; padding: 8px 12px; font: 600 12.5px var(--mono); color: var(--soft); }
+#sqout td { padding: 7px 12px; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+#sqout td .dt { color: var(--soft); font-size: 11.5px; }
+#sqout pre { max-height: 460px; overflow: auto; white-space: pre; font-size: 12.5px; }
+#sqout .error { color: var(--error); white-space: pre-wrap; }
+ul.tries { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+ul.tries button { width: 100%; text-align: left; padding: 9px 12px; font: 14px var(--sans); color: var(--accent); background: var(--bg); border: 1px solid var(--line); border-radius: 11px; cursor: pointer; }
+ul.tries button:hover { border-color: var(--accent); }

@@ -1,0 +1,53 @@
+/* proof trees (proof.js), on the site and on shared answer pages */
+ul.proof-tree, ul.proof-tree ul { list-style: none; margin: 0; padding: 0; }
+ul.proof-tree ul { margin-left: 9px; padding-left: 14px; border-left: 1px solid var(--line); }
+ul.proof-tree li { position: relative; margin: 6px 0; font-size: 14px; line-height: 1.5; }
+ul.proof-tree ul > li::before { content: ""; position: absolute; left: -14px; top: .75em; width: 10px; border-top: 1px solid var(--line); }
+ul.proof-tree .tag { display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 6px; font: 600 10.5px/1.7 var(--mono, monospace); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; background: var(--wash); color: var(--soft); }
+ul.proof-tree .pu > .tag { color: var(--accent); }
+ul.proof-tree .pn > .tag { color: #e0a020; }
+ul.proof-tree .pr { color: var(--soft); }
+ul.proof-tree .pd, ul.proof-tree .ps { font-size: 12.5px; color: var(--soft); }
+ul.proof-tree a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+ul.proof-tree a:hover { text-decoration-color: currentColor; }
+ul.proof-tree code { font-size: 12.5px; }
+/* shared answer pages */
+.answer-page h1 { font-size: clamp(30px, 4.6vw, 44px); }
+.answer-page .said p { font-size: 19px; line-height: 1.6; }
+.answer-page details { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.answer-page summary { cursor: pointer; font-weight: 600; }
+.answer-page pre { overflow-x: auto; padding: 14px; border-radius: 12px; background: var(--wash); font-size: 14px; white-space: pre-wrap; }
+.answer-page .btn { display: inline-block; margin: 0 8px 8px 0; padding: 8px 15px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); text-decoration: none; font-size: 15px; }
+.answer-page .btn:hover { background: var(--wash); }
+.share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+/* the proof diagram */
+.proof-diagram { display: block; max-width: 100%; height: auto; margin: 6px auto 4px; overflow: visible; font-family: var(--sans); }
+.proof-diagram .pnode rect { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+.proof-diagram .pnode text { fill: var(--ink); font-size: 12.5px; font-weight: 560; text-anchor: middle; }
+.proof-diagram .pnode.answer rect { stroke: var(--accent); stroke-width: 2; fill: color-mix(in srgb, var(--accent) 12%, var(--panel)); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.proof-diagram .pnode.value rect { fill: var(--wash); stroke-dasharray: 3 3; }
+.proof-diagram .pnode.value text { fill: var(--soft); font-weight: 450; }
+.proof-diagram .pnode.none rect { fill: none; stroke: #e0a020; stroke-dasharray: 4 3; }
+.proof-diagram .pnode.none text { fill: #e0a020; font-weight: 500; }
+.proof-diagram a .pnode rect { transition: stroke .15s; }
+.proof-diagram a:hover .pnode rect { stroke: var(--accent); }
+.proof-diagram .pe path { fill: none; stroke: var(--edge); stroke-width: 1.4; }
+.proof-diagram .pe.proved path { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 5; filter: drop-shadow(0 0 3px var(--accent)); animation: oa-flow 1.2s linear infinite; }
+.proof-diagram .pe.none path { stroke: #e0a020; stroke-dasharray: 3 4; }
+.proof-diagram .pe rect { fill: var(--bg); stroke: var(--line); }
+.proof-diagram .pe.proved rect { stroke: var(--accent); }
+.proof-diagram .pe text { fill: var(--soft); font-size: 10.5px; text-anchor: middle; }
+.proof-diagram .pe.proved text { fill: var(--accent); font-weight: 600; }
+.proof-diagram .pm { fill: var(--edge); }
+.proof-diagram .pm.proved { fill: var(--accent); }
+.proof-diagram .pm.none { fill: #e0a020; }
+@keyframes oa-flow { to { stroke-dashoffset: -22; } }
+@media (prefers-reduced-motion: reduce) { .proof-diagram .pe.proved path { animation: none; } }
+.proof-legend { margin: 0 0 6px; font-size: 12px; color: var(--soft); text-align: center; }
+.proof-legend i { display: inline-block; width: 18px; margin: 0 4px 3px 10px; vertical-align: middle; border-top: 2px dashed var(--accent); }
+.proof-legend i.f { border-top: 1.5px solid var(--edge); }
+.proof-steps > summary { cursor: pointer; font-size: 13px; color: var(--soft); margin: 4px 0; }
+.answer-page details.proof-steps { margin: 0; padding: 0; border: 0; background: none; }
+.share-row .btn { display: inline-flex; align-items: center; gap: 7px; }
+.share-row .ico { display: inline-flex; color: var(--accent); }
+.share-row .btn.done { border-color: var(--accent); color: var(--accent); }

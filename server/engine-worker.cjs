@@ -34,7 +34,7 @@ parentPort.on("message", async ({ text, max, why }) => {
     if (why) {                                         // answer(X) :- Body. -> each answer with the statements that prove it
       const r = m.prolog.query("oa_why(Text, Max, Status, Rows)", { Text: text, Max: max }).once();
       out = !r || r.error ? { status: (r && r.message) || "The query failed." }
-        : { status: String(r.Status), rows: r.Rows.map(([c, ids]) => [c.map(String), ids.map(String)]) };
+        : { status: String(r.Status), rows: r.Rows.map(([c, ids, tree]) => [c.map(String), ids.map(String), String(tree)]) };
       return parentPort.postMessage({ type: "result", ...out });
     }
     const r = m.prolog.query("oa_run(Text, Max, Status, Vars, Rows)", { Text: text, Max: max }).once();

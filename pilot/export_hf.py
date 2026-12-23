@@ -62,6 +62,8 @@ new facts are merged into [the repository](https://github.com/SergiuDeveloper/Op
 ## Files
 - `kb.pl`: the whole knowledge base as SWI-Prolog, with its rules. `swipl kb.pl`, then for example
   `fact(D, treats, hypertension).`
+- `kb.ttl`: the whole knowledge base as RDF (Turtle), linked to Wikidata, the same data as the
+  [SPARQL endpoint](https://open-aristotle.com/sparql). Each fact is a plain triple and a statement with its source and details.
 - `data/facts.jsonl`: one fact a line: `subject`, `relation`, `object`, `details` (conditions, population, year,
   certainty...), Wikidata ids of the two ends where known, and the exact Wikipedia article version it came from.
 - `data/articles.jsonl`: the articles, with how many of their facts Wikidata could check and confirms.
