@@ -201,3 +201,15 @@ footer .links { margin: 0 -11px 4px; flex-wrap: wrap; }
 .spin { flex: none; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+/* fact reports, conflicts, Wikidata quality */
+button.link.report { font-size: inherit; opacity: .75; }
+button.link.report:hover { opacity: 1; }
+form.reportform { display: grid; gap: 6px; margin: 8px 0 4px; }
+form.reportform textarea, form.reportform input:not(.sr) { width: 100%; box-sizing: border-box; font: inherit; }
+.conflict { border-top: 1px solid var(--edge); padding-top: 6px; margin-top: 10px; }
+.conflict h3 { margin-bottom: 0; }
+table.quality td:first-child { max-width: 220px; }
+[role=tablist] { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+[role=tablist]::-webkit-scrollbar { display: none; }
+[role=tab] { flex: 1 1 auto; padding: 6px 6px; white-space: nowrap; }
+[role=tablist]:has(> :nth-child(5):not([hidden])) [role=tab] { font-size: 13px; padding: 6px 4px; }

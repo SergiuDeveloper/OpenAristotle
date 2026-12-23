@@ -1,0 +1,44 @@
+# Publishes the knowledge base to Hugging Face every time facts are merged.
+# Needs the repository secret HF_TOKEN (a Hugging Face write token). The dataset is <token owner>/openaristotle,
+# unless the repository variable HF_DATASET names another.
+name: Publish data
+on:
+  push:
+    branches: [main]
+    paths: ["pilot/kb/**", "pilot/manifest.json", "pilot/aliases.json", "pilot/rules.pl", "pilot/*.py", "pilot/wikidata.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-data
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_DATASET: ${{ vars.HF_DATASET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python pilot/build.py
+      - run: python pilot/export_hf.py dist/hf
+      - name: Upload to Hugging Face
+        if: env.HF_TOKEN != ''
+        run: |
+          pip install --quiet "huggingface_hub>=0.25"
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo = os.environ.get("HF_DATASET") or api.whoami()["name"] + "/openaristotle"
+          api.create_repo(repo, repo_type="dataset", exist_ok=True)
+          api.upload_folder(repo_id=repo, repo_type="dataset", folder_path="dist/hf", delete_patterns=["data/*"],
+                            commit_message=f"Update from {os.environ['GITHUB_SHA'][:7]}")
+          print("published https://huggingface.co/datasets/" + repo)
+          EOF
+      - name: No token yet
+        if: env.HF_TOKEN == ''
+        run: echo "::warning::Set the HF_TOKEN secret to publish the dataset to Hugging Face."

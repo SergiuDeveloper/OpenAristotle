@@ -47,3 +47,6 @@ parent_of(P, C) :- stmt(_, C, child_of, P).
 ancestor_of(A, D) :- parent_of(A, D).
 ancestor_of(A, D) :- ancestor_of(A, X), parent_of(X, D).
 descendant_of(D, A) :- ancestor_of(A, D).
+
+% same_as(A, B): two concepts linked to the same Wikidata item, for example acetaminophen and paracetamol
+same_as(A, B) :- wikidata(A, Q), wikidata(B, Q), A \== B.

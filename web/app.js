@@ -25,7 +25,7 @@ const MAX_ROWS = 500;
 
 const ents = new Map();          // atom -> {id, name, cls, group, out, in, nb: Map(neighbour -> count)}
 const stmtById = new Map();
-let articles = {}, hiddenGroups = new Set(), graph, view = { type: "overview" }, focus = null;
+let articles = {}, wikidata = {}, checks = { contradictions: [], quality: {} }, hiddenGroups = new Set(), graph, view = { type: "overview" }, focus = null;
 
 const plain = a => a.replace(/^v_(?=\d)/, "").replace(/_/g, " ");
 const label = a => ents.get(a)?.name ?? plain(a);
@@ -41,6 +41,9 @@ async function loadData() {
   if (!r.ok) throw new Error("could not load data/kb.json");
   const kb = await r.json();
   articles = kb.articles;
+  wikidata = kb.wikidata ?? {};
+  fetch("data/checks.json" + V).then(r => r.ok ? r.json() : null).then(c => { if (c) { checks = c; showConflicts(); if (view.type === "overview") showHome(); } }).catch(() => {});
+  fetch("/api/v1/gaps").then(r => r.ok ? r.json() : null).then(g => { if (g) showMissing(g); }).catch(() => {});
   const preds = new Map();
   for (const [id, s, p, type, o, meta] of kb.stmts) {
     const st = { id, s, p, type, o, meta };
@@ -502,9 +505,34 @@ function factLine(st, incoming) {
   const li = el("li", {}, incoming ? link(st.s) : value(st.type, st.o));
   const m = el("div", { className: "meta" });
   st.meta.forEach(([k, t, v]) => m.append(`${plain(k)}: `, value(t, v), "; "));
-  m.append("from ", sourceLink(st.id));
+  m.append("from ", sourceLink(st.id), " · ", reportLink(st, li));
   li.append(m);
   return li;
+}
+// "Report": a short form under the fact; the report is emailed to the maintainer
+function reportLink(st, li) {
+  return el("button", { type: "button", className: "link report", textContent: "Report", title: "Report this fact as wrong", onclick: () => {
+    if (li.querySelector("form.reportform")) return;
+    const why = el("textarea", { rows: 2, maxLength: 2000, required: true, placeholder: "What is wrong with this fact?" });
+    const mail = el("input", { type: "email", maxLength: 200, placeholder: "Your email (optional, for a reply)", autocomplete: "email" });
+    const trap = el("input", { name: "website", tabIndex: -1, autocomplete: "off", className: "sr", "aria-hidden": "true" });
+    const status = el("span", { className: "hint", "aria-live": "polite" }), send = el("button", { className: "primary", type: "submit", textContent: "Send" });
+    const form = el("form", { className: "reportform" }, el("p", { className: "hint small", textContent: `Reporting ${st.id}. The report goes to the maintainer by email.` }),
+      why, mail, trap, el("div", { className: "row" }, send, el("button", { type: "button", textContent: "Cancel", onclick: () => form.remove() }), status));
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (!why.value.trim()) return;
+      send.disabled = true; status.textContent = "Sending…"; status.classList.remove("error");
+      try {
+        const r = await fetch("/api/v1/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fact_id: st.id, reason: why.value, email: mail.value, website: trap.value }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "The report could not be sent.");
+        form.replaceChildren(el("p", { className: "hint", textContent: "Thank you. Your report was sent." }));
+      } catch (err) { send.disabled = false; status.textContent = err.message; status.classList.add("error"); }
+    };
+    li.append(form);
+    why.focus();
+  } });
 }
 function factGroups(list, incoming) {
   const by = new Map();
@@ -538,7 +566,7 @@ function showConcept(a) {
   box.append(el("h1", { textContent: cap(e.name) }));
   const cls = [...new Set(e.cls)];
   if (cls.length) box.append(el("div", { className: "kind", textContent: cls.map(plain).join(", ") }));
-  box.append(el("div", { className: "atom", textContent: a }));
+  box.append(el("div", { className: "atom" }, a, ...wikidata[a] ? [" · ", el("a", { href: `https://www.wikidata.org/wiki/${wikidata[a]}`, target: "_blank", rel: "noopener", textContent: `Wikidata ${wikidata[a]}` })] : []));
   const def = e.out.find(s => s.p === "definition");
   if (def) box.append(el("p", { className: "def", textContent: def.o }));
   if (e.aka.length) box.append(el("p", { className: "hint", textContent: "Also called " + e.aka.join(", ") }));
@@ -590,6 +618,40 @@ function showHome() {
     if (ents.has(atom)) chips.append(link(atom, "chip"));
   });
   box.append(chips);
+  const q = Object.entries(checks.quality).filter(([a, x]) => articles[a] && x.checked);
+  if (q.length) {
+    const all = q.reduce((t, [, x]) => [t[0] + x.confirmed, t[1] + x.checked], [0, 0]);
+    box.append(el("h2", { textContent: "Checked against Wikidata" }),
+      el("p", { className: "def", textContent: `Where a fact links two concepts that are both on Wikidata, and its relation has a Wikidata property, we look for the same statement there. Wikidata confirms ${all[0].toLocaleString()} of the ${all[1].toLocaleString()} facts it can check (${Math.round(100 * all[0] / all[1])}%). Wikidata is far from complete, so a fact it does not confirm is not necessarily wrong.` }),
+      el("details", {}, el("summary", { textContent: "Per article" }), el("table", { className: "quality" },
+        el("thead", {}, el("tr", {}, el("th", { textContent: "Article" }), el("th", { textContent: "Checked" }), el("th", { textContent: "Confirmed" }))),
+        el("tbody", {}, ...q.sort((x, y) => y[1].confirmed / y[1].checked - x[1].confirmed / x[1].checked).map(([a, x]) => el("tr", {},
+          el("td", {}, el("a", { href: articles[a].url, target: "_blank", rel: "noopener", textContent: articles[a].title })),
+          el("td", { className: "num", textContent: x.checked.toLocaleString() }),
+          el("td", { className: "num", textContent: `${x.confirmed.toLocaleString()} (${Math.round(100 * x.confirmed / x.checked)}%)` })))))));
+  }
+}
+// ------------------------------------------------------------ conflicts and missing facts: tabs that show only when they have something
+function showConflicts() {
+  const list = checks.contradictions.filter(c => c.facts.every(([id]) => stmtById.has(id)));
+  $("tab-conflicts").hidden = !list.length;
+  if (!list.length) return;
+  $("tab-conflicts").title = `${list.length} pairs of facts that contradict each other`;
+  $("conflicts").replaceChildren(el("h1", { textContent: "Facts that contradict each other" }),
+    el("p", { className: "def", textContent: "The logic engine found pairs of facts that say opposite things about the same two concepts, under the same conditions. Usually one was extracted wrongly, or the article leaves out a condition that tells them apart. Report the wrong one, or fix it in the repository." }),
+    ...list.map(c => el("div", { className: "conflict" },
+      el("h3", {}, link(c.subject), " and ", link(c.object)),
+      el("p", { className: "hint small", textContent: c.same_article ? "Both from the same article" : "From different articles" }),
+      el("ul", { className: "facts" }, ...c.facts.map(([id]) => fullFact(stmtById.get(id)))))));
+}
+function showMissing(g) {
+  $("tab-missing").hidden = !g.gaps.length;
+  if (!g.gaps.length) return;
+  $("tab-missing").title = `${g.gaps.length} things people asked for that are not known yet`;
+  $("missing").replaceChildren(el("h1", { textContent: "Asked for, not known yet" }),
+    el("p", { className: "def", textContent: `Concepts and relations that questions and queries asked about and the knowledge base does not have yet, once at least ${g.min_visitors} different visitors asked. Only the term is kept, never the question. Articles about them are handed to contributors first.` }),
+    el("ul", { className: "facts" }, ...g.gaps.map(x => el("li", {}, el("b", { textContent: plain(x.term) }), ` (${x.kind})`,
+      el("div", { className: "meta" }, `asked by ${x.visitors} visitors`, ...x.page ? [" · ", el("a", { href: x.page.url, target: "_blank", rel: "noopener", textContent: x.page.title }), " is next in line to be ", el("a", { href: "contribute.html", textContent: "encoded" })] : [])))));
 }
 let firstRoute = true;
 function route() {
@@ -608,8 +670,9 @@ let shownFacts = [], factCount = 0;
 function fullFact(st) {
   const m = el("div", { className: "meta" });
   st.meta.forEach(([k, t, v]) => m.append(`${plain(k)}: `, value(t, v), "; "));
-  m.append("from ", sourceLink(st.id));
-  return el("li", {}, link(st.s), el("span", { className: "rel", textContent: ` ${plain(st.p)} ` }), value(st.type, st.o), m);
+  const li = el("li", {}, link(st.s), el("span", { className: "rel", textContent: ` ${plain(st.p)} ` }), value(st.type, st.o), m);
+  m.append("from ", sourceLink(st.id), " · ", reportLink(st, li));
+  return li;
 }
 function moreFacts() {
   const next = shownFacts.slice(factCount, factCount + 100);
@@ -642,7 +705,7 @@ $("tab-facts").onclick = () => tab("facts");
 function tab(name) {
   if (document.body.classList.contains("graph-big") && name === "query") $("grow").click();
   if (name === "facts") showFacts();
-  for (const t of ["ask", "concept", "facts", "query"]) { $(t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); }
+  for (const t of ["ask", "concept", "facts", "query", "conflicts", "missing"]) { $(t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); }
 }
 
 // ------------------------------------------------------------ search
@@ -717,6 +780,7 @@ function showResults(r) {
   r.rows = r.rows.map(row => row.filter((_, i) => keep[i]));
   const more = r.rows.length > MAX_ROWS, rows = r.rows.slice(0, MAX_ROWS);
   const time = r.ms < 1000 ? `${Math.max(1, Math.round(r.ms))} ms` : `${(r.ms / 1000).toFixed(1)} s`;
+  if (!rows.length) fetch("/api/v1/site-query", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: $("code").value, empty: true }), keepalive: true }).catch(() => {});
   if (!r.vars.length) say(rows.length ? `True (${time})` : `False: nothing in the knowledge base proves it (${time})`);
   else say(rows.length ? `${more ? `First ${MAX_ROWS}` : rows.length} answer${rows.length === 1 ? "" : "s"} (${time})` : `No answers (${time})`);
   const found = new Set($("code").value.match(/\b[a-z]\w*/g)?.filter(a => ents.get(a)?.nb.size) ?? []);
@@ -762,6 +826,8 @@ $("tab-concept").onclick = () => tab("concept");
 $("tab-ask").onclick = () => tab("ask");
 $("toquery").onclick = () => tab("query");
 $("tab-query").onclick = () => tab("query");
+$("tab-conflicts").onclick = () => tab("conflicts");
+$("tab-missing").onclick = () => tab("missing");
 EXAMPLES.forEach(([title, q]) => $("examples").append(el("li", {}, el("button", { className: "link", textContent: title, onclick: () => setQuery(q) }))));
 $("code").value = EXAMPLES[0][1];
 

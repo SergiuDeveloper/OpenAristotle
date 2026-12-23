@@ -37,6 +37,8 @@ Every fact is a statement with an id; details attach to that id.
 - `fact_meta(S, R, O, Key, Value)`: a fact and one of its details.
 - `source(Id, ArticleTitle)`: the article a statement came from.
 - `isa(X, Class)`: X is a kind of Class, at any depth.
+- `wikidata(Concept, Qid)`: the Wikidata item a concept is linked to, for example `wikidata(aspirin, "Q18216")`. Concepts
+  linked to the same item are one concept, whatever their articles called them.
 - `warning(Drug, Situation, Kind)`: the sources advise against Drug in Situation; Kind is `contraindicated_in`,
   `not_recommended_for`, `not_recommended_with`, `caution_in`, `harmful_in`, ...
 - `treats_via(Drug, Class, Disease)`: Drug belongs to a Class that treats Disease.

@@ -19,7 +19,7 @@ const PORT = +(process.env.PORT ?? 8123), HOST = process.env.HOST ?? "127.0.0.1"
 const DATA = process.env.DATA_DIR ?? path.join(here, "var");
 const DAY = 86400e3, CLAIM_DAYS = 7, MAX_OPEN_CLAIMS = 25;
 // requests allowed per visitor: [how many, per how many seconds]
-const LIMITS = { read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600], ask: [5, 600] };
+const LIMITS = { read: [300, 60], query: [60, 60], claim: [60, 3600], submit: [60, 3600], contact: [5, 3600], ask: [5, 600], report: [20, 3600] };
 // Questions in plain English each start a paid model call. For each visitor: one at a time, 5 in a burst then one every
 // 2 minutes (LIMITS.ask), and ASKS_PER_VISITOR_DAY a day. For everyone together: MAX_ASKING at once, ASKS_PER_MINUTE a minute
 // and ASKS_PER_DAY a day (kept in the database, so a restart does not reset it).
@@ -40,21 +40,28 @@ db.exec(`PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;
   CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, name TEXT, email TEXT, message TEXT, received INTEGER);
   CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
   CREATE TABLE IF NOT EXISTS queries(id INTEGER PRIMARY KEY, at INTEGER, channel TEXT, tool TEXT, input TEXT);
-  CREATE INDEX IF NOT EXISTS queries_at ON queries(at);`);
+  CREATE INDEX IF NOT EXISTS queries_at ON queries(at);
+  CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, fact_id TEXT, fact TEXT, reason TEXT, email TEXT, received INTEGER, emailed INTEGER);
+  CREATE TABLE IF NOT EXISTS gaps(id INTEGER PRIMARY KEY, at INTEGER, channel TEXT, term TEXT, kind TEXT, who TEXT);
+  CREATE INDEX IF NOT EXISTS gaps_term ON gaps(term);`);
 if (!db.prepare("PRAGMA table_info(pages)").all().some(c => c.name === "importance")) db.exec("ALTER TABLE pages ADD COLUMN importance TEXT");
+if (!db.prepare("PRAGMA table_info(pages)").all().some(c => c.name === "atom")) db.exec("ALTER TABLE pages ADD COLUMN atom TEXT");
 if (!db.prepare("PRAGMA table_info(messages)").all().some(c => c.name === "emailed")) db.exec("ALTER TABLE messages ADD COLUMN emailed INTEGER");
 db.prepare("INSERT OR IGNORE INTO settings VALUES('salt', ?)").run(randomBytes(32).toString("hex"));
 const SALT = db.prepare("SELECT value FROM settings WHERE key = 'salt'").get().value;
 const kb = JSON.parse(readFileSync(path.join(WEB, "data", "kb.json"), "utf8"));
 db.exec("BEGIN");
 {
-  const add = db.prepare("INSERT INTO pages(id, title, rank, importance) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET title = excluded.title, rank = excluded.rank, importance = excluded.importance");
-  readFileSync(path.join(here, "pages.tsv"), "utf8").split("\n").forEach((l, i) => { const [id, title, importance] = l.split("\t"); if (title) add.run(+id, title, i, importance || null); });
+  const add = db.prepare("INSERT INTO pages(id, title, rank, importance, atom) VALUES(?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET title = excluded.title, rank = excluded.rank, importance = excluded.importance, atom = excluded.atom");
+  const atomOf = t => t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  readFileSync(path.join(here, "pages.tsv"), "utf8").split("\n").forEach((l, i) => { const [id, title, importance] = l.split("\t"); if (title) add.run(+id, title, i, importance || null, atomOf(title)); });
   const done = db.prepare("UPDATE pages SET done_at = ? WHERE id = ? AND done_at IS NULL");
   for (const a of Object.keys(kb.articles)) done.run(Date.now(), +a.slice(1));
 }
 db.exec("COMMIT");
 const OPEN = "done_at IS NULL AND (claim_expires IS NULL OR claim_expires < ?)";
+// Pages whose subject people asked about and the knowledge base could not answer go first (see gaps below).
+const ASKED = `atom IN (SELECT term FROM gaps GROUP BY term HAVING count(DISTINCT who) >= ${+(process.env.GAP_MIN_VISITORS ?? 2)})`;
 
 // Every search and query (site, API and MCP) is stored with the time and where it came from, kept 12 months.
 // No IP address or other identifier is stored with it. The site and the API docs say so.
@@ -65,7 +72,7 @@ const logQuery = (channel, tool, input) => {
   try { db.prepare("INSERT INTO queries(at, channel, tool, input) VALUES(?, ?, ?, ?)").run(Date.now(), channel, tool, JSON.stringify(input ?? {}).slice(0, 10000)); }
   catch (e) { console.error("could not store the query:", e.message); }
 };
-const pruneQueries = () => db.prepare("DELETE FROM queries WHERE at < ?").run(Date.now() - KEEP_QUERIES_MS);
+const pruneQueries = () => { for (const t of ["queries", "gaps"]) db.prepare(`DELETE FROM ${t} WHERE at < ?`).run(Date.now() - KEEP_QUERIES_MS); };
 pruneQueries(); setInterval(pruneQueries, 864e5).unref();
 
 // Once a day, from DIGEST_HOUR (local time, default 8), email MAIL_TO the searches and queries stored since the last email.
@@ -308,6 +315,7 @@ async function mcp(req, res) {
     limit(req, res, name === "query" ? "query" : "read");
     logQuery("mcp", name, m.params.arguments);
     const out = { ...await tools[name](m.params.arguments ?? {}), notice: NOTICE };
+    if (name === "query" && !out.answers.length) recordGaps("mcp", req, m.params.arguments?.query);
     return ok({ content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out });
   } catch (e) {
     if (!(e instanceof Problem)) throw e;
@@ -315,8 +323,39 @@ async function mcp(req, res) {
   }
 }
 
-// ------------------------------------------------------------ questions in plain English (the site's Ask box): POST /ask
+// ------------------------------------------------------------ what people asked for and the knowledge base lacks
+// When a query finds nothing, the concepts and relations it names that the knowledge base does not have are stored
+// (the term only, never the query, with the time). They are shown on the site once two different visitors asked for
+// them, and the contributor queue hands out their articles first. "who" is a hash of the visitor and the term
+// together, so it tells visitors apart for one term and cannot link one visitor's terms to each other.
 const factIds = new Map(facts.map(f => [f.id, f]));
+const knownTerms = new Set([...concepts.keys(), ...relations.keys(), ...facts.flatMap(f => f.meta.flatMap(([k, t, v]) => t === 0 ? [k, v] : [k]))]);
+const NOT_TERMS = new Set("answer yes no true false fail is mod rem div xor and or not count sum max min bag set inverse same desc asc inf nan pi e end_of_file".split(" "));
+const CHECKS = (() => { try { return JSON.parse(readFileSync(path.join(WEB, "data", "checks.json"), "utf8")); } catch { return { contradictions: [], quality: {} }; } })();
+function missingTerms(q) {
+  const code = String(q).replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|%[^\n]*/g, " ");
+  const rels = new Set([...code.matchAll(/\bfact\(\s*[^,()]+,\s*([a-z]\w*)\s*,/g), ...code.matchAll(/\bstmt\(\s*[^,()]+,\s*[^,()]+,\s*([a-z]\w*)\s*,/g)].map(m => m[1]));
+  const out = new Map();
+  for (const [, t] of code.matchAll(/(?<![\w])([a-z][a-z0-9_]{2,60})\b(?!\s*\()/g))
+    if (!knownTerms.has(t) && !NOT_TERMS.has(t) && !/^w\d+(_s\d+)?$/.test(t)) out.set(t, rels.has(t) ? "relation" : "concept");
+  return [...out].slice(0, 10);
+}
+function recordGaps(channel, req, query) {
+  try {
+    const v = visitor(req), add = db.prepare("INSERT INTO gaps(at, channel, term, kind, who) VALUES(?, ?, ?, ?, ?)");
+    for (const [term, kind] of missingTerms(query)) add.run(Date.now(), channel, term, kind, createHmac("sha256", SALT).update(`${v}:${term}`).digest("hex").slice(0, 16));
+  } catch (e) { console.error("could not store what was missing:", e.message); }
+}
+const GAP_MIN = +(process.env.GAP_MIN_VISITORS ?? 2);
+function gapList() {
+  return db.prepare("SELECT term, kind, count(DISTINCT who) AS visitors, count(*) AS times, max(at) AS last FROM gaps GROUP BY term, kind HAVING visitors >= ? ORDER BY visitors DESC, times DESC, last DESC LIMIT 500").all(GAP_MIN)
+    .filter(g => !knownTerms.has(g.term)).map(g => {
+      const p = db.prepare("SELECT id, title FROM pages WHERE atom = ? AND done_at IS NULL").get(g.term);
+      return { term: g.term, kind: g.kind, visitors: g.visitors, times: g.times, last: new Date(g.last).toISOString(), ...p ? { page: { page_id: p.id, title: p.title, url: pageUrl(p.id) } } : {} };
+    });
+}
+
+// ------------------------------------------------------------ questions in plain English (the site's Ask box): POST /ask
 const asker = makeAsk({ search, relationNames: () => [...relations.keys()], runQuery, factById: id => { const f = factIds.get(id); return f && showFact(f); }, port: PORT });
 let asking = 0, askTimes = [];
 const askingNow = new Set(), askDays = new Map();    // visitors with a question running; visitor -> [day, questions that day]
@@ -345,6 +384,7 @@ async function askRoute(req, res) {
   try {
     const r = await asker.ask(question, emit, ac.signal);
     logQuery("site", "ask", { q: question, clause: r.clause || undefined, status: r.status, answers: r.answers });
+    if (r.status === "answered" && !r.answers && r.clause) recordGaps("site", req, r.clause);
   } finally { clearInterval(ping); asking--; askingNow.delete(who); res.end(); }
 }
 // The model's own MCP server for one question: this machine only, never through the tunnel, with the secret token
@@ -368,16 +408,16 @@ const routes = {
   }],
   "GET /api/contribute/pages": ["read", (req, url) => {
     const q = (url.searchParams.get("q") ?? "").slice(0, 100), now = Date.now();
-    const rows = db.prepare(`SELECT id, title, importance FROM pages WHERE ${OPEN} AND instr(lower(title), lower(?)) ORDER BY rank LIMIT ? OFFSET ?`)
+    const rows = db.prepare(`SELECT id, title, importance, ${ASKED} AS asked FROM pages WHERE ${OPEN} AND instr(lower(title), lower(?)) ORDER BY asked DESC, rank LIMIT ? OFFSET ?`)
       .all(now, q, int(url.searchParams.get("limit"), 50, 1, 500), int(url.searchParams.get("offset"), 0, 0, 1e7));
     return [200, { total: db.prepare(`SELECT count(*) AS n FROM pages WHERE ${OPEN} AND instr(lower(title), lower(?))`).get(now, q).n,
-                   pages: rows.map(p => ({ page_id: p.id, title: p.title, importance: p.importance, url: pageUrl(p.id) })) }];
+                   pages: rows.map(p => ({ page_id: p.id, title: p.title, importance: p.importance, url: pageUrl(p.id), ...p.asked ? { asked_for: true } : {} })) }];
   }],
   "POST /api/contribute/claims": ["claim", async req => {
     const b = await body(req), now = Date.now(), who = visitor(req);
     if (db.prepare("SELECT count(*) AS n FROM pages WHERE claimed_by = ? AND done_at IS NULL AND claim_expires >= ?").get(who, now).n >= MAX_OPEN_CLAIMS)
       throw new Problem(429, `You already have ${MAX_OPEN_CLAIMS} unfinished pages. Submit or release some first.`);
-    const p = b.page_id === undefined ? db.prepare(`SELECT id, title FROM pages WHERE ${OPEN} ORDER BY rank LIMIT 1`).get(now)
+    const p = b.page_id === undefined ? db.prepare(`SELECT id, title FROM pages WHERE ${OPEN} ORDER BY ${ASKED} DESC, rank LIMIT 1`).get(now)
       : db.prepare(`SELECT id, title FROM pages WHERE id = ? AND ${OPEN}`).get(int(b.page_id, 0, 1, 2 ** 40), now);
     if (!p) throw new Problem(b.page_id === undefined ? 404 : 409, b.page_id === undefined ? "No pages are left. Thank you!" : "That page is done, taken or not on the list.");
     const claimId = "oa_" + randomBytes(24).toString("base64url"), expires = now + CLAIM_DAYS * DAY;
@@ -399,13 +439,30 @@ const routes = {
   "POST /api/v1/query": ["query", async req => {
     const b = await body(req);
     logQuery("api", "query", b);
-    return [200, { ...await tools.query(b), notice: NOTICE }];
+    const out = await tools.query(b);
+    if (!out.answers.length) recordGaps("api", req, b.query);
+    return [200, { ...out, notice: NOTICE }];
   }],
   // the site runs queries in the browser, then reports them here so they are stored like API queries
   "POST /api/v1/site-query": ["read", async req => {
     const b = await body(req), text = String(b.query ?? "").slice(0, 5000);
-    if (text.trim()) logQuery("site", String(b.kind ?? "query").slice(0, 20), { query: text });
+    if (text.trim() && !b.empty) logQuery("site", String(b.kind ?? "query").slice(0, 20), { query: text });
+    if (text.trim() && b.empty) recordGaps("site", req, text);
     return [200, { ok: true }];
+  }],
+  "GET /api/v1/gaps": ["read", () => [200, { min_visitors: GAP_MIN, gaps: gapList() }]],
+  "GET /api/v1/checks": ["read", () => [200, {
+    contradictions: CHECKS.contradictions.map(c => ({ ...c, facts: c.facts.map(([id]) => factIds.get(id)).filter(Boolean).map(showFact) })),
+    quality: Object.fromEntries(Object.entries(CHECKS.quality).map(([a, q]) => [a, { ...q, title: kb.articles[a]?.title ?? a }])), notice: NOTICE }]],
+  // a visitor says a fact is wrong: stored, then emailed to the owner
+  "POST /api/v1/reports": ["report", async req => {
+    const b = await body(req, 8 * 1024), f = factIds.get(text(b.fact_id, 100, "fact_id"));
+    if (!f) throw new Problem(404, "There is no such fact.");
+    const reason = text(b.reason, 2000, "reason"), email = text(b.email ?? "", 200, "email", false);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Problem(400, "That does not look like an email address.");
+    if (!b.website) db.prepare("INSERT INTO reports(fact_id, fact, reason, email, received) VALUES(?, ?, ?, ?, ?)").run(f.id, prolog(f), reason, email, Date.now());
+    emailReports();
+    return [201, { ok: true, message: "Thank you. The report was sent." }];
   }],
   "POST /api/contact": ["contact", async req => {
     const b = await body(req);
@@ -432,6 +489,24 @@ async function emailMessages() {
   finally { emailing = false; }
 }
 setInterval(emailMessages, 600e3).unref();
+let reporting = false;
+async function emailReports() {
+  if (!mailReady || reporting) return;
+  reporting = true;
+  try {
+    for (let r; (r = db.prepare("SELECT * FROM reports WHERE emailed IS NULL ORDER BY id LIMIT 1").get());) {
+      const art = r.fact_id.split("_")[0], a = kb.articles[art], f = factIds.get(r.fact_id);
+      await sendMail({ subject: `OpenAristotle: fact reported as wrong (${r.fact_id})`, replyTo: r.email || undefined, id: `report-${r.id}-${r.received}`,
+        text: [`Fact: ${r.fact}`, ...f?.meta.length ? [`Details: ${f.meta.map(([k, , v]) => `${k}=${v}`).join("; ")}`] : [],
+          `Article: ${a ? `${a.title} (${a.url})` : art}`, `Site: https://open-aristotle.com/#/c/${encodeURIComponent(f?.s ?? "")}`, "",
+          "What is wrong:", r.reason, "", `From: ${r.email || "(no email given)"}`, "", `In the repository: grep -n '${r.fact_id}[,)]' pilot/kb/${art}_*.pl`].join("\n") });
+      db.prepare("UPDATE reports SET emailed = ? WHERE id = ?").run(Date.now(), r.id);
+    }
+  } catch (e) { console.error("Could not email a fact report, will try again in 10 minutes:", e.message); }
+  finally { reporting = false; }
+}
+setInterval(emailReports, 600e3).unref();
+emailReports();
 if (!mailReady) console.warn("Contact messages are saved but not emailed: set MAIL_TO, MAIL_USER and MAIL_PASSWORD.");
 emailMessages();
 
