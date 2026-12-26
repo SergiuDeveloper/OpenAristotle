@@ -1,6 +1,6 @@
 # MCP and API tools
 
-OpenAristotle has five read-only tools. The MCP server at `https://open-aristotle.com/mcp` and the HTTP API at `https://open-aristotle.com/api/v1` offer the same five.
+OpenAristotle has six read-only tools. The MCP server at `https://open-aristotle.com/mcp` and the HTTP API at `https://open-aristotle.com/api/v1` offer the same six.
 
 **Medical data only, extracted by AI: it may be wrong and is not advice.** Start with `get_formalism`: it explains how facts are written, every
 predicate you can query, the query method from the paper, and these limits. Every result also carries a short `notice`.
@@ -17,6 +17,7 @@ Limits for each visitor: 300 reads and 60 queries a minute. Past that you get HT
 (over MCP, a tool error). Answers come as `structuredContent` matching each tool's output schema, and as JSON text.
 
 - [`get_formalism`](#get_formalism): how the knowledge is written and how to query it
+- [`list_articles`](#list_articles): which articles the knowledge base covers
 - [`search`](#search): search the knowledge base
 - [`get_concept`](#get_concept): look up a concept
 - [`find_facts`](#find_facts): filter facts
@@ -61,12 +62,73 @@ Answer (lists cut to two items):
 {
   "format": "markdown",
   "text": "# OpenAristotle: the formalism and how to query it\n\n## Read this first\n- **Medical only, for now.** The knowledge base covers medical articles from English Wikipedia and nothing else. It is\n  incomplete: a missing fact does not mean the opposite is true.\n- **Do not trust it blindly.** Every fact was extracted from Wikipedia by an AI model and may be wrong, incomplete or out of\n  date. It has not b…",
-  "notice": "Medical articles from Wikipedia only. Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+}
+```
+
+## list_articles
+**Which articles the knowledge base covers.** Every Wikipedia article the facts come from, with how many facts each gave. OpenAristotle knows only these articles, all on medicine: call this to check whether a question is in scope before you search. Input: nothing. Output: {total, articles: [{id, title, url, facts}]}.
+
+HTTP: `GET /api/v1/articles`.
+
+### Input
+None.
+
+### Output
+| Field | Type | Meaning |
+|---|---|---|
+| `total` | integer | Articles covered |
+| `articles` | object[] | Every article, most facts first |
+| &nbsp;&nbsp;&nbsp;&nbsp;`id` | string | Article id: w and its Wikipedia page id; fact ids start with it |
+| &nbsp;&nbsp;&nbsp;&nbsp;`title` | string | Article title |
+| &nbsp;&nbsp;&nbsp;&nbsp;`url` | string | The exact version of the Wikipedia article |
+| &nbsp;&nbsp;&nbsp;&nbsp;`facts` | integer | Facts taken from it |
+| `notice` | string | What this data is and how far to trust it |
+
+### Example
+MCP:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "list_articles",
+    "arguments": {}
+  }
+}
+```
+
+HTTP:
+```
+curl "https://open-aristotle.com/api/v1/articles"
+```
+
+Answer (lists cut to two items):
+```json
+{
+  "total": 78,
+  "articles": [
+    {
+      "id": "w36808",
+      "title": "Heart",
+      "url": "https://en.wikipedia.org/w/index.php?curid=36808&oldid=1388370168",
+      "facts": 2389
+    },
+    {
+      "id": "w490620",
+      "title": "Human brain",
+      "url": "https://en.wikipedia.org/w/index.php?curid=490620&oldid=1389690436",
+      "facts": 2184
+    },
+    "…"
+  ],
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
 }
 ```
 
 ## search
-**Search the knowledge base.** Find concepts, relations and facts whose names contain every word of q. The knowledge base covers medicine only. Start here (after get_formalism): it gives the exact ids the other tools need. Use one or two words per search.
+**Search the knowledge base.** Find concepts, relations and facts whose names contain every word of q. Start here (after get_formalism): it gives the exact ids the other tools need. Give one or two words naming one thing, e.g. "aspirin" or "aspirin bleeding": not a whole question, and not a topic outside medicine (list_articles shows what is covered). Output: {query, concepts: [{id, name, aliases, classes, definition, fact_count}], relations: [{name, fact_count, examples}], total_facts, facts: [...], hint?}; hint is set when nothing matched.
 
 HTTP: `GET /api/v1/search` with the inputs as query parameters.
 
@@ -108,6 +170,7 @@ Required: `q`.
 | &nbsp;&nbsp;&nbsp;&nbsp;`source` | object or null | The article the fact came from |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`title` | string | Article title |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`url` | string | The exact version of the Wikipedia article |
+| `hint` | string | Only when nothing matched: what to try next |
 | `notice` | string | What this data is and how far to trust it |
 
 ### Example
@@ -179,12 +242,12 @@ Answer (lists cut to two items):
     },
     "…"
   ],
-  "notice": "Medical articles from Wikipedia only. Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
 }
 ```
 
 ## get_concept
-**Look up a concept.** A concept's definition, classes and facts, each with the article it came from.
+**Look up a concept.** A concept's definition, classes and facts, each with the article it came from. Give an exact concept id from search (lower_snake_case, e.g. atrial_fibrillation). Output: {id, name, aliases, classes, definition, fact_count, facts: [{id, subject, relation, object, object_type, details, prolog, source}]}.
 
 HTTP: `GET /api/v1/concept` with the inputs as query parameters.
 
@@ -287,12 +350,12 @@ Answer (lists cut to two items):
     },
     "…"
   ],
-  "notice": "Medical articles from Wikipedia only. Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
 }
 ```
 
 ## find_facts
-**Filter facts.** Facts with exactly this subject, relation and/or object id. Give at least one.
+**Filter facts.** Facts with exactly this subject, relation and/or object id. Give at least one, as exact ids from search, e.g. {"relation": "treats", "object": "hypertension"}. Output: {total, facts: [{id, subject, relation, object, object_type, details, prolog, source}]}.
 
 HTTP: `GET /api/v1/facts` with the inputs as query parameters.
 
@@ -392,12 +455,12 @@ Answer (lists cut to two items):
     },
     "…"
   ],
-  "notice": "Medical articles from Wikipedia only. Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
 }
 ```
 
 ## query
-**Run a Prolog query.** Run one read-only Prolog query; every answer is derived from the facts. Predicates: fact(S,R,O); stmt(Id,S,R,O); meta(Id,Key,Value); source(Id,ArticleTitle); isa(X,Class); warning(Drug,Situation,Kind); treats_via(Drug,Class,Disease). Uppercase words are variables; end with a full stop. Example: fact(D, treats, hypertension), fact(D, side_effect, cough). Search first for the exact ids and relations. No answers means the knowledge base does not say, not that it is false. Medical data only, extracted by AI and possibly wrong: not advice. Full guide: get_formalism.
+**Run a Prolog query.** Run one read-only Prolog query; every answer is derived from the facts. Predicates: fact(S,R,O); stmt(Id,S,R,O); meta(Id,Key,Value); source(Id,ArticleTitle); isa(X,Class); warning(Drug,Situation,Kind); treats_via(Drug,Class,Disease). Uppercase words are variables; end with a full stop. Example: fact(D, treats, hypertension), fact(D, side_effect, cough). Output: {variables, answers: [{Var: {type, value}}], ms}. Search first for the exact ids and relations. No answers means the knowledge base does not say, not that it is false. Medical data only, extracted by AI and possibly wrong: not advice. Full guide: get_formalism.
 
 HTTP: `POST /api/v1/query` with the inputs as a JSON body.
 
@@ -463,13 +526,13 @@ Answer (lists cut to two items):
       }
     }
   ],
-  "ms": 3,
-  "notice": "Medical articles from Wikipedia only. Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
+  "ms": 309,
+  "notice": "Facts from a few dozen medical Wikipedia articles only (list_articles lists them). Facts were extracted by AI and may be wrong, incomplete or out of date; no answer here is medical or any other advice. No answers means the knowledge base does not say. Tell users so; cite the sources. Formalism and query guide: get_formalism or GET /api/v1/formalism."
 }
 ```
 
 ## Other HTTP addresses
-- `GET /api/v1/tools`: these five tools with their schemas, as JSON.
+- `GET /api/v1/tools`: these six tools with their schemas, as JSON.
 - `GET /api/v1/relations`: every relation and how many facts use it.
 - `GET /api/v1/status`: size of the knowledge base and of the to-do list.
 

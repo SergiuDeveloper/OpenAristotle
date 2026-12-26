@@ -20,7 +20,7 @@ const trim = (v, depth = 0) => Array.isArray(v) ? v.slice(0, 2).map(x => trim(x,
   : typeof v === "string" && v.length > 400 ? v.slice(0, 400) + "…" : v;
 let md = `# MCP and API tools
 
-OpenAristotle has five read-only tools. The MCP server at \`${SITE}/mcp\` and the HTTP API at \`${SITE}/api/v1\` offer the same five.
+OpenAristotle has six read-only tools. The MCP server at \`${SITE}/mcp\` and the HTTP API at \`${SITE}/api/v1\` offer the same six.
 
 **Medical data only, extracted by AI: it may be wrong and is not advice.** Start with \`get_formalism\`: it explains how facts are written, every
 predicate you can query, the query method from the paper, and these limits. Every result also carries a short \`notice\`.
@@ -82,7 +82,7 @@ ${JSON.stringify(trim(r.result.structuredContent), null, 2)}
 }
 md += `
 ## Other HTTP addresses
-- \`GET /api/v1/tools\`: these five tools with their schemas, as JSON.
+- \`GET /api/v1/tools\`: these six tools with their schemas, as JSON.
 - \`GET /api/v1/relations\`: every relation and how many facts use it.
 - \`GET /api/v1/status\`: size of the knowledge base and of the to-do list.
 

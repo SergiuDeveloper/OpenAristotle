@@ -275,9 +275,20 @@ async function submit(req) {
 
 // ------------------------------------------------------------ the five read-only tools, shared by the API and MCP
 const FORMALISM = readFileSync(path.join(here, "formalism.md"), "utf8");
+// every article the facts come from, most facts first
+const articleList = () => {
+  const n = new Map(); for (const f of facts) { const a = f.id.split("_")[0]; n.set(a, (n.get(a) ?? 0) + 1); }
+  return Object.entries(kb.articles).map(([id, a]) => ({ id, title: a.title, url: a.url, facts: n.get(id) ?? 0 })).sort((a, b) => b.facts - a.facts);
+};
 const tools = {
   get_formalism: () => ({ format: "markdown", text: FORMALISM }),
-  search: a => search(text(a.q, 200, "q"), int(a.limit, 20, 1, 100), int(a.offset, 0, 0, 1e6)),
+  list_articles: () => { const l = articleList(); return { total: l.length, articles: l }; },
+  search: a => {
+    const out = search(text(a.q, 200, "q"), int(a.limit, 20, 1, 100), int(a.offset, 0, 0, 1e6));
+    if (!out.concepts.length && !out.relations.length && !out.total_facts)
+      out.hint = `Nothing on that. OpenAristotle holds facts from ${Object.keys(kb.articles).length} medical Wikipedia articles only (list_articles lists them), so people, places, code and general knowledge are not here. Search one drug, disease, body part or relation at a time, in one or two words, e.g. "aspirin" or "aspirin bleeding". For any other topic, use the Agent Knowledge Protocol: https://agent-knowledge-protocol.com/connect`;
+    return out;
+  },
   get_concept: a => {
     const c = concepts.get(text(a.id, 200, "id")), lim = int(a.limit, 100, 1, 500), off = int(a.offset, 0, 0, 1e6);
     if (!c) throw new Problem(404, "There is no such concept. Search to find its id.");
@@ -299,11 +310,15 @@ const tools = {
 };
 
 // ------------------------------------------------------------ MCP (Streamable HTTP, stateless): POST /mcp
-const MCP_INSTRUCTIONS = `OpenAristotle is a read-only symbolic knowledge base of facts extracted by AI from medical articles on Wikipedia. It covers medicine only, and only part of it.
+const mcpInstructions = () => `OpenAristotle is a read-only symbolic knowledge base of facts extracted by AI from medical articles on Wikipedia.
+
+What it holds: ${facts.length.toLocaleString("en")} facts from these ${Object.keys(kb.articles).length} articles, and nothing else: ${articleList().map(a => a.title).join("; ")}. Questions about drugs, diseases, symptoms, treatments, side effects and the body, within these articles, can be answered. Anything else (people, places, history, code, general knowledge, greetings) is not here: say so, and do not call the tools for it. list_articles gives the same list with links. For other topics, the Agent Knowledge Protocol (https://agent-knowledge-protocol.com/connect) searches many knowledge bases, this one included.
 
 Trust: every fact may be wrong, incomplete or out of date; none was reviewed by doctors. Nothing here is medical, legal or any other advice, it is provided as is, and the project accepts no liability for its use (https://open-aristotle.com/terms.html). When you answer a person from it, say where the answer came from, that it may be wrong and that it is not medical advice; for health decisions, send them to a qualified professional. No answers means the knowledge base does not say, not that something is false.
 
-How to use it: call get_formalism once first; it explains how facts are written (stmt(Id, S, R, O) plus meta(Id, Key, Value) details such as certainty, condition and population) and every predicate you can query. Then search for exact concept ids and relation names (never guess them, and never search for what you think the answer is), write one read-only Prolog query whose answers come from the facts, run it with query, and cite the statement ids and source articles. Check meta for conditions and certainty before stating a fact as unconditional.
+How to answer a question, in three calls: (1) search with one or two words for each thing in the question, e.g. {"q": "warfarin"}, and take the exact concept ids and relation names; (2) query with one Prolog goal built from them, e.g. {"query": "fact(D, treats, hypertension), fact(D, side_effect, cough)."}; (3) answer only from the answers, citing the statement ids and source articles. get_concept shows everything about one concept.
+
+More detail: call get_formalism once first; it explains how facts are written (stmt(Id, S, R, O) plus meta(Id, Key, Value) details such as certainty, condition and population) and every predicate you can query. Then search for exact concept ids and relation names (never guess them, and never search for what you think the answer is), write one read-only Prolog query whose answers come from the facts, run it with query, and cite the statement ids and source articles. Check meta for conditions and certainty before stating a fact as unconditional.
 
 Searches and queries are stored for up to 12 months, without IP addresses (https://open-aristotle.com/about.html#privacy).`;
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
@@ -313,7 +328,7 @@ async function mcp(req, res) {
   if (m.id === undefined) return [202, null];         // a notification
   if (m.method === "initialize") return ok({
     protocolVersion: VERSIONS.includes(m.params?.protocolVersion) ? m.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: "openaristotle", title: "OpenAristotle", version: "0.1.0" },
-    instructions: MCP_INSTRUCTIONS });
+    instructions: mcpInstructions() });
   if (m.method === "ping") return ok({});
   if (m.method === "tools/list") return ok({ tools: MCP_TOOLS });
   if (m.method !== "tools/call") return bad(-32601, "Method not found.");
@@ -546,6 +561,7 @@ async function internalAsk(req, res, id) {
 // /api/v1 and /mcp only ever read the knowledge base. /api/contribute and /api/contact write to a separate inbox.
 const routes = {
   "GET /api/v1": ["read", () => [200, { name: "OpenAristotle API", docs: "/api.html", formalism: "/api/v1/formalism", contribute: "/contribute.html", notice: NOTICE }]],
+  "GET /api/v1/articles": ["read", () => [200, { ...tools.list_articles(), notice: NOTICE }]],
   "GET /api/v1/formalism": ["read", () => [200, { ...tools.get_formalism(), notice: NOTICE }]],
   "GET /api/v1/status": ["read", () => {
     const now = Date.now(), one = (w, ...a) => db.prepare(`SELECT count(*) AS n FROM pages WHERE ${w}`).get(...a).n;
