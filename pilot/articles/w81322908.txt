@@ -1,0 +1,37 @@
+## [w81322908] Daraxonrasib
+- tradename: Rasonque
+- synonyms: RMC-6236
+- MedlinePlus: a626099
+- DailyMedID: Daraxonrasib
+- routes of administration: By mouth
+- class: Antineoplastic
+- ATC prefix: None
+- legal US: Rx-only
+- legal EU: Rx-only
+- IUPAC name: (1S,2S)-N-[(1^2M,4S,6^3S)-1^1-ethyl-1^2-{2-[(1S)-1-methoxyethyl]-5-(4-methylpiperazin-1-yl)pyridin-3-yl}-10,10-dimethyl-5,7-dioxo-1^1H-8-oxa-1(5,3)-indola-6(1,3)-[1,2]diazinana-2(4,2)-[1,3]thiazolacycloundecaphan-4-yl]-2-methylcyclopropane-1-carboxamide
+- C: 44
+- H: 58
+- N: 8
+- O: 5
+- S: 1
+Daraxonrasib, sold under the brand name Rasonque, is an anti-cancer medication used to treat pancreatic cancer, specifically pancreatic ductal adenocarcinoma that has metastasized (mPDAC). It is used when at least one prior treatment has failed. It is given by mouth.
+It is an inhibitor of the RAS GTPase family. It is a small molecule RAS inhibitor of all three key members of the Ras superfamily: KRAS, HRAS, and NRAS. These become active when bound to GTP but normally convert this GTP to GDP and thereby become inactive. RAS proteins that are bound to GDP and GTP are termed respectively RAS(OFF) and RAS(ON). It targets these three RAS proteins when they are in the ON state, but not in the OFF state. The three RAS(ON) proteins promote the develoment and growth of mDOC by activating cell proliferation-stimulating pathways, e.g., RAF kinases, phosphoinositide 3-kinases, and guanine nucleotide dissociation stimulator proteins.
+Daraxonrasib was approved for medical use in the United States and Europe in 2026. It was developed by Revolution Medicines.
+### Medical uses
+Daraxonrasib is indicated for the treatment of adults with metastatic pancreatic adenocarcinoma (mPDAC) who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy.
+It improved life expectancy in mPDAC to 12.4 months, compared to the 6.7 months with standard chemotherapy.
+### Side effects
+The safety profile of daraxonrasib appears to be relatively manageable. The most predominant side effects include rash, diarrhea, fatigue, nausea, split fingertips, mucositis, and stomatitis.
+### Pharmacology
+#### Mechanism of action
+Daraxonrasib is a small molecule which inhibits three different proteins, KRAS, HRAS, and NRAS, of the RAS superfamily. It is a molecular glue which noncovalently binds to these three proteins when they are active (i.e., ON state). To inhibit RAS, daraxonrasib first binds a chaperone molecule (cyclophilin A), which results in a complementary surface that is able to bind any one of the three RAS proteins. This forms a tri-complex that blocks the three RAS proteins from signaling to thereby limit RAS-driven cancer growth.
+#### RAS proteins
+The RAS proteins are expressed on the inner surface of a cell's plasma membrane and to lesser extents the cell's intracellular Golgi apparatus, endoplasmic reticulum, and endosome membranes. RAS proteins can develop mutations that cause them to bind GTP continuously, keeping them constantly in the ON state, causing uncontrolled growth, and thereby promoting various malignancies. Patients with a cancer harboring RAS-activating mutation generally have poorer prognoses and shorter survival time than patients with the same cancer but without a RAS mutation.
+Daraxonrasib reverses continuous activation of RAS by forming a tri-complex consisting of one of the three RAS proteins bound to GTP and cyclophilin A, and thus inhibiting RAS. Consequently, daraxonrasib has proven effective in suppressing the cancers promoted by any one of RAS superfamily proteins.
+A mutationally active RAS protein occurs in one out of every 5 human cancers, promotes up to 30% of human cancers, and in the U.S. appears responsible for 200,000 new cancer cases each year. One of the three RAS proteins is mutated in about 90% of pancreatic ductal adenocarcinomas; 40% of colorectal adenocarcinomas; 30% of skin cutaneous melanomas; ~30% of cases of non-small cell lung cancer; and a smaller proportion of osteosarcomas and most other solid tumor types.
+### Society and culture
+#### Legal status
+Daraxonrasib was approved for medical use in the United States in August 2026.
+In October 2026, the Committee for Medicinal Products for Human Use of the European Medicines Agency adopted a positive opinion for daraxonrasib, for adults with mPDAC who have received at least one prior systemic therapy. The applicant was from Revolution Medicines Netherlands. Daraxonrasib was authorized for medical use in the European Union in November 2026.
+#### Names
+Daraxonrasib is the international nonproprietary name. It is sold under the brand name Rasonque.
