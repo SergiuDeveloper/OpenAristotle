@@ -12,13 +12,13 @@
 - associated_with: pttg1 > neoplasm
 - increases_risk_of: cox_2_inhibitor > myocardial_infarction
 - recommended_for: immediate_release_aspirin > cardiovascular_disease
-- affects: aspirin_resistance > women
+- part_of: salicin > willow_bark
 - name: aspirin > "Aspirin"
+- affects: aspirin_resistance > women
 - has_part: lifestyle_change > weight_loss
 - decreases: aspirin > prostaglandin
 - side_effect: aspirin > indigestion
 - located_in: bayer > germany
-- part_of: salicin > willow_bark
 - brand_name: aspirin > "Bayer Aspirin"
 - reduces_risk_of: aspirin > myocardial_infarction
 - prevents: aspirin > myocardial_infarction
@@ -59,8 +59,8 @@
 - has_category: oxford_community_stroke_project_classification > total_anterior_circulation_infarct
 - function: lateral_hypothalamus > "The brain's feeding center."
 - prognosis: reye_syndrome > "rare but often fatal"
-- measures: plasma_salicylate_test > salicylate
 - differs_from: aspirin > ibuprofen
+- measures: plasma_salicylate_test > salicylate
 - depends_on: malaria_treatment > plasmodium_species
 - produces: aspirin_synthesis > aspirin
 - year_introduced: aspirin > 1899
@@ -87,6 +87,7 @@
 - similar_to: aspirin_form_i > aspirin_form_ii
 - combined_with: aspirin > caffeine
 - year: link_laboratory_project > 1933
+- count: breast_cancer_cell_line > 100
 - derived_from: amoxicillin > penicillin
 - made_from: salicylic_acid > filipendula
 - discovered_by: aspirin_mechanism_of_action > john_vane
@@ -112,15 +113,16 @@
 - indicates: amoxicillin_rash > infectious_mononucleosis
 - targets: rts_s > plasmodium_falciparum
 - onset: asthma > childhood
+- listed_in: aspirin > who_model_list_of_essential_medicines
 - common_in: insulin_resistance > obesity
 - effect: early_low_dose_aspirin_trials > "Published in the 1970s and 1980s, they 
 - high_risk_group: type_2_diabetes > south_asians
 - binds: salicylate > human_serum_albumin
 - impairs: heart_failure > frank_starling_law
 - approved_by: phospholipid_aspirin_complex > us_food_and_drug_administration
+- occurs_in: airway_hyperresponsiveness > allergic_rhinitis
 - studied_by: mindfulness_based_intervention > cochrane
 - classified_by: asthma > asthma_severity
-- occurs_in: airway_hyperresponsiveness > allergic_rhinitis
 - preferred_over: inhaled_corticosteroid > short_acting_beta2_agonist
 - named_after: aspirin > "blend of a(cetyl) + spir, from Spirsäur
 - succeeded_by: ampicillin > amoxicillin
@@ -231,7 +233,6 @@
 - criticized_for: categorical_classification > implied_causality_model
 - bioavailability_percent: aspirin > 80
 - precursor_of: salicin > aspirin
-- listed_in: aspirin > who_model_list_of_essential_medicines
 - published_in: antithrombotic_trialists_collaboration_2009 > the_lancet
 - issued: us_food_and_drug_administration > fda_nsaid_cardiovascular_warning_2015
 - criticized_by: canadian_study_of_nsaids_and_miscarriage > israeli_study_of_nsaids_and_miscarriage
@@ -243,6 +244,7 @@
 - duration_days: liver_multiplication_step > 5
 - more_sensitive_than: hypoxemia > crackles
 - hospitalization_percent: pneumonia > 7
+- varies_by: normal_blood_pressure > dog_breed
 - not_instance_of: heart_failure > disease
 - circulates_in: h1n1 > human
 - eliminated_in: malaria > who_european_region
@@ -272,7 +274,6 @@
 - describes: nsaid_prescribing_information_update_2020 > "the risk of kidney problems in unborn b
 - permitted_in: aspirin > pregnancy
 - covers: malaria_eradication_research_agenda > "basic science and enabling technologies
-- varies_by: normal_blood_pressure > dog_breed
 - response_rate_percent: nonsteroidal_anti_inflammatory_drug > 60
 - catalyzes: gamma_glutamyl_carboxylase > gamma_carboxylation
 - prevalence_increase_due_to: heart_failure > increasing_lifespan
@@ -347,6 +348,7 @@
 - icu_admission_percent: covid_19 > 33
 - surrounded_by: nucleoid > membrane
 - lifetime_prevalence_percent: mental_disorder > 46
+- example_of: contamination_obsession_handwashing > compulsion
 - abnormal_activity_in: obsessive_compulsive_disorder > orbitofrontal_cortex
 - not_inhibits: citalopram > cyp2c9
 - cooking_method: chicken_heart > grilling_on_skewers
@@ -513,6 +515,7 @@
 - decreased_activity_in: obsessive_compulsive_disorder > medial_prefrontal_cortex
 - mass_per_unit_micrograms: benzylpenicillin_sodium > 0.6
 - susceptible_mic_max_mcg_per_ml: staphylococcus_aureus > 0.12
+- divided_into: adult_human_skeleton > axial_skeleton
 - doses_count: inactivated_polio_vaccine > 2
 - countries_affected_count: circulating_vaccine_derived_poliovirus > 19
 - blood_concentration_ng_per_ml: citalopram > 50
@@ -561,7 +564,6 @@
 - inequality: dementia > "People in low- and middle-income countr
 - sample_size: us_military_ebv_ms_study > 10000000
 - serotype_count: measles_virus > 1
-- count: breast_cancer_cell_line > 100
 - chronic_percent: hepatitis_c > 70
 - sustained_response_percent: hcv_genotype_1 > 40
 - infected_count: juan_maeso > 275
@@ -586,7 +588,6 @@
 - solved_by: power_problem > "focus on high-incidence groups (e.g. by
 - rejected: protestant_church > exorcism
 - mediated_by: violence > young_age
-- example_of: contamination_obsession_handwashing > compulsion
 - mass_g: first_international_standard_for_penicillin > 8
 - attached_to: side_chain > v_6_aminopenicillanic_acid
 - resistant_mic_min_mcg_per_ml: staphylococcus_aureus > 0.25
@@ -623,6 +624,7 @@
 - absorbed_in: immediate_release_aspirin > stomach
 - trademark_status: aspirin > registered_trademark
 - treatment_duration_weeks: aspirin > 1
+- develops_in: gametocyte > bone_marrow
 - directed_malaria_control_in: ronald_ross > egypt
 - introduced_by: cinchona > jesuits
 - threatens: avian_malaria > hawaii
@@ -647,6 +649,7 @@
 - not_subclass_of: epidural_hematoma > hemorrhagic_stroke
 - misdiagnosis_percent: ischemic_stroke > 2
 - outcome_per_100_surgeries: carotid_endarterectomy > 5
+- occurs_during: statin_associated_muscle_symptoms > first_year_of_statin_treatment
 - benefit_outweighs_risk_of: statin > diabetes
 - convinced: bruce_roth > "Company executives to move atorvastatin
 - has_recall: atorvastatin > atorvastatin_recall_november_2012
@@ -719,7 +722,6 @@
 - cusp_count: tricuspid_valve > 3
 - represents: p_wave > atrial_depolarisation
 - heart_position: reptile > "usually situated around the middle of t
-- divided_into: ventral_aorta > ascending_aorta
 - fiber_count: right_vagus_nerve > 105000
 - has_nucleus: vagus_nerve > dorsal_nucleus_of_vagus_nerve
 - gestational_week: vagus_development_origin_step > 3
@@ -750,7 +752,6 @@
 - informed: cure_study > dual_antiplatelet_therapy
 - questioned: united_states_preventive_services_task_force > "the use of aspirin in cancer prevention
 - considered: severe_malaria > medical_emergency
-- develops_in: gametocyte > bone_marrow
 - piloted_in: rts_s > ghana
 - endemic_countries_count: malaria > 80
 - age_years: plasmodium_falciparum > 50000
@@ -826,6 +827,7 @@
 - moves_through: fertilized_egg > fallopian_tube
 - attaches_to: fertilized_egg > uterus
 - felt_in: fetal_movement > second_trimester
+- counted_as: multiple_birth > "one pregnancy and birth"
 - rate_per_1000_women: pregnancy > 133
 - aborted_percent: unplanned_pregnancy > 56
 - detection_days_after_fertilization: blood_pregnancy_test > 11
@@ -858,6 +860,7 @@
 - treated_with_penicillin: cecil_george_paine > neonatal_conjunctivitis
 - identified: c_j_la_touche > penicillium_rubens
 - limited_by: penicillin_availability > manufacturing_difficulty
+- excluded_from: accessory_bone > standard_list_of_206_bones
 - urged: antonio_guterres > gaza_ceasefire_for_vaccination
 - less_associated_with: bupropion > emotional_blunting
 - reserved_for: seppuku > samurai

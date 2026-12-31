@@ -59,6 +59,7 @@ article(w19167679, "Virus").
 article(w19356, "Mental disorder").
 article(w20082214, "Obsessive\u2013compulsive disorder").
 article(w23312, "Penicillin").
+article(w242621, "List of bones of the human skeleton").
 article(w25107, "Polio").
 article(w26383679, "Selective serotonin reuptake inhibitor").
 article(w26538695, "Seppuku").
@@ -418,6 +419,7 @@ relation_alias(worked_at, worked_for, same).
 relation_alias(worsened_by, worsens, inverse).
 relation_alias(wrote, written_by, inverse).
 relation_alias(year_discovered, discovered_in, same).
+relation_alias(active_during, occurs_during, same).
 stmt(w1525_s1, aspirin, instance_of, drug).
 stmt(w1525_s2, aspirin, name, "Aspirin").
 stmt(w1525_s3, aspirin, definition, "Aspirin is the genericized trademark for acetylsalicylic acid (ASA), a nonsteroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation, and as an antithrombotic.").
@@ -49153,6 +49155,487 @@ stmt(w23312_s1379, penicillin_de, name, "penDE").
 stmt(w23312_s1380, penicillin_de, encodes, isopenicillin_n_n_acyltransferase).
 stmt(w23312_s1381, penicillin_de, superlative, unique_in_the_process_of_obtaining_penicillins).
 stmt(w23312_s1382, unique_in_the_process_of_obtaining_penicillins, instance_of, concept).
+stmt(w242621_s1, adult_human_skeleton, instance_of, anatomical_structure).
+stmt(w242621_s2, adult_human_skeleton, definition, "An adult human skeleton is commonly quoted as consisting of 206 bones.").
+stmt(w242621_s3, adult_human_skeleton, count, 206).
+stmt(w242621_s4, typical_bone_count_report, instance_of, concept).
+stmt(w242621_s5, typical_bone_count_report, varies_by, fused_bone_counting_convention).
+stmt(w242621_s6, fused_bone_counting_convention, instance_of, concept).
+stmt(w242621_s7, fused_bone, instance_of, anatomical_structure).
+stmt(w242621_s8, sternum, example_of, fused_bone).
+stmt(w242621_s10, anatomical_variation, instance_of, concept).
+stmt(w242621_s11, adult_human_skeleton, varies_by, age).
+stmt(w242621_s12, adult_human_skeleton, varies_by, anatomical_variation).
+stmt(w242621_s13, axial_skeleton, instance_of, anatomical_structure).
+stmt(w242621_s14, appendicular_skeleton, instance_of, anatomical_structure).
+stmt(w242621_s15, adult_human_skeleton, divided_into, axial_skeleton).
+stmt(w242621_s16, adult_human_skeleton, divided_into, appendicular_skeleton).
+stmt(w242621_s17, axial_skeleton, count, 80).
+stmt(w242621_s18, appendicular_skeleton, count, 126).
+stmt(w242621_s19, paired_bones, instance_of, concept).
+stmt(w242621_s20, paired_bones, count, 172).
+stmt(w242621_s21, unpaired_bones, instance_of, concept).
+stmt(w242621_s22, unpaired_bones, count, 34).
+stmt(w242621_s23, standard_list_of_206_bones, instance_of, concept).
+stmt(w242621_s24, standard_list_of_206_bones, definition, "The list of 206 bones in the adult skeleton can be subdivided into the axial skeleton (80 bones) and the appendicular skeleton (126 bones).").
+stmt(w242621_s25, accessory_bone, instance_of, anatomical_structure).
+stmt(w242621_s26, sesamoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s27, sesamoid_bone, example_of, accessory_bone).
+stmt(w242621_s28, accessory_bone, excluded_from, standard_list_of_206_bones).
+stmt(w242621_s29, infant_skeleton, instance_of, anatomical_structure).
+stmt(w242621_s30, infant_skeleton, count, 270).
+stmt(w242621_s31, bone_fusion, instance_of, biological_process).
+stmt(w242621_s32, normal_human_development, instance_of, biological_process).
+stmt(w242621_s33, bone_fusion, occurs_during, normal_human_development).
+stmt(w242621_s35, bone_fusion, occurs_during, childhood).
+stmt(w242621_s36, puberty, instance_of, concept).
+stmt(w242621_s37, bone_fusion, occurs_during, puberty).
+stmt(w242621_s38, third_decade_of_life, instance_of, concept).
+stmt(w242621_s39, bone_fusion, continues_until, third_decade_of_life).
+stmt(w242621_s40, number_of_bones_in_individual, instance_of, measurement).
+stmt(w242621_s41, lifetime_stage, instance_of, concept).
+stmt(w242621_s42, number_of_bones_in_individual, varies_by, lifetime_stage).
+stmt(w242621_s43, cranial_bones, instance_of, anatomical_structure).
+stmt(w242621_s44, facial_bones, instance_of, anatomical_structure).
+stmt(w242621_s45, cranial_bones, counted_separately_from, facial_bones).
+stmt(w242621_s46, counted_sesamoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s47, counted_sesamoid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s48, pisiform_bone, instance_of, anatomical_structure).
+stmt(w242621_s49, pisiform_bone, example_of, counted_sesamoid_bone).
+stmt(w242621_s50, hallux_sesamoid, instance_of, anatomical_structure).
+stmt(w242621_s51, hallux_sesamoid, excluded_from, standard_list_of_206_bones).
+stmt(w242621_s52, bone_count_in_individual, instance_of, measurement).
+stmt(w242621_s53, average_bone_count, instance_of, measurement).
+stmt(w242621_s54, bone_count_in_individual, differs_from, average_bone_count).
+stmt(w242621_s55, sutural_bone, instance_of, anatomical_structure).
+stmt(w242621_s56, sutural_bone, also_known_as, "wormian bone").
+stmt(w242621_s57, common_anatomical_variation, instance_of, concept).
+stmt(w242621_s58, sutural_bone, status, common_anatomical_variation).
+stmt(w242621_s59, back_of_skull, instance_of, anatomical_structure).
+stmt(w242621_s60, sutural_bone, located_in, back_of_skull).
+stmt(w242621_s61, sesamoid_bone, status, common_anatomical_variation).
+stmt(w242621_s63, sesamoid_bone, develops_in, tendon).
+stmt(w242621_s64, cervical_rib, instance_of, anatomical_structure).
+stmt(w242621_s65, cervical_rib, status, supernumerary).
+stmt(w242621_s66, additional_lumbar_vertebra, instance_of, anatomical_structure).
+stmt(w242621_s67, additional_lumbar_vertebra, status, supernumerary).
+stmt(w242621_s68, bone_loss, instance_of, event).
+stmt(w242621_s70, injury, instance_of, event).
+stmt(w242621_s71, bone_loss, caused_by, amputation).
+stmt(w242621_s72, bone_loss, caused_by, injury).
+stmt(w242621_s73, complete_bone_fracture, instance_of, event).
+stmt(w242621_s74, bone_splitting, instance_of, event).
+stmt(w242621_s75, bone_splitting, caused_by, complete_bone_fracture).
+stmt(w242621_s76, genetic_condition, instance_of, concept).
+stmt(w242621_s77, abnormal_bone_count, instance_of, measurement).
+stmt(w242621_s78, abnormal_bone_count, caused_by, genetic_condition).
+stmt(w242621_s79, abnormally_high_bone_count, instance_of, measurement).
+stmt(w242621_s80, abnormally_high_bone_count, subclass_of, abnormal_bone_count).
+stmt(w242621_s81, abnormally_low_bone_count, instance_of, measurement).
+stmt(w242621_s82, abnormally_low_bone_count, subclass_of, abnormal_bone_count).
+stmt(w242621_s83, polydactyly, instance_of, concept).
+stmt(w242621_s84, polydactyly, example_of, genetic_condition).
+stmt(w242621_s85, abnormally_high_bone_count, caused_by, polydactyly).
+stmt(w242621_s86, conjoined_twins, instance_of, concept).
+stmt(w242621_s87, conjoined_twins, example_of, genetic_condition).
+stmt(w242621_s88, abnormally_high_bone_count, caused_by, conjoined_twins).
+stmt(w242621_s89, oligodactyly, instance_of, concept).
+stmt(w242621_s90, oligodactyly, example_of, genetic_condition).
+stmt(w242621_s91, abnormally_low_bone_count, caused_by, oligodactyly).
+stmt(w242621_s92, head, instance_of, anatomical_structure).
+stmt(w242621_s93, thorax, instance_of, anatomical_structure).
+stmt(w242621_s94, thorax, also_known_as, "Chest").
+stmt(w242621_s95, vertebral_column, instance_of, anatomical_structure).
+stmt(w242621_s96, vertebral_column, also_known_as, "Spine").
+stmt(w242621_s97, head, part_of, axial_skeleton).
+stmt(w242621_s98, thorax, part_of, axial_skeleton).
+stmt(w242621_s99, vertebral_column, part_of, axial_skeleton).
+stmt(w242621_s100, upper_limb, instance_of, anatomical_structure).
+stmt(w242621_s101, lower_limb, instance_of, anatomical_structure).
+stmt(w242621_s102, pelvic_girdle, instance_of, anatomical_structure).
+stmt(w242621_s103, shoulder_girdle, instance_of, anatomical_structure).
+stmt(w242621_s104, upper_limb, part_of, appendicular_skeleton).
+stmt(w242621_s105, lower_limb, part_of, appendicular_skeleton).
+stmt(w242621_s106, pelvic_girdle, part_of, appendicular_skeleton).
+stmt(w242621_s107, shoulder_girdle, part_of, appendicular_skeleton).
+stmt(w242621_s108, skull, instance_of, anatomical_structure).
+stmt(w242621_s109, skull, count, 22).
+stmt(w242621_s110, head, count, 29).
+stmt(w242621_s111, middle_ear_bones, instance_of, anatomical_structure).
+stmt(w242621_s112, cranial_bones, count, 8).
+stmt(w242621_s113, facial_bones, count, 14).
+stmt(w242621_s114, middle_ear_bones, count, 6).
+stmt(w242621_s115, cranial_bones, part_of, skull).
+stmt(w242621_s116, facial_bones, part_of, skull).
+stmt(w242621_s117, middle_ear_bones, part_of, head).
+stmt(w242621_s118, hyoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s119, hyoid_bone, count, 1).
+stmt(w242621_s120, hyoid_bone, part_of, head).
+stmt(w242621_s121, hyoid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s122, sphenoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s123, sphenoid_bone, counted_as, facial_bones).
+stmt(w242621_s124, ethmoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s125, ethmoid_bone, counted_as, facial_bones).
+stmt(w242621_s126, occipital_bone, instance_of, anatomical_structure).
+stmt(w242621_s127, occipital_bone, count, 1).
+stmt(w242621_s128, occipital_bone, part_of, cranial_bones).
+stmt(w242621_s129, occipital_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s130, parietal_bone, instance_of, anatomical_structure).
+stmt(w242621_s131, parietal_bone, count, 2).
+stmt(w242621_s132, parietal_bone, part_of, cranial_bones).
+stmt(w242621_s133, parietal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s134, frontal_bone, instance_of, anatomical_structure).
+stmt(w242621_s135, frontal_bone, count, 1).
+stmt(w242621_s136, frontal_bone, part_of, cranial_bones).
+stmt(w242621_s137, frontal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s138, temporal_bone, instance_of, anatomical_structure).
+stmt(w242621_s139, temporal_bone, count, 2).
+stmt(w242621_s140, temporal_bone, part_of, cranial_bones).
+stmt(w242621_s141, temporal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s142, sphenoid_bone, count, 1).
+stmt(w242621_s143, sphenoid_bone, part_of, cranial_bones).
+stmt(w242621_s144, sphenoid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s145, ethmoid_bone, count, 1).
+stmt(w242621_s146, ethmoid_bone, part_of, cranial_bones).
+stmt(w242621_s147, ethmoid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s148, nasal_bone, instance_of, anatomical_structure).
+stmt(w242621_s149, nasal_bone, count, 2).
+stmt(w242621_s150, nasal_bone, part_of, facial_bones).
+stmt(w242621_s151, nasal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s152, maxilla, instance_of, anatomical_structure).
+stmt(w242621_s153, maxilla, count, 2).
+stmt(w242621_s154, maxilla, part_of, facial_bones).
+stmt(w242621_s155, maxilla, listed_in, standard_list_of_206_bones).
+stmt(w242621_s156, lacrimal_bone, instance_of, anatomical_structure).
+stmt(w242621_s157, lacrimal_bone, count, 2).
+stmt(w242621_s158, lacrimal_bone, part_of, facial_bones).
+stmt(w242621_s159, lacrimal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s160, zygomatic_bone, instance_of, anatomical_structure).
+stmt(w242621_s161, zygomatic_bone, count, 2).
+stmt(w242621_s162, zygomatic_bone, part_of, facial_bones).
+stmt(w242621_s163, zygomatic_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s164, palatine_bone, instance_of, anatomical_structure).
+stmt(w242621_s165, palatine_bone, count, 2).
+stmt(w242621_s166, palatine_bone, part_of, facial_bones).
+stmt(w242621_s167, palatine_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s168, inferior_nasal_concha, instance_of, anatomical_structure).
+stmt(w242621_s169, inferior_nasal_concha, count, 2).
+stmt(w242621_s170, inferior_nasal_concha, part_of, facial_bones).
+stmt(w242621_s171, inferior_nasal_concha, listed_in, standard_list_of_206_bones).
+stmt(w242621_s172, vomer, instance_of, anatomical_structure).
+stmt(w242621_s173, vomer, count, 1).
+stmt(w242621_s174, vomer, part_of, facial_bones).
+stmt(w242621_s175, vomer, listed_in, standard_list_of_206_bones).
+stmt(w242621_s176, mandible, instance_of, anatomical_structure).
+stmt(w242621_s177, mandible, count, 1).
+stmt(w242621_s178, mandible, part_of, facial_bones).
+stmt(w242621_s179, mandible, listed_in, standard_list_of_206_bones).
+stmt(w242621_s180, malleus, instance_of, anatomical_structure).
+stmt(w242621_s181, malleus, count, 2).
+stmt(w242621_s182, malleus, part_of, middle_ear_bones).
+stmt(w242621_s183, malleus, listed_in, standard_list_of_206_bones).
+stmt(w242621_s184, incus, instance_of, anatomical_structure).
+stmt(w242621_s185, incus, count, 2).
+stmt(w242621_s186, incus, part_of, middle_ear_bones).
+stmt(w242621_s187, incus, listed_in, standard_list_of_206_bones).
+stmt(w242621_s188, stapes, instance_of, anatomical_structure).
+stmt(w242621_s189, stapes, count, 2).
+stmt(w242621_s190, stapes, part_of, middle_ear_bones).
+stmt(w242621_s191, stapes, listed_in, standard_list_of_206_bones).
+stmt(w242621_s192, rib_cage, instance_of, anatomical_structure).
+stmt(w242621_s193, rib_cage, count, 25).
+stmt(w242621_s194, rib_cage, part_of, thorax).
+stmt(w242621_s195, sternum, instance_of, anatomical_structure).
+stmt(w242621_s196, sternum, count, 1).
+stmt(w242621_s197, sternum, part_of, rib_cage).
+stmt(w242621_s198, sternum, listed_in, standard_list_of_206_bones).
+stmt(w242621_s199, manubrium, instance_of, anatomical_structure).
+stmt(w242621_s200, gladiolus, instance_of, anatomical_structure).
+stmt(w242621_s201, xiphoid_process, instance_of, anatomical_structure).
+stmt(w242621_s202, manubrium, part_of, sternum).
+stmt(w242621_s203, gladiolus, part_of, sternum).
+stmt(w242621_s204, xiphoid_process, part_of, sternum).
+stmt(w242621_s205, parts_of_sternum, instance_of, concept).
+stmt(w242621_s206, parts_of_sternum, count, 3).
+stmt(w242621_s207, parts_of_sternum, part_of, sternum).
+stmt(w242621_s208, rib, instance_of, anatomical_structure).
+stmt(w242621_s209, ribs, instance_of, anatomical_structure).
+stmt(w242621_s210, ribs, count, 24).
+stmt(w242621_s211, ribs, part_of, rib_cage).
+stmt(w242621_s212, rib_pairs, instance_of, concept).
+stmt(w242621_s213, rib_pairs, count, 12).
+stmt(w242621_s214, cervical_rib, subclass_of, rib).
+stmt(w242621_s215, cervical_rib, definition, "Cervical ribs are extra or supernumerary ribs that can occur pathologically in some people.").
+stmt(w242621_s216, cervical_rib, excluded_from, standard_list_of_206_bones).
+stmt(w242621_s217, some_people, instance_of, population_group).
+stmt(w242621_s218, cervical_rib, occurs_in, some_people).
+stmt(w242621_s219, vertebrae, instance_of, anatomical_structure).
+stmt(w242621_s220, vertebrae, count, 24).
+stmt(w242621_s221, vertebrae, part_of, vertebral_column).
+stmt(w242621_s222, sacrum, instance_of, anatomical_structure).
+stmt(w242621_s223, sacrum, count, 1).
+stmt(w242621_s224, sacrum, part_of, vertebral_column).
+stmt(w242621_s225, sacrum, listed_in, standard_list_of_206_bones).
+stmt(w242621_s226, fused_vertebrae_of_sacrum, instance_of, anatomical_structure).
+stmt(w242621_s227, fused_vertebrae_of_sacrum, count, 5).
+stmt(w242621_s228, fused_vertebrae_of_sacrum, part_of, sacrum).
+stmt(w242621_s229, coccyx, instance_of, anatomical_structure).
+stmt(w242621_s230, coccyx, also_known_as, "tailbone").
+stmt(w242621_s231, coccyx, count, 1).
+stmt(w242621_s232, coccyx, part_of, vertebral_column).
+stmt(w242621_s233, coccyx, listed_in, standard_list_of_206_bones).
+stmt(w242621_s234, fused_vertebrae_of_coccyx, instance_of, anatomical_structure).
+stmt(w242621_s235, fused_vertebrae_of_coccyx, count, 3).
+stmt(w242621_s236, fused_vertebrae_of_coccyx, part_of, coccyx).
+stmt(w242621_s237, vertebral_column, count, 26).
+stmt(w242621_s238, cervical_vertebrae, instance_of, anatomical_structure).
+stmt(w242621_s239, cervical_vertebrae, count, 7).
+stmt(w242621_s240, cervical_vertebrae, part_of, vertebrae).
+stmt(w242621_s241, atlas, instance_of, anatomical_structure).
+stmt(w242621_s242, atlas, also_known_as, "C1").
+stmt(w242621_s243, atlas, count, 1).
+stmt(w242621_s244, atlas, part_of, cervical_vertebrae).
+stmt(w242621_s245, atlas, listed_in, standard_list_of_206_bones).
+stmt(w242621_s246, axis, instance_of, anatomical_structure).
+stmt(w242621_s247, axis, also_known_as, "C2").
+stmt(w242621_s248, axis, count, 1).
+stmt(w242621_s249, axis, part_of, cervical_vertebrae).
+stmt(w242621_s250, axis, listed_in, standard_list_of_206_bones).
+stmt(w242621_s251, thoracic_vertebrae, instance_of, anatomical_structure).
+stmt(w242621_s252, thoracic_vertebrae, count, 12).
+stmt(w242621_s253, thoracic_vertebrae, part_of, vertebrae).
+stmt(w242621_s254, lumbar_vertebrae, instance_of, anatomical_structure).
+stmt(w242621_s255, lumbar_vertebrae, count, 5).
+stmt(w242621_s256, lumbar_vertebrae, part_of, vertebrae).
+stmt(w242621_s257, pelvis, instance_of, anatomical_structure).
+stmt(w242621_s258, pelvic_spine, instance_of, anatomical_structure).
+stmt(w242621_s259, pelvic_spine, part_of, pelvis).
+stmt(w242621_s260, sacrum, part_of, pelvic_spine).
+stmt(w242621_s261, coccyx, part_of, pelvic_spine).
+stmt(w242621_s262, pelvic_spine, counted_in, vertebral_column).
+stmt(w242621_s263, pelvic_girdle, part_of, pelvis).
+stmt(w242621_s264, hip_bone, instance_of, anatomical_structure).
+stmt(w242621_s265, hip_bone, also_known_as, "Coxal bone").
+stmt(w242621_s266, hip_bone, also_known_as, "appendicular hip bone").
+stmt(w242621_s267, hip_bone, count, 2).
+stmt(w242621_s268, hip_bone, part_of, pelvic_girdle).
+stmt(w242621_s269, hip_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s270, parts_of_hip_bone, instance_of, concept).
+stmt(w242621_s271, parts_of_hip_bone, count, 3).
+stmt(w242621_s272, parts_of_hip_bone, part_of, hip_bone).
+stmt(w242621_s273, ilium, instance_of, anatomical_structure).
+stmt(w242621_s274, ilium, count, 2).
+stmt(w242621_s275, ilium, part_of, hip_bone).
+stmt(w242621_s276, ischium, instance_of, anatomical_structure).
+stmt(w242621_s277, ischium, count, 2).
+stmt(w242621_s278, ischium, part_of, hip_bone).
+stmt(w242621_s279, pubis, instance_of, anatomical_structure).
+stmt(w242621_s280, pubis, count, 2).
+stmt(w242621_s281, pubis, part_of, hip_bone).
+stmt(w242621_s282, shoulder_joint, instance_of, anatomical_structure).
+stmt(w242621_s283, shoulder_joint, definition, "The shoulder joint is the articulation of the upper limb with the shoulder girdle.").
+stmt(w242621_s284, shoulder_joint, articulates_with, upper_limb).
+stmt(w242621_s285, shoulder_joint, articulates_with, shoulder_girdle).
+stmt(w242621_s286, shoulder_girdle, count, 4).
+stmt(w242621_s287, clavicle, instance_of, anatomical_structure).
+stmt(w242621_s288, clavicle, count, 2).
+stmt(w242621_s289, clavicle, part_of, shoulder_girdle).
+stmt(w242621_s290, clavicle, listed_in, standard_list_of_206_bones).
+stmt(w242621_s291, scapula, instance_of, anatomical_structure).
+stmt(w242621_s292, scapula, count, 2).
+stmt(w242621_s293, scapula, part_of, shoulder_girdle).
+stmt(w242621_s294, scapula, listed_in, standard_list_of_206_bones).
+stmt(w242621_s295, upper_limb, count, 30).
+stmt(w242621_s296, upper_limbs, instance_of, anatomical_structure).
+stmt(w242621_s297, upper_limbs, count, 60).
+stmt(w242621_s298, long_bones_of_arm_and_forearm, instance_of, anatomical_structure).
+stmt(w242621_s299, long_bones_of_arm_and_forearm, count, 3).
+stmt(w242621_s300, long_bones_of_arm_and_forearm, part_of, upper_limb).
+stmt(w242621_s302, hand, count, 27).
+stmt(w242621_s303, hand, part_of, upper_limb).
+stmt(w242621_s304, hands, instance_of, anatomical_structure).
+stmt(w242621_s305, hands, count, 54).
+stmt(w242621_s306, humerus, instance_of, anatomical_structure).
+stmt(w242621_s307, humerus, count, 2).
+stmt(w242621_s308, humerus, part_of, long_bones_of_arm_and_forearm).
+stmt(w242621_s309, humerus, listed_in, standard_list_of_206_bones).
+stmt(w242621_s310, ulna, instance_of, anatomical_structure).
+stmt(w242621_s311, ulna, count, 2).
+stmt(w242621_s312, ulna, part_of, long_bones_of_arm_and_forearm).
+stmt(w242621_s313, ulna, listed_in, standard_list_of_206_bones).
+stmt(w242621_s314, radius, instance_of, anatomical_structure).
+stmt(w242621_s315, radius, count, 2).
+stmt(w242621_s316, radius, part_of, long_bones_of_arm_and_forearm).
+stmt(w242621_s317, radius, listed_in, standard_list_of_206_bones).
+stmt(w242621_s318, carpals, instance_of, anatomical_structure).
+stmt(w242621_s319, carpals, count, 16).
+stmt(w242621_s320, carpals, part_of, hand).
+stmt(w242621_s321, scaphoid, instance_of, anatomical_structure).
+stmt(w242621_s322, scaphoid, count, 2).
+stmt(w242621_s323, scaphoid, part_of, carpals).
+stmt(w242621_s324, scaphoid, listed_in, standard_list_of_206_bones).
+stmt(w242621_s325, lunate, instance_of, anatomical_structure).
+stmt(w242621_s326, lunate, count, 2).
+stmt(w242621_s327, lunate, part_of, carpals).
+stmt(w242621_s328, lunate, listed_in, standard_list_of_206_bones).
+stmt(w242621_s329, triquetrum, instance_of, anatomical_structure).
+stmt(w242621_s330, triquetrum, count, 2).
+stmt(w242621_s331, triquetrum, part_of, carpals).
+stmt(w242621_s332, triquetrum, listed_in, standard_list_of_206_bones).
+stmt(w242621_s333, pisiform_bone, count, 2).
+stmt(w242621_s334, pisiform_bone, part_of, carpals).
+stmt(w242621_s335, pisiform_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s336, trapezium, instance_of, anatomical_structure).
+stmt(w242621_s337, trapezium, count, 2).
+stmt(w242621_s338, trapezium, part_of, carpals).
+stmt(w242621_s339, trapezium, listed_in, standard_list_of_206_bones).
+stmt(w242621_s340, trapezoid_bone, instance_of, anatomical_structure).
+stmt(w242621_s341, trapezoid_bone, count, 2).
+stmt(w242621_s342, trapezoid_bone, part_of, carpals).
+stmt(w242621_s343, trapezoid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s344, capitate_bone, instance_of, anatomical_structure).
+stmt(w242621_s345, capitate_bone, count, 2).
+stmt(w242621_s346, capitate_bone, part_of, carpals).
+stmt(w242621_s347, capitate_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s348, hamate_bone, instance_of, anatomical_structure).
+stmt(w242621_s349, hamate_bone, count, 2).
+stmt(w242621_s350, hamate_bone, part_of, carpals).
+stmt(w242621_s351, hamate_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s352, metacarpals, instance_of, anatomical_structure).
+stmt(w242621_s353, metacarpals, count, 10).
+stmt(w242621_s354, metacarpals, part_of, hand).
+stmt(w242621_s355, first_metacarpal_bone, instance_of, anatomical_structure).
+stmt(w242621_s356, first_metacarpal_bone, count, 2).
+stmt(w242621_s357, first_metacarpal_bone, part_of, metacarpals).
+stmt(w242621_s358, first_metacarpal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s359, second_metacarpal_bone, instance_of, anatomical_structure).
+stmt(w242621_s360, second_metacarpal_bone, count, 2).
+stmt(w242621_s361, second_metacarpal_bone, part_of, metacarpals).
+stmt(w242621_s362, second_metacarpal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s363, third_metacarpal_bone, instance_of, anatomical_structure).
+stmt(w242621_s364, third_metacarpal_bone, count, 2).
+stmt(w242621_s365, third_metacarpal_bone, part_of, metacarpals).
+stmt(w242621_s366, third_metacarpal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s367, fourth_metacarpal_bone, instance_of, anatomical_structure).
+stmt(w242621_s368, fourth_metacarpal_bone, count, 2).
+stmt(w242621_s369, fourth_metacarpal_bone, part_of, metacarpals).
+stmt(w242621_s370, fourth_metacarpal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s371, fifth_metacarpal_bone, instance_of, anatomical_structure).
+stmt(w242621_s372, fifth_metacarpal_bone, count, 2).
+stmt(w242621_s373, fifth_metacarpal_bone, part_of, metacarpals).
+stmt(w242621_s374, fifth_metacarpal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s375, phalanges_of_the_hand, instance_of, anatomical_structure).
+stmt(w242621_s376, phalanges_of_the_hand, count, 28).
+stmt(w242621_s377, phalanges_of_the_hand, part_of, hand).
+stmt(w242621_s378, proximal_phalanges_of_the_hand, instance_of, anatomical_structure).
+stmt(w242621_s379, proximal_phalanges_of_the_hand, name, "Proximal phalanges").
+stmt(w242621_s380, proximal_phalanges_of_the_hand, count, 10).
+stmt(w242621_s381, proximal_phalanges_of_the_hand, part_of, phalanges_of_the_hand).
+stmt(w242621_s382, intermediate_phalanges_of_the_hand, instance_of, anatomical_structure).
+stmt(w242621_s383, intermediate_phalanges_of_the_hand, name, "Intermediate phalanges").
+stmt(w242621_s384, intermediate_phalanges_of_the_hand, count, 8).
+stmt(w242621_s385, intermediate_phalanges_of_the_hand, part_of, phalanges_of_the_hand).
+stmt(w242621_s386, distal_phalanges_of_the_hand, instance_of, anatomical_structure).
+stmt(w242621_s387, distal_phalanges_of_the_hand, name, "Distal phalanges").
+stmt(w242621_s388, distal_phalanges_of_the_hand, count, 10).
+stmt(w242621_s389, distal_phalanges_of_the_hand, part_of, phalanges_of_the_hand).
+stmt(w242621_s390, lower_limb, count, 30).
+stmt(w242621_s391, lower_limbs, instance_of, anatomical_structure).
+stmt(w242621_s392, lower_limbs, count, 60).
+stmt(w242621_s393, bones_of_thigh_knee_and_leg, instance_of, anatomical_structure).
+stmt(w242621_s394, bones_of_thigh_knee_and_leg, count, 4).
+stmt(w242621_s395, bones_of_thigh_knee_and_leg, part_of, lower_limb).
+stmt(w242621_s397, foot, count, 26).
+stmt(w242621_s398, foot, part_of, lower_limb).
+stmt(w242621_s399, feet, instance_of, anatomical_structure).
+stmt(w242621_s400, feet, count, 52).
+stmt(w242621_s401, femur, instance_of, anatomical_structure).
+stmt(w242621_s402, femur, count, 2).
+stmt(w242621_s403, femur, part_of, bones_of_thigh_knee_and_leg).
+stmt(w242621_s404, femur, listed_in, standard_list_of_206_bones).
+stmt(w242621_s405, patella, instance_of, anatomical_structure).
+stmt(w242621_s406, patella, count, 2).
+stmt(w242621_s407, patella, part_of, bones_of_thigh_knee_and_leg).
+stmt(w242621_s408, patella, listed_in, standard_list_of_206_bones).
+stmt(w242621_s409, tibia, instance_of, anatomical_structure).
+stmt(w242621_s410, tibia, count, 2).
+stmt(w242621_s411, tibia, part_of, bones_of_thigh_knee_and_leg).
+stmt(w242621_s412, tibia, listed_in, standard_list_of_206_bones).
+stmt(w242621_s413, fibula, instance_of, anatomical_structure).
+stmt(w242621_s414, fibula, count, 2).
+stmt(w242621_s415, fibula, part_of, bones_of_thigh_knee_and_leg).
+stmt(w242621_s416, fibula, listed_in, standard_list_of_206_bones).
+stmt(w242621_s417, tarsus, instance_of, anatomical_structure).
+stmt(w242621_s418, tarsus, count, 14).
+stmt(w242621_s419, tarsus, part_of, foot).
+stmt(w242621_s420, calcaneus, instance_of, anatomical_structure).
+stmt(w242621_s421, calcaneus, also_known_as, "heel bone").
+stmt(w242621_s422, calcaneus, count, 2).
+stmt(w242621_s423, calcaneus, part_of, tarsus).
+stmt(w242621_s424, calcaneus, listed_in, standard_list_of_206_bones).
+stmt(w242621_s425, talus, instance_of, anatomical_structure).
+stmt(w242621_s426, talus, count, 2).
+stmt(w242621_s427, talus, part_of, tarsus).
+stmt(w242621_s428, talus, listed_in, standard_list_of_206_bones).
+stmt(w242621_s429, navicular_bone, instance_of, anatomical_structure).
+stmt(w242621_s430, navicular_bone, count, 2).
+stmt(w242621_s431, navicular_bone, part_of, tarsus).
+stmt(w242621_s432, navicular_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s433, medial_cuneiform_bone, instance_of, anatomical_structure).
+stmt(w242621_s434, medial_cuneiform_bone, count, 2).
+stmt(w242621_s435, medial_cuneiform_bone, part_of, tarsus).
+stmt(w242621_s436, medial_cuneiform_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s437, intermediate_cuneiform_bone, instance_of, anatomical_structure).
+stmt(w242621_s438, intermediate_cuneiform_bone, count, 2).
+stmt(w242621_s439, intermediate_cuneiform_bone, part_of, tarsus).
+stmt(w242621_s440, intermediate_cuneiform_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s441, lateral_cuneiform_bone, instance_of, anatomical_structure).
+stmt(w242621_s442, lateral_cuneiform_bone, count, 2).
+stmt(w242621_s443, lateral_cuneiform_bone, part_of, tarsus).
+stmt(w242621_s444, lateral_cuneiform_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s445, cuboid_bone, instance_of, anatomical_structure).
+stmt(w242621_s446, cuboid_bone, count, 2).
+stmt(w242621_s447, cuboid_bone, part_of, tarsus).
+stmt(w242621_s448, cuboid_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s449, metatarsals, instance_of, anatomical_structure).
+stmt(w242621_s450, metatarsals, count, 10).
+stmt(w242621_s451, metatarsals, part_of, foot).
+stmt(w242621_s452, first_metatarsal_bone, instance_of, anatomical_structure).
+stmt(w242621_s453, first_metatarsal_bone, count, 2).
+stmt(w242621_s454, first_metatarsal_bone, part_of, metatarsals).
+stmt(w242621_s455, first_metatarsal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s456, second_metatarsal_bone, instance_of, anatomical_structure).
+stmt(w242621_s457, second_metatarsal_bone, count, 2).
+stmt(w242621_s458, second_metatarsal_bone, part_of, metatarsals).
+stmt(w242621_s459, second_metatarsal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s460, third_metatarsal_bone, instance_of, anatomical_structure).
+stmt(w242621_s461, third_metatarsal_bone, count, 2).
+stmt(w242621_s462, third_metatarsal_bone, part_of, metatarsals).
+stmt(w242621_s463, third_metatarsal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s464, fourth_metatarsal_bone, instance_of, anatomical_structure).
+stmt(w242621_s465, fourth_metatarsal_bone, count, 2).
+stmt(w242621_s466, fourth_metatarsal_bone, part_of, metatarsals).
+stmt(w242621_s467, fourth_metatarsal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s468, fifth_metatarsal_bone, instance_of, anatomical_structure).
+stmt(w242621_s469, fifth_metatarsal_bone, count, 2).
+stmt(w242621_s470, fifth_metatarsal_bone, part_of, metatarsals).
+stmt(w242621_s471, fifth_metatarsal_bone, listed_in, standard_list_of_206_bones).
+stmt(w242621_s472, phalanges_of_the_foot, instance_of, anatomical_structure).
+stmt(w242621_s473, phalanges_of_the_foot, count, 28).
+stmt(w242621_s474, phalanges_of_the_foot, part_of, foot).
+stmt(w242621_s475, proximal_phalanges_of_the_foot, instance_of, anatomical_structure).
+stmt(w242621_s476, proximal_phalanges_of_the_foot, name, "Proximal phalanges").
+stmt(w242621_s477, proximal_phalanges_of_the_foot, count, 10).
+stmt(w242621_s478, proximal_phalanges_of_the_foot, part_of, phalanges_of_the_foot).
+stmt(w242621_s479, intermediate_phalanges_of_the_foot, instance_of, anatomical_structure).
+stmt(w242621_s480, intermediate_phalanges_of_the_foot, name, "Intermediate phalanges").
+stmt(w242621_s481, intermediate_phalanges_of_the_foot, count, 8).
+stmt(w242621_s482, intermediate_phalanges_of_the_foot, part_of, phalanges_of_the_foot).
+stmt(w242621_s483, distal_phalanges_of_the_foot, instance_of, anatomical_structure).
+stmt(w242621_s484, distal_phalanges_of_the_foot, name, "Distal phalanges").
+stmt(w242621_s485, distal_phalanges_of_the_foot, count, 10).
+stmt(w242621_s486, distal_phalanges_of_the_foot, part_of, phalanges_of_the_foot).
+stmt(w242621_s487, supernumerary, instance_of, concept).
 stmt(w25107_s2, polio, name, "Polio").
 stmt(w25107_s3, polio, also_known_as, poliomyelitis).
 stmt(w25107_s4, polio, also_known_as, "Poliomyelitis").
@@ -57280,7 +57763,6 @@ stmt(w318049_s752, widespread_pain_index, assesses, abdomen).
 stmt(w318049_s753, widespread_pain_index, assesses, neck).
 stmt(w318049_s754, widespread_pain_index, assesses, upper_back).
 stmt(w318049_s755, widespread_pain_index, assesses, lower_back).
-stmt(w318049_s756, shoulder_girdle, instance_of, anatomical_structure).
 stmt(w318049_s757, upper_arm, instance_of, anatomical_structure).
 stmt(w318049_s758, lower_arm, instance_of, anatomical_structure).
 stmt(w318049_s759, hip_buttock_trochanter, instance_of, anatomical_structure).
@@ -58281,17 +58763,14 @@ stmt(w36808_s216, cardiologist, specializes_in, heart_disease).
 stmt(w36808_s217, heart_disease, note, "Many specialties of medicine may be involved in treatment of heart disease, not only cardiologists.").
 stmt(w36808_s218, heart, located_in, mediastinum).
 stmt(w36808_s219, heart, at_vertebral_level, thoracic_vertebrae).
-stmt(w36808_s220, thoracic_vertebrae, instance_of, anatomical_structure).
 stmt(w36808_s221, pericardium, attaches_to, mediastinum).
 stmt(w36808_s222, posterior_surface_of_heart, instance_of, anatomical_structure).
 stmt(w36808_s223, posterior_surface_of_heart, part_of, heart).
 stmt(w36808_s224, posterior_surface_of_heart, lies_near, vertebral_column).
-stmt(w36808_s225, vertebral_column, instance_of, anatomical_structure).
 stmt(w36808_s226, sternocostal_surface, instance_of, anatomical_structure).
 stmt(w36808_s227, sternocostal_surface, part_of, heart).
 stmt(w36808_s228, sternocostal_surface, also_known_as, "front surface of the heart").
 stmt(w36808_s229, sternum, anterior_to, sternocostal_surface).
-stmt(w36808_s230, sternum, instance_of, anatomical_structure).
 stmt(w36808_s231, costal_cartilage, anterior_to, sternocostal_surface).
 stmt(w36808_s232, costal_cartilage, instance_of, anatomical_structure).
 stmt(w36808_s233, base_of_heart, instance_of, anatomical_structure).
@@ -60584,7 +61063,6 @@ stmt(w37186_s97, vagus_nerve, passes_between, internal_jugular_vein).
 stmt(w37186_s98, internal_jugular_vein, instance_of, anatomical_structure).
 stmt(w37186_s99, vagus_nerve, extends_to, neck).
 stmt(w37186_s100, vagus_nerve, extends_to, thorax).
-stmt(w37186_s101, thorax, instance_of, anatomical_structure).
 stmt(w37186_s102, thorax, also_known_as, "chest").
 stmt(w37186_s103, vagus_nerve, extends_to, abdomen).
 stmt(w37186_s105, vagus_nerve, innervates, viscera).
@@ -61394,7 +61872,6 @@ stmt(w3726299_s263, blunt_cranial_trauma, subclass_of, blunt_trauma).
 stmt(w3726299_s264, blunt_cranial_trauma, also_known_as, "blunt trauma to the head").
 stmt(w3726299_s265, blunt_cranial_trauma, affects, brain).
 stmt(w3726299_s267, blunt_cranial_trauma, affects, skull).
-stmt(w3726299_s268, skull, instance_of, anatomical_structure).
 stmt(w3726299_s269, blunt_cranial_trauma, affects, face).
 stmt(w3726299_s270, face, instance_of, anatomical_structure).
 stmt(w3726299_s271, blunt_cranial_trauma, affects, orbit).
@@ -61557,7 +62034,6 @@ stmt(w3726299_s449, blunt_pelvic_trauma, subclass_of, blunt_trauma).
 stmt(w3726299_s450, blunt_pelvic_trauma, instance_of, disease).
 stmt(w3726299_s451, blunt_pelvic_trauma, subclass_of, blunt_trauma).
 stmt(w3726299_s452, blunt_pelvic_trauma, affects, pelvis).
-stmt(w3726299_s453, pelvis, instance_of, anatomical_structure).
 stmt(w3726299_s454, blunt_pelvic_trauma, caused_by, motor_vehicle_crash).
 stmt(w3726299_s455, blunt_pelvic_trauma, caused_by, multiple_story_fall).
 stmt(w3726299_s456, multiple_story_fall, instance_of, event).
@@ -61637,7 +62113,6 @@ stmt(w3726299_s534, blunt_cardiac_injury, caused_by, blunt_thoracic_trauma).
 stmt(w3726299_s535, blunt_cardiac_injury, requires, substantial_force).
 stmt(w3726299_s536, substantial_force, instance_of, concept).
 stmt(w3726299_s537, rib_cage, protects, heart).
-stmt(w3726299_s538, rib_cage, instance_of, anatomical_structure).
 stmt(w3726299_s539, sternum, protects, heart).
 stmt(w3726299_s541, blunt_cardiac_injury, note, "While BCIs necessitate a substantial amount of force to occur, the majority of patients are asymptomatic.").
 stmt(w3726299_s542, blunt_cardiac_injury, has_symptom, heart_rhythm_change).
@@ -64807,7 +65282,6 @@ stmt(w490620_s629, anterior_communicating_artery, instance_of, anatomical_struct
 stmt(w490620_s630, anterior_communicating_artery, connects, anterior_cerebral_artery).
 stmt(w490620_s632, middle_cerebral_artery, continuation_of, internal_carotid_artery).
 stmt(w490620_s633, middle_cerebral_artery, runs_along, sphenoid_bone).
-stmt(w490620_s634, sphenoid_bone, instance_of, anatomical_structure).
 stmt(w490620_s635, middle_cerebral_artery, passes_through, insular_cortex).
 stmt(w490620_s636, middle_cerebral_artery, note, "The middle cerebral arteries send branches along their length.").
 stmt(w490620_s637, vertebral_artery, branch_of, subclavian_artery).
@@ -65570,7 +66044,6 @@ stmt(w490620_s1482, clivus, part_of, skull).
 stmt(w490620_s1483, brainstem, ends_at, foramen_magnum).
 stmt(w490620_s1484, foramen_magnum, described_as, "a large opening in the occipital bone").
 stmt(w490620_s1485, foramen_magnum, part_of, occipital_bone).
-stmt(w490620_s1486, occipital_bone, instance_of, anatomical_structure).
 stmt(w490620_s1487, brainstem, continues_as, spinal_cord).
 stmt(w490620_s1488, vertebral_column, protects, spinal_cord).
 stmt(w490620_s1490, cranial_nerve, pair_count, 12).
@@ -66452,7 +66925,6 @@ stmt(w54176_s8, tissue, part_of, organ).
 stmt(w54176_s9, organ, instance_of, anatomical_structure).
 stmt(w54176_s10, organ, part_of, organ_system).
 stmt(w54176_s12, head, part_of, human_body).
-stmt(w54176_s13, head, instance_of, anatomical_structure).
 stmt(w54176_s14, hair, part_of, human_body).
 stmt(w54176_s16, neck, part_of, human_body).
 stmt(w54176_s18, torso, part_of, human_body).
@@ -66486,7 +66958,6 @@ stmt(w54176_s60, histology, instance_of, concept).
 stmt(w54176_s61, human_body, studied_by, embryology).
 stmt(w54176_s62, embryology, instance_of, concept).
 stmt(w54176_s63, human_body, has_feature, anatomical_variation).
-stmt(w54176_s64, anatomical_variation, instance_of, concept).
 stmt(w54176_s65, physiology, definition, "Physiology focuses on the systems and organs of the human body and their functions.").
 stmt(w54176_s66, organ_system, maintains, homeostasis).
 stmt(w54176_s68, homeostasis, regulates, sugar).
@@ -67203,7 +67674,6 @@ stmt(w54176_s977, nerve, connects, spinal_cord).
 stmt(w54176_s978, nerve, connects, brain).
 stmt(w54176_s979, human_anatomy, note, "All major bones, muscles, and nerves in the body are named, with the exception of anatomical variations such as sesamoid bones and accessory muscles.").
 stmt(w54176_s980, sesamoid_bone, exception_to, named_anatomical_structure).
-stmt(w54176_s981, sesamoid_bone, instance_of, anatomical_structure).
 stmt(w54176_s982, sesamoid_bone, subclass_of, anatomical_variation).
 stmt(w54176_s983, named_anatomical_structure, instance_of, concept).
 stmt(w54176_s984, accessory_muscle, exception_to, named_anatomical_structure).
@@ -72064,7 +72534,6 @@ stmt(w8221_s165, clinical_death, reversed_by, cardiopulmonary_resuscitation).
 stmt(w8221_s167, death, focused_on, brain).
 stmt(w8221_s168, brain_death, preferred_over, clinical_death).
 stmt(w8221_s169, brain_death, has_criterion, "All brain functions must cease.").
-stmt(w8221_s170, some_people, instance_of, population_group).
 stmt(w8221_s171, brain_death, has_criterion, "Even if the brainstem is still alive, the personality and identity are irretrievably lost, so the person should be considered entirely dead.").
 stmt(w8221_s172, other_people, instance_of, population_group).
 stmt(w8221_s173, brain_death, used_for, legal_definition_of_death).
@@ -74901,6 +75370,7 @@ wikidata(acceleration, "Q11376").
 wikidata(accelerometer, "Q192940").
 wikidata(acceptance, "Q424543").
 wikidata(acceptance_and_commitment_therapy, "Q424533").
+wikidata(accessory_bone, "Q424579").
 wikidata(accessory_muscle, "Q16978798").
 wikidata(accessory_nerve, "Q271987").
 wikidata(accident, "Q171558").
@@ -75362,6 +75832,7 @@ wikidata(apotex, "Q4780735").
 wikidata(apothecary, "Q1131236").
 wikidata(appendectomy, "Q620840").
 wikidata(appendicitis, "Q121041").
+wikidata(appendicular_skeleton, "Q681698").
 wikidata(appetite, "Q28578").
 wikidata(appetite_loss, "Q254327").
 wikidata(appetite_suppressant, "Q567709").
@@ -75484,6 +75955,7 @@ wikidata(atherosclerotic_plaque, "Q1058276").
 wikidata(athlete, "Q2066131").
 wikidata(atlantic_bubble, "Q105038494").
 wikidata(atlantic_philanthropies, "Q4816508").
+wikidata(atlas, "Q162827").
 wikidata(atm, "Q81235").
 wikidata(atmosphere, "Q8104").
 wikidata(atomoxetine, "Q417240").
@@ -75564,6 +76036,7 @@ wikidata(avocado_oil, "Q2918735").
 wikidata(avoidant_personality_disorder, "Q509122").
 wikidata(avolition, "Q609066").
 wikidata(away_from_her, "Q482652").
+wikidata(axial_skeleton, "Q1377526").
 wikidata(axial_spondyloarthritis, "Q28867094").
 wikidata(axillary_nerve, "Q1547173").
 wikidata(axis_powers, "Q43056").
@@ -76024,6 +76497,7 @@ wikidata(caenorhabditis_elegans, "Q91703").
 wikidata(caesarean_section, "Q228036").
 wikidata(caffeine, "Q60235").
 wikidata(cairo, "Q85").
+wikidata(calcaneus, "Q13075").
 wikidata(calciphylaxis, "Q1026326").
 wikidata(calcitonin_gene_related_peptide, "Q419432").
 wikidata(calcium, "Q706").
@@ -76065,6 +76539,7 @@ wikidata(capecitabine, "Q420207").
 wikidata(capgras_syndrome, "Q838018").
 wikidata(capillary, "Q103142").
 wikidata(capital_punishment, "Q8454").
+wikidata(capitate_bone, "Q752369").
 wikidata(capivasertib, "Q27074756").
 wikidata(caplan_syndrome, "Q1034736").
 wikidata(capmatinib, "Q27075685").
@@ -76265,7 +76740,9 @@ wikidata(cervical_collar, "Q1056508").
 wikidata(cervical_dilation, "Q5065331").
 wikidata(cervical_effacement, "Q5065332").
 wikidata(cervical_lymphadenopathy, "Q5065339").
+wikidata(cervical_rib, "Q964519").
 wikidata(cervical_vertebra, "Q900457").
+wikidata(cervical_vertebrae, "Q900457").
 wikidata(cervicitis, "Q2463884").
 wikidata(cervix, "Q666412").
 wikidata(cervix_uteri, "Q666412").
@@ -76450,6 +76927,7 @@ wikidata(clarithromycin, "Q118551").
 wikidata(classic_autism, "Q1104126").
 wikidata(classical_planet, "Q1135397").
 wikidata(claustrum, "Q429036").
+wikidata(clavicle, "Q16343").
 wikidata(clavulanic_acid, "Q415709").
 wikidata(clean_fuel, "Q98818646").
 wikidata(cleaning_product, "Q1974312").
@@ -76509,6 +76987,7 @@ wikidata(cocaine, "Q41576").
 wikidata(cocaine_and_amphetamine_regulated_transcript, "Q24776026").
 wikidata(coccidioides_immitis, "Q5139154").
 wikidata(coccidioidomycosis, "Q868137").
+wikidata(coccyx, "Q193176").
 wikidata(cochlear_implant, "Q724965").
 wikidata(cockroach, "Q1661828").
 wikidata(cocoanut_grove_fire, "Q897768").
@@ -76615,6 +77094,7 @@ wikidata(congestive_hepatopathy, "Q2334877").
 wikidata(conifer, "Q132825").
 wikidata(conifer_cone, "Q22710").
 wikidata(conivaptan, "Q5161126").
+wikidata(conjoined_twins, "Q216866").
 wikidata(conjunctiva, "Q273554").
 wikidata(conjunctivitis, "Q167844").
 wikidata(connective_tissue, "Q25615").
@@ -76763,6 +77243,7 @@ wikidata(ct_scan, "Q32566").
 wikidata(ctnnb1, "Q1634046").
 wikidata(ctnnd1, "Q17911598").
 wikidata(cuba, "Q241").
+wikidata(cuboid_bone, "Q658424").
 wikidata(cultural_change, "Q5193493").
 wikidata(cultural_heritage, "Q210272").
 wikidata(cultural_institution, "Q3152824").
@@ -77451,6 +77932,7 @@ wikidata(ether, "Q103230").
 wikidata(ethics, "Q9465").
 wikidata(ethinylestradiol, "Q415563").
 wikidata(ethiopia, "Q115").
+wikidata(ethmoid_bone, "Q16331").
 wikidata(ethnicity, "Q5404323").
 wikidata(ethnology, "Q43455").
 wikidata(ethosuximide, "Q421567").
@@ -77532,6 +78014,7 @@ wikidata(eyelid, "Q48228").
 wikidata(ezetimibe, "Q417997").
 wikidata(face, "Q37017").
 wikidata(face_shield, "Q5428384").
+wikidata(facial_bones, "Q1068553").
 wikidata(facial_muscle, "Q2341604").
 wikidata(facial_nerve, "Q242160").
 wikidata(facial_paralysis, "Q7562539").
@@ -77590,6 +78073,7 @@ wikidata(fecundity, "Q2587899").
 wikidata(feeding, "Q213449").
 wikidata(feeding_tube, "Q1087035").
 wikidata(feeling, "Q205555").
+wikidata(feet, "Q15807").
 wikidata(feline_diabetes, "Q389913").
 wikidata(felix_d_herelle, "Q962057").
 wikidata(felty_syndrome, "Q1404470").
@@ -77599,6 +78083,7 @@ wikidata(female_sex, "Q43445").
 wikidata(femoral_artery, "Q707174").
 wikidata(femoral_nerve, "Q545676").
 wikidata(femoxetine, "Q5442938").
+wikidata(femur, "Q176503").
 wikidata(fenfluramine, "Q418928").
 wikidata(fenretinide, "Q5443576").
 wikidata(fenugreek, "Q133205").
@@ -77633,8 +78118,11 @@ wikidata(fibromyalgia, "Q540571").
 wikidata(fibromyalgia_syndrome, "Q540571").
 wikidata(fibronectin, "Q413766").
 wikidata(fibrosis, "Q605709").
+wikidata(fibula, "Q302896").
 wikidata(fidgeting, "Q5446807").
 wikidata(field_cancerization, "Q17119253").
+wikidata(fifth_metacarpal_bone, "Q724563").
+wikidata(fifth_metatarsal_bone, "Q5447591").
 wikidata(fiji, "Q712").
 wikidata(filariasis, "Q815753").
 wikidata(filipendula, "Q148605").
@@ -77653,6 +78141,8 @@ wikidata(fire_setting, "Q59049").
 wikidata(firearm, "Q12796").
 wikidata(firsocostat, "Q76756251").
 wikidata(first_lady_of_the_united_states, "Q7166256").
+wikidata(first_metacarpal_bone, "Q724575").
+wikidata(first_metatarsal_bone, "Q5454211").
 wikidata(fish, "Q152").
 wikidata(fish_oil, "Q1786125").
 wikidata(fist, "Q16743864").
@@ -77741,6 +78231,8 @@ wikidata(fossil, "Q40614").
 wikidata(fossil_fuel, "Q12748").
 wikidata(foster_care, "Q1430789").
 wikidata(four_noble_truths, "Q169010").
+wikidata(fourth_metacarpal_bone, "Q724569").
+wikidata(fourth_metatarsal_bone, "Q5476258").
 wikidata(fourth_ventricle, "Q1069121").
 wikidata(fox, "Q8331").
 wikidata(foxglove, "Q156533").
@@ -77757,6 +78249,7 @@ wikidata(freezing, "Q108000").
 wikidata(frequent_urination, "Q352585").
 wikidata(fresh_frozen_plasma, "Q1225698").
 wikidata(fritz_kunkel, "Q78064").
+wikidata(frontal_bone, "Q16295").
 wikidata(frontal_gyrus, "Q5505905").
 wikidata(frontal_lobe, "Q749520").
 wikidata(frontotemporal_dementia, "Q18592").
@@ -77957,6 +78450,7 @@ wikidata(ginseng, "Q20817212").
 wikidata(girls, "Q3031").
 wikidata(giuseppe_conte, "Q53844829").
 wikidata(giuseppe_verdi, "Q7317").
+wikidata(gladiolus, "Q156207").
 wikidata(gland, "Q9647").
 wikidata(glandular_fever, "Q207367").
 wikidata(glasgow, "Q4093").
@@ -78117,6 +78611,7 @@ wikidata(hallucinogen, "Q194270").
 wikidata(haloperidol, "Q251347").
 wikidata(halteria, "Q23768480").
 wikidata(hamartoma, "Q525075").
+wikidata(hamate_bone, "Q54393").
 wikidata(hamlet, "Q41567").
 wikidata(hammer_toe, "Q602477").
 wikidata(hand, "Q33767").
@@ -78124,6 +78619,7 @@ wikidata(hand_foot_and_mouth_disease, "Q652744").
 wikidata(hand_hygiene, "Q552461").
 wikidata(hand_sanitizer, "Q520181").
 wikidata(hand_washing, "Q552461").
+wikidata(hands, "Q33767").
 wikidata(handshake, "Q830043").
 wikidata(hanging, "Q175111").
 wikidata(hangover, "Q207334").
@@ -78289,6 +78785,7 @@ wikidata(hill_and_knowlton, "Q3269655").
 wikidata(hindbrain, "Q1137072").
 wikidata(hinduism, "Q9089").
 wikidata(hip, "Q193818").
+wikidata(hip_bone, "Q3356933").
 wikidata(hip_fracture, "Q240856").
 wikidata(hip_replacement, "Q32333487").
 wikidata(hippocampal_sclerosis, "Q4421929").
@@ -78406,6 +78903,7 @@ wikidata(humanistic_therapy, "Q129900013").
 wikidata(humanity_and_paper_balloons, "Q3372891").
 wikidata(humanized_mouse, "Q3491954").
 wikidata(humans, "Q5").
+wikidata(humerus, "Q162595").
 wikidata(humidity, "Q180600").
 wikidata(hummingbird, "Q43624").
 wikidata(humoral_immunity, "Q1142875").
@@ -78440,6 +78938,7 @@ wikidata(hydroxylation, "Q898497").
 wikidata(hyena, "Q42046").
 wikidata(hygiene_hypothesis, "Q2109172").
 wikidata(hyogo, "Q130290").
+wikidata(hyoid_bone, "Q16332").
 wikidata(hyperactivity, "Q1640850").
 wikidata(hyperaldosteronism, "Q1640860").
 wikidata(hyperalgesia, "Q1633866").
@@ -78586,6 +79085,7 @@ wikidata(inclusive_fitness, "Q1005215").
 wikidata(increased_appetite, "Q653267").
 wikidata(incretin, "Q1420402").
 wikidata(incubation_period, "Q193566").
+wikidata(incus, "Q497385").
 wikidata(indacaterol, "Q425654").
 wikidata(indalpine, "Q6015666").
 wikidata(independence, "Q37055").
@@ -78623,6 +79123,7 @@ wikidata(inferior_cerebral_vein, "Q4391932").
 wikidata(inferior_colliculus, "Q358512").
 wikidata(inferior_frontal_gyrus, "Q1558534").
 wikidata(inferior_ganglion_of_vagus_nerve, "Q6029330").
+wikidata(inferior_nasal_concha, "Q552439").
 wikidata(inferior_petrosal_sinus, "Q6029401").
 wikidata(inferior_pharyngeal_constrictor_muscle, "Q569097").
 wikidata(inferior_sagittal_sinus, "Q12764815").
@@ -78800,6 +79301,7 @@ wikidata(isamu_cho, "Q1091111").
 wikidata(ischemia, "Q188151").
 wikidata(ischemic_cardiomyopathy, "Q12075432").
 wikidata(ischemic_cascade, "Q2940871").
+wikidata(ischium, "Q531029").
 wikidata(ishtar, "Q272523").
 wikidata(islam, "Q432").
 wikidata(islets_of_langerhans, "Q728309").
@@ -78965,6 +79467,7 @@ wikidata(labored_breathing, "Q3529328").
 wikidata(lack_of_awareness, "Q12829165").
 wikidata(lack_of_exercise, "Q1349358").
 wikidata(lack_of_sleep, "Q1364801").
+wikidata(lacrimal_bone, "Q212721").
 wikidata(lactate_dehydrogenase, "Q409464").
 wikidata(lactic_acid, "Q161249").
 wikidata(lactic_acid_bacteria, "Q13360072").
@@ -79219,6 +79722,7 @@ wikidata(lubricant, "Q323840").
 wikidata(lumateperone, "Q21098913").
 wikidata(lumbago, "Q852163").
 wikidata(lumbar_puncture, "Q719444").
+wikidata(lumbar_vertebrae, "Q405478").
 wikidata(lumefantrine, "Q904464").
 wikidata(lumpectomy, "Q542022").
 wikidata(lung, "Q7886").
@@ -79302,9 +79806,11 @@ wikidata(male_infertility, "Q280156").
 wikidata(male_reproductive_system, "Q842083").
 wikidata(mali, "Q912").
 wikidata(malingering, "Q488231").
+wikidata(malleus, "Q319636").
 wikidata(malnutrition, "Q12167").
 wikidata(mammal, "Q7377").
 wikidata(mammography, "Q324634").
+wikidata(mandible, "Q16370").
 wikidata(mania, "Q185935").
 wikidata(manner_of_death, "Q2438541").
 wikidata(mannitol, "Q407646").
@@ -79352,6 +79858,7 @@ wikidata(matrix_metalloproteinase, "Q424216").
 wikidata(maturity_onset_diabetes_of_the_young, "Q663041").
 wikidata(maureen_mcgovern, "Q273216").
 wikidata(mauritius, "Q1027").
+wikidata(maxilla, "Q182895").
 wikidata(maximum_lifespan, "Q13419831").
 wikidata(mdma, "Q69488").
 wikidata(mean_arterial_pressure, "Q1940733").
@@ -79472,12 +79979,14 @@ wikidata(metabolic_waste, "Q1383944").
 wikidata(metabolically_healthy_obesity, "Q22906882").
 wikidata(metabolism, "Q1057").
 wikidata(metabolomics, "Q12149006").
+wikidata(metacarpals, "Q237229").
 wikidata(metacarpophalangeal_joint, "Q14698418").
 wikidata(metacognitive_training, "Q1856066").
 wikidata(metal, "Q11426").
 wikidata(metampicillin, "Q6584200").
 wikidata(metastasis, "Q181876").
 wikidata(metastatic_breast_cancer, "Q12859063").
+wikidata(metatarsals, "Q320524").
 wikidata(metatarsophalangeal_joint, "Q184490").
 wikidata(metaviridae, "Q2883904").
 wikidata(metencephalon, "Q1500793").
@@ -79802,6 +80311,7 @@ wikidata(naples, "Q2634").
 wikidata(naproxen, "Q1215575").
 wikidata(narcissistic_personality_disorder, "Q1060310").
 wikidata(narcolepsy, "Q189561").
+wikidata(nasal_bone, "Q38155").
 wikidata(nasal_cavity, "Q156104").
 wikidata(nasal_congestion, "Q3245488").
 wikidata(nasal_spray, "Q1755275").
@@ -79835,6 +80345,7 @@ wikidata(nature_portfolio, "Q180419").
 wikidata(nature_versus_nurture, "Q1773859").
 wikidata(nauru, "Q697").
 wikidata(nausea, "Q186889").
+wikidata(navicular_bone, "Q958194").
 wikidata(nbs1, "Q14912001").
 wikidata(near_death_experience, "Q219566").
 wikidata(nebivolol, "Q418130").
@@ -80135,6 +80646,7 @@ wikidata(olfactory_receptor_cell, "Q460276").
 wikidata(olfactory_tubercle, "Q7086516").
 wikidata(olig2, "Q18035130").
 wikidata(oligoclonal_band, "Q2019827").
+wikidata(oligodactyly, "Q975088").
 wikidata(oligodendrocyte, "Q916698").
 wikidata(oligodendrocyte_progenitor_cell, "Q7086819").
 wikidata(oligohydramnios, "Q1144406").
@@ -80279,6 +80791,7 @@ wikidata(pain_disorder, "Q3297888").
 wikidata(pain_management, "Q621261").
 wikidata(pain_relief, "Q621261").
 wikidata(pakistan, "Q843").
+wikidata(palatine_bone, "Q237632").
 wikidata(palatoglossus_muscle, "Q748180").
 wikidata(palatopharyngeus_muscle, "Q932609").
 wikidata(palbociclib, "Q15269707").
@@ -80361,6 +80874,7 @@ wikidata(parenteral_nutrition, "Q21653202").
 wikidata(parenting, "Q1217379").
 wikidata(parents, "Q7566").
 wikidata(paresthesia, "Q769220").
+wikidata(parietal_bone, "Q16298").
 wikidata(parietal_cell, "Q1640093").
 wikidata(parietal_lobe, "Q815334").
 wikidata(paris, "Q90").
@@ -80387,6 +80901,7 @@ wikidata(passive_antibody_therapy, "Q112892810").
 wikidata(passive_immunity, "Q382646").
 wikidata(passive_smoking, "Q259516").
 wikidata(pasteurization, "Q58148").
+wikidata(patella, "Q229081").
 wikidata(patent_ductus_arteriosus, "Q2072063").
 wikidata(pathobiont, "Q123772569").
 wikidata(pathogen, "Q170065").
@@ -80614,6 +81129,7 @@ wikidata(piperacillin, "Q423787").
 wikidata(piperonyl_butoxide, "Q420891").
 wikidata(pirandamine, "Q7197715").
 wikidata(pirlindole, "Q4363248").
+wikidata(pisiform_bone, "Q691942").
 wikidata(pitavastatin, "Q412677").
 wikidata(pithoviridae, "Q58914916").
 wikidata(pittsburgh_compound_b, "Q4047010").
@@ -80696,6 +81212,7 @@ wikidata(polyarteritis_nodosa, "Q745162").
 wikidata(polychlorinated_biphenyl, "Q211171").
 wikidata(polycyclic_aromatic_hydrocarbon, "Q407212").
 wikidata(polycythemia, "Q933716").
+wikidata(polydactyly, "Q371520").
 wikidata(polydipsia, "Q635195").
 wikidata(polyendocrine_metabolic_ovarian_syndrome, "Q500816").
 wikidata(polygenic_score, "Q28135712").
@@ -80997,6 +81514,7 @@ wikidata(psychosurgery, "Q1758020").
 wikidata(psychotherapy, "Q183257").
 wikidata(psychotic_depression, "Q2914583").
 wikidata(puberty, "Q101065").
+wikidata(pubis, "Q220815").
 wikidata(public_health_emergency_of_international_concern, "Q17076801").
 wikidata(publication, "Q732577").
 wikidata(puerperium, "Q749115").
@@ -81097,6 +81615,7 @@ wikidata(radiography, "Q245341").
 wikidata(radioimmunoassay, "Q857638").
 wikidata(radiologically_isolated_syndrome, "Q55631058").
 wikidata(radiotherapy, "Q180507").
+wikidata(radius, "Q173817").
 wikidata(radon, "Q1133").
 wikidata(raf, "Q165862").
 wikidata(raf_kinase, "Q22015156").
@@ -81356,6 +81875,7 @@ wikidata(s_layer, "Q418821").
 wikidata(sabah, "Q179029").
 wikidata(sacred_heart_of_jesus, "Q408284").
 wikidata(sacroiliitis, "Q2213687").
+wikidata(sacrum, "Q233316").
 wikidata(sacubitril_valsartan, "Q6457467").
 wikidata(sadness, "Q169251").
 wikidata(safe_sex, "Q318529").
@@ -81413,6 +81933,7 @@ wikidata(scabies, "Q167178").
 wikidata(scaling_and_root_planing, "Q15139949").
 wikidata(scanning_electron_microscope, "Q321095").
 wikidata(scanning_speech, "Q7430080").
+wikidata(scapula, "Q16336").
 wikidata(scarlet_fever, "Q180266").
 wikidata(scavenger, "Q172867").
 wikidata(schistosoma, "Q1457418").
@@ -81452,6 +81973,8 @@ wikidata(seasonal_affective_disorder, "Q1051223").
 wikidata(seaweed, "Q237169").
 wikidata(sebaceous_gland, "Q212328").
 wikidata(seborrheic_dermatitis, "Q448310").
+wikidata(second_metacarpal_bone, "Q724555").
+wikidata(second_metatarsal_bone, "Q7443737").
 wikidata(second_world_war, "Q362").
 wikidata(secondary_hypertension, "Q987319").
 wikidata(secondary_metabolite, "Q522244").
@@ -81593,6 +82116,7 @@ wikidata(shortness_of_breath, "Q188008").
 wikidata(shoulder, "Q16363").
 wikidata(shoulder_dystocia, "Q420240").
 wikidata(shoulder_girdle, "Q756066").
+wikidata(shoulder_joint, "Q1758798").
 wikidata(shoulder_replacement, "Q7502716").
 wikidata(shoulder_surgery, "Q7502725").
 wikidata(shrimp, "Q1517781").
@@ -81870,6 +82394,7 @@ wikidata(standard_drink, "Q1899871").
 wikidata(standardbred, "Q467024").
 wikidata(standardized_mortality_ratio, "Q7598403").
 wikidata(standing_water, "Q3046751").
+wikidata(stapes, "Q499897").
 wikidata(staphylococcus, "Q199695").
 wikidata(staphylococcus_aureus, "Q188121").
 wikidata(staring, "Q600717").
@@ -82163,6 +82688,7 @@ wikidata(temperate_climate, "Q167466").
 wikidata(temperate_zone, "Q167466").
 wikidata(temperature, "Q11466").
 wikidata(temporal_arteritis, "Q707816").
+wikidata(temporal_bone, "Q16313").
 wikidata(temporal_lobe, "Q744385").
 wikidata(temporal_lobe_epilepsy, "Q616667").
 wikidata(tendon, "Q232358").
@@ -82248,6 +82774,8 @@ wikidata(thiomargarita_namibiensis, "Q132118").
 wikidata(thiomersal, "Q411046").
 wikidata(thiopurine, "Q3991665").
 wikidata(third_eye, "Q2249826").
+wikidata(third_metacarpal_bone, "Q836581").
+wikidata(third_metatarsal_bone, "Q7785071").
 wikidata(third_ventricle, "Q662322").
 wikidata(thirst, "Q474187").
 wikidata(thomas_mann, "Q37030").
@@ -82293,6 +82821,7 @@ wikidata(thyroid_function_test, "Q712838").
 wikidata(thyroid_hormone, "Q422106").
 wikidata(tianeptine, "Q424260").
 wikidata(tibet, "Q17252").
+wikidata(tibia, "Q178366").
 wikidata(tibial_nerve, "Q1978198").
 wikidata(tic, "Q738538").
 wikidata(tic_disorder, "Q1077139").
@@ -82411,6 +82940,7 @@ wikidata(transurethral_resection_of_the_prostate, "Q1759552").
 wikidata(transverse_colon, "Q2619732").
 wikidata(transverse_myelitis, "Q202217").
 wikidata(tranylcypromine, "Q420885").
+wikidata(trapezoid_bone, "Q847084").
 wikidata(trastuzumab, "Q412616").
 wikidata(trastuzumab_deruxtecan, "Q80109553").
 wikidata(trastuzumab_emtansine, "Q3997863").
@@ -82514,6 +83044,7 @@ wikidata(uganda, "Q1036").
 wikidata(ukraine, "Q212").
 wikidata(ulcer, "Q3567921").
 wikidata(ulcerative_colitis, "Q1477").
+wikidata(ulna, "Q199507").
 wikidata(ulnar_deviation, "Q2475429").
 wikidata(ultradian_rhythm, "Q377893").
 wikidata(ultramicrobacteria, "Q670940").
@@ -82560,6 +83091,8 @@ wikidata(unstable_angina, "Q2032041").
 wikidata(upadacitinib, "Q27074125").
 wikidata(upjohn, "Q16266700").
 wikidata(upper_gastrointestinal_bleeding, "Q3144956").
+wikidata(upper_limb, "Q841423").
+wikidata(upper_limbs, "Q841423").
 wikidata(upper_motor_neuron, "Q3875059").
 wikidata(upper_respiratory_tract_infection, "Q2622199").
 wikidata(uranium, "Q1098").
@@ -82787,6 +83320,7 @@ wikidata(volume_overload, "Q17143767").
 wikidata(voluntary_counseling_and_testing, "Q7940975").
 wikidata(voluntary_euthanasia, "Q17089549").
 wikidata(volvox, "Q310495").
+wikidata(vomer, "Q193527").
 wikidata(vomit, "Q127076").
 wikidata(vomiting, "Q127076").
 wikidata(von_willebrand_factor, "Q412310").
@@ -82908,6 +83442,7 @@ wikidata(xenophobia, "Q166005").
 wikidata(xenotransplantation, "Q55505").
 wikidata(xi_jinping, "Q15031").
 wikidata(xinjiang, "Q34800").
+wikidata(xiphoid_process, "Q16359").
 wikidata(xofluza, "Q48333728").
 wikidata(yama, "Q45097").
 wikidata(yangon, "Q37995").
@@ -82949,6 +83484,7 @@ wikidata(zooanthroponosis, "Q1049711").
 wikidata(zoonosis, "Q182672").
 wikidata(zopiclone, "Q220426").
 wikidata(zoster_vaccine, "Q8074572").
+wikidata(zygomatic_bone, "Q186102").
 wikidata(zygote, "Q170145").
 meta(w1525_s14, qualifier, iupac_name).
 meta(w1525_s18, place, australia).
@@ -112526,6 +113062,148 @@ meta(w23312_s1369, order, 3).
 meta(w23312_s1371, relation_as_written, after).
 meta(w23312_s1373, relation_as_written, catalyzed_by).
 meta(w23312_s1380, qualifier, "this reaction is encoded by the gene penDE, which is unique in the process of obtaining penicillins").
+meta(w242621_s3, qualifier, commonly_quoted).
+meta(w242621_s5, qualifier, historically).
+meta(w242621_s5, reason, "Different sources choose to count features such as fused bones (for example, the sternum) differently.").
+meta(w242621_s12, reason, "The actual number of bones in any individual skeleton varies depending on factors such as age and anatomical variation.").
+meta(w242621_s15, condition, "adult skeleton").
+meta(w242621_s20, condition, "of 206 bones in the adult skeleton").
+meta(w242621_s22, condition, "of 206 bones in the adult skeleton").
+meta(w242621_s28, qualifier, many).
+meta(w242621_s28, condition, "small accessory bones").
+meta(w242621_s30, qualifier, estimated).
+meta(w242621_s30, condition, "infants at birth").
+meta(w242621_s33, qualifier, "many bones fuse").
+meta(w242621_s35, relation_as_written, active_during).
+meta(w242621_s37, relation_as_written, active_during).
+meta(w242621_s39, qualifier, typically).
+meta(w242621_s39, condition, "sometime within").
+meta(w242621_s42, reason, "Many bones fuse during normal human development, active throughout childhood and puberty but typically continuing until sometime within the third decade of life.").
+meta(w242621_s45, exception, "despite being fused naturally").
+meta(w242621_s47, qualifier, "some reliable sesamoid bones").
+meta(w242621_s47, relation_as_written, included_in).
+meta(w242621_s51, qualifier, "other sesamoid bones").
+meta(w242621_s54, reason, "anatomical variations").
+meta(w242621_s54, condition, "even accounting for developmental stage").
+meta(w242621_s54, modality, possible).
+meta(w242621_s58, qualifier, most_common).
+meta(w242621_s60, condition, "along the sutural lines").
+meta(w242621_s61, qualifier, most_common).
+meta(w242621_s63, condition, "within some tendons, mainly in the hands and feet").
+meta(w242621_s65, modality, possible).
+meta(w242621_s65, condition, "in some individuals").
+meta(w242621_s67, modality, possible).
+meta(w242621_s67, condition, "in some individuals").
+meta(w242621_s71, certainty, possible).
+meta(w242621_s72, certainty, possible).
+meta(w242621_s75, certainty, possible).
+meta(w242621_s75, qualifier, "one bone into multiple pieces").
+meta(w242621_s78, certainty, possible).
+meta(w242621_s85, certainty, possible).
+meta(w242621_s85, qualifier, abnormally_higher).
+meta(w242621_s85, relation_as_written, causes).
+meta(w242621_s88, certainty, possible).
+meta(w242621_s88, relation_as_written, causes).
+meta(w242621_s91, certainty, possible).
+meta(w242621_s91, relation_as_written, causes).
+meta(w242621_s110, condition, "including the bones of the middle ear and the hyoid bone").
+meta(w242621_s123, qualifier, sometimes).
+meta(w242621_s125, qualifier, sometimes).
+meta(w242621_s131, qualifier, paired).
+meta(w242621_s139, qualifier, paired).
+meta(w242621_s149, qualifier, paired).
+meta(w242621_s153, qualifier, paired).
+meta(w242621_s157, qualifier, paired).
+meta(w242621_s161, qualifier, paired).
+meta(w242621_s165, qualifier, paired).
+meta(w242621_s169, qualifier, paired).
+meta(w242621_s181, qualifier, paired).
+meta(w242621_s185, qualifier, paired).
+meta(w242621_s189, qualifier, paired).
+meta(w242621_s202, exception, "fused and not counted separately").
+meta(w242621_s203, exception, "fused and not counted separately").
+meta(w242621_s204, exception, "fused and not counted separately").
+meta(w242621_s206, exception, "fused and not counted separately").
+meta(w242621_s210, qualifier, "12 pairs").
+meta(w242621_s218, condition, pathological).
+meta(w242621_s218, modality, possible).
+meta(w242621_s220, condition, "adult spine").
+meta(w242621_s227, condition, fused).
+meta(w242621_s235, qualifier, between).
+meta(w242621_s235, low, 3).
+meta(w242621_s235, high, 5).
+meta(w242621_s235, condition, "fused vertebrae").
+meta(w242621_s237, condition, adult).
+meta(w242621_s259, condition, posteriorly).
+meta(w242621_s262, reason, "It consists of the sacrum and coccyx, already accounted for above.").
+meta(w242621_s263, condition, "laterally and anteriorly").
+meta(w242621_s267, qualifier, paired).
+meta(w242621_s271, exception, "fused and not counted separately").
+meta(w242621_s274, qualifier, paired).
+meta(w242621_s275, exception, "fused and not counted separately").
+meta(w242621_s277, qualifier, paired).
+meta(w242621_s278, exception, "fused and not counted separately").
+meta(w242621_s280, qualifier, paired).
+meta(w242621_s281, exception, "fused and not counted separately").
+meta(w242621_s286, qualifier, "2 per shoulder girdle").
+meta(w242621_s288, qualifier, paired).
+meta(w242621_s289, condition, anteriorly).
+meta(w242621_s292, qualifier, paired).
+meta(w242621_s293, condition, posteriorly).
+meta(w242621_s295, condition, "per upper limb").
+meta(w242621_s297, condition, "in total in the upper limbs").
+meta(w242621_s299, condition, "per upper limb").
+meta(w242621_s302, condition, "27 bones in each hand").
+meta(w242621_s305, condition, "in total").
+meta(w242621_s307, qualifier, paired).
+meta(w242621_s311, qualifier, paired).
+meta(w242621_s315, qualifier, paired).
+meta(w242621_s319, qualifier, "8 per wrist").
+meta(w242621_s322, qualifier, paired).
+meta(w242621_s326, qualifier, paired).
+meta(w242621_s330, qualifier, paired).
+meta(w242621_s333, qualifier, paired).
+meta(w242621_s337, qualifier, paired).
+meta(w242621_s341, qualifier, paired).
+meta(w242621_s345, qualifier, paired).
+meta(w242621_s349, qualifier, paired).
+meta(w242621_s353, qualifier, "5 per hand").
+meta(w242621_s356, qualifier, paired).
+meta(w242621_s360, qualifier, paired).
+meta(w242621_s364, qualifier, paired).
+meta(w242621_s368, qualifier, paired).
+meta(w242621_s372, qualifier, paired).
+meta(w242621_s376, qualifier, "14 per hand").
+meta(w242621_s380, qualifier, "5 per hand").
+meta(w242621_s384, qualifier, "4 per hand").
+meta(w242621_s388, qualifier, "5 per hand").
+meta(w242621_s390, condition, "per lower limb").
+meta(w242621_s392, condition, "in total in the lower limbs").
+meta(w242621_s394, condition, "in the thigh, knee and leg per lower limb").
+meta(w242621_s397, condition, "per foot").
+meta(w242621_s400, condition, "in total").
+meta(w242621_s402, qualifier, paired).
+meta(w242621_s406, qualifier, paired).
+meta(w242621_s410, qualifier, paired).
+meta(w242621_s414, qualifier, paired).
+meta(w242621_s418, qualifier, "7 per foot").
+meta(w242621_s422, qualifier, paired).
+meta(w242621_s426, qualifier, paired).
+meta(w242621_s430, qualifier, paired).
+meta(w242621_s434, qualifier, paired).
+meta(w242621_s438, qualifier, paired).
+meta(w242621_s442, qualifier, paired).
+meta(w242621_s446, qualifier, paired).
+meta(w242621_s450, qualifier, "5 per foot").
+meta(w242621_s453, qualifier, paired).
+meta(w242621_s457, qualifier, paired).
+meta(w242621_s461, qualifier, paired).
+meta(w242621_s465, qualifier, paired).
+meta(w242621_s469, qualifier, paired).
+meta(w242621_s473, qualifier, "14 per foot").
+meta(w242621_s477, qualifier, "5 per foot").
+meta(w242621_s481, qualifier, "4 per foot").
+meta(w242621_s485, qualifier, "5 per foot").
 meta(w25107_s22, qualifier, "muscle weakness resulting in paralysis").
 meta(w25107_s34, qualifier, "finding the virus in the feces").
 meta(w25107_s37, qualifier, "detecting antibodies against the virus in the blood").
