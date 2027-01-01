@@ -20,7 +20,6 @@ stmt(w57330_s196, pulmonary_artery, instance_of, anatomical_structure).
 stmt(w57330_s197, pulmonary_vein, instance_of, anatomical_structure).
 stmt(w57330_s198, gas_exchange, instance_of, biological_process).
 stmt(w57330_s199, gas, instance_of, chemical).
-stmt(w57330_s200, deoxygenated_blood, also_known_as, "oxygen-deprived blood").
 stmt(w57330_s201, deoxygenated_blood, enters, right_atrium).
 meta(w57330_s201, condition, "from the superior and inferior vena cava").
 stmt(w57330_s202, deoxygenated_blood, flows_through, tricuspid_valve).

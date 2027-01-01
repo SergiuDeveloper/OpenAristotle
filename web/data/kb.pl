@@ -104,13 +104,20 @@ relation_alias(assessed_by, assesses, inverse).
 relation_alias(associated_locus, associated_gene, same).
 relation_alias(associated_variant_count, associated_genetic_variant_count, same).
 relation_alias(availability, available_as, same).
+relation_alias(begin_week, start_week, same).
 relation_alias(benefit_status, evidence_status, same).
 relation_alias(better_than, more_effective_than, same).
 relation_alias(binds_to, binds, same).
+relation_alias(body_shape, shape, same).
+relation_alias(branches_count, branch_count, same).
+relation_alias(branches_from, branch_of, same).
 relation_alias(branches_into, branch_of, inverse).
+relation_alias(builds_up_in, accumulates_in, same).
 relation_alias(byproduct, produces, same).
+relation_alias(cardiac_output_percent, share_of_cardiac_output_percent, same).
 relation_alias(catalyst, uses, same).
 relation_alias(catalyzed_by, catalyzes, inverse).
+relation_alias(cause_of, caused_by, inverse).
 relation_alias(caused, caused_by, inverse).
 relation_alias(causes, caused_by, inverse).
 relation_alias(characterized_by, has_feature, same).
@@ -120,14 +127,18 @@ relation_alias(clinical_trials_completed, trials_completed, same).
 relation_alias(coined, named_by, inverse).
 relation_alias(collaborates_with, collaborated_with, same).
 relation_alias(common_among, common_in, same).
+relation_alias(composed_of, made_of, same).
 relation_alias(conducted, conducted_by, inverse).
 relation_alias(conducted_in, performed_in, same).
 relation_alias(connects_to, connects, same).
 relation_alias(connects_with, connects, same).
 relation_alias(consequence, has_consequence, same).
+relation_alias(consists_of, has_part, same).
 relation_alias(consumed_by, feeds_on, inverse).
 relation_alias(controlled_by, regulates, inverse).
 relation_alias(controls, regulates, same).
+relation_alias(created_from, made_from, same).
+relation_alias(created_in, produced_in, same).
 relation_alias(creates, produces, same).
 relation_alias(criterion, has_criterion, same).
 relation_alias(criticized, criticized_by, inverse).
@@ -154,7 +165,9 @@ relation_alias(diagnostic_definition, definition, same).
 relation_alias(diagnostic_rule, has_criterion, same).
 relation_alias(differs_by, varies_by, same).
 relation_alias(discovered, discovered_by, inverse).
+relation_alias(disposes_of, removes, same).
 relation_alias(dose_depends_on, depends_on, same).
+relation_alias(drains_directly_into, drains_into, same).
 relation_alias(drug_target, targets, same).
 relation_alias(duration_hours_per_day, hours_per_day, same).
 relation_alias(earlier_onset_in, earlier_onset_of, inverse).
@@ -164,31 +177,45 @@ relation_alias(efficacy_affected_by, affects_response_to, inverse).
 relation_alias(emerged_in, originated_in, same).
 relation_alias(emerges_from, arises_from, same).
 relation_alias(employed_by, worked_for, same).
+relation_alias(empties_into, drains_into, same).
+relation_alias(enclosed_within, located_in, same).
 relation_alias(endemic_country_count, endemic_countries_count, same).
+relation_alias(equipped_with, has_part, same).
 relation_alias(essential_for, requires, inverse).
 relation_alias(established, created, same).
 relation_alias(evaluated, studied_by, inverse).
+relation_alias(evaluates, assesses, same).
 relation_alias(evidence_quality, evidence_status, same).
+relation_alias(evolved_years_ago, appeared_years_ago, same).
 relation_alias(exacerbates, worsens, same).
 relation_alias(examination_finding, has_finding, same).
 relation_alias(excretes, excreted_by, inverse).
 relation_alias(expressed_in, expresses, inverse).
+relation_alias(facilitates, enables, same).
+relation_alias(feeds_into, drains_into, same).
 relation_alias(film_adaptations_count, adapted_for_cinema_count, same).
+relation_alias(first_appeared_years_ago, appeared_years_ago, same).
 relation_alias(first_documented, described_by, inverse).
 relation_alias(first_line_treatment, treats, inverse).
 relation_alias(first_line_treatment_for, treats, same).
 relation_alias(first_recorded, described_by, inverse).
 relation_alias(first_reported, described_by, inverse).
 relation_alias(first_synthesized_by, synthesized_by, same).
+relation_alias(flows_into, flows_to, same).
+relation_alias(flows_through, passes_through, same).
+relation_alias(focuses_on, specializes_in, same).
 relation_alias(form_of, subclass_of, same).
 relation_alias(founded, founded_by, inverse).
 relation_alias(founded_in, year_founded, same).
 relation_alias(full_genome_sequences_count, complete_genome_sequences_count, same).
+relation_alias(functions_as, acts_as, same).
 relation_alias(funds, funded_by, inverse).
+relation_alias(fuse_to_form, fuses_to_form, same).
 relation_alias(generates, produces, same).
 relation_alias(genetic_correlation_with, genetic_overlap_with, same).
 relation_alias(genetic_variant_count, associated_genetic_variant_count, same).
 relation_alias(genetically_correlated_with, correlates_with, same).
+relation_alias(gives, provides, same).
 relation_alias(gives_off, branch_of, inverse).
 relation_alias(guideline_advice, advice, same).
 relation_alias(had_condition, had_disease, same).
@@ -214,6 +241,7 @@ relation_alias(has_substrate, converts, same).
 relation_alias(has_subtype, subclass_of, inverse).
 relation_alias(health_expenditure_share_percent, share_of_medical_spending_percent, same).
 relation_alias(healthcare_spending_percent, share_of_medical_spending_percent, same).
+relation_alias(helps, supports, same).
 relation_alias(high_risk_group_for, high_risk_group, inverse).
 relation_alias(high_risk_of, has_risk_of, same).
 relation_alias(higher_at, higher_in, same).
@@ -235,6 +263,7 @@ relation_alias(includes_class, subclass_of, inverse).
 relation_alias(increased_by, increases, inverse).
 relation_alias(incubation_period_days, incubation_days, same).
 relation_alias(indicated_by, indicates, inverse).
+relation_alias(indicator_of, indicates, same).
 relation_alias(infected_by, infects, inverse).
 relation_alias(infectious_period, contagious_period, same).
 relation_alias(inferior_to, more_effective_than, inverse).
@@ -245,6 +274,7 @@ relation_alias(interchangeable_with, equivalent_to, same).
 relation_alias(international_nonproprietary_name, also_known_as, same).
 relation_alias(interpretation, has_interpretation, same).
 relation_alias(introduced, introduced_by, inverse).
+relation_alias(investigates, assesses, same).
 relation_alias(involved_in, involves, inverse).
 relation_alias(involves_cell, involves, same).
 relation_alias(involves_process, involves, same).
@@ -292,6 +322,8 @@ relation_alias(not_predicts, not_predictor_of, same).
 relation_alias(not_present_in, not_found_in, same).
 relation_alias(not_proven_to_prevent, effect_uncertain_for, same).
 relation_alias(observed_on, held_on, same).
+relation_alias(obtains, receives, same).
+relation_alias(occludes, obstructs, same).
 relation_alias(official_name_type, name_status, same).
 relation_alias(opposed_by, opposes, inverse).
 relation_alias(originates_from, derived_from, same).
@@ -308,10 +340,13 @@ relation_alias(permissible_exposure_limit_mg_per_m3, exposure_limit_mg_per_m3, s
 relation_alias(phylum_of, subclass_of, same).
 relation_alias(plasma_half_life_hours, half_life_hours, same).
 relation_alias(plasma_level_mg_per_l, blood_concentration_mg_per_l, same).
+relation_alias(plays_role_in, role_in, same).
+relation_alias(pools_in, accumulates_in, same).
 relation_alias(portrayed_in, depicts, inverse).
 relation_alias(portrays, depicts, same).
 relation_alias(posterior_to, located_posterior_to, same).
 relation_alias(postpones, delays, same).
+relation_alias(postulated, proposed_by, inverse).
 relation_alias(potentiates, enhances_effect_of, same).
 relation_alias(practiced_by, performed_by, same).
 relation_alias(precedes, preceded_by, inverse).
@@ -329,8 +364,10 @@ relation_alias(promoted, promoted_by, inverse).
 relation_alias(proposed, proposed_by, inverse).
 relation_alias(protected_by, protects, inverse).
 relation_alias(protein_bound_percent, protein_binding_percent, same).
+relation_alias(provides_defense_against, protects_against, same).
 relation_alias(published, published_by, inverse).
 relation_alias(pumps_blood_into, ejects_blood_into, same).
+relation_alias(pupil_of, student_of, same).
 relation_alias(qualification, caveat, same).
 relation_alias(radiographic_sign, has_finding, same).
 relation_alias(reaches, extends_to, same).
@@ -345,6 +382,7 @@ relation_alias(recorded, described_by, inverse).
 relation_alias(referenced_in, mentioned_in, same).
 relation_alias(regulated_by, regulates, inverse).
 relation_alias(releases, released_by, inverse).
+relation_alias(relies_on, depends_on, same).
 relation_alias(reoperation_percent, reoperation_rate_percent, same).
 relation_alias(replaced_by, succeeded_by, same).
 relation_alias(required_before, requires, inverse).
@@ -354,6 +392,7 @@ relation_alias(resembles, similar_to, same).
 relation_alias(response_depends_on, depends_on, same).
 relation_alias(response_percent, response_rate_percent, same).
 relation_alias(result, finding, same).
+relation_alias(returns_blood_to, drains_into, same).
 relation_alias(reversible_cause, caused_by, same).
 relation_alias(routine_blood_test, diagnosed_by, same).
 relation_alias(safe_for, safe_in, same).
@@ -377,6 +416,7 @@ relation_alias(site_of_action, acts_on, same).
 relation_alias(smaller_than, larger_than, inverse).
 relation_alias(smell, odor, same).
 relation_alias(soldier_deaths_count, deaths_count, same).
+relation_alias(specialises_in, specializes_in, same).
 relation_alias(specialty, medical_specialty, same).
 relation_alias(species_described_count, described_species_count, same).
 relation_alias(sponsored_by, funded_by, same).
@@ -387,8 +427,11 @@ relation_alias(studied_for, under_investigation_for, same).
 relation_alias(studies, studied_by, inverse).
 relation_alias(study_count, studies_count, same).
 relation_alias(substrate, substrate_of, inverse).
+relation_alias(subsystem_of, part_of, same).
 relation_alias(succeeded, succeeded_by, inverse).
 relation_alias(success_percent, success_rate_percent, same).
+relation_alias(successor_of, succeeded_by, inverse).
+relation_alias(supplies_branches_to, gives_branches_to, same).
 relation_alias(surpassed, overtook, same).
 relation_alias(susceptibility_loci_count, associated_loci_count, same).
 relation_alias(synthesizes, produces, same).
@@ -410,8 +453,10 @@ relation_alias(typical_onset, onset, same).
 relation_alias(uncommon_in, less_common_in, same).
 relation_alias(united_states_adopted_name, also_known_as, same).
 relation_alias(used, uses, same).
+relation_alias(used_interchangeably_with, same_as, same).
 relation_alias(uses_method, uses, same).
 relation_alias(varies_with, varies_by, same).
+relation_alias(visualises, visualised_by, inverse).
 relation_alias(warning_sign, warning_sign_in, inverse).
 relation_alias(weaker_than, more_potent_than, inverse).
 relation_alias(won, received_award, same).
@@ -421,51 +466,7 @@ relation_alias(worked_at, worked_for, same).
 relation_alias(worsened_by, worsens, inverse).
 relation_alias(wrote, written_by, inverse).
 relation_alias(year_discovered, discovered_in, same).
-relation_alias(begin_week, start_week, same).
-relation_alias(body_shape, shape, same).
-relation_alias(branches_count, branch_count, same).
-relation_alias(branches_from, branch_of, same).
-relation_alias(builds_up_in, accumulates_in, same).
-relation_alias(cardiac_output_percent, share_of_cardiac_output_percent, same).
-relation_alias(cause_of, caused_by, inverse).
-relation_alias(composed_of, made_of, same).
-relation_alias(consists_of, has_part, same).
-relation_alias(created_from, made_from, same).
-relation_alias(created_in, produced_in, same).
-relation_alias(disposes_of, removes, same).
-relation_alias(drains_directly_into, drains_into, same).
-relation_alias(empties_into, drains_into, same).
-relation_alias(enclosed_within, located_in, same).
-relation_alias(equipped_with, has_part, same).
-relation_alias(evaluates, assesses, same).
-relation_alias(evolved_years_ago, appeared_years_ago, same).
-relation_alias(facilitates, enables, same).
-relation_alias(feeds_into, drains_into, same).
-relation_alias(first_appeared_years_ago, appeared_years_ago, same).
-relation_alias(flows_into, flows_to, same).
-relation_alias(flows_through, passes_through, same).
-relation_alias(focuses_on, specializes_in, same).
-relation_alias(functions_as, acts_as, same).
-relation_alias(fuse_to_form, fuses_to_form, same).
-relation_alias(gives, provides, same).
-relation_alias(helps, supports, same).
-relation_alias(indicator_of, indicates, same).
-relation_alias(investigates, assesses, same).
-relation_alias(obtains, receives, same).
-relation_alias(occludes, obstructs, same).
-relation_alias(plays_role_in, role_in, same).
-relation_alias(pools_in, accumulates_in, same).
-relation_alias(postulated, proposed_by, inverse).
-relation_alias(provides_defense_against, protects_against, same).
-relation_alias(pupil_of, student_of, same).
-relation_alias(relies_on, depends_on, same).
-relation_alias(returns_blood_to, drains_into, same).
-relation_alias(specialises_in, specializes_in, same).
-relation_alias(subsystem_of, part_of, same).
-relation_alias(successor_of, succeeded_by, inverse).
-relation_alias(supplies_branches_to, gives_branches_to, same).
-relation_alias(used_interchangeably_with, same_as, same).
-relation_alias(visualises, visualised_by, inverse).
+relation_alias(distributes, delivers, same).
 stmt(w1525_s1, aspirin, instance_of, drug).
 stmt(w1525_s2, aspirin, name, "Aspirin").
 stmt(w1525_s3, aspirin, definition, "Aspirin is the genericized trademark for acetylsalicylic acid (ASA), a nonsteroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation, and as an antithrombotic.").
@@ -68986,7 +68987,6 @@ stmt(w57330_s190, heart, has_part, right_ventricle).
 stmt(w57330_s194, tricuspid_valve, also_known_as, "right atrioventricular valve").
 stmt(w57330_s195, pulmonary_semilunar_valve, instance_of, anatomical_structure).
 stmt(w57330_s199, gas, instance_of, chemical).
-stmt(w57330_s200, deoxygenated_blood, also_known_as, "oxygen-deprived blood").
 stmt(w57330_s201, deoxygenated_blood, enters, right_atrium).
 stmt(w57330_s202, deoxygenated_blood, passes_through, tricuspid_valve).
 stmt(w57330_s203, deoxygenated_blood, flows_to, right_ventricle).
@@ -69195,9 +69195,9 @@ stmt(w57330_s426, vitelline_veins, drains_into, sinus_venosus).
 stmt(w57330_s427, umbilical_veins, drains_into, sinus_venosus).
 stmt(w57330_s428, cardinal_veins, drains_into, sinus_venosus).
 stmt(w57330_s429, pulmonary_circulation, oxygenates, blood).
-stmt(w57330_s430, systemic_circulation, distributes, oxygenated_blood).
-stmt(w57330_s432, systemic_circulation, distributes, water).
-stmt(w57330_s433, systemic_circulation, distributes, nutrient).
+stmt(w57330_s430, systemic_circulation, delivers, oxygenated_blood).
+stmt(w57330_s432, systemic_circulation, delivers, water).
+stmt(w57330_s433, systemic_circulation, delivers, nutrient).
 stmt(w57330_s434, lymph, part_of, circulatory_system).
 stmt(w57330_s435, lymph_node, part_of, circulatory_system).
 stmt(w57330_s436, lymphatic_vessel, part_of, circulatory_system).
@@ -124006,6 +124006,9 @@ meta(w57330_s427, relation_as_written, empties_into).
 meta(w57330_s428, relation_as_written, empties_into).
 meta(w57330_s429, condition, "via the lungs").
 meta(w57330_s430, condition, "to the body").
+meta(w57330_s430, relation_as_written, distributes).
+meta(w57330_s432, relation_as_written, distributes).
+meta(w57330_s433, relation_as_written, distributes).
 meta(w57330_s434, condition, "lymph, lymph nodes, and lymphatic vessels are also part of the circulatory system").
 meta(w57330_s438, condition, "to be recirculated").
 meta(w57330_s453, qualifier, many).

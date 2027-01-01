@@ -804,6 +804,7 @@
 "distributed": {"to": "distributed"},
 "distributed_count": {"to": "distributed_count"},
 "distributed_to": {"to": "distributed_to"},
+"distributes": {"to": "delivers"},
 "distribution": {"to": "distribution"},
 "districts_affected_count": {"to": "districts_affected_count"},
 "diverged_from": {"to": "diverged_from"},

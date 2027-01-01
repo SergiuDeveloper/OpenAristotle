@@ -741,6 +741,7 @@
 - interprets: brain > visual_perception
 - dissected: galen > sheep
 - main_electrolyte: extracellular_fluid > sodium
+- delivers: systemic_circulation > oxygenated_blood
 - raised_issue: covid_19_pandemic > racial_discrimination
 - daily_deaths_count: covid_19 > 424
 - relaxed: china > lockdown
@@ -915,7 +916,6 @@
 - oxygenates: lung > blood
 - merges_into: capillary > venous_system
 - develops_mainly_from: human_venous_system > vitelline_veins
-- distributes: systemic_circulation > oxygenated_blood
 - appeared_years_ago: ancestor_of_bacteria > 4000000000
 - heart_chamber_count: mammal > 4
 - heart_separation: mammal > complete
