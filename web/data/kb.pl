@@ -75,6 +75,7 @@ article(w4781, "Benzodiazepine").
 article(w490620, "Human brain").
 article(w54176, "Human body").
 article(w55584, "Gout").
+article(w57330, "Circulatory system").
 article(w62750956, "COVID-19 pandemic").
 article(w64976, "Attention deficit hyperactivity disorder").
 article(w81322908, "Daraxonrasib").
@@ -83,6 +84,7 @@ article(w9028799, "Bacteria").
 relation_alias(acid_dissociation_constant_pka, pka, same).
 relation_alias(activated_by, activates, inverse).
 relation_alias(active_clinical_trials_count, ongoing_trials_count, same).
+relation_alias(active_during, occurs_during, same).
 relation_alias(active_form, has_active_form, same).
 relation_alias(active_metabolite_of, has_metabolite, inverse).
 relation_alias(adopted_by, adopted, inverse).
@@ -419,7 +421,51 @@ relation_alias(worked_at, worked_for, same).
 relation_alias(worsened_by, worsens, inverse).
 relation_alias(wrote, written_by, inverse).
 relation_alias(year_discovered, discovered_in, same).
-relation_alias(active_during, occurs_during, same).
+relation_alias(begin_week, start_week, same).
+relation_alias(body_shape, shape, same).
+relation_alias(branches_count, branch_count, same).
+relation_alias(branches_from, branch_of, same).
+relation_alias(builds_up_in, accumulates_in, same).
+relation_alias(cardiac_output_percent, share_of_cardiac_output_percent, same).
+relation_alias(cause_of, caused_by, inverse).
+relation_alias(composed_of, made_of, same).
+relation_alias(consists_of, has_part, same).
+relation_alias(created_from, made_from, same).
+relation_alias(created_in, produced_in, same).
+relation_alias(disposes_of, removes, same).
+relation_alias(drains_directly_into, drains_into, same).
+relation_alias(empties_into, drains_into, same).
+relation_alias(enclosed_within, located_in, same).
+relation_alias(equipped_with, has_part, same).
+relation_alias(evaluates, assesses, same).
+relation_alias(evolved_years_ago, appeared_years_ago, same).
+relation_alias(facilitates, enables, same).
+relation_alias(feeds_into, drains_into, same).
+relation_alias(first_appeared_years_ago, appeared_years_ago, same).
+relation_alias(flows_into, flows_to, same).
+relation_alias(flows_through, passes_through, same).
+relation_alias(focuses_on, specializes_in, same).
+relation_alias(functions_as, acts_as, same).
+relation_alias(fuse_to_form, fuses_to_form, same).
+relation_alias(gives, provides, same).
+relation_alias(helps, supports, same).
+relation_alias(indicator_of, indicates, same).
+relation_alias(investigates, assesses, same).
+relation_alias(obtains, receives, same).
+relation_alias(occludes, obstructs, same).
+relation_alias(plays_role_in, role_in, same).
+relation_alias(pools_in, accumulates_in, same).
+relation_alias(postulated, proposed_by, inverse).
+relation_alias(provides_defense_against, protects_against, same).
+relation_alias(pupil_of, student_of, same).
+relation_alias(relies_on, depends_on, same).
+relation_alias(returns_blood_to, drains_into, same).
+relation_alias(specialises_in, specializes_in, same).
+relation_alias(subsystem_of, part_of, same).
+relation_alias(successor_of, succeeded_by, inverse).
+relation_alias(supplies_branches_to, gives_branches_to, same).
+relation_alias(used_interchangeably_with, same_as, same).
+relation_alias(visualises, visualised_by, inverse).
 stmt(w1525_s1, aspirin, instance_of, drug).
 stmt(w1525_s2, aspirin, name, "Aspirin").
 stmt(w1525_s3, aspirin, definition, "Aspirin is the genericized trademark for acetylsalicylic acid (ASA), a nonsteroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation, and as an antithrombotic.").
@@ -68795,6 +68841,797 @@ stmt(w55584_s1025, less_antigenic_uricase, instance_of, drug).
 stmt(w55584_s1026, less_antigenic_uricase, name, "Less antigenic versions of recombinant uricase").
 stmt(w55584_s1027, less_antigenic_uricase, status, in_development).
 stmt(w55584_s1029, less_antigenic_uricase, alternative_to, rasburicase).
+stmt(w57330_s2, circulatory_system, definition, "In vertebrates, the circulatory system is a system of organs that includes the heart, the vascular network (i.e., all blood vessels), and blood which is circulated throughout the body.").
+stmt(w57330_s3, circulatory_system, has_part, heart).
+stmt(w57330_s4, circulatory_system, has_part, vascular_network).
+stmt(w57330_s5, circulatory_system, has_part, blood).
+stmt(w57330_s6, vascular_network, instance_of, anatomical_structure).
+stmt(w57330_s7, vascular_network, definition, "The vascular network is the great vessels of the heart including large elastic arteries, and large veins; other arteries, smaller arterioles, capillaries that join with venules (small veins), and other veins.").
+stmt(w57330_s8, vascular_network, also_known_as, "all blood vessels").
+stmt(w57330_s10, cardiovascular_system, also_known_as, vascular_system).
+stmt(w57330_s11, cardiovascular_system, definition, "The cardiovascular system consists of the heart and blood vessels (from Greek kardia meaning heart, and Latin vascula meaning vessels).").
+stmt(w57330_s12, cardiovascular_system, has_part, heart).
+stmt(w57330_s13, cardiovascular_system, has_part, blood_vessel).
+stmt(w57330_s14, cardiovascular_system, etymology, "from Greek kardia meaning heart, and Latin vascula meaning vessels").
+stmt(w57330_s15, circulatory_system, divided_into, systemic_circulation).
+stmt(w57330_s16, circulatory_system, divided_into, pulmonary_circulation).
+stmt(w57330_s20, cardiovascular_system, same_as, circulatory_system).
+stmt(w57330_s21, vascular_system, same_as, circulatory_system).
+stmt(w57330_s22, vascular_network, has_part, great_vessels_of_heart).
+stmt(w57330_s23, great_vessels_of_heart, instance_of, anatomical_structure).
+stmt(w57330_s24, great_vessels_of_heart, has_part, large_elastic_arteries).
+stmt(w57330_s25, great_vessels_of_heart, has_part, large_veins).
+stmt(w57330_s26, vascular_network, has_part, artery).
+stmt(w57330_s27, vascular_network, has_part, arteriole).
+stmt(w57330_s28, vascular_network, has_part, capillary).
+stmt(w57330_s29, vascular_network, has_part, venule).
+stmt(w57330_s30, vascular_network, has_part, vein).
+stmt(w57330_s31, large_elastic_arteries, instance_of, anatomical_structure).
+stmt(w57330_s32, large_veins, instance_of, anatomical_structure).
+stmt(w57330_s35, arteriole, subclass_of, artery).
+stmt(w57330_s38, venule, subclass_of, vein).
+stmt(w57330_s41, capillary, connects, venule).
+stmt(w57330_s42, circulatory_system, status, closed).
+stmt(w57330_s46, arthropod, subclass_of, invertebrate).
+stmt(w57330_s47, open_circulatory_system, instance_of, biological_process).
+stmt(w57330_s48, open_circulatory_system, occurs_in, arthropod).
+stmt(w57330_s49, open_circulatory_system, has_part, heart).
+stmt(w57330_s51, hemolymph, instance_of, concept).
+stmt(w57330_s52, open_circulatory_system, pumps, hemolymph).
+stmt(w57330_s54, hemolymph, returns_via, body_cavity).
+stmt(w57330_s55, diploblast, instance_of, organism).
+stmt(w57330_s56, sponge, instance_of, organism).
+stmt(w57330_s57, comb_jelly, instance_of, organism).
+stmt(w57330_s58, sponge, subclass_of, diploblast).
+stmt(w57330_s59, comb_jelly, subclass_of, diploblast).
+stmt(w57330_s60, diploblast, lacks, circulatory_system).
+stmt(w57330_s61, sponge, lacks, circulatory_system).
+stmt(w57330_s62, comb_jelly, lacks, circulatory_system).
+stmt(w57330_s63, blood, instance_of, concept).
+stmt(w57330_s64, plasma, instance_of, concept).
+stmt(w57330_s68, blood, has_part, plasma).
+stmt(w57330_s69, blood, has_part, red_blood_cell).
+stmt(w57330_s70, blood, has_part, white_blood_cell).
+stmt(w57330_s71, blood, has_part, platelet).
+stmt(w57330_s72, blood, circulates_in, body).
+stmt(w57330_s74, nutrient, instance_of, concept).
+stmt(w57330_s75, waste_material, instance_of, concept).
+stmt(w57330_s77, blood, carries, oxygen).
+stmt(w57330_s78, blood, carries, nutrient).
+stmt(w57330_s79, blood, collects, waste_material).
+stmt(w57330_s80, blood, removes, waste_material).
+stmt(w57330_s86, nutrient, has_part, protein).
+stmt(w57330_s87, nutrient, has_part, mineral).
+stmt(w57330_s88, blood, carries, hemoglobin).
+stmt(w57330_s89, blood, carries, hormone).
+stmt(w57330_s90, blood, carries, carbon_dioxide).
+stmt(w57330_s91, nourishment, instance_of, concept).
+stmt(w57330_s93, homeostasis, instance_of, concept).
+stmt(w57330_s95, natural_ph, instance_of, measurement).
+stmt(w57330_s96, blood, provides, nourishment).
+stmt(w57330_s97, blood, supports, immune_system).
+stmt(w57330_s98, blood, maintains, homeostasis).
+stmt(w57330_s99, blood, stabilizes, temperature).
+stmt(w57330_s100, blood, stabilizes, natural_ph).
+stmt(w57330_s102, lymphatic_system, complementary_to, circulatory_system).
+stmt(w57330_s103, excess_plasma, instance_of, concept).
+stmt(w57330_s104, interstitial_fluid, instance_of, concept).
+stmt(w57330_s105, lymphatic_system, carries, excess_plasma).
+stmt(w57330_s106, excess_plasma, filtered_from, capillary).
+stmt(w57330_s107, body_tissues, instance_of, anatomical_structure).
+stmt(w57330_s108, accessory_routes, instance_of, concept).
+stmt(w57330_s109, lymphatic_system, drains, body_tissues).
+stmt(w57330_s111, lymph, instance_of, concept).
+stmt(w57330_s112, lymphatic_system, returns, blood_circulation).
+stmt(w57330_s113, lymphatic_system, part_of, circulatory_system).
+stmt(w57330_s114, blood_circulatory_system, requires, lymphatic_system).
+stmt(w57330_s115, blood_circulatory_system, instance_of, biological_process).
+stmt(w57330_s116, lymphatic_system, works_with, immune_system).
+stmt(w57330_s117, lymph_circulation, instance_of, biological_process).
+stmt(w57330_s118, lymph_circulation, longer_than, blood_circulation).
+stmt(w57330_s119, lymphatic_system, status, open).
+stmt(w57330_s120, secondary_circulatory_system, instance_of, concept).
+stmt(w57330_s121, lymphatic_system, described_as, secondary_circulatory_system).
+stmt(w57330_s123, cardiovascular_disease, affects, circulatory_system).
+stmt(w57330_s125, cardiologist, specializes_in, heart).
+stmt(w57330_s127, cardiothoracic_surgeon, operates_on, heart).
+stmt(w57330_s128, vascular_surgeon, instance_of, population_group).
+stmt(w57330_s129, vascular_surgeon, specializes_in, blood_vessel).
+stmt(w57330_s131, vascular_surgeon, specializes_in, lymphatic_vessel).
+stmt(w57330_s132, pulmonary_circulation, definition, "The pulmonary circulation is a circuit loop from the right heart taking deoxygenated blood to the lungs where it is oxygenated and returned to the left heart.").
+stmt(w57330_s136, deoxygenated_blood, instance_of, concept).
+stmt(w57330_s137, oxygenated_blood, instance_of, concept).
+stmt(w57330_s138, pulmonary_circulation, carries, deoxygenated_blood).
+stmt(w57330_s139, lung, oxygenates, blood).
+stmt(w57330_s140, pulmonary_circulation, returns_to, left_heart).
+stmt(w57330_s141, systemic_circulation, definition, "The systemic circulation is a circuit loop that delivers oxygenated blood from the left heart to the rest of the body, and returns deoxygenated blood back to the right heart via large veins known as the venae cavae.").
+stmt(w57330_s142, systemic_circulation, delivers, oxygenated_blood).
+stmt(w57330_s143, venae_cavae, instance_of, anatomical_structure).
+stmt(w57330_s144, venae_cavae, also_known_as, "large veins").
+stmt(w57330_s145, systemic_circulation, returns, deoxygenated_blood).
+stmt(w57330_s146, macrocirculation, instance_of, biological_process).
+stmt(w57330_s147, microcirculation, instance_of, biological_process).
+stmt(w57330_s148, systemic_circulation, divided_into, macrocirculation).
+stmt(w57330_s149, systemic_circulation, divided_into, microcirculation).
+stmt(w57330_s150, average_adult, instance_of, population_group).
+stmt(w57330_s151, average_adult, blood_volume_quarts, 5).
+stmt(w57330_s152, average_adult, blood_volume_liters, 4.7).
+stmt(w57330_s153, average_adult, blood_weight_percent, 7).
+stmt(w57330_s155, digestive_system, works_with, circulatory_system).
+stmt(w57330_s157, cerebral_circulation, instance_of, biological_process).
+stmt(w57330_s158, renal_circulation, instance_of, biological_process).
+stmt(w57330_s159, bronchial_circulation, instance_of, biological_process).
+stmt(w57330_s160, coronary_circulation, supplies, heart).
+stmt(w57330_s163, bronchi, instance_of, anatomical_structure).
+stmt(w57330_s164, cerebral_circulation, supplies, brain).
+stmt(w57330_s165, renal_circulation, supplies, kidney).
+stmt(w57330_s166, bronchial_circulation, supplies, bronchi).
+stmt(w57330_s167, nutrient, passes_through, microcirculation).
+stmt(w57330_s169, lymphatic_system, has_part, lymphatic_vessel).
+stmt(w57330_s170, lymphatic_system, has_part, lymph_node).
+stmt(w57330_s171, lymphatic_system, has_part, lymph).
+stmt(w57330_s173, lymphatic_system, has_part, organ).
+stmt(w57330_s174, lymphatic_system, has_part, tissue).
+stmt(w57330_s175, lymphatic_duct, instance_of, anatomical_structure).
+stmt(w57330_s176, lymphatic_system, carries, lymph).
+stmt(w57330_s177, lymphatic_system, drains, interstitial_fluid).
+stmt(w57330_s178, lymphatic_duct, returns_to, heart).
+stmt(w57330_s180, lymphatic_system, protects_against, pathogen).
+stmt(w57330_s181, heart, pumps, blood).
+stmt(w57330_s182, heart, chamber_count, 4).
+stmt(w57330_s187, heart, has_part, left_atrium).
+stmt(w57330_s188, heart, has_part, left_ventricle).
+stmt(w57330_s189, heart, has_part, right_atrium).
+stmt(w57330_s190, heart, has_part, right_ventricle).
+stmt(w57330_s194, tricuspid_valve, also_known_as, "right atrioventricular valve").
+stmt(w57330_s195, pulmonary_semilunar_valve, instance_of, anatomical_structure).
+stmt(w57330_s199, gas, instance_of, chemical).
+stmt(w57330_s200, deoxygenated_blood, also_known_as, "oxygen-deprived blood").
+stmt(w57330_s201, deoxygenated_blood, enters, right_atrium).
+stmt(w57330_s202, deoxygenated_blood, passes_through, tricuspid_valve).
+stmt(w57330_s203, deoxygenated_blood, flows_to, right_ventricle).
+stmt(w57330_s204, right_ventricle, pumps, deoxygenated_blood).
+stmt(w57330_s205, deoxygenated_blood, passes_through, pulmonary_semilunar_valve).
+stmt(w57330_s206, pulmonary_artery, carries, deoxygenated_blood).
+stmt(w57330_s207, gas_exchange, occurs_in, lung).
+stmt(w57330_s208, gas, released_from, blood).
+stmt(w57330_s209, lung, absorbs, oxygen).
+stmt(w57330_s210, pulmonary_vein, returns, oxygenated_blood).
+stmt(w57330_s211, oxygenated_blood, also_known_as, "oxygen-rich blood").
+stmt(w57330_s212, airway_tissue, instance_of, anatomical_structure).
+stmt(w57330_s213, bronchial_circulation, supplies, airway_tissue).
+stmt(w57330_s214, bronchial_circulation, separate_from, systemic_circulation).
+stmt(w57330_s216, oxygenated_blood, enters, systemic_circulation).
+stmt(w57330_s217, aorta, carries, oxygenated_blood).
+stmt(w57330_s218, inferior_vena_cava, returns, deoxygenated_blood).
+stmt(w57330_s219, superior_vena_cava, returns, deoxygenated_blood).
+stmt(w57330_s220, right_atrium, pumps, deoxygenated_blood).
+stmt(w57330_s221, artery, subclass_of, blood_vessel).
+stmt(w57330_s222, vein, subclass_of, blood_vessel).
+stmt(w57330_s223, capillary, subclass_of, blood_vessel).
+stmt(w57330_s224, large_arteries, instance_of, anatomical_structure).
+stmt(w57330_s225, large_arteries, described_as, great_vessels_of_heart).
+stmt(w57330_s226, large_veins, described_as, great_vessels_of_heart).
+stmt(w57330_s227, aortic_semilunar_valve, instance_of, anatomical_structure).
+stmt(w57330_s228, oxygenated_blood, passes_through, aortic_semilunar_valve).
+stmt(w57330_s229, aorta, described_as, "a massive and thick-walled artery").
+stmt(w57330_s230, upper_body, instance_of, anatomical_structure).
+stmt(w57330_s231, aortic_opening_of_diaphragm, instance_of, anatomical_structure).
+stmt(w57330_s232, aorta, passes_through, aortic_opening_of_diaphragm).
+stmt(w57330_s233, aorta, gives_branches_to, upper_body).
+stmt(w57330_s236, perineum, instance_of, anatomical_structure).
+stmt(w57330_s238, aorta, enters, abdomen).
+stmt(w57330_s239, aorta, gives_branches_to, abdomen).
+stmt(w57330_s240, aorta, gives_branches_to, pelvis).
+stmt(w57330_s241, aorta, gives_branches_to, perineum).
+stmt(w57330_s242, aorta, gives_branches_to, lower_limbs).
+stmt(w57330_s243, aorta_wall, instance_of, anatomical_structure).
+stmt(w57330_s244, aorta, has_part, aorta_wall).
+stmt(w57330_s245, elastic, instance_of, concept).
+stmt(w57330_s246, aorta_wall, status, elastic).
+stmt(w57330_s248, aorta_wall, maintains, blood_pressure).
+stmt(w57330_s249, aorta, blood_volume_liters, 5).
+stmt(w57330_s250, aortic_recoil, instance_of, biological_process).
+stmt(w57330_s251, pulsating_blood_pressure, instance_of, measurement).
+stmt(w57330_s252, aorta, undergoes, aortic_recoil).
+stmt(w57330_s253, pulsating_blood_pressure, caused_by, aortic_recoil).
+stmt(w57330_s254, smaller_arteries, instance_of, anatomical_structure).
+stmt(w57330_s255, elasticity, instance_of, concept).
+stmt(w57330_s256, compliance, instance_of, concept).
+stmt(w57330_s257, smaller_arteries, elasticity, decreases).
+stmt(w57330_s258, smaller_arteries, compliance, increases).
+stmt(w57330_s259, arteriole, branch_of, artery).
+stmt(w57330_s260, capillary, branch_of, arteriole).
+stmt(w57330_s261, venous_system, instance_of, anatomical_structure).
+stmt(w57330_s262, capillary, merges_into, venous_system).
+stmt(w57330_s263, muscle_capillaries, instance_of, anatomical_structure).
+stmt(w57330_s264, muscle_capillaries, total_length_km, 9000).
+stmt(w57330_s265, capillary, merges_into, venule).
+stmt(w57330_s266, venule, merges_into, vein).
+stmt(w57330_s267, venous_system, drains_into, superior_vena_cava).
+stmt(w57330_s268, venous_system, drains_into, inferior_vena_cava).
+stmt(w57330_s269, tissues_above_heart, instance_of, anatomical_structure).
+stmt(w57330_s270, tissues_below_heart, instance_of, anatomical_structure).
+stmt(w57330_s271, superior_vena_cava, drains, tissues_above_heart).
+stmt(w57330_s272, inferior_vena_cava, drains, tissues_below_heart).
+stmt(w57330_s273, superior_vena_cava, drains_into, right_atrium).
+stmt(w57330_s274, inferior_vena_cava, drains_into, right_atrium).
+stmt(w57330_s275, arteries_to_veins_rule, instance_of, concept).
+stmt(w57330_s276, arteries_to_veins_rule, definition, "Arteries from the heart branch out into capillaries, which collect into veins leading back to the heart.").
+stmt(w57330_s277, portal_vein, instance_of, anatomical_structure).
+stmt(w57330_s278, portal_vein, exception_to, arteries_to_veins_rule).
+stmt(w57330_s279, hepatic_portal_vein, instance_of, anatomical_structure).
+stmt(w57330_s280, hepatic_portal_vein, example_of, portal_vein).
+stmt(w57330_s281, gastrointestinal_capillaries, instance_of, anatomical_structure).
+stmt(w57330_s282, hepatic_portal_vein, combines_from, gastrointestinal_capillaries).
+stmt(w57330_s283, products_of_digestion, instance_of, concept).
+stmt(w57330_s284, gastrointestinal_capillaries, absorbs, products_of_digestion).
+stmt(w57330_s285, second_capillary_system, instance_of, anatomical_structure).
+stmt(w57330_s286, second_capillary_system, branch_of, hepatic_portal_vein).
+stmt(w57330_s288, second_capillary_system, located_in, liver).
+stmt(w57330_s289, heart_muscle, instance_of, anatomical_structure).
+stmt(w57330_s290, heart, receives, oxygen).
+stmt(w57330_s291, heart, receives, nutrient).
+stmt(w57330_s292, blood_in_heart_chambers, instance_of, concept).
+stmt(w57330_s293, heart, derives_little_from, blood_in_heart_chambers).
+stmt(w57330_s297, right_coronary_artery, subclass_of, coronary_artery).
+stmt(w57330_s298, left_coronary_artery, subclass_of, coronary_artery).
+stmt(w57330_s299, aorta_origin, instance_of, anatomical_structure).
+stmt(w57330_s300, coronary_circulation, begins_near, aorta_origin).
+stmt(w57330_s301, coronary_artery, supplies, heart_muscle).
+stmt(w57330_s302, coronary_vein, instance_of, anatomical_structure).
+stmt(w57330_s304, thebesian_valve, instance_of, anatomical_structure).
+stmt(w57330_s305, smallest_cardiac_veins, instance_of, anatomical_structure).
+stmt(w57330_s306, coronary_vein, drains_into, coronary_sinus).
+stmt(w57330_s307, coronary_sinus, drains_into, right_atrium).
+stmt(w57330_s309, thebesian_valve, prevents, backflow_of_blood).
+stmt(w57330_s310, heart_chambers, instance_of, anatomical_structure).
+stmt(w57330_s311, smallest_cardiac_veins, drains_into, heart_chambers).
+stmt(w57330_s312, anterior_circulation, instance_of, biological_process).
+stmt(w57330_s313, posterior_circulation, instance_of, biological_process).
+stmt(w57330_s314, cerebral_circulation, divided_into, anterior_circulation).
+stmt(w57330_s315, cerebral_circulation, divided_into, posterior_circulation).
+stmt(w57330_s319, neurovascular_unit, instance_of, anatomical_structure).
+stmt(w57330_s320, activated_neuron, instance_of, cell_type).
+stmt(w57330_s321, anterior_circulation, arises_from, internal_carotid_artery).
+stmt(w57330_s322, front_of_brain, instance_of, anatomical_structure).
+stmt(w57330_s323, anterior_circulation, supplies, front_of_brain).
+stmt(w57330_s324, posterior_circulation, arises_from, vertebral_artery).
+stmt(w57330_s325, back_of_brain, instance_of, anatomical_structure).
+stmt(w57330_s326, posterior_circulation, supplies, back_of_brain).
+stmt(w57330_s328, posterior_circulation, supplies, brainstem).
+stmt(w57330_s329, anterior_circulation, anastomises_with, posterior_circulation).
+stmt(w57330_s330, brain_cells, instance_of, cell_type).
+stmt(w57330_s331, neurovascular_unit, made_of, brain_cells).
+stmt(w57330_s333, neurovascular_unit, regulates, blood_flow).
+stmt(w57330_s334, energy_demand, instance_of, measurement).
+stmt(w57330_s335, activated_neuron, has_energy_demand, energy_demand).
+stmt(w57330_s336, specialized_blood_vessels, instance_of, anatomical_structure).
+stmt(w57330_s337, renal_circulation, has_specialized_blood_vessels, specialized_blood_vessels).
+stmt(w57330_s338, renal_circulation, share_of_cardiac_output_percent, 20).
+stmt(w57330_s340, ascending_inferior_vena_cava, instance_of, anatomical_structure).
+stmt(w57330_s341, renal_circulation, branch_of, abdominal_aorta).
+stmt(w57330_s342, renal_circulation, drains_into, ascending_inferior_vena_cava).
+stmt(w57330_s343, vasculogenesis, instance_of, biological_process).
+stmt(w57330_s344, circulatory_system_development, instance_of, biological_process).
+stmt(w57330_s345, circulatory_system_development, begins_with, vasculogenesis).
+stmt(w57330_s346, human_arterial_system, instance_of, anatomical_structure).
+stmt(w57330_s347, human_venous_system, instance_of, anatomical_structure).
+stmt(w57330_s348, aortic_arches, instance_of, anatomical_structure).
+stmt(w57330_s349, human_arterial_system, derived_from, aortic_arches).
+stmt(w57330_s350, human_arterial_system, differs_from, human_venous_system).
+stmt(w57330_s351, aortic_arches, pair_count, 6).
+stmt(w57330_s352, bilateral_veins, instance_of, anatomical_structure).
+stmt(w57330_s353, human_venous_system, arises_from, bilateral_veins).
+stmt(w57330_s354, bilateral_veins, count, 3).
+stmt(w57330_s355, fetal_circulation, instance_of, biological_process).
+stmt(w57330_s356, fetal_circulation, start_week, 8).
+stmt(w57330_s357, fetal_circulation, not_includes, lung).
+stmt(w57330_s358, truncus_arteriosus, instance_of, anatomical_structure).
+stmt(w57330_s359, lung, bypassed_via, truncus_arteriosus).
+stmt(w57330_s362, fetus, instance_of, organism).
+stmt(w57330_s363, mother, instance_of, person).
+stmt(w57330_s364, fetus, receives, oxygen).
+stmt(w57330_s365, fetus, receives, nutrient).
+stmt(w57330_s366, human_arterial_system, derived_from, aortic_arches).
+stmt(w57330_s367, dorsal_aortae, instance_of, anatomical_structure).
+stmt(w57330_s368, human_arterial_system, derived_from, dorsal_aortae).
+stmt(w57330_s369, first_aortic_arch, instance_of, anatomical_structure).
+stmt(w57330_s370, second_aortic_arch, instance_of, anatomical_structure).
+stmt(w57330_s371, maxillary_arteries, instance_of, anatomical_structure).
+stmt(w57330_s372, stapedial_arteries, instance_of, anatomical_structure).
+stmt(w57330_s373, first_aortic_arch, forms, maxillary_arteries).
+stmt(w57330_s374, second_aortic_arch, forms, stapedial_arteries).
+stmt(w57330_s375, aortic_arch_3, instance_of, anatomical_structure).
+stmt(w57330_s376, aortic_arch_4, instance_of, anatomical_structure).
+stmt(w57330_s377, aortic_arch_5, instance_of, anatomical_structure).
+stmt(w57330_s378, aortic_arch_6, instance_of, anatomical_structure).
+stmt(w57330_s379, human_arterial_system, arises_from, aortic_arch_3).
+stmt(w57330_s380, human_arterial_system, arises_from, aortic_arch_4).
+stmt(w57330_s381, human_arterial_system, arises_from, aortic_arch_6).
+stmt(w57330_s382, aortic_arch_5, regresses, completely).
+stmt(w57330_s383, dorsal_side_of_embryo, instance_of, anatomical_structure).
+stmt(w57330_s384, dorsal_aortae, located_on, dorsal_side_of_embryo).
+stmt(w57330_s385, both_sides_of_embryo, instance_of, concept).
+stmt(w57330_s386, dorsal_aortae, initially_present_on, both_sides_of_embryo).
+stmt(w57330_s387, dorsal_aortae, fuses_to_form, aorta).
+stmt(w57330_s388, dorsal_aortae, branch_count, 30).
+stmt(w57330_s389, intercostal_arteries, instance_of, anatomical_structure).
+stmt(w57330_s390, arteries_of_arms_and_legs, instance_of, anatomical_structure).
+stmt(w57330_s391, lumbar_arteries, instance_of, anatomical_structure).
+stmt(w57330_s392, lateral_sacral_arteries, instance_of, anatomical_structure).
+stmt(w57330_s393, dorsal_aortae, forms, intercostal_arteries).
+stmt(w57330_s394, dorsal_aortae, forms, arteries_of_arms_and_legs).
+stmt(w57330_s395, dorsal_aortae, forms, lumbar_arteries).
+stmt(w57330_s396, dorsal_aortae, forms, lateral_sacral_arteries).
+stmt(w57330_s397, side_branches_of_aorta, instance_of, anatomical_structure).
+stmt(w57330_s398, definitive_renal_arteries, instance_of, anatomical_structure).
+stmt(w57330_s399, suprarenal_arteries, instance_of, anatomical_structure).
+stmt(w57330_s400, gonadal_arteries, instance_of, anatomical_structure).
+stmt(w57330_s401, side_branches_of_aorta, forms, definitive_renal_arteries).
+stmt(w57330_s402, side_branches_of_aorta, forms, suprarenal_arteries).
+stmt(w57330_s403, side_branches_of_aorta, forms, gonadal_arteries).
+stmt(w57330_s404, front_branches_of_aorta, instance_of, anatomical_structure).
+stmt(w57330_s405, vitelline_arteries, instance_of, anatomical_structure).
+stmt(w57330_s406, umbilical_arteries, instance_of, anatomical_structure).
+stmt(w57330_s407, front_branches_of_aorta, has_part, vitelline_arteries).
+stmt(w57330_s408, front_branches_of_aorta, has_part, umbilical_arteries).
+stmt(w57330_s409, celiac_artery, instance_of, anatomical_structure).
+stmt(w57330_s410, superior_mesenteric_artery, instance_of, anatomical_structure).
+stmt(w57330_s411, inferior_mesenteric_artery, instance_of, anatomical_structure).
+stmt(w57330_s412, vitelline_arteries, forms, celiac_artery).
+stmt(w57330_s413, vitelline_arteries, forms, superior_mesenteric_artery).
+stmt(w57330_s414, vitelline_arteries, forms, inferior_mesenteric_artery).
+stmt(w57330_s416, vitelline_arteries, supplies, gastrointestinal_tract).
+stmt(w57330_s417, internal_iliac_arteries, instance_of, anatomical_structure).
+stmt(w57330_s418, umbilical_arteries, forms, internal_iliac_arteries).
+stmt(w57330_s419, vitelline_veins, instance_of, anatomical_structure).
+stmt(w57330_s420, umbilical_veins, instance_of, anatomical_structure).
+stmt(w57330_s421, cardinal_veins, instance_of, anatomical_structure).
+stmt(w57330_s423, human_venous_system, develops_mainly_from, vitelline_veins).
+stmt(w57330_s424, human_venous_system, develops_mainly_from, umbilical_veins).
+stmt(w57330_s425, human_venous_system, develops_mainly_from, cardinal_veins).
+stmt(w57330_s426, vitelline_veins, drains_into, sinus_venosus).
+stmt(w57330_s427, umbilical_veins, drains_into, sinus_venosus).
+stmt(w57330_s428, cardinal_veins, drains_into, sinus_venosus).
+stmt(w57330_s429, pulmonary_circulation, oxygenates, blood).
+stmt(w57330_s430, systemic_circulation, distributes, oxygenated_blood).
+stmt(w57330_s432, systemic_circulation, distributes, water).
+stmt(w57330_s433, systemic_circulation, distributes, nutrient).
+stmt(w57330_s434, lymph, part_of, circulatory_system).
+stmt(w57330_s435, lymph_node, part_of, circulatory_system).
+stmt(w57330_s436, lymphatic_vessel, part_of, circulatory_system).
+stmt(w57330_s437, body_fluid, instance_of, concept).
+stmt(w57330_s438, lymphatic_system, returns, body_fluid).
+stmt(w57330_s439, hematologic_disease, instance_of, disease).
+stmt(w57330_s441, hematologic_disease, affects, blood).
+stmt(w57330_s442, anemia, example_of, hematologic_disease).
+stmt(w57330_s443, lymphatic_disease, instance_of, disease).
+stmt(w57330_s444, lymphatic_disease, affects, lymphatic_system).
+stmt(w57330_s445, cardiovascular_disease, affects, heart).
+stmt(w57330_s446, cardiovascular_disease, affects, blood_vessel).
+stmt(w57330_s447, thoracic_organs, instance_of, anatomical_structure).
+stmt(w57330_s448, cardiothoracic_surgeon, operates_on, thoracic_organs).
+stmt(w57330_s449, vascular_disorder, instance_of, disease).
+stmt(w57330_s450, vascular_surgeon, treats, vascular_disorder).
+stmt(w57330_s451, cardiovascular_disease, definition, "Diseases affecting the cardiovascular system are called cardiovascular disease.").
+stmt(w57330_s452, lifestyle_disease, instance_of, disease).
+stmt(w57330_s453, cardiovascular_disease, described_as, lifestyle_disease).
+stmt(w57330_s457, lifestyle_choices, instance_of, behavior).
+stmt(w57330_s458, lifestyle_disease, related_to, physical_exercise).
+stmt(w57330_s459, lifestyle_disease, related_to, diet).
+stmt(w57330_s460, lifestyle_disease, related_to, smoking).
+stmt(w57330_s461, lifestyle_disease, related_to, lifestyle_choices).
+stmt(w57330_s464, artery_wall, instance_of, anatomical_structure).
+stmt(w57330_s465, atherosclerosis, precursor_of, cardiovascular_disease).
+stmt(w57330_s466, atheromatous_plaque, accumulates_in, artery_wall).
+stmt(w57330_s467, atheromatous_plaque, obstructs, artery).
+stmt(w57330_s468, acute_coronary_syndromes, instance_of, disease).
+stmt(w57330_s469, acute_coronary_syndromes, has_risk_factor, atherosclerosis).
+stmt(w57330_s470, acute_coronary_syndromes, definition, "Diseases that are characterised by a sudden deficit of oxygenated blood to the heart tissue.").
+stmt(w57330_s471, aneurysm, instance_of, disease).
+stmt(w57330_s473, atherosclerosis, associated_with, aneurysm).
+stmt(w57330_s474, atherosclerosis, associated_with, artery_dissection).
+stmt(w57330_s475, artery_dissection, also_known_as, "splitting of arteries").
+stmt(w57330_s477, thrombus, also_known_as, "clot").
+stmt(w57330_s478, cardiovascular_disease, involves, thrombus).
+stmt(w57330_s479, thrombus, originates_in, vein).
+stmt(w57330_s480, thrombus, originates_in, artery).
+stmt(w57330_s482, deep_vein_thrombosis, also_known_as, "Deep venous thrombosis").
+stmt(w57330_s483, leg_veins, instance_of, anatomical_structure).
+stmt(w57330_s484, deep_vein_thrombosis, occurs_in, leg_veins).
+stmt(w57330_s485, thrombus, caused_by, deep_vein_thrombosis).
+stmt(w57330_s486, prolonged_stationary_state, instance_of, behavior).
+stmt(w57330_s487, deep_vein_thrombosis, has_risk_factor, prolonged_stationary_state).
+stmt(w57330_s488, embolisation, instance_of, biological_process).
+stmt(w57330_s489, thrombus, undergoes, embolisation).
+stmt(w57330_s490, embolisation, definition, "Travelling to another location in the body.").
+stmt(w57330_s492, pulmonary_embolism, also_known_as, "pulmonary embolus").
+stmt(w57330_s494, transient_ischemic_attack, also_known_as, "transient ischaemic attack").
+stmt(w57330_s495, pulmonary_embolism, caused_by, embolisation).
+stmt(w57330_s496, transient_ischemic_attack, caused_by, embolisation).
+stmt(w57330_s498, stroke, caused_by, embolisation).
+stmt(w57330_s499, heart_defect, instance_of, disease).
+stmt(w57330_s500, persistent_fetal_circulation, instance_of, disease).
+stmt(w57330_s501, cardiovascular_disease, status, congenital).
+stmt(w57330_s502, heart_defect, status, congenital).
+stmt(w57330_s503, persistent_fetal_circulation, status, congenital).
+stmt(w57330_s504, persistent_fetal_circulation, definition, "Circulatory changes that are supposed to happen after birth do not.").
+stmt(w57330_s505, congenital_change, instance_of, concept).
+stmt(w57330_s506, congenital_change, not_associated_with, disease).
+stmt(w57330_s507, congenital_change, status, anatomical_variation).
+stmt(w57330_s508, cardiovascular_examination, instance_of, procedure).
+stmt(w57330_s509, circulatory_system, evaluated_by, cardiovascular_examination).
+stmt(w57330_s512, pulse, indicates, heart_rate).
+stmt(w57330_s514, sphygmomanometer, measures, blood_pressure).
+stmt(w57330_s517, stethoscope, detects, heart_murmur).
+stmt(w57330_s519, heart_valve_problems, instance_of, disease).
+stmt(w57330_s520, heart_murmur, indicates, heart_valve_problems).
+stmt(w57330_s522, electrical_conduction, instance_of, biological_process).
+stmt(w57330_s523, electrocardiogram, assesses, electrical_conduction).
+stmt(w57330_s524, cannula, instance_of, medical_device).
+stmt(w57330_s525, catheter, instance_of, medical_device).
+stmt(w57330_s526, cannula, inserted_into, artery).
+stmt(w57330_s527, catheter, inserted_into, artery).
+stmt(w57330_s529, pulmonary_wedge_pressures, instance_of, measurement).
+stmt(w57330_s530, catheter, measures, pulse_pressure).
+stmt(w57330_s531, catheter, measures, pulmonary_wedge_pressures).
+stmt(w57330_s532, angiography, instance_of, procedure).
+stmt(w57330_s533, contrast_dye, instance_of, chemical).
+stmt(w57330_s534, arterial_tree, instance_of, anatomical_structure).
+stmt(w57330_s535, angiography, uses, contrast_dye).
+stmt(w57330_s536, arterial_tree, visualised_by, angiography).
+stmt(w57330_s537, coronary_angiography, instance_of, procedure).
+stmt(w57330_s538, coronary_angiography, used_in, heart).
+stmt(w57330_s539, angiography, used_in, brain).
+stmt(w57330_s541, coil, instance_of, medical_device).
+stmt(w57330_s542, arterial_blockage, instance_of, disease).
+stmt(w57330_s543, arterial_narrowing, instance_of, disease).
+stmt(w57330_s544, stent, treats, arterial_blockage).
+stmt(w57330_s545, stent, treats, arterial_narrowing).
+stmt(w57330_s547, coil, manages, bleeding).
+stmt(w57330_s548, mri, instance_of, diagnostic_test).
+stmt(w57330_s549, mri, images, artery).
+stmt(w57330_s550, mri_angiogram, instance_of, diagnostic_test).
+stmt(w57330_s551, mri_angiogram, also_known_as, "MRI angiogram").
+stmt(w57330_s552, ct_pulmonary_angiogram, instance_of, diagnostic_test).
+stmt(w57330_s553, blood_supply_to_lungs, instance_of, biological_process).
+stmt(w57330_s554, ct_pulmonary_angiogram, assesses, blood_supply_to_lungs).
+stmt(w57330_s555, vascular_ultrasonography, instance_of, diagnostic_test).
+stmt(w57330_s556, vascular_disease, instance_of, disease).
+stmt(w57330_s557, vascular_ultrasonography, assesses, vascular_disease).
+stmt(w57330_s560, venous_insufficiency, instance_of, disease).
+stmt(w57330_s561, stenosis, diagnosed_by, vascular_ultrasonography).
+stmt(w57330_s562, thrombosis, diagnosed_by, vascular_ultrasonography).
+stmt(w57330_s563, venous_insufficiency, diagnosed_by, vascular_ultrasonography).
+stmt(w57330_s564, intravascular_ultrasound, instance_of, diagnostic_test).
+stmt(w57330_s565, intravascular_ultrasound, uses, catheter).
+stmt(w57330_s566, cardiothoracic_surgeon, treats, cardiovascular_disease).
+stmt(w57330_s567, cardiopulmonary_bypass, instance_of, medical_device).
+stmt(w57330_s568, patient_blood, instance_of, concept).
+stmt(w57330_s569, cardiopulmonary_bypass, oxygenates, patient_blood).
+stmt(w57330_s570, cardiopulmonary_bypass, circulates, patient_blood).
+stmt(w57330_s571, surgical_procedures_of_circulatory_system, instance_of, procedure).
+stmt(w57330_s572, surgical_procedures_of_circulatory_system, depends_on, cardiopulmonary_bypass).
+stmt(w57330_s574, narrowed_blood_vessel, instance_of, anatomical_structure).
+stmt(w57330_s575, angioplasty, opens, narrowed_blood_vessel).
+stmt(w57330_s578, coronary_artery_bypass_surgery, restores, blood_flow).
+stmt(w57330_s579, coronary_stent, restores, blood_flow).
+stmt(w57330_s582, damaged_heart_valves, instance_of, disease).
+stmt(w57330_s583, heart_valve_repair, treats, damaged_heart_valves).
+stmt(w57330_s584, heart_valve_replacement, treats, damaged_heart_valves).
+stmt(w57330_s585, phlebectomy, instance_of, procedure).
+stmt(w57330_s586, phlebectomy, also_known_as, "vein stripping").
+stmt(w57330_s588, phlebectomy, removes, varicose_veins).
+stmt(w57330_s589, inpatient_setting, instance_of, place).
+stmt(w57330_s590, ambulatory_care_setting, instance_of, place).
+stmt(w57330_s591, cardiovascular_procedures, instance_of, procedure).
+stmt(w57330_s592, cardiovascular_procedures, performed_in, inpatient_setting).
+stmt(w57330_s593, cardiovascular_surgery, instance_of, procedure).
+stmt(w57330_s594, cardiovascular_surgery, ambulatory_care_percent, 28).
+stmt(w57330_s596, closed_circulatory_system, instance_of, biological_process).
+stmt(w57330_s597, closed_circulatory_system, occurs_in, human).
+stmt(w57330_s598, closed_circulatory_system, occurs_in, vertebrate).
+stmt(w57330_s599, open_circulatory_system, occurs_in, invertebrate).
+stmt(w57330_s600, open_circulatory_system, has_part, heart).
+stmt(w57330_s601, diploblastic_animal_phyla, instance_of, organism).
+stmt(w57330_s602, diploblastic_animal_phyla, lacks, circulatory_system).
+stmt(w57330_s603, animals_with_closed_blood_circulation, instance_of, organism).
+stmt(w57330_s604, lymphatic_system, found_in, animals_with_closed_blood_circulation).
+stmt(w57330_s605, lymphatic_system, status, open).
+stmt(w57330_s606, blood_vascular_system, instance_of, anatomical_structure).
+stmt(w57330_s607, triploblast_ancestor, instance_of, organism).
+stmt(w57330_s608, blood_vascular_system, appeared_years_ago, 600000000).
+stmt(w57330_s610, ancestral_vertebrate, instance_of, organism).
+stmt(w57330_s611, endothelium, appeared_years_ago, 540000000).
+stmt(w57330_s613, hemocoel, also_known_as, "haemocoel").
+stmt(w57330_s614, hemolymph, also_known_as, "haemolymph").
+stmt(w57330_s615, hemolymph, bathes, organ).
+stmt(w57330_s616, hemolymph, lacks_distinction_between, blood).
+stmt(w57330_s618, hemolymph_movement, instance_of, biological_process).
+stmt(w57330_s619, locomotion, enables, hemolymph_movement).
+stmt(w57330_s620, diverting_flow, instance_of, biological_process).
+stmt(w57330_s621, locomotion, limited_in, diverting_flow).
+stmt(w57330_s622, ostia, instance_of, anatomical_structure).
+stmt(w57330_s623, hemolymph, drawn_back_to, heart).
+stmt(w57330_s624, hemolymph, fills, hemocoel).
+stmt(w57330_s625, all_cells, instance_of, cell_type).
+stmt(w57330_s626, hemolymph, surrounds, all_cells).
+stmt(w57330_s627, inorganic_salts, instance_of, chemical).
+stmt(w57330_s628, organic_compounds, instance_of, chemical).
+stmt(w57330_s634, carbohydrates, instance_of, chemical).
+stmt(w57330_s635, lipids, instance_of, chemical).
+stmt(w57330_s636, hemolymph, made_of, water).
+stmt(w57330_s637, hemolymph, made_of, inorganic_salts).
+stmt(w57330_s638, hemolymph, made_of, organic_compounds).
+stmt(w57330_s639, inorganic_salts, mostly_include, sodium).
+stmt(w57330_s640, inorganic_salts, mostly_include, chloride).
+stmt(w57330_s641, inorganic_salts, mostly_include, potassium).
+stmt(w57330_s642, inorganic_salts, mostly_include, magnesium).
+stmt(w57330_s643, inorganic_salts, mostly_include, calcium).
+stmt(w57330_s644, organic_compounds, mostly_include, carbohydrates).
+stmt(w57330_s645, organic_compounds, mostly_include, protein).
+stmt(w57330_s646, organic_compounds, mostly_include, lipids).
+stmt(w57330_s647, hemocyanin, instance_of, protein).
+stmt(w57330_s648, hemocyanin, transports, oxygen).
+stmt(w57330_s649, hemocyte, instance_of, cell_type).
+stmt(w57330_s650, hemocyte, located_in, hemolymph).
+stmt(w57330_s651, arthropod_immune_system, instance_of, anatomical_structure).
+stmt(w57330_s652, hemocyte, role_in, arthropod_immune_system).
+stmt(w57330_s653, annelid, instance_of, organism).
+stmt(w57330_s657, octopus, instance_of, organism).
+stmt(w57330_s663, crocodilian, instance_of, organism).
+stmt(w57330_s664, earthworm, example_of, annelid).
+stmt(w57330_s665, squid, example_of, cephalopod).
+stmt(w57330_s666, octopus, example_of, cephalopod).
+stmt(w57330_s667, closed_circulatory_system, occurs_in, annelid).
+stmt(w57330_s668, closed_circulatory_system, occurs_in, cephalopod).
+stmt(w57330_s669, blood, located_in, heart_chambers).
+stmt(w57330_s670, blood, located_in, blood_vessel).
+stmt(w57330_s671, closed_circulatory_system, directs, blood).
+stmt(w57330_s672, fish_circulatory_system, instance_of, biological_process).
+stmt(w57330_s673, fish_circulatory_system, circuit_count, 1).
+stmt(w57330_s674, gill_capillaries, instance_of, anatomical_structure).
+stmt(w57330_s675, fish_circulatory_system, pumps_through, gill_capillaries).
+stmt(w57330_s676, fish_circulatory_system, also_known_as, "single cycle circulation").
+stmt(w57330_s678, fish_heart, chamber_count, 2).
+stmt(w57330_s679, single_pump, instance_of, concept).
+stmt(w57330_s680, fish_heart, acts_as, single_pump).
+stmt(w57330_s681, amphibian_circulatory_system, instance_of, biological_process).
+stmt(w57330_s682, double_circulatory_system, instance_of, biological_process).
+stmt(w57330_s683, amphibian_circulatory_system, status, double_circulatory_system).
+stmt(w57330_s684, reptile_circulatory_system, instance_of, biological_process).
+stmt(w57330_s685, reptile_circulatory_system, status, double_circulatory_system).
+stmt(w57330_s686, amphibian_heart, instance_of, anatomical_structure).
+stmt(w57330_s687, amphibian_heart, chamber_count, 3).
+stmt(w57330_s688, two_pumps, instance_of, concept).
+stmt(w57330_s689, amphibian_heart, not_completely_separated_into, two_pumps).
+stmt(w57330_s690, reptile_heart, instance_of, anatomical_structure).
+stmt(w57330_s692, reptile_heart, has_part, ventricular_septum).
+stmt(w57330_s693, ventricular_septum, status, incomplete).
+stmt(w57330_s694, pulmonary_artery_sphincter, instance_of, anatomical_structure).
+stmt(w57330_s695, pulmonary_artery, has_part, pulmonary_artery_sphincter).
+stmt(w57330_s696, second_possible_route, instance_of, biological_process).
+stmt(w57330_s697, pulmonary_artery_sphincter, diverts_blood_flow, second_possible_route).
+stmt(w57330_s698, second_possible_route, bypasses, lung).
+stmt(w57330_s699, incomplete_ventricular_septum, instance_of, anatomical_structure).
+stmt(w57330_s700, second_possible_route, passes_through, incomplete_ventricular_septum).
+stmt(w57330_s701, second_possible_route, exits_through, aorta).
+stmt(w57330_s702, second_possible_route, flows_from, capillary).
+stmt(w57330_s703, body_temperature_regulation, instance_of, biological_process).
+stmt(w57330_s704, second_possible_route, useful_for, body_temperature_regulation).
+stmt(w57330_s705, ectothermic_animal, instance_of, organism).
+stmt(w57330_s706, reptile, status, ectothermic).
+stmt(w57330_s707, mammal, heart_chamber_count, 4).
+stmt(w57330_s708, bird, heart_chamber_count, 4).
+stmt(w57330_s709, crocodilian, heart_chamber_count, 4).
+stmt(w57330_s710, mammal, heart_separation, complete).
+stmt(w57330_s711, bird, heart_separation, complete).
+stmt(w57330_s712, crocodilian, heart_separation, complete).
+stmt(w57330_s713, bird_crocodilian_four_chambered_heart, instance_of, anatomical_structure).
+stmt(w57330_s714, mammal_four_chambered_heart, instance_of, anatomical_structure).
+stmt(w57330_s715, bird_crocodilian_four_chambered_heart, evolved_independently_from, mammal_four_chambered_heart).
+stmt(w57330_s716, repressurization_of_blood, instance_of, biological_process).
+stmt(w57330_s717, double_circulatory_system, permits, repressurization_of_blood).
+stmt(w57330_s718, oxygen_delivery, instance_of, biological_process).
+stmt(w57330_s719, double_circulatory_system, speeds_up, oxygen_delivery).
+stmt(w57330_s721, circulatory_system, absent_in, flatworm).
+stmt(w57330_s722, flatworm_body_cavity, instance_of, anatomical_structure).
+stmt(w57330_s723, flatworm_body_cavity, lacks, lining).
+stmt(w57330_s724, flatworm_body_cavity, lacks, enclosed_fluid).
+stmt(w57330_s725, muscular_pharynx, instance_of, anatomical_structure).
+stmt(w57330_s726, branched_digestive_system, instance_of, anatomical_structure).
+stmt(w57330_s727, flatworm, has_part, muscular_pharynx).
+stmt(w57330_s728, muscular_pharynx, leads_to, branched_digestive_system).
+stmt(w57330_s729, direct_diffusion_of_nutrients, instance_of, biological_process).
+stmt(w57330_s730, branched_digestive_system, enables, direct_diffusion_of_nutrients).
+stmt(w57330_s731, flatworm, shape, dorso_ventrally_flattened).
+stmt(w57330_s732, flatworm_body_shape, instance_of, concept).
+stmt(w57330_s733, flatworm_body_shape, restricts_cell_distance_to, digestive_system).
+stmt(w57330_s734, flatworm_cells, instance_of, cell_type).
+stmt(w57330_s735, oxygen, diffuses_into, flatworm_cells).
+stmt(w57330_s736, carbon_dioxide, diffuses_out_of, flatworm_cells).
+stmt(w57330_s737, flatworm_cell, instance_of, cell_type).
+stmt(w57330_s738, flatworm_cell, receives, nutrient).
+stmt(w57330_s739, flatworm_cell, receives, water).
+stmt(w57330_s740, flatworm_cell, receives, oxygen).
+stmt(w57330_s742, gastrovascular_cavity, instance_of, anatomical_structure).
+stmt(w57330_s743, jellyfish, has_part, gastrovascular_cavity).
+stmt(w57330_s744, gastrovascular_cavity, acts_as, digestion).
+stmt(w57330_s745, gastrovascular_cavity, acts_as, circulation).
+stmt(w57330_s746, gastrovascular_cavity, branching_extent, extensive).
+stmt(w57330_s747, bodily_fluids, instance_of, concept).
+stmt(w57330_s748, gastrovascular_cavity, allows_reach_of, bodily_fluids).
+stmt(w57330_s750, ebers_papyrus, description, "an ancient Egyptian medical papyrus containing over 700 prescriptions and remedies, both physical and spiritual").
+stmt(w57330_s751, ebers_papyrus, earliest_writings_on, circulatory_system).
+stmt(w57330_s752, ebers_papyrus, century_bce, 16).
+stmt(w57330_s754, heart_artery_connection, instance_of, concept).
+stmt(w57330_s755, ebers_papyrus, acknowledges, heart_artery_connection).
+stmt(w57330_s757, air, enters_through, mouth).
+stmt(w57330_s758, air, travels_to, lung).
+stmt(w57330_s759, air, travels_to, heart).
+stmt(w57330_s760, air, travels_to, every_member).
+stmt(w57330_s761, ancient_egyptians_concept_of_circulatory_system, instance_of, concept).
+stmt(w57330_s762, ancient_egyptians_concept_of_circulatory_system, status, partially_correct).
+stmt(w57330_s764, sushruta, century_bce, 6).
+stmt(w57330_s765, sushruta, occupation, ayurvedic_physician).
+stmt(w57330_s766, dwivedi_and_dwivedi_2007, instance_of, publication).
+stmt(w57330_s767, artery, described_by, sushruta).
+stmt(w57330_s769, timaeus, instance_of, publication).
+stmt(w57330_s770, timaeus, written_by, plato).
+stmt(w57330_s771, plato, argued, blood_circulation_according_to_element_motion).
+stmt(w57330_s772, plato, did_not_place_much_importance_in, heart).
+stmt(w57330_s773, heart_valves, instance_of, anatomical_structure).
+stmt(w57330_s775, hippocratic_school_physician, instance_of, person).
+stmt(w57330_s776, heart_valves, discovered_by, hippocratic_school_physician).
+stmt(w57330_s777, blood, accumulates_in, vein).
+stmt(w57330_s778, ancient_anatomists, instance_of, population_group).
+stmt(w57330_s779, ancient_anatomists, assumed_arteries_filled_with, air).
+stmt(w57330_s780, ancient_anatomists, assumed_arteries_transport, air).
+stmt(w57330_s781, herophilus, instance_of, person).
+stmt(w57330_s782, herophilus, distinguished, veins).
+stmt(w57330_s783, herophilus, attributed_pulse_to, arteries).
+stmt(w57330_s785, erasistratus, observed, cut_arteries_bleed).
+stmt(w57330_s786, air_escape, instance_of, biological_process).
+stmt(w57330_s787, erasistratus, ascribed_bleeding_to, air_escape).
+stmt(w57330_s788, capillary, proposed_by, erasistratus).
+stmt(w57330_s790, galen, knew, blood_vessels_carry_blood).
+stmt(w57330_s791, venous_blood, instance_of, concept).
+stmt(w57330_s792, arterial_blood, instance_of, concept).
+stmt(w57330_s793, chyle, instance_of, concept).
+stmt(w57330_s794, pneuma, instance_of, concept).
+stmt(w57330_s795, galen, identified, venous_blood).
+stmt(w57330_s796, galen, identified, arterial_blood).
+stmt(w57330_s797, venous_blood, differs_from, arterial_blood).
+stmt(w57330_s798, venous_blood, produced_in, liver).
+stmt(w57330_s799, venous_blood, provides, growth_and_energy).
+stmt(w57330_s800, arterial_blood, contains, pneuma).
+stmt(w57330_s801, arterial_blood, provides, vitality).
+stmt(w57330_s802, arterial_blood, originated_in, heart).
+stmt(w57330_s803, blood, flowed_from_creating_organs_to, body_parts).
+stmt(w57330_s804, galen, believed, heart_did_not_pump_blood).
+stmt(w57330_s805, arterial_blood, created_by, venous_blood).
+stmt(w57330_s806, air, passed_from_lungs_to, left_side_of_heart).
+stmt(w57330_s807, sooty_vapors, instance_of, concept).
+stmt(w57330_s808, sooty_vapors, made_from, arterial_blood).
+stmt(w57330_s809, sooty_vapors, passed_to, lung).
+stmt(w57330_s810, congenital, instance_of, concept).
+stmt(w57330_s811, complete, instance_of, concept).
+stmt(w57330_s812, vascular_system, instance_of, anatomical_structure).
+stmt(w57330_s813, open, instance_of, concept).
+stmt(w57330_s814, closed, instance_of, concept).
+stmt(w57330_s816, decreases, instance_of, concept).
+stmt(w57330_s817, increases, instance_of, concept).
+stmt(w57330_s818, completely, instance_of, concept).
+stmt(w57330_s821, incomplete, instance_of, concept).
+stmt(w57330_s822, ectothermic, instance_of, concept).
+stmt(w57330_s823, lining, instance_of, anatomical_structure).
+stmt(w57330_s824, enclosed_fluid, instance_of, concept).
+stmt(w57330_s825, dorso_ventrally_flattened, instance_of, concept).
+stmt(w57330_s827, circulation, instance_of, biological_process).
+stmt(w57330_s828, extensive, instance_of, concept).
+stmt(w57330_s830, every_member, instance_of, concept).
+stmt(w57330_s831, partially_correct, instance_of, concept).
+stmt(w57330_s832, ayurvedic_physician, instance_of, population_group).
+stmt(w57330_s833, blood_circulation_according_to_element_motion, instance_of, concept).
+stmt(w57330_s834, veins, instance_of, anatomical_structure).
+stmt(w57330_s835, arteries, instance_of, anatomical_structure).
+stmt(w57330_s836, cut_arteries_bleed, instance_of, event).
+stmt(w57330_s837, blood_vessels_carry_blood, instance_of, concept).
+stmt(w57330_s838, growth_and_energy, instance_of, concept).
+stmt(w57330_s839, vitality, instance_of, concept).
+stmt(w57330_s840, body_parts, instance_of, anatomical_structure).
+stmt(w57330_s841, heart_did_not_pump_blood, instance_of, concept).
+stmt(w57330_s842, left_side_of_heart, instance_of, anatomical_structure).
+stmt(w57330_s843, ebers_papyrus, prescription_count, 700).
+stmt(w57330_s845, persian_physician, instance_of, population_group).
+stmt(w57330_s846, canon_of_medicine, instance_of, publication).
+stmt(w57330_s847, treatise_on_pulse, instance_of, publication).
+stmt(w57330_s848, ventricular_septum_hole, instance_of, concept).
+stmt(w57330_s850, valvular_function, instance_of, biological_process).
+stmt(w57330_s851, blood_circulation_vision, instance_of, concept).
+stmt(w57330_s852, pulse_explanation, instance_of, concept).
+stmt(w57330_s853, expansion, instance_of, biological_process).
+stmt(w57330_s854, contraction, instance_of, biological_process).
+stmt(w57330_s855, canon_of_medicine, written_by, avicenna).
+stmt(w57330_s856, avicenna, occupation, persian_physician).
+stmt(w57330_s857, avicenna, accepted, ventricular_septum_hole).
+stmt(w57330_s858, avicenna, wrote_correctly_on, cardiac_cycle).
+stmt(w57330_s859, avicenna, wrote_correctly_on, valvular_function).
+stmt(w57330_s860, avicenna, had_vision_of, blood_circulation_vision).
+stmt(w57330_s861, avicenna, refined, galen_pulse_theory).
+stmt(w57330_s862, galen_pulse_theory, instance_of, concept).
+stmt(w57330_s863, avicenna, provided_first_correct_explanation_of, pulsation).
+stmt(w57330_s864, pulse_explanation, movements_per_beat, 2).
+stmt(w57330_s865, pulse_explanation, pauses_per_beat, 2).
+stmt(w57330_s866, pulse, has_part, expansion).
+stmt(w57330_s867, pulse, has_part, contraction).
+stmt(w57330_s869, arabian_physician, instance_of, population_group).
+stmt(w57330_s870, commentary_on_anatomy_in_avicennas_canon, instance_of, publication).
+stmt(w57330_s871, vital_spirit, instance_of, concept).
+stmt(w57330_s872, right_heart_chamber, instance_of, anatomical_structure).
+stmt(w57330_s873, left_heart_chamber, instance_of, anatomical_structure).
+stmt(w57330_s874, direct_pathway_between_heart_chambers, instance_of, concept).
+stmt(w57330_s875, manafidh, instance_of, concept).
+stmt(w57330_s876, ibn_al_nafis, occupation, arabian_physician).
+stmt(w57330_s877, pulmonary_circulation, described_by, ibn_al_nafis).
+stmt(w57330_s878, ibn_al_nafis, believed, vital_spirit).
+stmt(w57330_s879, commentary_on_anatomy_in_avicennas_canon, written_by, ibn_al_nafis).
+stmt(w57330_s880, right_heart_chamber, must_arrive_at, left_heart_chamber).
+stmt(w57330_s881, direct_pathway_between_heart_chambers, status, does_not_exist).
+stmt(w57330_s882, heart_septum, status, not_perforated).
+stmt(w57330_s883, blood, passes_through, pulmonary_artery).
+stmt(w57330_s884, blood, mingles_with, air).
+stmt(w57330_s885, blood, passes_through, pulmonary_vein).
+stmt(w57330_s886, vital_spirit, formed_in, left_heart_chamber).
+stmt(w57330_s887, manafidh, also_known_as, "small communications or pores").
+stmt(w57330_s888, manafidh, located_between, pulmonary_artery).
+stmt(w57330_s889, manafidh, predicted_capillary_system_by_years, 400).
+stmt(w57330_s890, ibn_al_nafis_theory, instance_of, concept).
+stmt(w57330_s891, ibn_al_nafis_theory, confined_to, blood_transit_in_lungs).
+stmt(w57330_s892, blood_transit_in_lungs, instance_of, biological_process).
+stmt(w57330_s894, manuscript_of_paris, instance_of, publication).
+stmt(w57330_s896, theological_treatise, instance_of, publication).
+stmt(w57330_s897, religious_authorities, instance_of, organization).
+stmt(w57330_s898, michael_servetus, first_european_to_describe, pulmonary_circulation).
+stmt(w57330_s899, michael_servetus, described_in, manuscript_of_paris).
+stmt(w57330_s900, michael_servetus, published_description_in, christianismi_restitutio).
+stmt(w57330_s901, christianismi_restitutio, subclass_of, theological_treatise).
+stmt(w57330_s902, christianismi_restitutio, surviving_copies_count, 3).
+stmt(w57330_s903, christianismi_restitutio, published_year, 1553).
+stmt(w57330_s904, christianismi_restitutio, status, burned).
+stmt(w57330_s905, realdo_colombo, instance_of, person).
+stmt(w57330_s906, padua, instance_of, place).
+stmt(w57330_s907, pulmonary_circulation, discovered_by, realdo_colombo).
+stmt(w57330_s908, vesalius, succeeded_by, realdo_colombo).
+stmt(w57330_s909, vesalius, instance_of, person).
+stmt(w57330_s911, english_physician, instance_of, population_group).
+stmt(w57330_s912, hieronymus_fabricius, instance_of, person).
+stmt(w57330_s913, exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, instance_of, publication).
+stmt(w57330_s914, venous_and_arterial_connection, instance_of, concept).
+stmt(w57330_s915, continuous_blood_circulation, instance_of, biological_process).
+stmt(w57330_s916, william_harvey, occupation, english_physician).
+stmt(w57330_s917, william_harvey, student_of, hieronymus_fabricius).
+stmt(w57330_s918, valves_of_veins, described_by, hieronymus_fabricius).
+stmt(w57330_s919, sequence_of_experiments, performed_by, william_harvey).
+stmt(w57330_s920, exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, published_by, william_harvey).
+stmt(w57330_s921, exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, demonstrated, venous_and_arterial_connection).
+stmt(w57330_s922, continuous_blood_circulation, caused_by, heartbeat).
+stmt(w57330_s923, william_harvey_argument, differs_from, ibn_al_nafis_theory).
+stmt(w57330_s924, william_harvey_argument, instance_of, concept).
+stmt(w57330_s925, exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, convinced, medical_world).
+stmt(w57330_s926, medical_world, instance_of, population_group).
+stmt(w57330_s927, william_harvey, did_not_identify, capillary_system).
+stmt(w57330_s928, marcello_malpighi, instance_of, person).
+stmt(w57330_s929, capillary_system, discovered_by, marcello_malpighi).
+stmt(w57330_s930, capillary_system, instance_of, anatomical_structure).
+stmt(w57330_s931, pulsation, instance_of, biological_process).
+stmt(w57330_s932, heart_septum, instance_of, anatomical_structure).
+stmt(w57330_s933, not_perforated, instance_of, concept).
+stmt(w57330_s934, valves_of_veins, instance_of, anatomical_structure).
+stmt(w57330_s935, sequence_of_experiments, instance_of, study).
+stmt(w57330_s937, does_not_exist, instance_of, concept).
+stmt(w57330_s938, burned, instance_of, concept).
 stmt(w62750956_s2, covid_19_pandemic, name, "COVID-19 pandemic").
 stmt(w62750956_s3, covid_19_pandemic, also_known_as, "coronavirus pandemic").
 stmt(w62750956_s4, covid_19_pandemic, also_known_as, coronavirus_pandemic).
@@ -69797,7 +70634,6 @@ stmt(w62750956_s1134, iran, outbreaks_traced_count, 10).
 stmt(w62750956_s1135, iran, confirmed_case_count, 388).
 stmt(w62750956_s1136, iranian_parliament, instance_of, organization).
 stmt(w62750956_s1137, iranian_parliament, status, closed).
-stmt(w62750956_s1138, closed, instance_of, concept).
 stmt(w62750956_s1139, iranian_parliament, infected_members_count, 23).
 stmt(w62750956_s1140, iran, deaths_count, 12).
 stmt(w62750956_s1141, iran, daily_deaths_count, 400).
@@ -72631,7 +73467,6 @@ stmt(w8221_s272, department_of_bioethics_nih, part_of, national_institutes_of_he
 stmt(w8221_s274, brain_death, disadvantage, "By the late 1990s, the equation of brain death with death of the human being was increasingly challenged by scholars, based on evidence of the biological functioning of correctly diagnosed brain-dead patients maintained on mechanical ventilation for substantial periods.").
 stmt(w8221_s275, brain_dead_patient_on_mechanical_ventilation, instance_of, population_group).
 stmt(w8221_s276, brain_dead_patient_on_mechanical_ventilation, maintained_ability, circulation).
-stmt(w8221_s277, circulation, instance_of, biological_process).
 stmt(w8221_s278, brain_dead_patient_on_mechanical_ventilation, maintained_ability, respiration).
 stmt(w8221_s280, brain_dead_patient_on_mechanical_ventilation, maintained_ability, thermoregulation).
 stmt(w8221_s282, brain_dead_patient_on_mechanical_ventilation, maintained_ability, excretion).
@@ -75412,6 +76247,7 @@ wikidata(acupressure, "Q3033223").
 wikidata(acupuncture, "Q121713").
 wikidata(acute_bronchitis, "Q1900400").
 wikidata(acute_coronary_syndrome, "Q266018").
+wikidata(acute_coronary_syndromes, "Q266018").
 wikidata(acute_decompensated_heart_failure, "Q4677930").
 wikidata(acute_disseminated_encephalomyelitis, "Q424242").
 wikidata(acute_fatty_liver_of_pregnancy, "Q4677929").
@@ -75695,6 +76531,7 @@ wikidata(anemia_of_prematurity, "Q4761649").
 wikidata(anesthesia, "Q131130").
 wikidata(anesthetic, "Q4990531").
 wikidata(aneuploidy, "Q529622").
+wikidata(aneurysm, "Q189389").
 wikidata(angelman_syndrome, "Q535364").
 wikidata(anger, "Q79871").
 wikidata(angina, "Q180762").
@@ -75726,6 +76563,7 @@ wikidata(ankle, "Q168002").
 wikidata(ankle_brachial_index, "Q1667879").
 wikidata(ankylosing_spondylitis, "Q52849").
 wikidata(anne_of_austria, "Q151209").
+wikidata(annelid, "Q25522").
 wikidata(anopheles, "Q158597").
 wikidata(anorexia, "Q131749").
 wikidata(anorexia_nervosa, "Q131749").
@@ -75807,6 +76645,7 @@ wikidata(aokigahara, "Q615767").
 wikidata(aorta, "Q101004").
 wikidata(aortic_aneurysm, "Q616003").
 wikidata(aortic_arch, "Q616032").
+wikidata(aortic_arches, "Q3496540").
 wikidata(aortic_body, "Q4778753").
 wikidata(aortic_dissection, "Q594660").
 wikidata(aortic_nerve, "Q105038554").
@@ -75878,6 +76717,8 @@ wikidata(artemisinin, "Q426921").
 wikidata(arterial_blood, "Q618362").
 wikidata(arterial_blood_gas_test, "Q648497").
 wikidata(arterial_stiffness, "Q4797538").
+wikidata(arterial_tree, "Q3623006").
+wikidata(arteries, "Q9655").
 wikidata(arteriole, "Q501908").
 wikidata(arteriosclerosis, "Q184559").
 wikidata(arteriovenous_fistula, "Q707837").
@@ -76306,6 +77147,7 @@ wikidata(bmb_101, "Q131160945").
 wikidata(bobby_sands, "Q121615").
 wikidata(bobcat, "Q131907").
 wikidata(bodily_fluid, "Q1058795").
+wikidata(bodily_fluids, "Q1058795").
 wikidata(body_cavity, "Q629138").
 wikidata(body_composition, "Q4116368").
 wikidata(body_dysmorphic_disorder, "Q844590").
@@ -76316,6 +77158,7 @@ wikidata(body_mass_index, "Q131191").
 wikidata(body_piercing, "Q157943").
 wikidata(body_shape, "Q1072278").
 wikidata(body_surface_area, "Q1796666").
+wikidata(body_temperature_regulation, "Q190259").
 wikidata(body_weight, "Q620876").
 wikidata(bologna, "Q1891").
 wikidata(bonaire, "Q25396").
@@ -76364,6 +77207,7 @@ wikidata(bradycardia, "Q217111").
 wikidata(brain, "Q492038").
 wikidata(brain_abscess, "Q141440").
 wikidata(brain_cancer, "Q233309").
+wikidata(brain_cells, "Q3243699").
 wikidata(brain_damage, "Q720026").
 wikidata(brain_death, "Q223867").
 wikidata(brain_derived_neurotrophic_factor, "Q123045").
@@ -76426,6 +77270,8 @@ wikidata(broken_heart, "Q1369657").
 wikidata(bromazepam, "Q422435").
 wikidata(brome_mosaic_virus, "Q4163153").
 wikidata(bromide, "Q422423").
+wikidata(bronchi, "Q181602").
+wikidata(bronchial_circulation, "Q19596206").
 wikidata(bronchial_thermoplasty, "Q4973817").
 wikidata(bronchiectasis, "Q32778").
 wikidata(bronchiolitis, "Q424227").
@@ -76534,6 +77380,7 @@ wikidata(cannabidiol, "Q422917").
 wikidata(cannabinoid, "Q422936").
 wikidata(cannabis, "Q79817").
 wikidata(cannabis_smoking, "Q1310896").
+wikidata(cannula, "Q2125439").
 wikidata(cape_town, "Q5465").
 wikidata(capecitabine, "Q420207").
 wikidata(capgras_syndrome, "Q838018").
@@ -76555,6 +77402,7 @@ wikidata(carbapenem, "Q410897").
 wikidata(carbenicillin, "Q1050019").
 wikidata(carbohydrate, "Q11358").
 wikidata(carbohydrate_deficient_transferrin, "Q408992").
+wikidata(carbohydrates, "Q11358").
 wikidata(carbon, "Q623").
 wikidata(carbon_dioxide, "Q1997").
 wikidata(carbon_fixation, "Q901921").
@@ -76591,13 +77439,16 @@ wikidata(cardiology, "Q10379").
 wikidata(cardiomegaly, "Q1729124").
 wikidata(cardiomyopathy, "Q847583").
 wikidata(cardioprotection, "Q25325349").
+wikidata(cardiopulmonary_bypass, "Q552304").
 wikidata(cardiopulmonary_resuscitation, "Q185325").
 wikidata(cardiorespiratory_fitness, "Q5038720").
 wikidata(cardiothoracic_surgery, "Q2964004").
 wikidata(cardiotoxicity, "Q2118956").
 wikidata(cardiovascular_centre, "Q5038733").
 wikidata(cardiovascular_disease, "Q389735").
+wikidata(cardiovascular_examination, "Q3061742").
 wikidata(cardiovascular_fitness, "Q3054053").
+wikidata(cardiovascular_surgery, "Q235007").
 wikidata(cardioversion, "Q1729126").
 wikidata(caregiver, "Q553079").
 wikidata(caregiver_burden, "Q25053589").
@@ -76637,6 +77488,7 @@ wikidata(catatonic_depression, "Q129811907").
 wikidata(catechism_of_the_catholic_church, "Q75561").
 wikidata(catecholamine, "Q271663").
 wikidata(catecholaminergic_polymorphic_ventricular_tachycardia, "Q1649897").
+wikidata(catheter, "Q652297").
 wikidata(catheter_ablation, "Q436572").
 wikidata(catholic_church, "Q9592").
 wikidata(cats, "Q146").
@@ -76655,6 +77507,7 @@ wikidata(cefalexin, "Q411417").
 wikidata(cefotaxime, "Q417968").
 wikidata(ceftriaxone, "Q421713").
 wikidata(celecoxib, "Q408801").
+wikidata(celiac_artery, "Q519368").
 wikidata(celiac_disease, "Q11088").
 wikidata(cell_adhesion, "Q187640").
 wikidata(cell_biology, "Q7141").
@@ -76713,6 +77566,7 @@ wikidata(cerebral_angiography, "Q5064095").
 wikidata(cerebral_aqueduct, "Q623016").
 wikidata(cerebral_arteriovenous_malformation, "Q191570").
 wikidata(cerebral_atherosclerosis, "Q17083190").
+wikidata(cerebral_circulation, "Q551860").
 wikidata(cerebral_contusion, "Q591639").
 wikidata(cerebral_cortex, "Q75839").
 wikidata(cerebral_edema, "Q979168").
@@ -76889,6 +77743,7 @@ wikidata(chronic_pancreatitis, "Q1996053").
 wikidata(chronic_stress, "Q3305232").
 wikidata(chronic_traumatic_encephalopathy, "Q5114004").
 wikidata(chushingura, "Q683379").
+wikidata(chyle, "Q509244").
 wikidata(chyme, "Q945611").
 wikidata(cicero, "Q1541").
 wikidata(cigar, "Q1576").
@@ -77035,6 +77890,7 @@ wikidata(colorectal_polyp, "Q1209892").
 wikidata(colostomy, "Q595453").
 wikidata(columbian_exchange, "Q767253").
 wikidata(coma, "Q159557").
+wikidata(comb_jelly, "Q102778").
 wikidata(combination_therapy, "Q1304270").
 wikidata(combined_hyperlipidemia, "Q5150905").
 wikidata(combined_oral_contraceptive_pill, "Q817281").
@@ -77976,6 +78832,7 @@ wikidata(exemestane, "Q418819").
 wikidata(exercise_capacity, "Q71129391").
 wikidata(exercise_intolerance, "Q5420062").
 wikidata(exercise_mimetic, "Q123916126").
+wikidata(exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, "Q5232968").
 wikidata(exhalation, "Q2197000").
 wikidata(exophthalmos, "Q684383").
 wikidata(exorcism, "Q172663").
@@ -78328,6 +79185,7 @@ wikidata(ganser_syndrome, "Q911160").
 wikidata(gardasil, "Q2643555").
 wikidata(gardner_syndrome, "Q1702335").
 wikidata(garlic, "Q23400").
+wikidata(gas, "Q11432").
 wikidata(gas_exchange, "Q1146120").
 wikidata(gas_gangrene, "Q1495085").
 wikidata(gastric_acid, "Q846270").
@@ -78349,6 +79207,7 @@ wikidata(gastrointestinal_tract, "Q11829360").
 wikidata(gastroparesis, "Q943897").
 wikidata(gastroscopy, "Q938957").
 wikidata(gastrostomy, "Q1495687").
+wikidata(gastrovascular_cavity, "Q2626260").
 wikidata(gates_foundation, "Q655286").
 wikidata(gdp, "Q12638").
 wikidata(gefitinib, "Q417824").
@@ -78663,6 +79522,7 @@ wikidata(heart, "Q1072").
 wikidata(heart_block, "Q1361515").
 wikidata(heart_cancer, "Q2030989").
 wikidata(heart_contraction, "Q5165683").
+wikidata(heart_defect, "Q939364").
 wikidata(heart_development, "Q471817").
 wikidata(heart_failure, "Q181754").
 wikidata(heart_failure_with_preserved_ejection_fraction, "Q3799239").
@@ -78675,6 +79535,7 @@ wikidata(heart_transplantation, "Q643396").
 wikidata(heart_valve, "Q215620").
 wikidata(heart_valve_disease, "Q1130519").
 wikidata(heart_valve_repair, "Q5692514").
+wikidata(heart_valves, "Q215620").
 wikidata(heartburn, "Q537297").
 wikidata(heat, "Q44432").
 wikidata(heat_and_moisture_exchanger, "Q5693245").
@@ -78695,6 +79556,7 @@ wikidata(helminthiasis, "Q578994").
 wikidata(hemagglutinin, "Q19161").
 wikidata(hematemesis, "Q1570161").
 wikidata(hematocrit, "Q111146").
+wikidata(hematologic_disease, "Q1963588").
 wikidata(hematology, "Q103824").
 wikidata(hematology_analyzer, "Q4064743").
 wikidata(hematoma, "Q468787").
@@ -78706,11 +79568,13 @@ wikidata(hemichordate, "Q174301").
 wikidata(hemiplegia, "Q2291130").
 wikidata(hemiplegic_migraine, "Q30587719").
 wikidata(hemispatial_neglect, "Q152289").
+wikidata(hemocyanin, "Q407688").
 wikidata(hemocytometer, "Q247170").
 wikidata(hemodialysis, "Q391744").
 wikidata(hemoglobin, "Q43041").
 wikidata(hemoglobinopathy, "Q1642147").
 wikidata(hemoglobinuria, "Q1553850").
+wikidata(hemolymph, "Q485675").
 wikidata(hemolysis, "Q471706").
 wikidata(hemolytic_anemia, "Q1145668").
 wikidata(hemolytic_disease_of_the_newborn, "Q743545").
@@ -78732,6 +79596,7 @@ wikidata(hepadnaviridae, "Q1356878").
 wikidata(heparin, "Q190016").
 wikidata(heparin_induced_thrombocytopenia, "Q1598365").
 wikidata(hepatic_encephalopathy, "Q642548").
+wikidata(hepatic_portal_vein, "Q464543").
 wikidata(hepatic_stellate_cell, "Q1997459").
 wikidata(hepatic_vein, "Q1578686").
 wikidata(hepatitis, "Q131742").
@@ -78760,6 +79625,7 @@ wikidata(hereditary_elliptocytosis, "Q2298020").
 wikidata(hereditary_spherocytosis, "Q541244").
 wikidata(hermann_nothnagel, "Q73361").
 wikidata(heroin, "Q60168").
+wikidata(herophilus, "Q312500").
 wikidata(herpes_simplex, "Q6473911").
 wikidata(herpesviridae, "Q149348").
 wikidata(hertfordshire, "Q3410").
@@ -79123,6 +79989,7 @@ wikidata(inferior_cerebral_vein, "Q4391932").
 wikidata(inferior_colliculus, "Q358512").
 wikidata(inferior_frontal_gyrus, "Q1558534").
 wikidata(inferior_ganglion_of_vagus_nerve, "Q6029330").
+wikidata(inferior_mesenteric_artery, "Q707384").
 wikidata(inferior_nasal_concha, "Q552439").
 wikidata(inferior_petrosal_sinus, "Q6029401").
 wikidata(inferior_pharyngeal_constrictor_muscle, "Q569097").
@@ -79195,6 +80062,7 @@ wikidata(intention, "Q706622").
 wikidata(intention_tremor, "Q2149420").
 wikidata(interatrial_septum, "Q2529769").
 wikidata(intercalated_disc, "Q6045608").
+wikidata(intercostal_arteries, "Q3507868").
 wikidata(intercostal_muscle, "Q3302518").
 wikidata(interferon, "Q188269").
 wikidata(interferon_beta_1a, "Q2450337").
@@ -79509,6 +80377,7 @@ wikidata(lateral_body, "Q112939298").
 wikidata(lateral_geniculate_nucleus, "Q719179").
 wikidata(lateral_hypothalamus, "Q17125841").
 wikidata(lateral_prefrontal_cortex, "Q65088747").
+wikidata(lateral_sacral_arteries, "Q610806").
 wikidata(lateral_sulcus, "Q1256980").
 wikidata(lateral_ventricle, "Q1929623").
 wikidata(latin_america, "Q12585").
@@ -79598,6 +80467,7 @@ wikidata(life_extension, "Q574567").
 wikidata(life_story_work, "Q5409827").
 wikidata(life_support, "Q2624498").
 wikidata(lifestyle, "Q32090").
+wikidata(lifestyle_disease, "Q12600757").
 wikidata(ligament, "Q39888").
 wikidata(ligamentum_arteriosum, "Q4116594").
 wikidata(ligand_gated_ion_channel, "Q418536").
@@ -79619,6 +80489,7 @@ wikidata(lipid_a, "Q3077338").
 wikidata(lipid_panel, "Q2723972").
 wikidata(lipid_peroxidation, "Q898539").
 wikidata(lipid_profile, "Q2723972").
+wikidata(lipids, "Q11367").
 wikidata(lipocalin, "Q363928").
 wikidata(lipodystrophy, "Q1538213").
 wikidata(lipogenesis, "Q21096257").
@@ -79746,6 +80617,7 @@ wikidata(lymph, "Q179422").
 wikidata(lymph_node, "Q170758").
 wikidata(lymph_node_metastasis, "Q2774221").
 wikidata(lymphadenopathy, "Q847726").
+wikidata(lymphatic_disease, "Q6708237").
 wikidata(lymphatic_system, "Q712604").
 wikidata(lymphatic_vessel, "Q11238641").
 wikidata(lymphedema, "Q916398").
@@ -80025,6 +80897,7 @@ wikidata(microbiological_culture, "Q1125312").
 wikidata(microbiology, "Q7193").
 wikidata(microbiome, "Q1330402").
 wikidata(microcalcification, "Q1933877").
+wikidata(microcirculation, "Q1632335").
 wikidata(microcytic_anemia, "Q3298999").
 wikidata(microelectrode, "Q16979465").
 wikidata(microglia, "Q1622829").
@@ -80460,6 +81333,7 @@ wikidata(neurotransmission, "Q969316").
 wikidata(neurotransmitter, "Q162657").
 wikidata(neurotrophic_factor, "Q3064187").
 wikidata(neurotropic_virus, "Q3560951").
+wikidata(neurovascular_unit, "Q104829857").
 wikidata(neurulation, "Q1388375").
 wikidata(neutralizing_antibody, "Q7003054").
 wikidata(neutropenia, "Q1435822").
@@ -80569,6 +81443,7 @@ wikidata(nosebleed, "Q202013").
 wikidata(notch_signaling_pathway, "Q904082").
 wikidata(notifiable_disease, "Q314676").
 wikidata(nottingham, "Q41262").
+wikidata(nourishment, "Q2138622").
 wikidata(novavax, "Q17072200").
 wikidata(novelty_seeking, "Q4368945").
 wikidata(nrgn, "Q22676708").
@@ -80624,6 +81499,7 @@ wikidata(oceanic_crust, "Q238851").
 wikidata(ocrelizumab, "Q2013780").
 wikidata(octanoic_acid, "Q409564").
 wikidata(octopamine, "Q424979").
+wikidata(octopus, "Q40152").
 wikidata(oda_nobunaga, "Q171411").
 wikidata(odawara, "Q267258").
 wikidata(odontogenic_infection, "Q14323716").
@@ -80708,6 +81584,7 @@ wikidata(organ_transplantation, "Q105196").
 wikidata(organelle, "Q45948").
 wikidata(organic_brain_syndrome, "Q360341").
 wikidata(organic_compound, "Q174211").
+wikidata(organic_compounds, "Q174211").
 wikidata(organic_material, "Q1783121").
 wikidata(organism, "Q7239").
 wikidata(organization, "Q43229").
@@ -80786,6 +81663,7 @@ wikidata(p_wave, "Q1208908").
 wikidata(pacific_islanders, "Q2065556").
 wikidata(paclitaxel, "Q423762").
 wikidata(paddington_alcohol_test, "Q7123340").
+wikidata(padua, "Q617").
 wikidata(pain, "Q81938").
 wikidata(pain_disorder, "Q3297888").
 wikidata(pain_management, "Q621261").
@@ -80988,6 +81866,7 @@ wikidata(pericarditis, "Q501561").
 wikidata(pericardium, "Q193302").
 wikidata(pericyte, "Q500446").
 wikidata(perinephric_abscess, "Q137690901").
+wikidata(perineum, "Q105499").
 wikidata(period_of_communicability, "Q96382135").
 wikidata(periodontitis, "Q520127").
 wikidata(peripheral_arterial_disease, "Q378681").
@@ -81004,6 +81883,7 @@ wikidata(peritonitis, "Q223102").
 wikidata(permethrin, "Q411635").
 wikidata(pernicious_anemia, "Q1346016").
 wikidata(perseveration, "Q1499171").
+wikidata(persistent_fetal_circulation, "Q7170410").
 wikidata(persistent_generalized_lymphadenopathy, "Q7170411").
 wikidata(persistent_genital_arousal_disorder, "Q176671").
 wikidata(persistent_organic_pollutant, "Q912951").
@@ -81070,6 +81950,7 @@ wikidata(philosopher, "Q4964182").
 wikidata(philosophy, "Q5891").
 wikidata(philosophy_of_mind, "Q23407").
 wikidata(philosophy_of_suicide, "Q1588783").
+wikidata(phlebectomy, "Q1239984").
 wikidata(phobia, "Q175854").
 wikidata(phone_call, "Q2296401").
 wikidata(phone_sex, "Q640990").
@@ -81178,6 +82059,7 @@ wikidata(pleural_effusion, "Q1334541").
 wikidata(pleurisy, "Q55998").
 wikidata(plum, "Q12372598").
 wikidata(plutarch, "Q41523").
+wikidata(pneuma, "Q1048935").
 wikidata(pneumococcal_conjugate_vaccine, "Q7205991").
 wikidata(pneumococcal_infection, "Q4366062").
 wikidata(pneumococcal_pneumonia, "Q7205992").
@@ -81249,6 +82131,7 @@ wikidata(portable_ultrasound, "Q7231381").
 wikidata(portacaval_anastomosis, "Q7231384").
 wikidata(portal_hypertension, "Q124604").
 wikidata(portal_hypertensive_gastropathy, "Q1495648").
+wikidata(portal_vein, "Q464543").
 wikidata(portal_vein_thrombosis, "Q1704044").
 wikidata(portugal, "Q45").
 wikidata(poser_criteria, "Q7233025").
@@ -81704,6 +82587,7 @@ wikidata(remyelination, "Q7312279").
 wikidata(renaissance, "Q4692").
 wikidata(renal_artery, "Q707540").
 wikidata(renal_artery_stenosis, "Q515376").
+wikidata(renal_circulation, "Q2894103").
 wikidata(renal_impairment, "Q476921").
 wikidata(renal_replacement_therapy, "Q185643").
 wikidata(renin, "Q258915").
@@ -82206,6 +83090,7 @@ wikidata(small_intestinal_bacterial_overgrowth, "Q1271831").
 wikidata(small_intestine, "Q11090").
 wikidata(small_intestine_cancer, "Q1271826").
 wikidata(small_molecule, "Q1988322").
+wikidata(smallest_cardiac_veins, "Q7543650").
 wikidata(smallpox, "Q12214").
 wikidata(smallpox_vaccine, "Q1037810").
 wikidata(smallpox_virus, "Q11877169").
@@ -82367,6 +83252,7 @@ wikidata(splenomegaly, "Q1129121").
 wikidata(splinter_skill, "Q22909000").
 wikidata(split_s2, "Q7578671").
 wikidata(spondyloarthropathy, "Q52848").
+wikidata(sponge, "Q18960").
 wikidata(spontaneous_bacterial_peritonitis, "Q3128789").
 wikidata(spontaneous_breathing_trial, "Q7579051").
 wikidata(spontaneous_coronary_artery_dissection, "Q3030635").
@@ -82540,6 +83426,7 @@ wikidata(superinfection, "Q1563808").
 wikidata(superior_cerebellar_peduncle, "Q7643594").
 wikidata(superior_cerebral_vein, "Q5934112").
 wikidata(superior_laryngeal_nerve, "Q965012").
+wikidata(superior_mesenteric_artery, "Q367570").
 wikidata(superior_parietal_lobule, "Q1332793").
 wikidata(superior_petrosal_sinus, "Q7643664").
 wikidata(superior_pharyngeal_constrictor_muscle, "Q537486").
@@ -82749,6 +83636,7 @@ wikidata(the_principles_and_practice_of_medicine, "Q7758355").
 wikidata(the_sorrows_of_young_werther, "Q151883").
 wikidata(the_times, "Q50008").
 wikidata(the_washington_post, "Q166032").
+wikidata(thebesian_valve, "Q389201").
 wikidata(theft, "Q2727213").
 wikidata(theodore_roosevelt, "Q33866").
 wikidata(theophylline, "Q407308").
@@ -82989,6 +83877,7 @@ wikidata(troponin, "Q7846262").
 wikidata(troponin_c, "Q4383200").
 wikidata(troponin_t, "Q24785650").
 wikidata(truncal_obesity, "Q1140549").
+wikidata(truncus_arteriosus, "Q7847942").
 wikidata(truth, "Q7949").
 wikidata(trypanosoma_congolense, "Q292607").
 wikidata(trypsin, "Q127450").
@@ -83051,6 +83940,7 @@ wikidata(ultramicrobacteria, "Q670940").
 wikidata(ultrasound, "Q162564").
 wikidata(ultraviolet_radiation, "Q11391").
 wikidata(umbilical_cord, "Q172563").
+wikidata(umbilical_veins, "Q1232438").
 wikidata(umeclidinium_bromide, "Q15624035").
 wikidata(unaids, "Q588982").
 wikidata(unaware, "Q7882338").
@@ -83195,7 +84085,9 @@ wikidata(vegan_diet, "Q7918284").
 wikidata(vegetable, "Q11004").
 wikidata(vegetable_oil, "Q4739805").
 wikidata(vein, "Q9609").
+wikidata(veins, "Q9609").
 wikidata(vena_cava, "Q372409").
+wikidata(venae_cavae, "Q372409").
 wikidata(venereal_disease, "Q12198").
 wikidata(venezuela, "Q717").
 wikidata(venlafaxine, "Q898407").
@@ -83296,6 +84188,7 @@ wikidata(visual_perception, "Q162668").
 wikidata(visual_spatial_ability, "Q1478222").
 wikidata(vital_capacity, "Q660995").
 wikidata(vital_signs, "Q1067560").
+wikidata(vitality, "Q7936872").
 wikidata(vitamin, "Q34956").
 wikidata(vitamin_a, "Q18225").
 wikidata(vitamin_a_deficiency, "Q2655893").
@@ -83308,6 +84201,8 @@ wikidata(vitamin_deficiency, "Q194435").
 wikidata(vitamin_e, "Q141180").
 wikidata(vitamin_k, "Q182338").
 wikidata(vitamin_k_epoxide_reductase, "Q82305736").
+wikidata(vitelline_arteries, "Q7937027").
+wikidata(vitelline_veins, "Q7937030").
 wikidata(vladimir_putin, "Q7747").
 wikidata(vo2_max, "Q60354").
 wikidata(vocal_cord_dysfunction, "Q1718230").
@@ -122952,6 +123847,410 @@ meta(w55584_s1008, qualifier, "believed to have had gout").
 meta(w55584_s1014, certainty, possible).
 meta(w55584_s1014, qualifier, "may result in better outcomes than a low dose of a glucocorticoid").
 meta(w55584_s1015, qualifier, "costs five thousand times more than a low dose of a glucocorticoid").
+meta(w57330_s20, claimed_by, some_sources).
+meta(w57330_s20, relation_as_written, used_interchangeably_with).
+meta(w57330_s21, claimed_by, some_sources).
+meta(w57330_s21, relation_as_written, used_interchangeably_with).
+meta(w57330_s42, condition, "in vertebrates").
+meta(w57330_s42, reason, "the blood never leaves the network of blood vessels").
+meta(w57330_s48, qualifier, many).
+meta(w57330_s52, partner, heart).
+meta(w57330_s54, exception, "rather than via blood vessels").
+meta(w57330_s77, condition, "to the tissues").
+meta(w57330_s78, condition, "to the tissues").
+meta(w57330_s80, relation_as_written, disposes_of).
+meta(w57330_s86, relation_as_written, includes).
+meta(w57330_s87, relation_as_written, includes).
+meta(w57330_s96, reason, "Circulated nutrients and other components provide nourishment.").
+meta(w57330_s97, reason, "to fight diseases").
+meta(w57330_s97, relation_as_written, helps).
+meta(w57330_s98, reason, "by stabilizing temperature and natural pH").
+meta(w57330_s102, condition, "in vertebrates").
+meta(w57330_s105, condition, "filtered from the circulatory system capillaries as interstitial fluid between cells").
+meta(w57330_s106, condition, "as interstitial fluid between cells").
+meta(w57330_s109, condition, "via accessory routes").
+meta(w57330_s112, condition, "excess fluid back to blood circulation as lymph").
+meta(w57330_s113, qualifier, essential).
+meta(w57330_s113, relation_as_written, subsystem_of).
+meta(w57330_s114, reason, "without it the blood would become depleted of fluid").
+meta(w57330_s114, relation_as_written, essential_for).
+meta(w57330_s118, qualifier, much).
+meta(w57330_s119, condition, "unlike the closed (blood) circulatory system").
+meta(w57330_s121, claimed_by, some_sources).
+meta(w57330_s123, qualifier, many).
+meta(w57330_s123, relation_as_written, affected_by).
+meta(w57330_s125, relation_as_written, specialises_in).
+meta(w57330_s127, condition, "and its surrounding areas").
+meta(w57330_s129, relation_as_written, focuses_on).
+meta(w57330_s131, relation_as_written, focuses_on).
+meta(w57330_s138, condition, "from the right heart to the lungs").
+meta(w57330_s139, condition, "in pulmonary circulation").
+meta(w57330_s140, condition, "oxygenated blood").
+meta(w57330_s142, condition, "from the left heart to the rest of the body").
+meta(w57330_s145, condition, "back to the right heart via large veins known as the venae cavae").
+meta(w57330_s151, low, 5).
+meta(w57330_s151, high, 6).
+meta(w57330_s151, qualifier, between).
+meta(w57330_s152, low, 4.7).
+meta(w57330_s152, high, 5.7).
+meta(w57330_s152, qualifier, "roughly between").
+meta(w57330_s153, qualifier, approximately).
+meta(w57330_s155, reason, "to provide the nutrients the system needs to keep the heart pumping").
+meta(w57330_s160, condition, "to the heart itself").
+meta(w57330_s166, condition, "to the bronchi in the lungs").
+meta(w57330_s167, condition, "tiny blood vessels of the microcirculation to reach organs").
+meta(w57330_s167, relation_as_written, travels_through).
+meta(w57330_s178, condition, "returning interstitial fluid back to the heart for return to the circulatory system").
+meta(w57330_s180, condition, "working together with the immune system").
+meta(w57330_s180, relation_as_written, provides_defense_against).
+meta(w57330_s181, condition, "to all parts of the body").
+meta(w57330_s182, condition, "in the human heart").
+meta(w57330_s182, reason, "one atrium and one ventricle for each circulation, with both a systemic and a pulmonary circulation").
+meta(w57330_s201, condition, "from the superior and inferior vena cava").
+meta(w57330_s202, relation_as_written, flows_through).
+meta(w57330_s203, relation_as_written, flows_into).
+meta(w57330_s204, condition, "through the pulmonary semilunar valve into the pulmonary artery to the lungs").
+meta(w57330_s205, relation_as_written, flows_through).
+meta(w57330_s206, condition, "to the lungs").
+meta(w57330_s208, condition, "in the lungs").
+meta(w57330_s209, condition, "from the blood").
+meta(w57330_s210, condition, "to the left atrium").
+meta(w57330_s213, condition, "tissue of the larger airways of the lung").
+meta(w57330_s216, condition, "leaving the left ventricle via the aortic semilunar valve").
+meta(w57330_s217, condition, "from the left heart to the rest of the body").
+meta(w57330_s218, condition, "to the right heart in the systemic circulation").
+meta(w57330_s219, condition, "to the right heart in the systemic circulation").
+meta(w57330_s220, condition, "into the pulmonary circulation for oxygenation").
+meta(w57330_s225, condition, "take blood to, and away from the heart").
+meta(w57330_s226, condition, "take blood to, and away from the heart").
+meta(w57330_s228, condition, "leaving the left ventricle").
+meta(w57330_s228, relation_as_written, flows_through).
+meta(w57330_s232, condition, "at the level of thoracic ten vertebra").
+meta(w57330_s233, condition, "after arching and passing through the aortic opening of the diaphragm").
+meta(w57330_s238, condition, "after passing through the aortic opening of the diaphragm").
+meta(w57330_s239, relation_as_written, supplies_branches_to).
+meta(w57330_s240, relation_as_written, supplies_branches_to).
+meta(w57330_s241, relation_as_written, supplies_branches_to).
+meta(w57330_s242, relation_as_written, supplies_branches_to).
+meta(w57330_s248, condition, "throughout the body through elasticity").
+meta(w57330_s249, qualifier, almost).
+meta(w57330_s249, condition, "received from the heart").
+meta(w57330_s252, condition, "when receiving almost five litres of blood from the heart").
+meta(w57330_s257, condition, "as the aorta branches into smaller arteries").
+meta(w57330_s258, condition, "as the aorta branches into smaller arteries").
+meta(w57330_s259, relation_as_written, branches_into).
+meta(w57330_s260, relation_as_written, branches_into).
+meta(w57330_s262, reason, "to bring blood into the venous system").
+meta(w57330_s264, low, 9000).
+meta(w57330_s264, high, 19000).
+meta(w57330_s264, qualifier, "estimated between").
+meta(w57330_s264, condition, "in a 70 kg human").
+meta(w57330_s267, relation_as_written, feeds_into).
+meta(w57330_s268, relation_as_written, feeds_into).
+meta(w57330_s271, qualifier, mainly).
+meta(w57330_s272, qualifier, mainly).
+meta(w57330_s273, relation_as_written, empties_into).
+meta(w57330_s274, relation_as_written, empties_into).
+meta(w57330_s280, qualifier, "only significant example in humans").
+meta(w57330_s282, condition, "where the blood absorbs the various products of digestion").
+meta(w57330_s286, condition, "in the liver").
+meta(w57330_s286, exception, "rather than leading directly back to the heart").
+meta(w57330_s286, relation_as_written, branches_into).
+meta(w57330_s290, condition, "through a small loop of the systemic circulation").
+meta(w57330_s291, condition, "through a small loop of the systemic circulation").
+meta(w57330_s293, condition, "blood contained within the four chambers").
+meta(w57330_s300, condition, "by two coronary arteries: the right coronary artery and the left coronary artery").
+meta(w57330_s306, relation_as_written, returns_blood_to).
+meta(w57330_s307, relation_as_written, empties_into).
+meta(w57330_s309, condition, "through its opening during atrial systole").
+meta(w57330_s311, route, direct).
+meta(w57330_s311, relation_as_written, drains_directly_into).
+meta(w57330_s329, condition, "at the circle of Willis").
+meta(w57330_s331, condition, "various cells and vasculature channels within the brain").
+meta(w57330_s331, relation_as_written, composed_of).
+meta(w57330_s333, condition, "to activated neurons in order to satisfy their high energy demands").
+meta(w57330_s335, qualifier, high).
+meta(w57330_s338, qualifier, around).
+meta(w57330_s338, relation_as_written, cardiac_output_percent).
+meta(w57330_s341, relation_as_written, branches_from).
+meta(w57330_s342, relation_as_written, returns_blood_to).
+meta(w57330_s345, condition, "in the embryo").
+meta(w57330_s349, condition, "different areas in the embryo").
+meta(w57330_s349, relation_as_written, develops_from).
+meta(w57330_s350, condition, "develop from different areas in the embryo").
+meta(w57330_s351, condition, "develop on the upper part of the embryo").
+meta(w57330_s353, condition, "three bilateral veins during weeks 4-8 of embryogenesis").
+meta(w57330_s354, condition, "during weeks 4-8 of embryogenesis").
+meta(w57330_s356, qualifier, "within the 8th week of development").
+meta(w57330_s356, relation_as_written, begin_week).
+meta(w57330_s359, condition, "in fetal circulation").
+meta(w57330_s364, condition, "before birth from the mother through the placenta and the umbilical cord").
+meta(w57330_s364, relation_as_written, obtains).
+meta(w57330_s365, condition, "before birth from the mother through the placenta and the umbilical cord").
+meta(w57330_s365, relation_as_written, obtains).
+meta(w57330_s366, condition, "starting from week 4 of embryonic life").
+meta(w57330_s366, relation_as_written, originates_from).
+meta(w57330_s368, condition, "starting from week 4 of embryonic life").
+meta(w57330_s368, relation_as_written, originates_from).
+meta(w57330_s373, condition, "regresses and forms only the maxillary arteries").
+meta(w57330_s374, condition, "regresses and forms only the stapedial arteries").
+meta(w57330_s387, relation_as_written, fuse_to_form).
+meta(w57330_s388, qualifier, approximately).
+meta(w57330_s388, condition, "smaller arteries at the back and sides").
+meta(w57330_s388, relation_as_written, branches_count).
+meta(w57330_s407, relation_as_written, consists_of).
+meta(w57330_s408, relation_as_written, consists_of).
+meta(w57330_s418, condition, "after birth").
+meta(w57330_s426, relation_as_written, empties_into).
+meta(w57330_s427, relation_as_written, empties_into).
+meta(w57330_s428, relation_as_written, empties_into).
+meta(w57330_s429, condition, "via the lungs").
+meta(w57330_s430, condition, "to the body").
+meta(w57330_s434, condition, "lymph, lymph nodes, and lymphatic vessels are also part of the circulatory system").
+meta(w57330_s438, condition, "to be recirculated").
+meta(w57330_s453, qualifier, many).
+meta(w57330_s453, reason, "they develop over time and are related to exercise habits, diet, whether they smoke, and other lifestyle choices").
+meta(w57330_s465, qualifier, many).
+meta(w57330_s466, qualifier, small).
+meta(w57330_s466, condition, "walls of medium and large arteries").
+meta(w57330_s466, relation_as_written, builds_up_in).
+meta(w57330_s467, condition, "may eventually grow or rupture").
+meta(w57330_s467, certainty, possible).
+meta(w57330_s467, relation_as_written, occludes).
+meta(w57330_s473, condition, "aneurysm formation").
+meta(w57330_s478, qualifier, "another major cardiovascular disease").
+meta(w57330_s478, condition, "creation of a clot").
+meta(w57330_s484, qualifier, mostly).
+meta(w57330_s485, condition, "clots in the veins of the legs, particularly when a person has been stationary for a long time").
+meta(w57330_s485, relation_as_written, cause_of).
+meta(w57330_s489, certainty, possible).
+meta(w57330_s495, certainty, possible).
+meta(w57330_s495, relation_as_written, causes).
+meta(w57330_s496, certainty, possible).
+meta(w57330_s496, relation_as_written, causes).
+meta(w57330_s498, certainty, possible).
+meta(w57330_s498, qualifier, "results may include").
+meta(w57330_s498, relation_as_written, causes).
+meta(w57330_s501, modality, possible).
+meta(w57330_s506, qualifier, "not all").
+meta(w57330_s507, qualifier, "a large number").
+meta(w57330_s509, condition, "function and health measured in manual and automated ways").
+meta(w57330_s512, relation_as_written, indicator_of).
+meta(w57330_s514, relation_as_written, measured_by).
+meta(w57330_s517, condition, "listening to the heart").
+meta(w57330_s520, certainty, possible).
+meta(w57330_s523, condition, "the way in which electricity is conducted through the heart").
+meta(w57330_s523, relation_as_written, evaluates).
+meta(w57330_s530, relation_as_written, measured_by).
+meta(w57330_s531, relation_as_written, measured_by).
+meta(w57330_s535, condition, "injected into an artery").
+meta(w57330_s536, relation_as_written, visualises).
+meta(w57330_s544, condition, "at the same time as the arteries are visualised").
+meta(w57330_s547, condition, "active bleeds managed by the insertion of coils").
+meta(w57330_s549, condition, "called an MRI angiogram").
+meta(w57330_s549, modality, possible).
+meta(w57330_s554, modality, possible).
+meta(w57330_s554, relation_as_written, evaluates).
+meta(w57330_s557, condition, "affecting the venous system and the arterial system").
+meta(w57330_s557, relation_as_written, investigates).
+meta(w57330_s561, relation_as_written, diagnoses).
+meta(w57330_s562, relation_as_written, diagnoses).
+meta(w57330_s563, relation_as_written, diagnoses).
+meta(w57330_s565, modality, possible).
+meta(w57330_s566, condition, "diseases of the heart and thoracic organs").
+meta(w57330_s572, qualifier, many).
+meta(w57330_s572, condition, "procedures conducted on the heart or great vessels, allowing the surgeon to operate on the heart and/or vessels").
+meta(w57330_s572, relation_as_written, relies_on).
+meta(w57330_s578, condition, "to the heart muscle").
+meta(w57330_s579, condition, "to the heart muscle").
+meta(w57330_s592, qualifier, more_likely).
+meta(w57330_s592, exception, "than in an ambulatory care setting").
+meta(w57330_s594, place, united_states).
+meta(w57330_s598, qualifier, "humans, as well as other vertebrates").
+meta(w57330_s599, qualifier, some).
+meta(w57330_s599, condition, "containing a heart but limited blood vessels").
+meta(w57330_s602, qualifier, "most primitive").
+meta(w57330_s604, qualifier, only).
+meta(w57330_s605, condition, "providing an accessory route for excess interstitial fluid to be returned to the blood").
+meta(w57330_s608, qualifier, over).
+meta(w57330_s608, certainty, probable).
+meta(w57330_s608, condition, "in an ancestor of the triploblasts, overcoming the time-distance constraints of diffusion").
+meta(w57330_s608, relation_as_written, first_appeared_years_ago).
+meta(w57330_s611, low, 510000000).
+meta(w57330_s611, high, 540000000).
+meta(w57330_s611, qualifier, between).
+meta(w57330_s611, condition, "in an ancestral vertebrate").
+meta(w57330_s611, relation_as_written, evolved_years_ago).
+meta(w57330_s615, condition, "directly with oxygen and nutrients in the hemocoel").
+meta(w57330_s616, partner, interstitial_fluid).
+meta(w57330_s619, condition, "muscular movements by the animal during locomotion").
+meta(w57330_s619, relation_as_written, facilitates).
+meta(w57330_s621, condition, "diverting flow from one area to another is limited").
+meta(w57330_s623, condition, "when the heart relaxes, through open-ended pores (ostia)").
+meta(w57330_s624, condition, "all of the interior hemocoel of the body").
+meta(w57330_s636, relation_as_written, composed_of).
+meta(w57330_s637, relation_as_written, composed_of).
+meta(w57330_s638, relation_as_written, composed_of).
+meta(w57330_s648, qualifier, primary).
+meta(w57330_s650, qualifier, "free-floating").
+meta(w57330_s652, relation_as_written, plays_role_in).
+meta(w57330_s666, qualifier, "squids, octopuses and relatives").
+meta(w57330_s669, condition, "in closed circulatory systems").
+meta(w57330_s669, relation_as_written, enclosed_within).
+meta(w57330_s670, condition, "in closed circulatory systems").
+meta(w57330_s670, relation_as_written, enclosed_within).
+meta(w57330_s671, condition, "to the organs that require it").
+meta(w57330_s675, condition, "and on to the capillaries of the body tissues").
+meta(w57330_s680, relation_as_written, functions_as).
+meta(w57330_s683, condition, "in amphibians and most reptiles").
+meta(w57330_s693, condition, "in reptiles").
+meta(w57330_s695, condition, "in reptiles").
+meta(w57330_s695, relation_as_written, equipped_with).
+meta(w57330_s697, condition, "when the sphincter is contracted").
+meta(w57330_s698, condition, "instead of flowing through the pulmonary artery to the lungs").
+meta(w57330_s700, relation_as_written, travels_through).
+meta(w57330_s701, condition, "into the left ventricle and out through the aorta").
+meta(w57330_s702, condition, "from the capillaries to the heart and back to the capillaries instead of to the lungs").
+meta(w57330_s704, condition, "in ectothermic (cold-blooded) animals").
+meta(w57330_s706, qualifier, "cold-blooded").
+meta(w57330_s710, condition, "into two pumps").
+meta(w57330_s711, condition, "into two pumps").
+meta(w57330_s712, condition, "into two pumps").
+meta(w57330_s715, certainty, probable).
+meta(w57330_s717, condition, "after returning from the lungs").
+meta(w57330_s719, condition, "speeding up delivery of oxygen to tissues").
+meta(w57330_s721, qualifier, "some animals").
+meta(w57330_s730, condition, "to all cells").
+meta(w57330_s730, relation_as_written, facilitates).
+meta(w57330_s731, relation_as_written, body_shape).
+meta(w57330_s733, condition, "or the exterior of the organism").
+meta(w57330_s735, condition, "from the surrounding water").
+meta(w57330_s738, condition, "without the need of a transport system").
+meta(w57330_s738, relation_as_written, obtains).
+meta(w57330_s739, condition, "without the need of a transport system").
+meta(w57330_s739, relation_as_written, obtains).
+meta(w57330_s740, condition, "without the need of a transport system").
+meta(w57330_s740, relation_as_written, obtains).
+meta(w57330_s744, relation_as_written, functions_as).
+meta(w57330_s745, relation_as_written, functions_as).
+meta(w57330_s746, reason, "allows bodily fluids to reach the outer layers, since digestion begins in the inner layers").
+meta(w57330_s748, condition, "to the outer layers").
+meta(w57330_s750, qualifier, over).
+meta(w57330_s751, qualifier, "earliest known").
+meta(w57330_s755, condition, "connection of the heart to the arteries").
+meta(w57330_s757, claimed_by, ancient_egyptians).
+meta(w57330_s758, claimed_by, ancient_egyptians).
+meta(w57330_s759, claimed_by, ancient_egyptians).
+meta(w57330_s760, claimed_by, ancient_egyptians).
+meta(w57330_s760, condition, "from the heart through the arteries").
+meta(w57330_s762, qualifier, "one of the earliest accounts of scientific thought").
+meta(w57330_s764, condition, "knowledge of circulation of vital fluids through the body").
+meta(w57330_s764, place, ancient_india).
+meta(w57330_s767, qualifier, "'channels'").
+meta(w57330_s767, claimed_by, dwivedi_and_dwivedi_2007).
+meta(w57330_s767, relation_as_written, described).
+meta(w57330_s770, qualifier, "first major ancient Greek research into the circulatory system").
+meta(w57330_s770, relation_as_written, wrote).
+meta(w57330_s771, reason, "blood circulates around the body in accordance with the general rules that govern the motions of the elements in the body").
+meta(w57330_s776, condition, "around the early 3rd century BC").
+meta(w57330_s776, exception, "their function was not properly understood then").
+meta(w57330_s777, condition, "after death").
+meta(w57330_s777, relation_as_written, pools_in).
+meta(w57330_s779, reason, "arteries look empty because blood pools in the veins after death").
+meta(w57330_s782, partner, arteries).
+meta(w57330_s783, condition, "thought that the pulse was a property of arteries themselves").
+meta(w57330_s785, condition, "arteries that were cut during life bleed").
+meta(w57330_s787, condition, "air escaping from an artery is replaced with blood that enters between veins and arteries by very small vessels").
+meta(w57330_s788, qualifier, apparently).
+meta(w57330_s788, condition, "but with reversed flow of blood").
+meta(w57330_s788, relation_as_written, postulated).
+meta(w57330_s790, place, "2nd-century AD Rome").
+meta(w57330_s795, condition, "dark red").
+meta(w57330_s796, condition, "brighter and thinner").
+meta(w57330_s797, claimed_by, galen).
+meta(w57330_s797, reason, "each with distinct and separate functions").
+meta(w57330_s798, claimed_by, galen).
+meta(w57330_s798, condition, "from chyle").
+meta(w57330_s798, relation_as_written, created_in).
+meta(w57330_s799, claimed_by, galen).
+meta(w57330_s800, claimed_by, galen).
+meta(w57330_s800, condition, "air").
+meta(w57330_s801, claimed_by, galen).
+meta(w57330_s801, relation_as_written, gives).
+meta(w57330_s802, claimed_by, galen).
+meta(w57330_s803, claimed_by, galen).
+meta(w57330_s803, exception, "there was no return of blood to the heart or liver").
+meta(w57330_s804, reason, "the heart's motion sucked blood in during diastole and the blood moved by the pulsation of the arteries themselves").
+meta(w57330_s805, claimed_by, galen).
+meta(w57330_s805, condition, "passing from the left ventricle to the right through 'pores' in the interventricular septum").
+meta(w57330_s806, claimed_by, galen).
+meta(w57330_s806, condition, "via the pulmonary artery").
+meta(w57330_s808, claimed_by, galen).
+meta(w57330_s808, relation_as_written, created_from).
+meta(w57330_s809, claimed_by, galen).
+meta(w57330_s809, condition, "via the pulmonary artery to be exhaled").
+meta(w57330_s843, qualifier, over).
+meta(w57330_s855, year, 1025).
+meta(w57330_s857, claimed_by, "Greek notion").
+meta(w57330_s857, qualifier, erroneously).
+meta(w57330_s857, condition, "a hole in the ventricular septum by which the blood traveled between the ventricles").
+meta(w57330_s860, condition, "in his Treatise on Pulse").
+meta(w57330_s861, qualifier, erroneous).
+meta(w57330_s865, quote, "Every beat of the pulse comprises two movements and two pauses. Thus, expansion : pause : contraction : pause.").
+meta(w57330_s866, quote, "The pulse is a movement in the heart and arteries ... which takes the form of alternate expansion and contraction.").
+meta(w57330_s866, relation_as_written, consists_of).
+meta(w57330_s867, relation_as_written, consists_of).
+meta(w57330_s877, year, 1242).
+meta(w57330_s877, qualifier, "in greater, more accurate detail than his predecessors").
+meta(w57330_s877, relation_as_written, described).
+meta(w57330_s878, condition, "formed in the left ventricle").
+meta(w57330_s879, relation_as_written, wrote).
+meta(w57330_s880, claimed_by, ibn_al_nafis).
+meta(w57330_s881, claimed_by, ibn_al_nafis).
+meta(w57330_s882, claimed_by, ibn_al_nafis).
+meta(w57330_s882, exception, "not visible pores as some people thought or invisible pores as Galen thought").
+meta(w57330_s883, claimed_by, ibn_al_nafis).
+meta(w57330_s883, condition, "from the right chamber to the lungs via the vena arteriosa (pulmonary artery)").
+meta(w57330_s883, relation_as_written, flows_through).
+meta(w57330_s884, claimed_by, ibn_al_nafis).
+meta(w57330_s884, condition, "spread through the substances of the lungs").
+meta(w57330_s885, claimed_by, ibn_al_nafis).
+meta(w57330_s885, condition, "via the arteria venosa (pulmonary vein) to reach the left chamber of the heart").
+meta(w57330_s886, claimed_by, ibn_al_nafis).
+meta(w57330_s888, claimed_by, ibn_al_nafis).
+meta(w57330_s888, partner, pulmonary_vein).
+meta(w57330_s889, qualifier, over).
+meta(w57330_s891, exception, "did not extend to the entire body").
+meta(w57330_s898, condition, "the function of pulmonary circulation").
+meta(w57330_s898, exception, "his achievement was not widely recognized at the time").
+meta(w57330_s899, year, 1546).
+meta(w57330_s899, qualifier, near).
+meta(w57330_s899, status, never_published).
+meta(w57330_s900, condition, "a theological treatise, not a book on medicine").
+meta(w57330_s902, qualifier, only).
+meta(w57330_s902, condition, "remained hidden for decades").
+meta(w57330_s904, reason, "persecution of Servetus by religious authorities").
+meta(w57330_s904, qualifier, "the rest").
+meta(w57330_s907, year, 1559).
+meta(w57330_s907, qualifier, "better known discovery").
+meta(w57330_s907, relation_as_written, discovered).
+meta(w57330_s908, place, padua).
+meta(w57330_s908, relation_as_written, successor_of).
+meta(w57330_s917, relation_as_written, pupil_of).
+meta(w57330_s918, exception, "without recognizing their function").
+meta(w57330_s918, relation_as_written, described).
+meta(w57330_s919, relation_as_written, performed).
+meta(w57330_s920, year, 1628).
+meta(w57330_s920, relation_as_written, published).
+meta(w57330_s921, condition, "a direct connection between the venous and arterial systems throughout the body, and not just the lungs").
+meta(w57330_s922, claimed_by, william_harvey).
+meta(w57330_s922, condition, "through minute connections at the extremities of the body").
+meta(w57330_s922, relation_as_written, causes).
+meta(w57330_s923, condition, "a conceptual leap quite different from Ibn al-Nafis' refinement of the anatomy and bloodflow in the heart and lungs").
+meta(w57330_s925, qualifier, slowly).
+meta(w57330_s925, condition, "essentially correct exposition").
+meta(w57330_s929, year, 1661).
+meta(w57330_s929, relation_as_written, discovered).
 meta(w62750956_s16, year, 2019).
 meta(w62750956_s16, month, 12).
 meta(w62750956_s22, year, 2019).
