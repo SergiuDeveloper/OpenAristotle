@@ -12,8 +12,8 @@
 - associated_with: pttg1 > neoplasm
 - increases_risk_of: cox_2_inhibitor > myocardial_infarction
 - recommended_for: immediate_release_aspirin > cardiovascular_disease
-- has_part: lifestyle_change > weight_loss
 - part_of: salicin > willow_bark
+- has_part: lifestyle_change > weight_loss
 - affects: aspirin_resistance > women
 - name: aspirin > "Aspirin"
 - decreases: aspirin > prostaglandin
@@ -38,28 +38,28 @@
 - transmitted_by: malaria > anopheles
 - status: rofecoxib > withdrawn_from_market
 - inhibits: aspirin > platelet
+- contains: effervescent_aspirin > citric_acid
+- found_in: counterfeit_drug > cambodia
 - has_criterion: gina_under_five_criteria > "More than two acute episodes of asthma 
 - no_effect_on: enteric_coated_aspirin > gastrointestinal_bleeding
 - step_text: mosquito_infection_step > "An Anopheles mosquito gets infected by 
-- found_in: counterfeit_drug > cambodia
 - more_common_in: asthma > urban_environment
 - incidence_count: reye_syndrome > 1207
 - threshold_min: elevated_lactate > 5
-- contains: effervescent_aspirin > citric_acid
-- associated_gene: atrial_fibrillation > potassium_channel_gene
 - described_as: metformin > exercise_mimetic
+- associated_gene: atrial_fibrillation > potassium_channel_gene
 - regulates: leptin > appetite
 - improves: aspirin > plant_growth
-- reason: cox_2_inhibitor > "Developed with the intent to reduce the
 - involves: type_2_high_asthma > type_2_immune_response
+- reason: cox_2_inhibitor > "Developed with the intent to reduce the
 - deaths_count: malaria > 610000
 - history: willow_bark > "Willow bark preparations were part of t
 - interacts_with: aspirin > alcohol
 - limitation: early_low_dose_aspirin_trials > "Often cited as trials that included onl
 - has_category: oxford_community_stroke_project_classification > total_anterior_circulation_infarct
+- function: lateral_hypothalamus > "The brain's feeding center."
 - differs_from: aspirin > ibuprofen
 - measures: plasma_salicylate_test > salicylate
-- function: lateral_hypothalamus > "The brain's feeding center."
 - prognosis: reye_syndrome > "rare but often fatal"
 - depends_on: malaria_treatment > plasmodium_species
 - produces: aspirin_synthesis > aspirin
@@ -83,13 +83,13 @@
 - worse_prognosis_with: myocardial_infarction > older_age
 - administered_by: aspirin > oral_administration
 - mechanism_of_action: aspirin > "Irreversibly inactivates cyclooxygenase
+- count: breast_cancer_cell_line > 100
 - infects: plasmodium_knowlesi > macaque
 - similar_to: aspirin_form_i > aspirin_form_ii
 - combined_with: aspirin > caffeine
 - year: link_laboratory_project > 1933
 - derived_from: amoxicillin > penicillin
 - discovered_by: aspirin_mechanism_of_action > john_vane
-- count: breast_cancer_cell_line > 100
 - made_from: salicylic_acid > filipendula
 - mortality_percent: acute_aspirin_overdose > 2
 - under_investigation_for: metformin_derivative > prodrug
@@ -102,30 +102,31 @@
 - causes_not: liver_infection_phase > symptom
 - has_trigger: asthma_exacerbation > allergen
 - contraindicated_in: aspirin > chronic_kidney_disease
+- assesses: echocardiography > pericardium
 - alternative_to: aspirin > salicylate
+- indicates: amoxicillin_rash > infectious_mononucleosis
 - diagnosis_note: asthma > "Cannot be diagnosed by a single test; g
 - metabolized_by: aspirin > liver
-- assesses: echocardiography > pericardium
 - management: hypertensive_emergency > "The blood pressure must be reduced more
 - has_effect: metformin > antiandrogenic_effect
 - nationality: john_vane > british
-- indicates: amoxicillin_rash > infectious_mononucleosis
 - goal: asthma_management > "Reduce symptoms and minimize the risk o
 - targets: rts_s > plasmodium_falciparum
 - onset: asthma > childhood
 - listed_in: aspirin > who_model_list_of_essential_medicines
+- occurs_in: airway_hyperresponsiveness > allergic_rhinitis
 - common_in: insulin_resistance > obesity
 - effect: early_low_dose_aspirin_trials > "Published in the 1970s and 1980s, they 
-- occurs_in: airway_hyperresponsiveness > allergic_rhinitis
 - high_risk_group: type_2_diabetes > south_asians
 - binds: salicylate > human_serum_albumin
 - impairs: heart_failure > frank_starling_law
 - approved_by: phospholipid_aspirin_complex > us_food_and_drug_administration
 - studied_by: mindfulness_based_intervention > cochrane
 - classified_by: asthma > asthma_severity
+- named_after: aspirin > "blend of a(cetyl) + spir, from Spirsäur
 - succeeded_by: ampicillin > amoxicillin
 - preferred_over: inhaled_corticosteroid > short_acting_beta2_agonist
-- named_after: aspirin > "blend of a(cetyl) + spir, from Spirsäur
+- originates_in: atrial_fibrillation > pulmonary_vein
 - as_effective_as: amoxicillin > co_amoxiclav
 - correlates_with: hypertensive_retinopathy > hypertension_duration
 - published_by: world_malaria_report > world_health_organization
@@ -133,15 +134,14 @@
 - not_associated_with: obesity_in_pets > owner_obesity
 - hampered_by: hypertension_management > diagnosis_inadequacy
 - advantage: glycated_hemoglobin_test > "fasting is not required"
-- originates_in: atrial_fibrillation > pulmonary_vein
-- about: the_magic_mountain > tuberculosis
 - advice: acc_aha_primary_prevention_guideline_2019 > "Do a CVD risk estimation and risk discu
+- about: the_magic_mountain > tuberculosis
 - duration: malaria > lifelong
 - considers: hfa_peff > symptoms
 - approved_for: amoxicillin > livestock
+- etymology: pneumonia > "Greek pneumon, meaning lung"
 - comorbid_with: obsessive_compulsive_disorder > attention_deficit_hyperactivity_disorder
 - effectiveness: chest_physiotherapy > undetermined
-- etymology: pneumonia > "Greek pneumon, meaning lung"
 - half_life_hours: aspirin > 2
 - less_common_in: chest_pain > women
 - predictor_of: systolic_blood_pressure > atrial_fibrillation
@@ -165,7 +165,9 @@
 - expresses: endothelial_cell > cox_2
 - conducted_by: cambridge_aspirin_metastasis_study > university_of_cambridge
 - increased_in: malaria > west_africa
+- cultural_view: obesity > "Many cultures have viewed obesity as th
 - example: healthy_diet > "a diet high in fruits and vegetables an
+- located_between: abdomen > thorax
 - effective_against: amoxicillin > gram_positive_bacteria
 - research_direction: antimalarial_medication > "new drugs, plus improving existing ones
 - cost_usd: asthma > 49360000
@@ -173,7 +175,6 @@
 - responsible_for: plasmodium_falciparum > "the vast majority of malaria deaths"
 - not_treats: cough_medicine > pneumonia
 - highest_burden_in: malaria > nigeria
-- cultural_view: obesity > "Many cultures have viewed obesity as th
 - described_in: fullness_disease > medieval_persian_medical_text
 - recommended_by: atrial_fibrillation_classification > american_college_of_cardiology
 - has_metabolite: aspirin > salicylic_acid
@@ -181,16 +182,18 @@
 - description: ideal_childbirth > "In the ideal childbirth, labour begins 
 - worked_for: felix_hoffmann > bayer
 - dose_mg: immediate_release_aspirin > 75
+- connects: circle_of_willis > carotid_artery
+- passes_through: aorta > thoracic_diaphragm
 - excreted_by: aspirin > urine
 - caution_in: aspirin > asthma
 - supported_by: monoamine_theory > tryptophan_depletion
 - not_transmitted_by: tuberculosis > handshake
-- connects: circle_of_willis > carotid_artery
 - innervates: nerve > parenchyma
 - branch_of: internal_carotid_artery > common_carotid_artery
 - originated_in: plasmodium_falciparum > gorilla
 - supplies: left_coronary_artery > myocardium
 - related_to: galegine > metformin
+- divided_into: adult_human_skeleton > axial_skeleton
 - duration_months: dual_antiplatelet_therapy > 6
 - born: theodore_roosevelt > 1858
 - same_as: mountain_sickness_of_miners > lung_cancer
@@ -205,7 +208,6 @@
 - received_award: john_vane > nobel_prize_in_physiology_or_medicine
 - mediates: prostaglandin > pain
 - founded_by: global_energy_balance_network > gregory_a_hand
-- passes_through: vagus_nerve > jugular_foramen
 - safe_in: statin > cirrhosis
 - discovered_in: amoxicillin > 1958
 - available_as: amoxicillin > generic_drug
@@ -216,9 +218,9 @@
 - carries: corticospinal_tract > movement
 - symbol_of: obesity > wealth
 - progresses_to: myocardial_infarction > transmural_infarct
-- located_between: heart > lung
 - response_included: china > lockdown
 - holds_view: materialism > "Death is the irreversible end of person
+- shape: red_blood_cell > biconcave
 - term_first_used: obesity > 1611
 - safety: walking > "Walking appears to be a safe, accessibl
 - dosing_advice: long_acting_insulin > "Typically added at night, with oral med
@@ -228,15 +230,16 @@
 - agent: binding_step > hemagglutinin
 - transmission_risk_per_act_percent: gonorrhea > 25
 - has_rank: lwoff_horne_tournier_classification > "phylum"
+- contributes_to: bacteriophage > carbon_recycling
 - precursor_of: salicin > aspirin
 - timing: amoxicillin_allergy > "Milder allergy symptoms such as a rash 
 - first_described: obesity_paradox > 1999
 - rules_out: electrocardiography > left_ventricular_systolic_dysfunction
-- contributes_to: bacteriophage > carbon_recycling
 - criticized_for: categorical_classification > implied_causality_model
 - bioavailability_percent: aspirin > 80
 - published_in: antithrombotic_trialists_collaboration_2009 > the_lancet
 - issued: us_food_and_drug_administration > fda_nsaid_cardiovascular_warning_2015
+- varies_by: normal_blood_pressure > dog_breed
 - criticized_by: canadian_study_of_nsaids_and_miscarriage > israeli_study_of_nsaids_and_miscarriage
 - converts: cyclooxygenase > arachidonic_acid
 - substrate_of: lactate > hepatic_gluconeogenesis
@@ -247,45 +250,47 @@
 - duration_days: liver_multiplication_step > 5
 - more_sensitive_than: hypoxemia > crackles
 - hospitalization_percent: pneumonia > 7
-- varies_by: normal_blood_pressure > dog_breed
 - not_instance_of: heart_failure > disease
 - eliminated_in: malaria > who_european_region
+- covers: malaria_eradication_research_agenda > "basic science and enabling technologies
 - heritability_percent: asthma > 50
 - observed_in: obesity_paradox > hemodialysis
 - onset_age_years: bipolar_disorder > 24
 - drains: great_cardiac_vein > left_atrium
 - receives_information_from: brain > sensory_nervous_system
 - manufactured_by: aspirin > bayer
-- shape: red_blood_cell > biconcave
 - acts_on: leptin > hypothalamus
 - projects_to: arcuate_nucleus > lateral_hypothalamus
 - year_founded: astrazeneca > 1998
 - converted_to: r_ibuprofen > dexibuprofen
 - vitamin_k1_content: leaf_vegetable > high
 - sensitivity_percent: ct_scan > 16
+- lacks: enalaprilat > sulfhydryl_group
 - recurrence_percent: hybrid_convergent_procedure > 5
 - biomarker_of: neurofilament_light_chain > neuroaxonal_injury
 - has_sign: pregnancy > human_chorionic_gonadotropin
+- role_in: virus > early_evolution
 - pregnancy_category: aspirin > "C"
 - protein_binding_percent: aspirin > 80
+- crosses: amoxicillin > placenta
 - proved: ronald_ross > mosquito_transmission_of_malaria
 - cause_status: insulin_resistance > uncertain
 - incidence_percent: birth_defect > 5
 - lifetime_risk_percent: heart_failure > 20
 - has_morphology: virion > helical_morphology
+- surrounded_by: nucleoid > membrane
 - describes: nsaid_prescribing_information_update_2020 > "the risk of kidney problems in unborn b
 - permitted_in: aspirin > pregnancy
-- covers: malaria_eradication_research_agenda > "basic science and enabling technologies
 - response_rate_percent: nonsteroidal_anti_inflammatory_drug > 60
 - catalyzes: gamma_glutamyl_carboxylase > gamma_carboxylation
 - prevalence_increase_due_to: heart_failure > increasing_lifespan
 - has_variant: apolipoprotein_e_gene > rs445925
-- lacks: enalaprilat > sulfhydryl_group
 - warning_sign_in: hypotension > atrial_fibrillation
 - prevalence_per_100000: bipolar_disorder > 421.0
 - led_by: global_brain_health_institute > university_of_california_san_francisco
 - produced_by: interferon > infected_cell
 - claim: david_hume > "Suicide was not a crime as it affected 
+- protects_against: high_quality_caregiving > prenatal_stress
 - genome_type: helical_morphology > single_stranded_rna
 - example_of: contamination_obsession_handwashing > compulsion
 - first_case: italy > "two tourists from China"
@@ -298,8 +303,8 @@
 - antidote: warfarin > phytomenadione
 - imaging_finding: covid_19 > ground_glass_opacity
 - share_of_suicides_percent: hanging > 53
-- protects_against: high_quality_caregiving > prenatal_stress
 - rated_by: yale_brown_obsessive_compulsive_scale > expert
+- arises_from: uterine_fibrous_cord > uterus
 - separates: interventricular_septum > right_ventricle
 - repatriated_from: canada > wuhan
 - treatment_duration_days: antibiotic > 7
@@ -309,8 +314,8 @@
 - believed: aristotle > "The organs of the body were tools for u
 - used_by: murder_suicide > terrorist
 - maintains: high_intensity_interval_training > healthy_body_fat_percentage
+- extends_to: abdomen > thoracic_diaphragm
 - share_of_body_mass_percent: oxygen > 65.0
-- crosses: amoxicillin > placenta
 - name_status: ibuprofen > international_nonproprietary_name
 - participants_count: chicago_nashville_pneumonia_study > 2259
 - compared: cure_trial > clopidogrel
@@ -320,13 +325,15 @@
 - known_for: menecrates_of_syracuse > "healing the sacred disease"
 - lost_by: measles_free_status > canada
 - susceptible_to: reverse_transcribing_virus > reverse_transcriptase_inhibitor
+- provides: diagnostic_and_statistical_manual_of_mental_disorders > standardized_diagnostic_criteria
 - means: zwangsvorstellung > obsession
 - not_has_part: gram_positive_bacteria > outer_membrane
-- arises_from: moderator_band > interventricular_septum
+- connected_to: abdominal_cavity > pelvic_cavity
 - seat_of: heart > emotion
 - confirmed_case_count: covid_19 > 282790822
 - doses_per_day: aspirin > 4
 - inheritance: asthma > polygenic
+- supports: self_monitoring > blood_pressure_control
 - month: world_hypertension_day > 5
 - synthesis_method: atorvastatin > ester_chiral_auxiliary
 - radiates_to: chest_pain > left_shoulder
@@ -334,9 +341,12 @@
 - cost_gbp: bipolar_disorder > 5200000000
 - revised_in: international_classification_of_headache_disorders > 2004
 - criticism: commit_terminology > "Opponents argue that it implies that su
+- attaches_to: fertilized_egg > uterus
+- formed_by: capsid > self_assembly
 - increased_activity_in: obsessive_compulsive_disorder > orbital_gyrus
-- divided_into: adult_human_skeleton > axial_skeleton
 - committed: minamoto_no_tametomo > seppuku
+- located_below: abdominal_cavity > thoracic_diaphragm
+- chamber_count: ruminant_stomach > 4
 - share_of_body_atoms_percent: oxygen > 24.0
 - daly_count: asthma > 21600000
 - defined_by: metabolically_healthy_obesity > bioshare_eu_healthy_obese_project
@@ -351,12 +361,11 @@
 - high_prevalence_in: hepatitis_c > central_asia
 - removes: radical_prostatectomy > prostate
 - icu_admission_percent: covid_19 > 33
-- surrounded_by: nucleoid > membrane
 - lifetime_prevalence_percent: mental_disorder > 46
 - abnormal_activity_in: obsessive_compulsive_disorder > orbitofrontal_cortex
 - enters: penicillin > gram_positive_bacteria
 - not_inhibits: citalopram > cyp2c9
-- chamber_count: heart > 4
+- lies_near: tendinous_intersection > xiphoid_process
 - cooking_method: chicken_heart > grilling_on_skewers
 - passes_between: vagus_nerve > olivary_body
 - transmits_to: lower_motor_neuron > muscle
@@ -365,6 +374,7 @@
 - time_to_peak_hours: amoxicillin > 1.5
 - invented_by: amoxicillin > anthony_alfred_walter_long
 - accumulates_in: infected_red_blood_cell > vital_organ
+- protects: parasitophorous_vacuole > merozoite
 - method: asthma_management > "Evaluating asthma control and exacerbat
 - mortality_rise_in: asthma > singapore
 - recalled_by: cortrak_2_enteral_access_system > us_food_and_drug_administration
@@ -372,6 +382,7 @@
 - held_on: world_pneumonia_day > "12 November"
 - confirmed_by: resistant_hypertension > optimal_dose_regimen
 - prevalence: ibuprofen_overdose > common
+- corresponds_to: heart_failure_stage_b > nyha_class_i
 - not_expresses: squamous_cell_lung_carcinoma > napsin_a
 - economic_impact: migraine > "Significant medical costs and lost prod
 - false_positive_caused_by: tuberculin_skin_test > bcg_vaccine
@@ -381,10 +392,9 @@
 - transmitted_through: sexually_transmitted_infection > mucous_membrane
 - population: united_states > 295270000
 - larger_than: vancomycin > penicillin
-- provides: diagnostic_and_statistical_manual_of_mental_disorders > standardized_diagnostic_criteria
 - has_form: obsession > unwanted_thought
 - receives_from: dorsal_raphe_nucleus > prefrontal_cortex
-- connected_to: tricuspid_valve > chordae_tendineae
+- lines: parietal_peritoneum > abdominal_cavity
 - speed_of_onset: alprazolam > intermediate
 - more_likely_to: benzodiazepine_user > government_benefit_receipt
 - punishes: capital_punishment > premeditated_murder
@@ -392,12 +402,10 @@
 - prescriptions_count: aspirin > 12000000
 - delays: aspirin > wound_healing
 - log_p: amoxicillin > 0.87
-- protects: parasitophorous_vacuole > merozoite
 - model_for: plasmodium_coatneyi > plasmodium_falciparum
 - not_has_symptom: mycoplasma_pneumonia > wheeze
 - classified_as_disease_by: obesity > world_health_organization
 - awareness_percent: hypertension > 50
-- supports: self_monitoring > blood_pressure_control
 - not_increases_risk_of: ibuprofen > myocardial_infarction
 - soluble_in: ibuprofen > ethanol
 - prognosis_assessed_by: heart_failure > clinical_prediction_rule
@@ -411,6 +419,7 @@
 - share_of_disability_percent: psychiatric_disability > 50
 - countries_count: european_survey_review_2005 > 16
 - featured_in: felix_ungar > the_odd_couple
+- attached_to: side_chain > v_6_aminopenicillanic_acid
 - spreads_to: poliovirus > tonsil
 - used_as: seppuku > capital_punishment
 - stores: platelet > serotonin
@@ -435,6 +444,7 @@
 - more_likely_than: us_born_latin_americans > first_generation_latin_american_immigran
 - has_symptom_cluster: obsessive_compulsive_disorder > symptom_dimension
 - acts_through: serotonin > serotonin_receptor
+- anterior_to: pyramidalis_muscle > rectus_abdominis
 - acts_as: cardiac_muscle_cell > syncytium
 - gives_rise_to: right_vagus_nerve > right_recurrent_laryngeal_nerve
 - mostly_include: inorganic_salts > sodium
@@ -448,6 +458,7 @@
 - readmission_percent: pneumonia > 10
 - increase_percent: childhood_obesity > 60
 - screened_for: childhood_obesity > hypertension
+- stabilizes: warfarin > vitamin_k_epoxide_reductase
 - student_of: harold_a_campbell > karl_paul_link
 - considered_with: anticoagulant > atrial_fibrillation
 - calculated_from: heart_failure_survival_score > vo2_max
@@ -476,13 +487,12 @@
 - absorbs: platelet > serotonin
 - influences: serotonin > hemostasis
 - prevalence_one_in: autism > 271
+- marks_out: subcostal_margin > abdomen
 - has_vein: heart > superior_vena_cava
-- anterior_to: right_vagus_nerve > right_subclavian_artery
 - evaluated_by: heart_murmur > "relationship to the heart sounds"
 - tolerance_onset: sedative_effect > fast
 - drained_by: brain > internal_jugular_vein
 - count_per_brain: hippocampus > 2
-- lines: epithelium > outside_world_exposed_surface
 - case_increase_in: spain > barcelona
 - has_theme: covid_19_pandemic_media > "contagion"
 - maintained_ability: brain_dead_patient_on_mechanical_ventilation > circulation
@@ -491,7 +501,6 @@
 - created_by: the_belle_alliance > george_cruikshank
 - remission_percent: weight_loss > 80
 - suspended_before: anticoagulant > surgery
-- stabilizes: warfarin > vitamin_k_epoxide_reductase
 - annual_incidence_percent: heart_failure > 0.4
 - sales_usd: plavix > 6600000000
 - qualifier_note: thrombolysis > "Benefits or lack of benefits occurred r
@@ -518,7 +527,6 @@
 - end: italian_war_of_1494_1498 > 1498
 - blamed_on: syphilis > jews
 - has_theory: gyrification > mechanical_buckling
-- formed_by: capsid > self_assembly
 - helped_understand: virus > dna_replication
 - classification_view: mental_disorder > "The concept of mental disorder is entir
 - merged_from: substance_use_disorder > substance_abuse
@@ -529,12 +537,14 @@
 - doses_count: inactivated_polio_vaccine > 2
 - countries_affected_count: circulating_vaccine_derived_poliovirus > 19
 - blood_concentration_ng_per_ml: citalopram > 50
+- surrounds: enterochromaffin_cell > gut
 - one_year_outcome_percent: alcohol_dependence > 25
 - enhances_effect_of: acupuncture > physical_exercise
+- located_posterior_to: arthropod_abdomen > arthropod_thorax
+- runs_along: rectus_abdominis > linea_alba
 - has_artery: heart > aorta
 - pumps: heart > blood
 - pumps_blood_to: branchial_heart > gill
-- located_below: septum_pellucidum > corpus_callosum
 - permeable_to: blood_brain_barrier > water
 - provides_information_about: skin > fine_touch
 - distinguished: aristotle > cerebrum
@@ -558,7 +568,6 @@
 - lethal_dose_mg_per_kg: warfarin > 50
 - incidence_per_1000_person_years: heart_failure > 4.44
 - guides_choice_of: echocardiography > medication
-- corresponds_to: heart_failure_stage_b > nyha_class_i
 - asked_to_recall: us_food_and_drug_administration > amneal_pharmaceuticals
 - causes_nonresponse_to: cyp2c19_2 > clopidogrel
 - safer_than: clopidogrel > ticlopidine
@@ -595,13 +604,11 @@
 - implantation_age_days: implantation_begins > 0
 - evades: hiv > immune_response
 - occurs_via: horizontal_transmission > body_fluid_exchange_during_sexual_activi
-- role_in: virus > early_evolution
 - treated_in: mental_disorder > psychiatric_hospital
 - solved_by: power_problem > "focus on high-incidence groups (e.g. by
 - rejected: protestant_church > exorcism
 - mediated_by: violence > young_age
 - mass_g: first_international_standard_for_penicillin > 8
-- attached_to: side_chain > v_6_aminopenicillanic_acid
 - resistant_mic_min_mcg_per_ml: staphylococcus_aureus > 0.25
 - not_effective_against: vancomycin > gram_negative_bacteria
 - identified: c_j_la_touche > penicillium_rubens
@@ -610,20 +617,20 @@
 - serotonin_selectivity_fold: venlafaxine > 30
 - imposed_for: obligatory_seppuku > rape
 - implicated_in: serotonylation > colorectal_cancer
-- lies_near: posterior_surface_of_heart > vertebral_column
 - explains: descending_inhibitory_pathway > antidepressant_efficacy_in_pain
-- surrounds: enterochromaffin_cell > gut
 - senses: piezo1 > single_stranded_rna
 - contributing_factor_for: alcohol > head_injury
 - cross_tolerant_with: alcohol > barbiturate
 - odds_ratio: fibromyalgia > 9.12
+- layer_count: abdominal_wall > 3
+- important_for: abdominal_muscle > body_form
+- aided: abdominal_muscle_exercise > back_problem_healing
+- represents: abdominal_midline_furrow > linea_alba
 - carries_blood_to: left_pulmonary_artery > left_lung
 - made_of: endocardium > simple_squamous_epithelium
 - value_bpm: resting_heart_rate > 60
-- extends_to: vagus_nerve > neck
 - design: vbloc_open_label_trial > open_label_trial
 - driven_by: neural_circuit > neurotransmission
-- runs_along: anterior_cerebral_artery > longitudinal_fissure
 - generated_in: gross_movement > motor_cortex
 - volume_l: total_body_water > 42
 - bacteria_count: human_body > 38000000000000
@@ -686,6 +693,7 @@
 - similarity_percent: membrane_glycoprotein > 98
 - surface_survival: sars_cov_2 > "Hours to days."
 - case_fatality_higher_in_women_in: covid_19 > india
+- felt_in: fetal_movement > second_trimester
 - share_percent: unmarried_first_birth > 80
 - indicated_for: medical_imaging > complication_of_pregnancy
 - fertilization_age_weeks: fetal_stage_begins > 8
@@ -725,19 +733,16 @@
 - outcome_percent: fibromyalgia > 10
 - employment_retention_percent: fibromyalgia > 34
 - standardized_mortality_ratio: fibromyalgia > 3.37
-- layer_count: heart_wall > 3
 - specializes_in: cardiologist > heart_disease
 - attachment_point_for: base_of_heart > superior_vena_cava
 - cusp_count: tricuspid_valve > 3
 - collects: right_heart > deoxygenated_blood
-- represents: p_wave > atrial_depolarisation
 - heart_position: reptile > "usually situated around the middle of t
 - fiber_count: right_vagus_nerve > 105000
 - has_nucleus: vagus_nerve > dorsal_nucleus_of_vagus_nerve
 - gestational_week: vagus_development_origin_step > 3
 - prescription_percent: nonbenzodiazepine > 2.3
 - neuron_count: brain > 86000000000
-- marks_out: lateral_sulcus > temporal_lobe
 - interprets: brain > visual_perception
 - dissected: galen > sheep
 - main_electrolyte: extracellular_fluid > sodium
@@ -839,8 +844,6 @@
 - greatest_absolute_number_in: suicide > china
 - legal_note: suicide > "In Germany anyone present during suicid
 - moves_through: fertilized_egg > fallopian_tube
-- attaches_to: fertilized_egg > uterus
-- felt_in: fetal_movement > second_trimester
 - counted_as: multiple_birth > "one pregnancy and birth"
 - rate_per_1000_women: pregnancy > 133
 - aborted_percent: unplanned_pregnancy > 56
@@ -898,7 +901,6 @@
 - noted: hippocrates > "blood circulating cyclically from the b
 - heart_rate_bpm: codfish > 20
 - connects_brain_to: vagus_nerve > heart
-- located_posterior_to: gallbladder > right_lobe_of_liver
 - receives_sensation: spinal_trigeminal_nucleus > crude_touch
 - eliminates_need_for: direct_water_connection > well
 - transmits_in: aedes_aegypti > urban_environment
@@ -922,11 +924,9 @@
 - travels_to: air > lung
 - people_affected_count: lockdown > 1700000000
 - jobs_lost_count: covid_19_pandemic > "hundreds of millions"
-- aided: norway > italy
 - recovers: biomining > gold
 - formerly_classified_as: bacteria > plant
 - energy_source_is: phototroph > sunlight
-- important_for: bacterial_metabolic_traits > ecological_process
 - genome_size_base_pairs: carsonella_ruddii > 160000
 - may_contain: plasmid > antibiotic_resistance
 - behavior_note: myxobacteria > "Individual bacteria move together to fo

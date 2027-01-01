@@ -67,6 +67,7 @@ article(w28764, "Serotonin").
 article(w29113700, "Autism").
 article(w2965, "Alcoholism").
 article(w318049, "Fibromyalgia").
+article(w3191861, "Abdomen").
 article(w36808, "Heart").
 article(w37186, "Vagus nerve").
 article(w3726299, "Blunt trauma").
@@ -166,6 +167,7 @@ relation_alias(diagnostic_rule, has_criterion, same).
 relation_alias(differs_by, varies_by, same).
 relation_alias(discovered, discovered_by, inverse).
 relation_alias(disposes_of, removes, same).
+relation_alias(distributes, delivers, same).
 relation_alias(dose_depends_on, depends_on, same).
 relation_alias(drains_directly_into, drains_into, same).
 relation_alias(drug_target, targets, same).
@@ -466,7 +468,6 @@ relation_alias(worked_at, worked_for, same).
 relation_alias(worsened_by, worsens, inverse).
 relation_alias(wrote, written_by, inverse).
 relation_alias(year_discovered, discovered_in, same).
-relation_alias(distributes, delivers, same).
 stmt(w1525_s1, aspirin, instance_of, drug).
 stmt(w1525_s2, aspirin, name, "Aspirin").
 stmt(w1525_s3, aspirin, definition, "Aspirin is the genericized trademark for acetylsalicylic acid (ASA), a nonsteroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation, and as an antithrombotic.").
@@ -58638,6 +58639,731 @@ stmt(w318049_s1703, acr_2010_criteria, differs_from, acr_2016_criteria).
 stmt(w318049_s1704, rheumatologist, note, "Rheumatologists defined fibromyalgia in the context of central sensitization.").
 stmt(w318049_s1705, acr_2016_criteria, year, 2016).
 stmt(w318049_s1706, aps_fda_2019_diagnostic_system, year, 2019).
+stmt(w3191861_s2, abdomen, definition, "The abdomen is the front part of the torso between the thorax (chest) and pelvis in humans and in other vertebrates.").
+stmt(w3191861_s3, abdomen, also_known_as, "belly").
+stmt(w3191861_s4, abdomen, also_known_as, "stomach").
+stmt(w3191861_s5, abdomen, also_known_as, "ἦτρον").
+stmt(w3191861_s801, abdomen, also_known_as, "abdomen").
+stmt(w3191861_s6, abdomen, part_of, torso).
+stmt(w3191861_s7, torso, instance_of, anatomical_structure).
+stmt(w3191861_s8, abdomen, located_between, thorax).
+stmt(w3191861_s9, abdomen, located_between, pelvis).
+stmt(w3191861_s11, thorax, also_known_as, "chest").
+stmt(w3191861_s13, abdomen, found_in, human).
+stmt(w3191861_s14, abdomen, found_in, vertebrate).
+stmt(w3191861_s17, human, subclass_of, vertebrate).
+stmt(w3191861_s18, abdomen, function, "Movement and support for the torso").
+stmt(w3191861_s19, abdomen, function, "Assistance with breathing").
+stmt(w3191861_s20, abdomen, function, "Protection for the inner organs").
+stmt(w3191861_s21, abdomen, function, "Postural support").
+stmt(w3191861_s23, abdominal_cavity, definition, "The abdominal cavity is the area occupied by the abdomen; in humans it is the space above the pelvic inlet and under the thoracic diaphragm.").
+stmt(w3191861_s24, abdominal_cavity, part_of, abdomen).
+stmt(w3191861_s25, arthropod_abdomen, instance_of, anatomical_structure).
+stmt(w3191861_s26, arthropod_abdomen, definition, "In arthropods, the abdomen is the posterior tagma of the body, which follows the thorax or cephalothorax.").
+stmt(w3191861_s27, arthropod_abdomen, also_known_as, "metasoma").
+stmt(w3191861_s28, arthropod_abdomen, found_in, arthropod).
+stmt(w3191861_s29, arthropod, instance_of, organism).
+stmt(w3191861_s30, arthropod_abdomen, located_posterior_to, arthropod_thorax).
+stmt(w3191861_s31, arthropod_thorax, instance_of, anatomical_structure).
+stmt(w3191861_s32, arthropod_abdomen, located_posterior_to, cephalothorax).
+stmt(w3191861_s33, cephalothorax, instance_of, anatomical_structure).
+stmt(w3191861_s34, abdomen, extends_to, thoracic_diaphragm).
+stmt(w3191861_s35, abdomen, extends_to, pelvic_brim).
+stmt(w3191861_s37, thoracic_diaphragm, also_known_as, "diaphragm").
+stmt(w3191861_s38, pelvic_brim, instance_of, anatomical_structure).
+stmt(w3191861_s39, pelvic_brim, definition, "The pelvic brim is the edge of the pelvic inlet and stretches from the lumbosacral joint to the pubic symphysis.").
+stmt(w3191861_s40, pelvic_brim, part_of, pelvic_inlet).
+stmt(w3191861_s41, pelvic_inlet, instance_of, anatomical_structure).
+stmt(w3191861_s42, pelvic_brim, extends_to, lumbosacral_joint).
+stmt(w3191861_s43, pelvic_brim, extends_to, pubic_symphysis).
+stmt(w3191861_s44, lumbosacral_joint, instance_of, anatomical_structure).
+stmt(w3191861_s45, lumbosacral_joint, definition, "The lumbosacral joint is the intervertebral disc between L5 and S1.").
+stmt(w3191861_s46, lumbosacral_joint, located_between, fifth_lumbar_vertebra).
+stmt(w3191861_s47, lumbosacral_joint, located_between, first_sacral_vertebra).
+stmt(w3191861_s48, fifth_lumbar_vertebra, instance_of, anatomical_structure).
+stmt(w3191861_s49, fifth_lumbar_vertebra, also_known_as, "L5").
+stmt(w3191861_s50, first_sacral_vertebra, instance_of, anatomical_structure).
+stmt(w3191861_s51, first_sacral_vertebra, also_known_as, "S1").
+stmt(w3191861_s52, pubic_symphysis, instance_of, anatomical_structure).
+stmt(w3191861_s53, abdominal_cavity, located_between, pelvic_inlet).
+stmt(w3191861_s54, abdominal_cavity, located_between, thoracic_diaphragm).
+stmt(w3191861_s55, abdominal_cavity, located_below, thoracic_diaphragm).
+stmt(w3191861_s56, abdominal_cavity, surrounded_by, abdominal_wall).
+stmt(w3191861_s57, abdominal_cavity, surrounded_by, peritoneum).
+stmt(w3191861_s58, abdominal_wall, instance_of, anatomical_structure).
+stmt(w3191861_s59, abdominal_wall, part_of, abdomen).
+stmt(w3191861_s60, abdomen, described_as, "a large body cavity enclosed by the abdominal muscles, at the front and to the sides, and by part of the vertebral column at the back").
+stmt(w3191861_s61, abdomen, surrounded_by, abdominal_muscle).
+stmt(w3191861_s62, abdomen, surrounded_by, vertebral_column).
+stmt(w3191861_s63, abdomen, surrounded_by, lower_rib).
+stmt(w3191861_s64, abdominal_muscle, instance_of, anatomical_structure).
+stmt(w3191861_s65, abdominal_muscle, also_known_as, "abs").
+stmt(w3191861_s67, vertebral_column, also_known_as, "spine").
+stmt(w3191861_s68, lower_rib, instance_of, anatomical_structure).
+stmt(w3191861_s69, lower_rib, subclass_of, rib).
+stmt(w3191861_s71, abdominal_cavity, connected_to, pelvic_cavity).
+stmt(w3191861_s72, pelvic_cavity, located_below, abdominal_cavity).
+stmt(w3191861_s74, abdominal_cavity, attached_to, thoracic_cavity).
+stmt(w3191861_s76, aorta, passes_through, thoracic_diaphragm).
+stmt(w3191861_s77, inferior_vena_cava, passes_through, thoracic_diaphragm).
+stmt(w3191861_s78, esophagus, passes_through, thoracic_diaphragm).
+stmt(w3191861_s79, aorta, instance_of, anatomical_structure).
+stmt(w3191861_s80, inferior_vena_cava, instance_of, anatomical_structure).
+stmt(w3191861_s82, parietal_peritoneum, lines, abdominal_cavity).
+stmt(w3191861_s83, parietal_peritoneum, lines, pelvic_cavity).
+stmt(w3191861_s84, parietal_peritoneum, instance_of, anatomical_structure).
+stmt(w3191861_s85, parietal_peritoneum, subclass_of, serous_membrane).
+stmt(w3191861_s86, serous_membrane, instance_of, anatomical_structure).
+stmt(w3191861_s87, parietal_peritoneum, connected_to, visceral_peritoneum).
+stmt(w3191861_s88, visceral_peritoneum, lines, organ).
+stmt(w3191861_s89, visceral_peritoneum, instance_of, anatomical_structure).
+stmt(w3191861_s90, organ, instance_of, anatomical_structure).
+stmt(w3191861_s91, abdomen, contains, digestive_system).
+stmt(w3191861_s92, abdomen, contains, urinary_system).
+stmt(w3191861_s93, abdomen, contains, muscular_system).
+stmt(w3191861_s95, urinary_system, instance_of, anatomical_structure).
+stmt(w3191861_s97, abdominal_cavity, contains, digestive_system).
+stmt(w3191861_s98, abdominal_cavity, contains, stomach).
+stmt(w3191861_s99, abdominal_cavity, contains, small_intestine).
+stmt(w3191861_s100, abdominal_cavity, contains, colon).
+stmt(w3191861_s101, abdominal_cavity, contains, appendix).
+stmt(w3191861_s105, appendix, instance_of, anatomical_structure).
+stmt(w3191861_s106, stomach, part_of, digestive_system).
+stmt(w3191861_s107, small_intestine, part_of, digestive_system).
+stmt(w3191861_s108, colon, part_of, digestive_system).
+stmt(w3191861_s109, appendix, attached_to, colon).
+stmt(w3191861_s110, accessory_digestive_organ, instance_of, anatomical_structure).
+stmt(w3191861_s111, accessory_digestive_organ, part_of, digestive_system).
+stmt(w3191861_s112, liver, subclass_of, accessory_digestive_organ).
+stmt(w3191861_s113, gallbladder, subclass_of, accessory_digestive_organ).
+stmt(w3191861_s114, pancreas, subclass_of, accessory_digestive_organ).
+stmt(w3191861_s118, gallbladder, attached_to, liver).
+stmt(w3191861_s119, accessory_digestive_organ, connected_to, digestive_system).
+stmt(w3191861_s120, abdomen, contains, spleen).
+stmt(w3191861_s121, abdomen, contains, kidney).
+stmt(w3191861_s122, abdomen, contains, adrenal_gland).
+stmt(w3191861_s123, abdomen, contains, blood_vessel).
+stmt(w3191861_s124, abdomen, contains, aorta).
+stmt(w3191861_s125, abdomen, contains, inferior_vena_cava).
+stmt(w3191861_s130, kidney, part_of, urinary_system).
+stmt(w3191861_s131, aorta, subclass_of, blood_vessel).
+stmt(w3191861_s132, inferior_vena_cava, subclass_of, blood_vessel).
+stmt(w3191861_s133, urinary_bladder, subclass_of, abdominal_organ).
+stmt(w3191861_s797, urinary_bladder, subclass_of, pelvic_organ).
+stmt(w3191861_s134, uterus, subclass_of, abdominal_organ).
+stmt(w3191861_s798, uterus, subclass_of, pelvic_organ).
+stmt(w3191861_s135, fallopian_tube, subclass_of, abdominal_organ).
+stmt(w3191861_s799, fallopian_tube, subclass_of, pelvic_organ).
+stmt(w3191861_s136, ovary, subclass_of, abdominal_organ).
+stmt(w3191861_s800, ovary, subclass_of, pelvic_organ).
+stmt(w3191861_s137, pelvic_organ, instance_of, anatomical_structure).
+stmt(w3191861_s142, abdomen, contains, peritoneum).
+stmt(w3191861_s143, peritoneum, instance_of, anatomical_structure).
+stmt(w3191861_s144, peritoneum, described_as, "an extensive membrane").
+stmt(w3191861_s145, parietal_peritoneum, part_of, peritoneum).
+stmt(w3191861_s146, visceral_peritoneum, part_of, peritoneum).
+stmt(w3191861_s147, peritoneum, covers, organ).
+stmt(w3191861_s148, peritoneum, covers, retroperitoneal_organ).
+stmt(w3191861_s149, retroperitoneum, instance_of, anatomical_structure).
+stmt(w3191861_s150, retroperitoneum, definition, "Retroperitoneum is the name given to the arrangement in which a fold of peritoneum covers only one side of organs that usually lie closer to the abdominal wall.").
+stmt(w3191861_s151, retroperitoneal_organ, instance_of, anatomical_structure).
+stmt(w3191861_s152, kidney, subclass_of, retroperitoneal_organ).
+stmt(w3191861_s153, ureter, subclass_of, retroperitoneal_organ).
+stmt(w3191861_s155, abdominal_wall, layer_count, 3).
+stmt(w3191861_s156, abdominal_wall, has_part, external_oblique).
+stmt(w3191861_s157, abdominal_wall, has_part, internal_oblique).
+stmt(w3191861_s158, abdominal_wall, has_part, transverse_abdominal_muscle).
+stmt(w3191861_s159, external_oblique, instance_of, anatomical_structure).
+stmt(w3191861_s160, internal_oblique, instance_of, anatomical_structure).
+stmt(w3191861_s161, transverse_abdominal_muscle, instance_of, anatomical_structure).
+stmt(w3191861_s162, transverse_abdominal_muscle, also_known_as, "transverse abdominis muscle").
+stmt(w3191861_s163, external_oblique, subclass_of, abdominal_muscle).
+stmt(w3191861_s164, internal_oblique, subclass_of, abdominal_muscle).
+stmt(w3191861_s165, transverse_abdominal_muscle, subclass_of, abdominal_muscle).
+stmt(w3191861_s166, lateral_abdominal_wall_muscle, instance_of, anatomical_structure).
+stmt(w3191861_s167, lateral_abdominal_wall_muscle, definition, "The muscles of the lateral abdominal wall are the external oblique, internal oblique and transverse abdominal muscles.").
+stmt(w3191861_s168, external_oblique, subclass_of, lateral_abdominal_wall_muscle).
+stmt(w3191861_s169, internal_oblique, subclass_of, lateral_abdominal_wall_muscle).
+stmt(w3191861_s170, transverse_abdominal_muscle, subclass_of, lateral_abdominal_wall_muscle).
+stmt(w3191861_s171, lateral_abdominal_wall_muscle, located_between, vertebral_column).
+stmt(w3191861_s172, lateral_abdominal_wall_muscle, located_between, lower_rib).
+stmt(w3191861_s173, lateral_abdominal_wall_muscle, located_between, iliac_crest).
+stmt(w3191861_s174, lateral_abdominal_wall_muscle, located_between, pubis).
+stmt(w3191861_s175, iliac_crest, instance_of, anatomical_structure).
+stmt(w3191861_s176, iliac_crest, also_known_as, "crest of the ilium").
+stmt(w3191861_s178, pubis, also_known_as, "pubic bone").
+stmt(w3191861_s179, iliac_crest, part_of, hip).
+stmt(w3191861_s180, pubis, part_of, hip).
+stmt(w3191861_s182, lateral_abdominal_wall_muscle, surrounds, rectus_abdominis).
+stmt(w3191861_s183, lateral_abdominal_wall_muscle, attaches_to, linea_alba).
+stmt(w3191861_s185, abdominal_wall, reason, "Strength is gained by the criss-crossing of fibers of the three muscle layers.").
+stmt(w3191861_s186, external_oblique, has_feature, "fibers run downward and forward").
+stmt(w3191861_s187, internal_oblique, has_feature, "fibers run upward and forward").
+stmt(w3191861_s188, transverse_abdominal_muscle, has_feature, "fibers run horizontally forward").
+stmt(w3191861_s189, transverse_abdominal_muscle, shape, "flat and triangular").
+stmt(w3191861_s190, transverse_abdominal_muscle, located_between, internal_oblique).
+stmt(w3191861_s191, transverse_abdominal_muscle, located_between, transverse_fascia).
+stmt(w3191861_s192, transverse_fascia, instance_of, anatomical_structure).
+stmt(w3191861_s193, transverse_abdominal_muscle, originates_in, inguinal_ligament).
+stmt(w3191861_s194, transverse_abdominal_muscle, originates_in, costal_cartilage).
+stmt(w3191861_s195, transverse_abdominal_muscle, originates_in, iliac_crest).
+stmt(w3191861_s196, transverse_abdominal_muscle, originates_in, thoracolumbar_fascia).
+stmt(w3191861_s197, inguinal_ligament, instance_of, anatomical_structure).
+stmt(w3191861_s198, costal_cartilage, instance_of, anatomical_structure).
+stmt(w3191861_s199, thoracolumbar_fascia, instance_of, anatomical_structure).
+stmt(w3191861_s200, transverse_abdominal_muscle, attaches_to, conjoint_tendon).
+stmt(w3191861_s201, transverse_abdominal_muscle, attaches_to, xiphoid_process).
+stmt(w3191861_s202, transverse_abdominal_muscle, attaches_to, linea_alba).
+stmt(w3191861_s203, transverse_abdominal_muscle, attaches_to, pubic_crest).
+stmt(w3191861_s204, conjoint_tendon, instance_of, anatomical_structure).
+stmt(w3191861_s206, pubic_crest, instance_of, anatomical_structure).
+stmt(w3191861_s207, rectus_abdominis, instance_of, anatomical_structure).
+stmt(w3191861_s208, rectus_abdominis, subclass_of, abdominal_muscle).
+stmt(w3191861_s209, rectus_abdominis, shape, "long and flat").
+stmt(w3191861_s210, tendinous_intersection, crosses, rectus_abdominis).
+stmt(w3191861_s211, tendinous_intersection, instance_of, anatomical_structure).
+stmt(w3191861_s212, tendinous_intersection, definition, "The tendinous intersections are fibrous bands that cross the rectus abdominis muscle.").
+stmt(w3191861_s213, rectus_abdominis, surrounded_by, rectus_sheath).
+stmt(w3191861_s214, rectus_sheath, instance_of, anatomical_structure).
+stmt(w3191861_s215, rectus_sheath, described_as, "a thick sheath").
+stmt(w3191861_s216, rectus_sheath, formed_by, external_oblique).
+stmt(w3191861_s217, rectus_sheath, formed_by, internal_oblique).
+stmt(w3191861_s218, rectus_sheath, formed_by, transverse_abdominal_muscle).
+stmt(w3191861_s219, rectus_abdominis, originates_in, pubis).
+stmt(w3191861_s220, rectus_abdominis, runs_along, linea_alba).
+stmt(w3191861_s221, rectus_abdominis, attaches_to, fifth_rib_cartilage).
+stmt(w3191861_s222, rectus_abdominis, attaches_to, sixth_rib_cartilage).
+stmt(w3191861_s223, rectus_abdominis, attaches_to, seventh_rib_cartilage).
+stmt(w3191861_s224, fifth_rib_cartilage, instance_of, anatomical_structure).
+stmt(w3191861_s225, sixth_rib_cartilage, instance_of, anatomical_structure).
+stmt(w3191861_s226, seventh_rib_cartilage, instance_of, anatomical_structure).
+stmt(w3191861_s227, inguinal_canal, instance_of, anatomical_structure).
+stmt(w3191861_s228, inguinal_canal, definition, "The inguinal canal is a passage through the layers of the abdominal wall in the region of the groin.").
+stmt(w3191861_s229, inguinal_canal, located_in, groin).
+stmt(w3191861_s230, inguinal_canal, passes_through, abdominal_wall).
+stmt(w3191861_s231, groin, instance_of, anatomical_structure).
+stmt(w3191861_s232, testis, passes_through, inguinal_canal).
+stmt(w3191861_s233, testis, instance_of, anatomical_structure).
+stmt(w3191861_s234, uterine_fibrous_cord, passes_through, inguinal_canal).
+stmt(w3191861_s235, uterine_fibrous_cord, instance_of, anatomical_structure).
+stmt(w3191861_s236, uterine_fibrous_cord, arises_from, uterus).
+stmt(w3191861_s238, inguinal_hernia, instance_of, disease).
+stmt(w3191861_s239, inguinal_hernia, caused_by, abdominal_wall_weakness).
+stmt(w3191861_s240, abdominal_wall_weakness, instance_of, concept).
+stmt(w3191861_s241, abdominal_wall_weakness, occurs_in, inguinal_canal).
+stmt(w3191861_s242, pyramidalis_muscle, instance_of, anatomical_structure).
+stmt(w3191861_s243, pyramidalis_muscle, subclass_of, abdominal_muscle).
+stmt(w3191861_s244, pyramidalis_muscle, shape, "small and triangular").
+stmt(w3191861_s245, pyramidalis_muscle, located_in, lower_abdomen).
+stmt(w3191861_s246, lower_abdomen, instance_of, anatomical_structure).
+stmt(w3191861_s247, lower_abdomen, part_of, abdomen).
+stmt(w3191861_s248, pyramidalis_muscle, anterior_to, rectus_abdominis).
+stmt(w3191861_s249, pyramidalis_muscle, originates_in, pubis).
+stmt(w3191861_s250, pyramidalis_muscle, attaches_to, linea_alba).
+stmt(w3191861_s251, abdomen, contains, gastrointestinal_tract).
+stmt(w3191861_s253, gastrointestinal_tract, also_known_as, "digestive tract").
+stmt(w3191861_s254, gastrointestinal_tract, also_known_as, "alimentary tract").
+stmt(w3191861_s255, digestion, occurs_in, abdomen).
+stmt(w3191861_s256, food_absorption, occurs_in, abdomen).
+stmt(w3191861_s257, digestion, instance_of, biological_process).
+stmt(w3191861_s258, food_absorption, instance_of, biological_process).
+stmt(w3191861_s259, abdomen, contains, esophagus).
+stmt(w3191861_s260, abdomen, contains, stomach).
+stmt(w3191861_s261, abdomen, contains, duodenum).
+stmt(w3191861_s262, abdomen, contains, jejunum).
+stmt(w3191861_s263, abdomen, contains, ileum).
+stmt(w3191861_s264, abdomen, contains, cecum).
+stmt(w3191861_s265, abdomen, contains, appendix).
+stmt(w3191861_s266, abdomen, contains, ascending_colon).
+stmt(w3191861_s267, abdomen, contains, transverse_colon).
+stmt(w3191861_s268, abdomen, contains, descending_colon).
+stmt(w3191861_s269, abdomen, contains, sigmoid_colon).
+stmt(w3191861_s270, abdomen, contains, rectum).
+stmt(w3191861_s271, abdomen, contains, liver).
+stmt(w3191861_s272, abdomen, contains, pancreas).
+stmt(w3191861_s276, cecum, instance_of, anatomical_structure).
+stmt(w3191861_s277, ascending_colon, instance_of, anatomical_structure).
+stmt(w3191861_s278, transverse_colon, instance_of, anatomical_structure).
+stmt(w3191861_s279, descending_colon, instance_of, anatomical_structure).
+stmt(w3191861_s280, sigmoid_colon, instance_of, anatomical_structure).
+stmt(w3191861_s282, esophagus, part_of, gastrointestinal_tract).
+stmt(w3191861_s283, stomach, part_of, gastrointestinal_tract).
+stmt(w3191861_s284, duodenum, part_of, gastrointestinal_tract).
+stmt(w3191861_s285, jejunum, part_of, gastrointestinal_tract).
+stmt(w3191861_s286, ileum, part_of, gastrointestinal_tract).
+stmt(w3191861_s287, cecum, part_of, gastrointestinal_tract).
+stmt(w3191861_s288, appendix, part_of, gastrointestinal_tract).
+stmt(w3191861_s289, ascending_colon, part_of, gastrointestinal_tract).
+stmt(w3191861_s290, transverse_colon, part_of, gastrointestinal_tract).
+stmt(w3191861_s291, descending_colon, part_of, gastrointestinal_tract).
+stmt(w3191861_s292, sigmoid_colon, part_of, gastrointestinal_tract).
+stmt(w3191861_s293, rectum, part_of, gastrointestinal_tract).
+stmt(w3191861_s294, abdominal_wall, divided_into, posterior_abdominal_wall).
+stmt(w3191861_s295, abdominal_wall, divided_into, lateral_abdominal_wall).
+stmt(w3191861_s296, abdominal_wall, divided_into, anterior_abdominal_wall).
+stmt(w3191861_s297, posterior_abdominal_wall, instance_of, anatomical_structure).
+stmt(w3191861_s298, lateral_abdominal_wall, instance_of, anatomical_structure).
+stmt(w3191861_s299, anterior_abdominal_wall, instance_of, anatomical_structure).
+stmt(w3191861_s300, abdominal_muscle, role_in, exhalation).
+stmt(w3191861_s301, exhalation, instance_of, biological_process).
+stmt(w3191861_s302, abdominal_muscle, protects, organ).
+stmt(w3191861_s303, abdominal_muscle, provides, postural_support).
+stmt(w3191861_s304, postural_support, instance_of, concept).
+stmt(w3191861_s305, back_muscle, provides, postural_support).
+stmt(w3191861_s306, back_muscle, instance_of, anatomical_structure).
+stmt(w3191861_s307, abdominal_muscle, important_for, body_form).
+stmt(w3191861_s308, body_form, instance_of, concept).
+stmt(w3191861_s309, abdominal_muscle, role_in, cough).
+stmt(w3191861_s310, abdominal_muscle, role_in, urination).
+stmt(w3191861_s311, abdominal_muscle, role_in, defecation).
+stmt(w3191861_s312, abdominal_muscle, role_in, childbirth).
+stmt(w3191861_s313, abdominal_muscle, role_in, vomiting).
+stmt(w3191861_s314, abdominal_muscle, role_in, singing).
+stmt(w3191861_s317, defecation, instance_of, biological_process).
+stmt(w3191861_s320, singing, instance_of, behavior).
+stmt(w3191861_s321, abdominal_muscle, function, "Initiate the movement of the trunk in a forward motion").
+stmt(w3191861_s322, abdominal_muscle, prevents, hyperextension).
+stmt(w3191861_s323, hyperextension, instance_of, concept).
+stmt(w3191861_s324, abdominal_muscle, function, "Pull up the pelvis").
+stmt(w3191861_s325, abdominal_muscle, function, "Bend the vertebral column sideways").
+stmt(w3191861_s326, abdominal_muscle, function, "Assist in the trunk's rotation").
+stmt(w3191861_s327, transverse_abdominal_muscle, superlative, deepest_abdominal_muscle).
+stmt(w3191861_s328, transverse_abdominal_muscle, has_feature, "cannot be touched from the outside").
+stmt(w3191861_s329, transverse_abdominal_muscle, affects, posture).
+stmt(w3191861_s330, posture, instance_of, concept).
+stmt(w3191861_s331, internal_oblique, has_feature, "deep").
+stmt(w3191861_s332, internal_oblique, affects, posture).
+stmt(w3191861_s333, transverse_abdominal_muscle, role_in, spinal_rotation).
+stmt(w3191861_s334, transverse_abdominal_muscle, role_in, spinal_lateral_flexion).
+stmt(w3191861_s335, internal_oblique, role_in, spinal_rotation).
+stmt(w3191861_s336, internal_oblique, role_in, spinal_lateral_flexion).
+stmt(w3191861_s337, external_oblique, role_in, spinal_rotation).
+stmt(w3191861_s338, external_oblique, role_in, spinal_lateral_flexion).
+stmt(w3191861_s339, spinal_rotation, instance_of, biological_process).
+stmt(w3191861_s340, spinal_lateral_flexion, instance_of, biological_process).
+stmt(w3191861_s341, transverse_abdominal_muscle, supports, vertebral_column).
+stmt(w3191861_s342, internal_oblique, supports, vertebral_column).
+stmt(w3191861_s343, external_oblique, has_feature, "more superficial than the transverse abdominal and internal oblique muscles").
+stmt(w3191861_s344, external_oblique, stabilizes, vertebral_column).
+stmt(w3191861_s345, rectus_abdominis, note, "The rectus abdominis is not the most superficial abdominal muscle.").
+stmt(w3191861_s346, external_oblique, covers, rectus_abdominis).
+stmt(w3191861_s347, six_pack, instance_of, concept).
+stmt(w3191861_s348, six_pack, also_known_as, "six-pack abs").
+stmt(w3191861_s349, six_pack, arises_from, rectus_abdominis).
+stmt(w3191861_s350, rectus_abdominis, count, 5).
+stmt(w3191861_s351, rectus_abdominis, note, "The two bottom sections are just above the pubic bone and usually not visible.").
+stmt(w3191861_s352, rectus_abdominis, function, "Bend one's back forward (flexion)").
+stmt(w3191861_s353, abdominal_muscle, function, "Bend the spine forward when contracting concentrically").
+stmt(w3191861_s354, abdomen, cultural_view, "Social and cultural perceptions of the outward appearance of the abdomen have varying significance around the world.").
+stmt(w3191861_s355, excess_weight, instance_of, concept).
+stmt(w3191861_s356, excess_weight, indicates, wealth).
+stmt(w3191861_s357, excess_weight, indicates, prestige).
+stmt(w3191861_s358, excess_weight, indicates, poor_health).
+stmt(w3191861_s360, prestige, instance_of, concept).
+stmt(w3191861_s361, poor_health, instance_of, concept).
+stmt(w3191861_s362, bare_abdomen, instance_of, concept).
+stmt(w3191861_s363, bare_abdomen, cultural_view, "Bare abdomens are distinctly sexualized.").
+stmt(w3191861_s364, bare_abdomen, similar_to, cleavage).
+stmt(w3191861_s365, cleavage, instance_of, concept).
+stmt(w3191861_s366, abdominal_muscle, supports, vertebral_column).
+stmt(w3191861_s367, abdominal_muscle, contributes_to, posture).
+stmt(w3191861_s368, abdominal_muscle_exercise, instance_of, behavior).
+stmt(w3191861_s369, abdominal_muscle_exercise, advice, "It is important to properly exercise the abdominal muscles together with the back muscles.").
+stmt(w3191861_s370, muscle_spasm, caused_by, abdominal_and_back_muscle_imbalance).
+stmt(w3191861_s371, muscle_cramp, caused_by, abdominal_and_back_muscle_imbalance).
+stmt(w3191861_s372, injury, caused_by, abdominal_and_back_muscle_imbalance).
+stmt(w3191861_s373, abdominal_and_back_muscle_imbalance, instance_of, risk_factor).
+stmt(w3191861_s374, abdominal_and_back_muscle_imbalance, described_as, "abdominal and back muscles being overly weak or tight").
+stmt(w3191861_s377, injury, instance_of, concept).
+stmt(w3191861_s378, abdominal_muscle_exercise, improves, posture).
+stmt(w3191861_s379, abdominal_muscle_exercise, improves, balance).
+stmt(w3191861_s380, balance, instance_of, concept).
+stmt(w3191861_s381, abdominal_muscle_exercise, reduces_risk_of, back_pain).
+stmt(w3191861_s382, abdominal_muscle_exercise, decreases, back_pain).
+stmt(w3191861_s384, abdominal_muscle_exercise, protects_against, injury).
+stmt(w3191861_s385, abdominal_muscle_exercise, prevents, back_surgery).
+stmt(w3191861_s386, back_surgery, instance_of, procedure).
+stmt(w3191861_s387, abdominal_muscle_exercise, aided, back_problem_healing).
+stmt(w3191861_s388, back_problem_healing, instance_of, biological_process).
+stmt(w3191861_s389, abdominal_muscle_exercise, aided, spine_surgery_recovery).
+stmt(w3191861_s390, spine_surgery_recovery, instance_of, biological_process).
+stmt(w3191861_s391, abdominal_muscle, provides, flexibility).
+stmt(w3191861_s392, flexibility, instance_of, concept).
+stmt(w3191861_s393, abdominal_muscle_exercise, involves, strength_training).
+stmt(w3191861_s394, abdominal_muscle_exercise, involves, fitness_exercise).
+stmt(w3191861_s395, abdominal_muscle_exercise, involves, pilates).
+stmt(w3191861_s396, abdominal_muscle_exercise, involves, yoga).
+stmt(w3191861_s397, abdominal_muscle_exercise, involves, tai_chi).
+stmt(w3191861_s398, abdominal_muscle_exercise, involves, qigong).
+stmt(w3191861_s399, abdominal_muscle_exercise, involves, jogging).
+stmt(w3191861_s401, fitness_exercise, instance_of, behavior).
+stmt(w3191861_s402, pilates, instance_of, behavior).
+stmt(w3191861_s407, abdominal_obesity, instance_of, disease).
+stmt(w3191861_s408, abdominal_obesity, definition, "Abdominal obesity is a condition where abdominal fat or visceral fat has built up excessively between the abdominal organs.").
+stmt(w3191861_s409, abdominal_obesity, involves, visceral_fat).
+stmt(w3191861_s411, visceral_fat, also_known_as, "abdominal fat").
+stmt(w3191861_s412, abdominal_obesity, increases_risk_of, heart_disease).
+stmt(w3191861_s413, abdominal_obesity, increases_risk_of, asthma).
+stmt(w3191861_s414, abdominal_obesity, increases_risk_of, type_2_diabetes).
+stmt(w3191861_s418, abdominal_trauma, instance_of, disease).
+stmt(w3191861_s419, abdominal_trauma, definition, "Abdominal trauma is an injury to the abdomen and can involve damage to the abdominal organs.").
+stmt(w3191861_s420, abdominal_trauma, affects, abdomen).
+stmt(w3191861_s421, abdominal_trauma, subclass_of, injury).
+stmt(w3191861_s422, abdominal_trauma, has_complication, bleeding).
+stmt(w3191861_s423, abdominal_trauma, has_complication, infection).
+stmt(w3191861_s426, lower_chest_injury, instance_of, disease).
+stmt(w3191861_s427, splenic_injury, caused_by, lower_chest_injury).
+stmt(w3191861_s428, liver_injury, caused_by, lower_chest_injury).
+stmt(w3191861_s429, splenic_injury, instance_of, disease).
+stmt(w3191861_s430, liver_injury, instance_of, disease).
+stmt(w3191861_s431, splenic_injury, affects, spleen).
+stmt(w3191861_s432, liver_injury, affects, liver).
+stmt(w3191861_s433, scaphoid_abdomen, instance_of, symptom).
+stmt(w3191861_s434, scaphoid_abdomen, definition, "A scaphoid abdomen is when the abdomen is sucked inwards.").
+stmt(w3191861_s435, scaphoid_abdomen, indicates, diaphragmatic_hernia).
+stmt(w3191861_s436, scaphoid_abdomen, indicates, malnutrition).
+stmt(w3191861_s437, diaphragmatic_hernia, instance_of, disease).
+stmt(w3191861_s440, gastrointestinal_disease, instance_of, disease).
+stmt(w3191861_s441, gastrointestinal_disease, affects, abdominal_organ).
+stmt(w3191861_s442, abdominal_organ, instance_of, anatomical_structure).
+stmt(w3191861_s443, stomach_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s444, liver_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s445, pancreatic_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s446, gallbladder_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s447, bile_duct_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s448, intestinal_disease, subclass_of, gastrointestinal_disease).
+stmt(w3191861_s449, enteritis, subclass_of, intestinal_disease).
+stmt(w3191861_s450, coeliac_disease, subclass_of, intestinal_disease).
+stmt(w3191861_s451, diverticulitis, subclass_of, intestinal_disease).
+stmt(w3191861_s452, irritable_bowel_syndrome, subclass_of, intestinal_disease).
+stmt(w3191861_s453, stomach_disease, instance_of, disease).
+stmt(w3191861_s455, pancreatic_disease, instance_of, disease).
+stmt(w3191861_s456, gallbladder_disease, instance_of, disease).
+stmt(w3191861_s457, bile_duct_disease, instance_of, disease).
+stmt(w3191861_s458, intestinal_disease, instance_of, disease).
+stmt(w3191861_s459, enteritis, instance_of, disease).
+stmt(w3191861_s460, coeliac_disease, instance_of, disease).
+stmt(w3191861_s461, diverticulitis, instance_of, disease).
+stmt(w3191861_s463, endoscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s464, colonoscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s465, sigmoidoscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s466, enteroscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s467, esophagogastroduodenoscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s468, virtual_colonoscopy, assesses, gastrointestinal_tract).
+stmt(w3191861_s469, medical_imaging, assesses, gastrointestinal_tract).
+stmt(w3191861_s470, endoscopy, instance_of, procedure).
+stmt(w3191861_s471, colonoscopy, instance_of, procedure).
+stmt(w3191861_s472, sigmoidoscopy, instance_of, procedure).
+stmt(w3191861_s473, enteroscopy, instance_of, procedure).
+stmt(w3191861_s474, esophagogastroduodenoscopy, instance_of, procedure).
+stmt(w3191861_s475, esophagogastroduodenoscopy, also_known_as, "oesophagogastroduodenoscopy").
+stmt(w3191861_s476, virtual_colonoscopy, instance_of, procedure).
+stmt(w3191861_s478, abdominal_examination, instance_of, procedure).
+stmt(w3191861_s479, abdominal_examination, assesses, abdomen).
+stmt(w3191861_s480, surface_landmark, important_for, abdominal_examination).
+stmt(w3191861_s481, surface_landmark, instance_of, concept).
+stmt(w3191861_s482, abdominal_midline_furrow, instance_of, anatomical_structure).
+stmt(w3191861_s483, abdominal_midline_furrow, described_as, "a slight furrow in the mid-line").
+stmt(w3191861_s484, abdominal_midline_furrow, extends_to, xiphoid_process).
+stmt(w3191861_s485, abdominal_midline_furrow, extends_to, pubic_symphysis).
+stmt(w3191861_s486, abdominal_midline_furrow, represents, linea_alba).
+stmt(w3191861_s487, linea_alba, located_in, abdominal_wall).
+stmt(w3191861_s488, navel, instance_of, anatomical_structure).
+stmt(w3191861_s489, navel, also_known_as, "umbilicus").
+stmt(w3191861_s490, navel, located_in, abdominal_midline_furrow).
+stmt(w3191861_s491, rectus_abdominis, has_feature, "stands out on each side of the linea alba in muscular people").
+stmt(w3191861_s492, rectus_abdominis, has_feature, "outline interrupted by three or more transverse depressions").
+stmt(w3191861_s493, transverse_abdominal_depression, instance_of, anatomical_structure).
+stmt(w3191861_s494, transverse_abdominal_depression, indicates, tendinous_intersection).
+stmt(w3191861_s495, transverse_abdominal_depression, count, 3).
+stmt(w3191861_s496, tendinous_intersection, lies_near, xiphoid_process).
+stmt(w3191861_s497, tendinous_intersection, lies_near, navel).
+stmt(w3191861_s498, tendinous_intersection, note, "There is usually one in between the one about the xiphoid process and the one at the navel.").
+stmt(w3191861_s499, six_pack, formed_by, linea_alba).
+stmt(w3191861_s500, six_pack, formed_by, tendinous_intersection).
+stmt(w3191861_s501, six_pack, cultural_view, "The abdominal six-pack is sought after by many people.").
+stmt(w3191861_s502, subcostal_margin, instance_of, anatomical_structure).
+stmt(w3191861_s503, subcostal_margin, marks_out, abdomen).
+stmt(w3191861_s504, subcostal_margin, lies_near, subcostal_plane).
+stmt(w3191861_s505, subcostal_plane, instance_of, concept).
+stmt(w3191861_s506, subcostal_margin, formed_by, false_rib_cartilage).
+stmt(w3191861_s507, false_rib_cartilage, instance_of, anatomical_structure).
+stmt(w3191861_s508, iliac_crest, marks_out, abdomen).
+stmt(w3191861_s509, inguinal_ligament, marks_out, abdomen).
+stmt(w3191861_s510, inguinal_ligament, also_known_as, "Poupart's ligament").
+stmt(w3191861_s511, inguinal_ligament, extends_to, anterior_superior_iliac_spine).
+stmt(w3191861_s512, inguinal_ligament, extends_to, pubic_spine).
+stmt(w3191861_s513, anterior_superior_iliac_spine, instance_of, anatomical_structure).
+stmt(w3191861_s514, anterior_superior_iliac_spine, also_known_as, "anterior superior spine of the ilium").
+stmt(w3191861_s515, pubic_spine, instance_of, anatomical_structure).
+stmt(w3191861_s516, pubic_spine, also_known_as, "spine of the pubis").
+stmt(w3191861_s517, abdomen, has_feature, "lower limits marked by visible grooves").
+stmt(w3191861_s518, external_abdominal_ring, instance_of, anatomical_structure).
+stmt(w3191861_s519, external_abdominal_ring, definition, "The external abdominal rings are openings in the muscular wall of the abdomen, just above the pubic spines on either side.").
+stmt(w3191861_s520, external_abdominal_ring, located_in, abdominal_wall).
+stmt(w3191861_s521, pubic_spine, located_below, external_abdominal_ring).
+stmt(w3191861_s522, spermatic_cord, passes_through, external_abdominal_ring).
+stmt(w3191861_s523, spermatic_cord, instance_of, anatomical_structure).
+stmt(w3191861_s525, inguinal_hernia, passes_through, external_abdominal_ring).
+stmt(w3191861_s526, abdominal_surface_line, instance_of, concept).
+stmt(w3191861_s527, abdominal_surface_line, used_for, "appreciating the location of the abdominal contents").
+stmt(w3191861_s528, abdominal_surface_line, count, 3).
+stmt(w3191861_s529, abdominal_surface_line, count, 2).
+stmt(w3191861_s530, transpyloric_line, instance_of, concept).
+stmt(w3191861_s531, transpyloric_line, subclass_of, abdominal_surface_line).
+stmt(w3191861_s532, transpyloric_line, associated_with, c_addison).
+stmt(w3191861_s533, c_addison, instance_of, person).
+stmt(w3191861_s534, c_addison, name, "C. Addison").
+stmt(w3191861_s535, transpyloric_line, located_between, suprasternal_notch).
+stmt(w3191861_s536, transpyloric_line, located_between, pubic_symphysis).
+stmt(w3191861_s537, suprasternal_notch, instance_of, anatomical_structure).
+stmt(w3191861_s538, transpyloric_line, crosses, pylorus).
+stmt(w3191861_s539, pylorus, instance_of, anatomical_structure).
+stmt(w3191861_s540, pylorus, also_known_as, "pyloric opening of the stomach").
+stmt(w3191861_s541, pylorus, part_of, stomach).
+stmt(w3191861_s542, renal_hilum, located_below, transpyloric_line).
+stmt(w3191861_s543, renal_hilum, instance_of, anatomical_structure).
+stmt(w3191861_s544, renal_hilum, part_of, kidney).
+stmt(w3191861_s545, transpyloric_line, lies_near, spleen).
+stmt(w3191861_s546, transpyloric_line, corresponds_to, first_lumbar_vertebra).
+stmt(w3191861_s547, first_lumbar_vertebra, instance_of, anatomical_structure).
+stmt(w3191861_s548, subcostal_line, instance_of, concept).
+stmt(w3191861_s549, subcostal_line, subclass_of, abdominal_surface_line).
+stmt(w3191861_s550, subcostal_line, originates_in, subcostal_arch).
+stmt(w3191861_s551, subcostal_arch, instance_of, anatomical_structure).
+stmt(w3191861_s552, tenth_rib, part_of, subcostal_arch).
+stmt(w3191861_s553, tenth_rib, instance_of, anatomical_structure).
+stmt(w3191861_s554, subcostal_line, corresponds_to, third_lumbar_vertebra).
+stmt(w3191861_s555, third_lumbar_vertebra, instance_of, anatomical_structure).
+stmt(w3191861_s556, navel, located_below, subcostal_line).
+stmt(w3191861_s557, subcostal_line, indicates, transverse_colon).
+stmt(w3191861_s558, subcostal_line, indicates, kidney).
+stmt(w3191861_s559, subcostal_line, indicates, transverse_part_of_duodenum).
+stmt(w3191861_s560, transverse_part_of_duodenum, instance_of, anatomical_structure).
+stmt(w3191861_s561, transverse_part_of_duodenum, part_of, duodenum).
+stmt(w3191861_s562, intertubercular_line, instance_of, concept).
+stmt(w3191861_s563, intertubercular_line, subclass_of, abdominal_surface_line).
+stmt(w3191861_s564, intertubercular_line, located_between, iliac_tubercle).
+stmt(w3191861_s565, iliac_tubercle, instance_of, anatomical_structure).
+stmt(w3191861_s566, iliac_tubercle, felt_in, iliac_crest).
+stmt(w3191861_s567, iliac_tubercle, lies_near, anterior_superior_iliac_spine).
+stmt(w3191861_s568, intertubercular_line, corresponds_to, fifth_lumbar_vertebra).
+stmt(w3191861_s569, intertubercular_line, passes_through, ileocecal_valve).
+stmt(w3191861_s570, ileocecal_valve, instance_of, anatomical_structure).
+stmt(w3191861_s571, ileocecal_valve, also_known_as, "ileo-caecal valve").
+stmt(w3191861_s572, ileocecal_valve, connects, small_intestine).
+stmt(w3191861_s573, ileocecal_valve, connects, large_intestine).
+stmt(w3191861_s575, mid_poupart_line, instance_of, concept).
+stmt(w3191861_s576, mid_poupart_line, subclass_of, abdominal_surface_line).
+stmt(w3191861_s577, mid_poupart_line, definition, "The two vertical or mid-Poupart lines are drawn from the point midway between the anterior superior spine and the pubic symphysis on each side, vertically upward to the costal margin.").
+stmt(w3191861_s578, mid_poupart_line, extends_to, costal_margin).
+stmt(w3191861_s579, costal_margin, instance_of, anatomical_structure).
+stmt(w3191861_s580, mid_poupart_line, located_between, anterior_superior_iliac_spine).
+stmt(w3191861_s581, mid_poupart_line, located_between, pubic_symphysis).
+stmt(w3191861_s582, right_mid_poupart_line, instance_of, concept).
+stmt(w3191861_s583, right_mid_poupart_line, subclass_of, mid_poupart_line).
+stmt(w3191861_s584, right_mid_poupart_line, superlative, most_valuable_mid_poupart_line).
+stmt(w3191861_s585, right_mid_poupart_line, crosses, intertubercular_line).
+stmt(w3191861_s586, ileocecal_valve, located_in, right_mid_poupart_line).
+stmt(w3191861_s587, appendix_orifice, instance_of, anatomical_structure).
+stmt(w3191861_s588, appendix_orifice, part_of, appendix).
+stmt(w3191861_s589, appendix_orifice, located_in, mcburney_s_point).
+stmt(w3191861_s590, appendix_orifice, located_below, ileocecal_valve).
+stmt(w3191861_s591, mcburney_s_point, instance_of, anatomical_structure).
+stmt(w3191861_s592, mcburney_s_point, name, "McBurney's point").
+stmt(w3191861_s593, right_mid_poupart_line, crosses, transpyloric_line).
+stmt(w3191861_s594, gallbladder, located_in, right_mid_poupart_line).
+stmt(w3191861_s595, left_mid_poupart_line, instance_of, concept).
+stmt(w3191861_s596, left_mid_poupart_line, subclass_of, mid_poupart_line).
+stmt(w3191861_s597, left_mid_poupart_line, corresponds_to, descending_colon).
+stmt(w3191861_s598, right_subcostal_margin, instance_of, anatomical_structure).
+stmt(w3191861_s599, right_subcostal_margin, part_of, subcostal_margin).
+stmt(w3191861_s600, right_subcostal_margin, corresponds_to, liver).
+stmt(w3191861_s601, right_nipple, lies_near, liver).
+stmt(w3191861_s602, right_nipple, instance_of, anatomical_structure).
+stmt(w3191861_s603, abdominal_quadrant, instance_of, concept).
+stmt(w3191861_s604, abdominal_quadrant, used_for, "describing the location of an organ or structure").
+stmt(w3191861_s605, abdominal_quadrant, used_for, "describing the site of an abdominal pain").
+stmt(w3191861_s606, abdomen, divided_into, left_upper_quadrant).
+stmt(w3191861_s607, abdomen, divided_into, left_lower_quadrant).
+stmt(w3191861_s608, abdomen, divided_into, right_upper_quadrant).
+stmt(w3191861_s609, abdomen, divided_into, right_lower_quadrant).
+stmt(w3191861_s610, left_upper_quadrant, instance_of, anatomical_structure).
+stmt(w3191861_s611, left_lower_quadrant, instance_of, anatomical_structure).
+stmt(w3191861_s612, right_upper_quadrant, instance_of, anatomical_structure).
+stmt(w3191861_s613, right_lower_quadrant, instance_of, anatomical_structure).
+stmt(w3191861_s614, left_upper_quadrant, subclass_of, abdominal_quadrant).
+stmt(w3191861_s615, left_lower_quadrant, subclass_of, abdominal_quadrant).
+stmt(w3191861_s616, right_upper_quadrant, subclass_of, abdominal_quadrant).
+stmt(w3191861_s617, right_lower_quadrant, subclass_of, abdominal_quadrant).
+stmt(w3191861_s618, abdominal_region, instance_of, concept).
+stmt(w3191861_s619, abdominal_region, count, 9).
+stmt(w3191861_s620, abdominal_region, used_for, "describing the location of an organ or structure").
+stmt(w3191861_s621, abdomen, divided_into, right_hypochondrium).
+stmt(w3191861_s622, abdomen, divided_into, epigastrium).
+stmt(w3191861_s623, abdomen, divided_into, left_hypochondrium).
+stmt(w3191861_s624, abdomen, divided_into, right_lumbar_region).
+stmt(w3191861_s625, abdomen, divided_into, umbilical_region).
+stmt(w3191861_s626, abdomen, divided_into, left_lumbar_region).
+stmt(w3191861_s627, abdomen, divided_into, right_inguinal_region).
+stmt(w3191861_s628, abdomen, divided_into, hypogastrium).
+stmt(w3191861_s629, abdomen, divided_into, left_inguinal_region).
+stmt(w3191861_s630, right_hypochondrium, instance_of, anatomical_structure).
+stmt(w3191861_s631, epigastrium, instance_of, anatomical_structure).
+stmt(w3191861_s632, left_hypochondrium, instance_of, anatomical_structure).
+stmt(w3191861_s633, right_lumbar_region, instance_of, anatomical_structure).
+stmt(w3191861_s634, umbilical_region, instance_of, anatomical_structure).
+stmt(w3191861_s635, left_lumbar_region, instance_of, anatomical_structure).
+stmt(w3191861_s636, right_inguinal_region, instance_of, anatomical_structure).
+stmt(w3191861_s637, hypogastrium, instance_of, anatomical_structure).
+stmt(w3191861_s638, left_inguinal_region, instance_of, anatomical_structure).
+stmt(w3191861_s639, right_hypochondrium, subclass_of, abdominal_region).
+stmt(w3191861_s640, epigastrium, subclass_of, abdominal_region).
+stmt(w3191861_s641, left_hypochondrium, subclass_of, abdominal_region).
+stmt(w3191861_s642, right_lumbar_region, subclass_of, abdominal_region).
+stmt(w3191861_s643, umbilical_region, subclass_of, abdominal_region).
+stmt(w3191861_s644, left_lumbar_region, subclass_of, abdominal_region).
+stmt(w3191861_s645, right_inguinal_region, subclass_of, abdominal_region).
+stmt(w3191861_s646, hypogastrium, subclass_of, abdominal_region).
+stmt(w3191861_s647, left_inguinal_region, subclass_of, abdominal_region).
+stmt(w3191861_s648, right_hypochondrium, also_known_as, "right hypochondriac region").
+stmt(w3191861_s649, left_hypochondrium, also_known_as, "left hypochondriac region").
+stmt(w3191861_s650, epigastrium, also_known_as, "epigastric region").
+stmt(w3191861_s651, right_lumbar_region, also_known_as, "right flank").
+stmt(w3191861_s652, right_lumbar_region, also_known_as, "right latus").
+stmt(w3191861_s653, right_lumbar_region, also_known_as, "right lateral region").
+stmt(w3191861_s654, left_lumbar_region, also_known_as, "left flank").
+stmt(w3191861_s655, left_lumbar_region, also_known_as, "left latus").
+stmt(w3191861_s656, left_lumbar_region, also_known_as, "left lateral region").
+stmt(w3191861_s657, right_inguinal_region, also_known_as, "right iliac region").
+stmt(w3191861_s658, left_inguinal_region, also_known_as, "left iliac region").
+stmt(w3191861_s659, hypogastrium, also_known_as, "hypogastric region").
+stmt(w3191861_s660, hypogastrium, also_known_as, "suprapubic region").
+stmt(w3191861_s661, abdominal_region, etymology, "\"hypo\" means \"below\", \"epi\" means \"above\", \"chondron\" means \"cartilage\" (in this case, the cartilage of the rib) and \"gaster\" means stomach.").
+stmt(w3191861_s662, abdominal_region, note, "The reversal of left and right is intentional, because the anatomical designations reflect the patient's own right and left.").
+stmt(w3191861_s663, right_iliac_fossa, instance_of, anatomical_structure).
+stmt(w3191861_s664, right_iliac_fossa, also_known_as, "RIF").
+stmt(w3191861_s665, appendicitis, instance_of, disease).
+stmt(w3191861_s666, appendicitis, has_symptom, abdominal_pain).
+stmt(w3191861_s667, appendicitis, has_symptom, abdominal_tenderness).
+stmt(w3191861_s669, abdominal_tenderness, instance_of, symptom).
+stmt(w3191861_s670, right_iliac_fossa, named_after, iliac_fossa).
+stmt(w3191861_s671, iliac_fossa, instance_of, anatomical_structure).
+stmt(w3191861_s672, iliac_fossa, part_of, hip_bone).
+stmt(w3191861_s674, right_iliac_fossa, described_as, "a somewhat imprecise term that is in common usage").
+stmt(w3191861_s676, mammal, has_feature, "abdominal organs can be highly specialized").
+stmt(w3191861_s677, ruminant, instance_of, organism).
+stmt(w3191861_s678, ruminant, subclass_of, mammal).
+stmt(w3191861_s679, cattle, subclass_of, ruminant).
+stmt(w3191861_s680, sheep, subclass_of, ruminant).
+stmt(w3191861_s683, ruminant_stomach, instance_of, anatomical_structure).
+stmt(w3191861_s684, ruminant_stomach, subclass_of, stomach).
+stmt(w3191861_s685, ruminant_stomach, found_in, ruminant).
+stmt(w3191861_s686, ruminant_stomach, chamber_count, 4).
+stmt(w3191861_s687, ruminant_stomach, divided_into, rumen).
+stmt(w3191861_s688, ruminant_stomach, divided_into, reticulum).
+stmt(w3191861_s689, ruminant_stomach, divided_into, omasum).
+stmt(w3191861_s690, ruminant_stomach, divided_into, abomasum).
+stmt(w3191861_s691, rumen, instance_of, anatomical_structure).
+stmt(w3191861_s692, reticulum, instance_of, anatomical_structure).
+stmt(w3191861_s693, omasum, instance_of, anatomical_structure).
+stmt(w3191861_s694, abomasum, instance_of, anatomical_structure).
+stmt(w3191861_s695, arthropod_abdomen, has_part, tergite).
+stmt(w3191861_s696, arthropod_abdomen, has_part, sternite).
+stmt(w3191861_s697, tergite, instance_of, anatomical_structure).
+stmt(w3191861_s698, sternite, instance_of, anatomical_structure).
+stmt(w3191861_s699, tergite, definition, "Tergites are the upper plates of the arthropod abdomen.").
+stmt(w3191861_s700, sternite, definition, "Sternites are the lower plates of the arthropod abdomen.").
+stmt(w3191861_s701, arthropod_abdomen, has_feature, "held together by a tough yet stretchable membrane").
+stmt(w3191861_s703, insect, subclass_of, arthropod).
+stmt(w3191861_s704, insect_abdomen, instance_of, anatomical_structure).
+stmt(w3191861_s705, insect_abdomen, subclass_of, arthropod_abdomen).
+stmt(w3191861_s706, insect_abdomen, found_in, insect).
+stmt(w3191861_s707, insect_abdomen, contains, insect_digestive_tract).
+stmt(w3191861_s708, insect_abdomen, contains, insect_reproductive_organ).
+stmt(w3191861_s709, insect_digestive_tract, instance_of, anatomical_structure).
+stmt(w3191861_s710, insect_reproductive_organ, instance_of, anatomical_structure).
+stmt(w3191861_s711, insect_abdomen, count, 11).
+stmt(w3191861_s712, insect_abdomen, lacks, eleventh_abdominal_segment).
+stmt(w3191861_s713, eleventh_abdominal_segment, instance_of, anatomical_structure).
+stmt(w3191861_s714, insect_abdomen, varies_by, species).
+stmt(w3191861_s715, species, instance_of, concept).
+stmt(w3191861_s716, honey_bee_abdomen, count, 7).
+stmt(w3191861_s717, honey_bee_abdomen, instance_of, anatomical_structure).
+stmt(w3191861_s718, honey_bee_abdomen, subclass_of, insect_abdomen).
+stmt(w3191861_s719, honey_bee_abdomen, found_in, common_honey_bee).
+stmt(w3191861_s720, common_honey_bee, instance_of, organism).
+stmt(w3191861_s721, common_honey_bee, subclass_of, insect).
+stmt(w3191861_s722, springtail_abdomen, count, 6).
+stmt(w3191861_s723, springtail_abdomen, instance_of, anatomical_structure).
+stmt(w3191861_s724, springtail_abdomen, found_in, collembola).
+stmt(w3191861_s725, collembola, instance_of, organism).
+stmt(w3191861_s726, collembola, also_known_as, "springtails").
+stmt(w3191861_s727, insect_abdomen, has_feature, "sometimes highly modified").
+stmt(w3191861_s728, apocrita, instance_of, organism).
+stmt(w3191861_s729, apocrita, subclass_of, insect).
+stmt(w3191861_s730, bee, subclass_of, apocrita).
+stmt(w3191861_s731, ant, subclass_of, apocrita).
+stmt(w3191861_s732, wasp, subclass_of, apocrita).
+stmt(w3191861_s733, bee, instance_of, organism).
+stmt(w3191861_s734, ant, instance_of, organism).
+stmt(w3191861_s736, propodeum, instance_of, anatomical_structure).
+stmt(w3191861_s737, propodeum, definition, "The propodeum is the first segment of the abdomen in Apocrita, which is fused to the thorax.").
+stmt(w3191861_s738, propodeum, part_of, insect_abdomen).
+stmt(w3191861_s739, propodeum, found_in, apocrita).
+stmt(w3191861_s740, propodeum, attached_to, arthropod_thorax).
+stmt(w3191861_s741, petiole, instance_of, anatomical_structure).
+stmt(w3191861_s742, petiole, definition, "The petiole is the narrow second segment of the abdomen in ants.").
+stmt(w3191861_s743, petiole, part_of, insect_abdomen).
+stmt(w3191861_s744, petiole, found_in, ant).
+stmt(w3191861_s745, petiole, shape, "narrow").
+stmt(w3191861_s746, postpetiole, instance_of, anatomical_structure).
+stmt(w3191861_s747, postpetiole, found_in, ant).
+stmt(w3191861_s748, gaster, instance_of, anatomical_structure).
+stmt(w3191861_s749, gaster, definition, "The gaster is the bulbous part of the ant abdomen formed by the remaining segments after the petiole and any postpetiole.").
+stmt(w3191861_s750, gaster, shape, "bulbous").
+stmt(w3191861_s751, gaster, found_in, ant).
+stmt(w3191861_s752, metasoma, instance_of, anatomical_structure).
+stmt(w3191861_s753, metasoma, definition, "In ants, the metasoma is the petiole and gaster together (abdominal segments 2 and onward).").
+stmt(w3191861_s754, metasoma, has_part, petiole).
+stmt(w3191861_s755, metasoma, has_part, gaster).
+stmt(w3191861_s756, insect_abdomen, lacks, leg).
+stmt(w3191861_s758, protura, instance_of, organism).
+stmt(w3191861_s759, protura, has_part, rudimentary_abdominal_appendage).
+stmt(w3191861_s760, rudimentary_abdominal_appendage, instance_of, anatomical_structure).
+stmt(w3191861_s761, archaeognatha, instance_of, organism).
+stmt(w3191861_s762, archaeognatha, has_part, stylus).
+stmt(w3191861_s763, stylus, instance_of, anatomical_structure).
+stmt(w3191861_s764, stylus, also_known_as, "styli").
+stmt(w3191861_s765, stylus, subclass_of, rudimentary_abdominal_appendage).
+stmt(w3191861_s766, proleg, instance_of, anatomical_structure).
+stmt(w3191861_s767, proleg, definition, "Prolegs are fleshy appendages on the abdominal segments of many larval insects.").
+stmt(w3191861_s768, proleg, found_in, insect_larva).
+stmt(w3191861_s769, proleg, found_in, lepidoptera).
+stmt(w3191861_s770, proleg, found_in, symphyta).
+stmt(w3191861_s771, insect_larva, instance_of, organism).
+stmt(w3191861_s772, lepidoptera, instance_of, organism).
+stmt(w3191861_s773, symphyta, instance_of, organism).
+stmt(w3191861_s774, symphyta, also_known_as, "sawflies").
+stmt(w3191861_s775, lepidoptera, subclass_of, insect).
+stmt(w3191861_s776, symphyta, subclass_of, insect).
+stmt(w3191861_s777, proleg, function, "Allow larvae to grip onto the edges of plant leaves as they walk around").
+stmt(w3191861_s778, insect_larva, has_part, thoracic_leg).
+stmt(w3191861_s779, thoracic_leg, instance_of, anatomical_structure).
+stmt(w3191861_s780, arachnid, instance_of, organism).
+stmt(w3191861_s781, arachnid, subclass_of, arthropod).
+stmt(w3191861_s782, spider, subclass_of, arachnid).
+stmt(w3191861_s783, scorpion, subclass_of, arachnid).
+stmt(w3191861_s786, opisthosoma, instance_of, anatomical_structure).
+stmt(w3191861_s787, opisthosoma, definition, "The opisthosoma is the body section of arachnids posterior to that bearing the legs and head.").
+stmt(w3191861_s788, opisthosoma, also_known_as, "abdomen").
+stmt(w3191861_s789, opisthosoma, subclass_of, arthropod_abdomen).
+stmt(w3191861_s790, opisthosoma, etymology, "hind body").
+stmt(w3191861_s791, opisthosoma, found_in, arachnid).
+stmt(w3191861_s792, opisthosoma, located_posterior_to, cephalothorax).
+stmt(w3191861_s793, cephalothorax, also_known_as, "prosoma").
+stmt(w3191861_s794, cephalothorax, has_part, leg).
+stmt(w3191861_s795, cephalothorax, has_part, head).
 stmt(w36808_s2, heart, definition, "The heart is a muscular organ found in humans and other animals that pumps blood through the blood vessels.").
 stmt(w36808_s3, heart, also_known_as, "cor").
 stmt(w36808_s4, heart, also_known_as, "kardia").
@@ -58646,7 +59372,6 @@ stmt(w36808_s6, circulatory_system, instance_of, anatomical_structure).
 stmt(w36808_s7, blood_vessel, part_of, circulatory_system).
 stmt(w36808_s9, circulatory_system, definition, "The circulatory system is made up of the heart and blood vessels together.").
 stmt(w36808_s10, heart, has_artery, aorta).
-stmt(w36808_s11, aorta, instance_of, anatomical_structure).
 stmt(w36808_s12, heart, has_artery, pulmonary_trunk).
 stmt(w36808_s13, pulmonary_trunk, instance_of, anatomical_structure).
 stmt(w36808_s14, heart, has_artery, right_pulmonary_artery).
@@ -58661,7 +59386,6 @@ stmt(w36808_s22, left_main_coronary_artery, also_known_as, left_coronary_artery)
 stmt(w36808_s23, heart, has_vein, superior_vena_cava).
 stmt(w36808_s24, superior_vena_cava, instance_of, anatomical_structure).
 stmt(w36808_s25, heart, has_vein, inferior_vena_cava).
-stmt(w36808_s26, inferior_vena_cava, instance_of, anatomical_structure).
 stmt(w36808_s27, heart, has_vein, pulmonary_vein).
 stmt(w36808_s29, heart, has_vein, great_cardiac_vein).
 stmt(w36808_s30, great_cardiac_vein, instance_of, anatomical_structure).
@@ -58819,7 +59543,6 @@ stmt(w36808_s227, sternocostal_surface, part_of, heart).
 stmt(w36808_s228, sternocostal_surface, also_known_as, "front surface of the heart").
 stmt(w36808_s229, sternum, anterior_to, sternocostal_surface).
 stmt(w36808_s231, costal_cartilage, anterior_to, sternocostal_surface).
-stmt(w36808_s232, costal_cartilage, instance_of, anatomical_structure).
 stmt(w36808_s233, base_of_heart, instance_of, anatomical_structure).
 stmt(w36808_s234, base_of_heart, part_of, heart).
 stmt(w36808_s235, base_of_heart, also_known_as, "upper part of the heart").
@@ -60787,7 +61510,6 @@ stmt(w36808_s2405, heart, located_in, ventral_body_part).
 stmt(w36808_s2406, ventral_body_part, instance_of, anatomical_structure).
 stmt(w36808_s2407, pericardium, surrounds, heart).
 stmt(w36808_s2408, pericardium, connected_to, peritoneum).
-stmt(w36808_s2409, peritoneum, instance_of, anatomical_structure).
 stmt(w36808_s2411, fish, subclass_of, vertebrate).
 stmt(w36808_s2412, heart, orientation, asymmetric).
 stmt(w36808_s2413, asymmetric, instance_of, concept).
@@ -60964,7 +61686,6 @@ stmt(w36808_s2587, sinus_venosus, status, vestigial).
 stmt(w36808_s2588, vestigial, instance_of, concept).
 stmt(w36808_s2589, sinus_venosus, status, vestigial).
 stmt(w36808_s2590, open_circulatory_system, instance_of, concept).
-stmt(w36808_s2591, arthropod, instance_of, organism).
 stmt(w36808_s2592, arthropod, has_feature, open_circulatory_system).
 stmt(w36808_s2594, mollusc, has_feature, open_circulatory_system).
 stmt(w36808_s2595, open_circulatory_system, definition, "In an open circulatory system, deoxygenated blood collects around the heart in cavities (sinuses), slowly permeates the heart through many small one-way channels, and is pumped into the hemocoel, a cavity between the organs.").
@@ -61057,7 +61778,6 @@ stmt(w37186_s39, vagus_nerve, regulates, heart_rate).
 stmt(w37186_s41, vagus_nerve, regulates, breathing).
 stmt(w37186_s43, breathing, also_known_as, "respiration").
 stmt(w37186_s44, vagus_nerve, regulates, digestion).
-stmt(w37186_s45, digestion, instance_of, biological_process).
 stmt(w37186_s46, vagus_nerve, contributes_to, rest_and_digest_response).
 stmt(w37186_s47, rest_and_digest_response, instance_of, biological_process).
 stmt(w37186_s48, rest_and_digest_response, name, "rest and digest response").
@@ -61297,7 +62017,6 @@ stmt(w37186_s302, vagus_nerve_development, note, "This process shows how a singl
 stmt(w37186_s303, vagus_nerve, innervates, viscera).
 stmt(w37186_s304, vagus_nerve, not_innervates, adrenal_gland).
 stmt(w37186_s306, vagus_nerve, extends_to, transverse_colon).
-stmt(w37186_s307, transverse_colon, instance_of, anatomical_structure).
 stmt(w37186_s308, transverse_colon, part_of, colon).
 stmt(w37186_s309, vagus_nerve, innervates, cricothyroid_muscle).
 stmt(w37186_s310, cricothyroid_muscle, instance_of, anatomical_structure).
@@ -62241,7 +62960,6 @@ stmt(w3726299_s622, blunt_abdominal_trauma_low_risk_criteria, considers, hypoten
 stmt(w3726299_s624, blunt_abdominal_trauma_low_risk_criteria, considers, tachycardia).
 stmt(w3726299_s626, blunt_abdominal_trauma_low_risk_criteria, considers, abdominal_pain).
 stmt(w3726299_s628, blunt_abdominal_trauma_low_risk_criteria, considers, abdominal_tenderness).
-stmt(w3726299_s629, abdominal_tenderness, instance_of, symptom).
 stmt(w3726299_s630, blunt_abdominal_trauma_low_risk_criteria, considers, hematuria).
 stmt(w3726299_s632, blunt_trauma, management_goal, "When blunt trauma is significant enough to require evaluation by a healthcare provider, treatment is typically aimed at treating life-threatening injuries, such as maintaining the patient's airway and preventing ongoing blood loss.").
 stmt(w3726299_s633, airway_management, instance_of, procedure).
@@ -65770,7 +66488,6 @@ stmt(w490620_s1122, ventral_respiratory_group, instance_of, anatomical_structure
 stmt(w490620_s1123, ventral_respiratory_group, subclass_of, respiratory_centre).
 stmt(w490620_s1124, ventral_respiratory_group, located_in, medulla_oblongata).
 stmt(w490620_s1125, ventral_respiratory_group, regulates, exhalation).
-stmt(w490620_s1126, exhalation, instance_of, biological_process).
 stmt(w490620_s1127, pneumotaxic_centre, instance_of, anatomical_structure).
 stmt(w490620_s1128, pneumotaxic_centre, subclass_of, respiratory_centre).
 stmt(w490620_s1129, pneumotaxic_centre, located_in, pons).
@@ -66969,13 +67686,11 @@ stmt(w54176_s3, human_body, definition, "The human body is composed of many diff
 stmt(w54176_s4, human_body, has_part, cell).
 stmt(w54176_s6, cell, part_of, tissue).
 stmt(w54176_s8, tissue, part_of, organ).
-stmt(w54176_s9, organ, instance_of, anatomical_structure).
 stmt(w54176_s10, organ, part_of, organ_system).
 stmt(w54176_s12, head, part_of, human_body).
 stmt(w54176_s14, hair, part_of, human_body).
 stmt(w54176_s16, neck, part_of, human_body).
 stmt(w54176_s18, torso, part_of, human_body).
-stmt(w54176_s19, torso, instance_of, anatomical_structure).
 stmt(w54176_s20, thorax, part_of, torso).
 stmt(w54176_s22, abdomen, part_of, torso).
 stmt(w54176_s24, sex_organ, part_of, human_body).
@@ -67637,7 +68352,6 @@ stmt(w54176_s871, pneumonia, caused_by, tuberculosis).
 stmt(w54176_s873, emphysema, caused_by, smoking).
 stmt(w54176_s875, emphysema, has_mechanism, "Damage to connections between the alveoli.").
 stmt(w54176_s876, emphysema, affects, pulmonary_alveolus).
-stmt(w54176_s877, urinary_system, instance_of, anatomical_structure).
 stmt(w54176_s878, urinary_system, subclass_of, organ_system).
 stmt(w54176_s879, kidney, part_of, urinary_system).
 stmt(w54176_s881, ureter, part_of, urinary_system).
@@ -67811,7 +68525,6 @@ stmt(w54176_s1086, milieu_interieur, also_known_as, "internal environment").
 stmt(w54176_s1087, neuroendocrine_system, maintains, blood_flow).
 stmt(w54176_s1088, blood_flow, instance_of, biological_process).
 stmt(w54176_s1089, neuroendocrine_system, maintains, posture).
-stmt(w54176_s1090, posture, instance_of, concept).
 stmt(w54176_s1091, neuroendocrine_system, maintains, energy_supply).
 stmt(w54176_s1092, energy_supply, instance_of, concept).
 stmt(w54176_s1093, neuroendocrine_system, maintains, body_temperature).
@@ -68244,7 +68957,6 @@ stmt(w55584_s325, gout, associated_with, metabolic_syndrome).
 stmt(w55584_s326, metabolic_syndrome, share_of_cases_percent, 75).
 stmt(w55584_s327, metabolic_syndrome, definition, "Metabolic syndrome is a combination of abdominal obesity, hypertension, insulin resistance, and abnormal lipid levels.").
 stmt(w55584_s328, metabolic_syndrome, has_part, abdominal_obesity).
-stmt(w55584_s329, abdominal_obesity, instance_of, disease).
 stmt(w55584_s330, metabolic_syndrome, has_part, hypertension).
 stmt(w55584_s332, metabolic_syndrome, has_part, insulin_resistance).
 stmt(w55584_s333, metabolic_syndrome, has_part, dyslipidemia).
@@ -71203,7 +71915,6 @@ stmt(w62750956_s1741, heart_attack_symptom_visits, decrease_percent, 40).
 stmt(w62750956_s1742, heart_attack_symptom_visits, concern, "some of these people are dying at home because they're too scared to go to the hospital").
 stmt(w62750956_s1743, university_of_arizona_head_of_cardiology, instance_of, person).
 stmt(w62750956_s1745, stroke, note, "People with strokes were less likely to seek treatment during the pandemic.").
-stmt(w62750956_s1746, appendicitis, instance_of, disease).
 stmt(w62750956_s1747, appendicitis, note, "People with appendicitis were less likely to seek treatment during the pandemic.").
 stmt(w62750956_s1748, medical_supply_shortage, instance_of, concept).
 stmt(w62750956_s1749, medical_supply_shortage, caused_by, covid_19_pandemic).
@@ -76040,7 +76751,6 @@ stmt(w9028799_s1753, bacillus_thuringiensis, found_in, soil).
 stmt(w9028799_s1754, bacillus_thuringiensis, used_for, biological_pest_control).
 stmt(w9028799_s1755, bacillus_thuringiensis, used_as, insecticide).
 stmt(w9028799_s1757, bacillus_thuringiensis, targets, lepidoptera).
-stmt(w9028799_s1758, lepidoptera, instance_of, organism).
 stmt(w9028799_s1759, bacillus_thuringiensis, brand_name, "Dipel").
 stmt(w9028799_s1760, bacillus_thuringiensis, brand_name, "Thuricide").
 stmt(w9028799_s1761, bacillus_thuringiensis, described_as, environmentally_friendly).
@@ -76174,17 +76884,21 @@ wikidata(abdomen, "Q9597").
 wikidata(abdominal_aorta, "Q2264329").
 wikidata(abdominal_cavity, "Q682466").
 wikidata(abdominal_distension, "Q2536390").
+wikidata(abdominal_examination, "Q4665118").
 wikidata(abdominal_migraine, "Q4665125").
 wikidata(abdominal_obesity, "Q1140549").
 wikidata(abdominal_pain, "Q183425").
 wikidata(abdominal_pregnancy, "Q811134").
+wikidata(abdominal_trauma, "Q308292").
 wikidata(abdominal_ultrasonography, "Q590460").
+wikidata(abdominal_wall, "Q354111").
 wikidata(abemaciclib, "Q23901483").
 wikidata(abetalipoproteinemia, "Q319812").
 wikidata(abiraterone_acetate, "Q27888393").
 wikidata(ablative_brain_surgery, "Q4668059").
 wikidata(abnormal_gait, "Q827017").
 wikidata(abnormal_posturing, "Q2601394").
+wikidata(abomasum, "Q27004").
 wikidata(abortion, "Q8452").
 wikidata(abortion_breast_cancer_hypothesis, "Q4668515").
 wikidata(abraham_lincoln, "Q91").
@@ -76571,6 +77285,7 @@ wikidata(anorgasmia, "Q1772397").
 wikidata(anosmia, "Q468433").
 wikidata(anosognosia, "Q567869").
 wikidata(anovulation, "Q25556").
+wikidata(ant, "Q7386").
 wikidata(antacid, "Q274083").
 wikidata(antarctica, "Q51").
 wikidata(anterior_cardiac_vein, "Q590556").
@@ -76579,6 +77294,7 @@ wikidata(anterior_cingulate_cortex, "Q2121931").
 wikidata(anterior_communicating_artery, "Q598769").
 wikidata(anterior_lobe_of_cerebellum, "Q4771370").
 wikidata(anterior_longitudinal_sulcus, "Q4771356").
+wikidata(anterior_superior_iliac_spine, "Q4771403").
 wikidata(anterior_vagal_trunk, "Q4771416").
 wikidata(anterograde_amnesia, "Q572111").
 wikidata(anthracycline, "Q417589").
@@ -76687,6 +77403,7 @@ wikidata(aquificota, "Q21439067").
 wikidata(arabia, "Q31945").
 wikidata(arabidopsis_thaliana, "Q158695").
 wikidata(arachidonic_acid, "Q407699").
+wikidata(arachnid, "Q1358").
 wikidata(arachnoid_mater, "Q1647112").
 wikidata(arbovirus, "Q630622").
 wikidata(archaea, "Q10872").
@@ -76746,6 +77463,7 @@ wikidata(asbestos, "Q104085").
 wikidata(ascaris, "Q310838").
 wikidata(ascaris_lumbricoides, "Q468771").
 wikidata(ascending_aorta, "Q2349469").
+wikidata(ascending_colon, "Q2562556").
 wikidata(ascertainment_bias, "Q2725298").
 wikidata(ascites, "Q193889").
 wikidata(ascorbic_acid, "Q193598").
@@ -76969,6 +77687,7 @@ wikidata(bed_linen, "Q1762457").
 wikidata(bed_rest, "Q850197").
 wikidata(bedaquiline, "Q1257318").
 wikidata(bedwetting, "Q318005").
+wikidata(bee, "Q7391").
 wikidata(beer, "Q44").
 wikidata(befrienders, "Q4880383").
 wikidata(begun, "Q759147").
@@ -77503,6 +78222,7 @@ wikidata(cd4, "Q412587").
 wikidata(cd4_positive_t_cell, "Q632518").
 wikidata(cd4_t_cell, "Q632518").
 wikidata(cdc42, "Q15311701").
+wikidata(cecum, "Q185317").
 wikidata(cefalexin, "Q411417").
 wikidata(cefotaxime, "Q417968").
 wikidata(ceftriaxone, "Q421713").
@@ -77553,6 +78273,7 @@ wikidata(cephalic_presentation, "Q2258214").
 wikidata(cephalocentric_hypothesis, "Q140245300").
 wikidata(cephalopod, "Q128257").
 wikidata(cephalosporin, "Q271021").
+wikidata(cephalothorax, "Q1137335").
 wikidata(cereal, "Q12117").
 wikidata(cerebellar_artery, "Q5064074").
 wikidata(cerebellar_ataxia, "Q154709").
@@ -77850,6 +78571,7 @@ wikidata(code_of_hammurabi, "Q93304").
 wikidata(code_of_justinian, "Q735763").
 wikidata(codeine, "Q174723").
 wikidata(codfish, "Q13194939").
+wikidata(coeliac_disease, "Q11088").
 wikidata(coffee, "Q8486").
 wikidata(cogan_syndrome, "Q1106923").
 wikidata(cognition, "Q2200417").
@@ -77882,6 +78604,7 @@ wikidata(colistin, "Q418946").
 wikidata(colitis, "Q2453464").
 wikidata(collagen, "Q26868").
 wikidata(collateral_circulation, "Q5145979").
+wikidata(collembola, "Q190701").
 wikidata(colon_cancer, "Q188874").
 wikidata(colonialism, "Q7167").
 wikidata(colonoscopy, "Q840387").
@@ -77951,6 +78674,7 @@ wikidata(conifer, "Q132825").
 wikidata(conifer_cone, "Q22710").
 wikidata(conivaptan, "Q5161126").
 wikidata(conjoined_twins, "Q216866").
+wikidata(conjoint_tendon, "Q3518027").
 wikidata(conjunctiva, "Q273554").
 wikidata(conjunctivitis, "Q167844").
 wikidata(connective_tissue, "Q25615").
@@ -78025,6 +78749,7 @@ wikidata(cortisol_awakening_response, "Q5173333").
 wikidata(cosmic_radiation, "Q11547").
 wikidata(cost, "Q240673").
 wikidata(costal_cartilage, "Q4357062").
+wikidata(costal_margin, "Q5175003").
 wikidata(costochondritis, "Q5175170").
 wikidata(cotard_delusion, "Q1069110").
 wikidata(cough, "Q35805").
@@ -78207,6 +78932,7 @@ wikidata(deep_vein_thrombosis, "Q1762339").
 wikidata(deer, "Q23390").
 wikidata(deet, "Q408389").
 wikidata(default_mode_network, "Q1182555").
+wikidata(defecation, "Q204015").
 wikidata(deferiprone, "Q749664").
 wikidata(deferoxamine, "Q419618").
 wikidata(defibrillation, "Q954202").
@@ -78257,6 +78983,7 @@ wikidata(derealization, "Q1199997").
 wikidata(dermatillomania, "Q904200").
 wikidata(dermatitis, "Q229256").
 wikidata(dermoid_cyst, "Q1200267").
+wikidata(descending_colon, "Q2562565").
 wikidata(desertion, "Q633339").
 wikidata(desiccation, "Q903071").
 wikidata(desmethyldiazepam, "Q3180288").
@@ -78305,6 +79032,7 @@ wikidata(diagonal_band_of_broca, "Q5270363").
 wikidata(dialectical_behavior_therapy, "Q1208421").
 wikidata(diana_and_callisto, "Q4161055").
 wikidata(diaphragmatic_breathing, "Q811123").
+wikidata(diaphragmatic_hernia, "Q2119430").
 wikidata(diarrhea, "Q40878").
 wikidata(diastole, "Q492905").
 wikidata(diastolic_heart_failure, "Q3799239").
@@ -78394,6 +79122,7 @@ wikidata(ditan, "Q30314124").
 wikidata(diuretic, "Q200656").
 wikidata(diurnal_mood_variation, "Q119348551").
 wikidata(divergent_thinking, "Q1993172").
+wikidata(diverticulitis, "Q1066061").
 wikidata(diving_reflex, "Q589284").
 wikidata(division_of_labour, "Q207449").
 wikidata(divorce, "Q93190").
@@ -78692,6 +79421,7 @@ wikidata(enterobacteriaceae, "Q380136").
 wikidata(enterochromaffin_cell, "Q568290").
 wikidata(enterococcus, "Q517258").
 wikidata(enterococcus_faecalis, "Q140014").
+wikidata(enteroscopy, "Q1408558").
 wikidata(enterovirus, "Q519796").
 wikidata(enterovirus_71, "Q1636618").
 wikidata(entrectinib, "Q25323953").
@@ -78717,6 +79447,7 @@ wikidata(epidermolysis_bullosa_acquisita, "Q3726860").
 wikidata(epididymis, "Q1973610").
 wikidata(epidural_administration, "Q68751874").
 wikidata(epidural_hematoma, "Q2716919").
+wikidata(epigastrium, "Q942777").
 wikidata(epigenetics, "Q26939").
 wikidata(epilepsy, "Q41571").
 wikidata(epilepsy_surgery, "Q1347108").
@@ -78770,6 +79501,7 @@ wikidata(esophageal_hiatus, "Q2430155").
 wikidata(esophageal_plexus, "Q5398638").
 wikidata(esophageal_rupture, "Q535425").
 wikidata(esophageal_varices, "Q298278").
+wikidata(esophagogastroduodenoscopy, "Q938957").
 wikidata(esophagus, "Q173710").
 wikidata(espionage, "Q165950").
 wikidata(essential_tremor, "Q693519").
@@ -78847,6 +79579,7 @@ wikidata(extensively_drug_resistant_tuberculosis, "Q1040214").
 wikidata(external_auditory_meatus, "Q258328").
 wikidata(external_beam_radiotherapy, "Q3070621").
 wikidata(external_carotid_artery, "Q125276").
+wikidata(external_oblique, "Q746123").
 wikidata(externalizing_disorder, "Q25053967").
 wikidata(extinction, "Q123509").
 wikidata(extinction_event, "Q55814").
@@ -79165,6 +79898,7 @@ wikidata(galegine, "Q27106696").
 wikidata(galen, "Q8778").
 wikidata(gallbladder, "Q64386").
 wikidata(gallbladder_cancer, "Q977787").
+wikidata(gallbladder_disease, "Q5518905").
 wikidata(gallop_rhythm, "Q5519139").
 wikidata(gallstone, "Q7069348").
 wikidata(galvanometer, "Q179472").
@@ -79202,6 +79936,7 @@ wikidata(gastroesophageal_reflux, "Q223591").
 wikidata(gastroesophageal_reflux_disease, "Q223591").
 wikidata(gastrointestinal_bleeding, "Q1495657").
 wikidata(gastrointestinal_cancer, "Q5526839").
+wikidata(gastrointestinal_disease, "Q2300099").
 wikidata(gastrointestinal_perforation, "Q279324").
 wikidata(gastrointestinal_tract, "Q11829360").
 wikidata(gastroparesis, "Q943897").
@@ -79421,6 +80156,7 @@ wikidata(grief, "Q1026040").
 wikidata(grilling, "Q264619").
 wikidata(grim_reaper, "Q105071318").
 wikidata(grip_strength, "Q5609571").
+wikidata(groin, "Q211159").
 wikidata(ground_glass_hepatocyte, "Q5610939").
 wikidata(ground_glass_opacity, "Q3150728").
 wikidata(ground_tissue, "Q4498191").
@@ -79858,6 +80594,7 @@ wikidata(hypervigilance, "Q1641161").
 wikidata(hypervolemia, "Q1614115").
 wikidata(hypha, "Q193129").
 wikidata(hypnotic, "Q62962").
+wikidata(hypogastrium, "Q3144280").
 wikidata(hypoglycemia, "Q202758").
 wikidata(hypogonadism, "Q938107").
 wikidata(hypokalemia, "Q794086").
@@ -79896,8 +80633,12 @@ wikidata(idiopathic_interstitial_pneumonia, "Q1790424").
 wikidata(idiopathic_intracranial_hypertension, "Q741208").
 wikidata(ifoxetine, "Q15409430").
 wikidata(ileitis, "Q3796380").
+wikidata(ileocecal_valve, "Q1068559").
 wikidata(ileostomy, "Q1344645").
 wikidata(ileum, "Q233345").
+wikidata(iliac_crest, "Q3774464").
+wikidata(iliac_fossa, "Q5997960").
+wikidata(iliac_tubercle, "Q5997966").
 wikidata(illinois, "Q1204").
 wikidata(illustration, "Q178659").
 wikidata(image_analysis, "Q860755").
@@ -80013,6 +80754,9 @@ wikidata(information_theoretic_death, "Q2671076").
 wikidata(informed_consent, "Q764527").
 wikidata(infusion, "Q61951").
 wikidata(ingestion, "Q1663054").
+wikidata(inguinal_canal, "Q912422").
+wikidata(inguinal_hernia, "Q1144039").
+wikidata(inguinal_ligament, "Q285715").
 wikidata(inhalation, "Q840343").
 wikidata(inhaler, "Q1394363").
 wikidata(inheritance, "Q200303").
@@ -80090,6 +80834,7 @@ wikidata(internal_carotid_artery, "Q515848").
 wikidata(internal_cerebral_vein, "Q6047801").
 wikidata(internal_jugular_vein, "Q540598").
 wikidata(internal_mammary_artery, "Q497563").
+wikidata(internal_oblique, "Q1334595").
 wikidata(internalizing_disorder, "Q17126447").
 wikidata(international_classification_of_diseases, "Q50018").
 wikidata(international_nonproprietary_name, "Q824258").
@@ -80594,6 +81339,7 @@ wikidata(lumateperone, "Q21098913").
 wikidata(lumbago, "Q852163").
 wikidata(lumbar_puncture, "Q719444").
 wikidata(lumbar_vertebrae, "Q405478").
+wikidata(lumbosacral_joint, "Q3624375").
 wikidata(lumefantrine, "Q904464").
 wikidata(lumpectomy, "Q542022").
 wikidata(lung, "Q7886").
@@ -80732,6 +81478,7 @@ wikidata(maureen_mcgovern, "Q273216").
 wikidata(mauritius, "Q1027").
 wikidata(maxilla, "Q182895").
 wikidata(maximum_lifespan, "Q13419831").
+wikidata(mcburney_s_point, "Q1253803").
 wikidata(mdma, "Q69488").
 wikidata(mean_arterial_pressure, "Q1940733").
 wikidata(mean_corpuscular_volume, "Q1358504").
@@ -80856,6 +81603,7 @@ wikidata(metacarpophalangeal_joint, "Q14698418").
 wikidata(metacognitive_training, "Q1856066").
 wikidata(metal, "Q11426").
 wikidata(metampicillin, "Q6584200").
+wikidata(metasoma, "Q602075").
 wikidata(metastasis, "Q181876").
 wikidata(metastatic_breast_cancer, "Q12859063").
 wikidata(metatarsals, "Q320524").
@@ -81218,6 +81966,7 @@ wikidata(nature_portfolio, "Q180419").
 wikidata(nature_versus_nurture, "Q1773859").
 wikidata(nauru, "Q697").
 wikidata(nausea, "Q186889").
+wikidata(navel, "Q43801").
 wikidata(navicular_bone, "Q958194").
 wikidata(nbs1, "Q14912001").
 wikidata(near_death_experience, "Q219566").
@@ -81531,6 +82280,7 @@ wikidata(olivary_body, "Q452983").
 wikidata(olive_oil, "Q93165").
 wikidata(olympic_games, "Q5389").
 wikidata(oman, "Q842").
+wikidata(omasum, "Q846746").
 wikidata(omega_3_fatty_acid, "Q191756").
 wikidata(omega_6_fatty_acid, "Q306246").
 wikidata(omeprazole, "Q422210").
@@ -81553,6 +82303,7 @@ wikidata(opioid, "Q427523").
 wikidata(opioid_receptor, "Q421797").
 wikidata(opioid_withdrawal, "Q2026920").
 wikidata(opisthorchis_viverrini, "Q135523").
+wikidata(opisthosoma, "Q2307449").
 wikidata(opportunistic_infection, "Q835718").
 wikidata(oppositional_defiant_disorder, "Q1328833").
 wikidata(optic_chiasm, "Q1071710").
@@ -81695,6 +82446,7 @@ wikidata(pancreas, "Q9618").
 wikidata(pancreatectomy, "Q3361964").
 wikidata(pancreatic_beta_cell, "Q1767180").
 wikidata(pancreatic_cancer, "Q212961").
+wikidata(pancreatic_disease, "Q7130407").
 wikidata(pancreatitis, "Q1527888").
 wikidata(pandemic, "Q12184").
 wikidata(pandoras_box, "Q937164").
@@ -81815,12 +82567,14 @@ wikidata(pegylated_interferon, "Q7160835").
 wikidata(pellagra, "Q221441").
 wikidata(pelvic_binder, "Q55629405").
 wikidata(pelvic_bone, "Q3356933").
+wikidata(pelvic_brim, "Q7161792").
 wikidata(pelvic_cavity, "Q1547362").
 wikidata(pelvic_examination, "Q763803").
 wikidata(pelvic_floor_exercise, "Q813690").
 wikidata(pelvic_fracture, "Q813680").
 wikidata(pelvic_girdle_pain, "Q3508658").
 wikidata(pelvic_inflammatory_disease, "Q558070").
+wikidata(pelvic_inlet, "Q748286").
 wikidata(pelvic_pain, "Q7161805").
 wikidata(pelvis, "Q713102").
 wikidata(pembrolizumab, "Q13896859").
@@ -81995,6 +82749,7 @@ wikidata(picaridin, "Q418792").
 wikidata(picc_line, "Q7168716").
 wikidata(pig, "Q787").
 wikidata(pigment, "Q161179").
+wikidata(pilates, "Q272460").
 wikidata(pilocarpine, "Q411461").
 wikidata(pilus, "Q934786").
 wikidata(pineal_body, "Q198654").
@@ -82289,11 +83044,13 @@ wikidata(projectional_radiography, "Q3610264").
 wikidata(prokaryote, "Q19081").
 wikidata(prokaryotic_code, "Q743780").
 wikidata(prokinetic_agent, "Q1429522").
+wikidata(proleg, "Q811126").
 wikidata(prolonged_labor, "Q19001124").
 wikidata(prone_position, "Q1064483").
 wikidata(prophage, "Q1712327").
 wikidata(prophylactic_cranial_irradiation, "Q16918881").
 wikidata(propionic_acid, "Q422956").
+wikidata(propodeum, "Q534070").
 wikidata(propofol, "Q422740").
 wikidata(propoxur, "Q411303").
 wikidata(propranolol, "Q423364").
@@ -82339,6 +83096,7 @@ wikidata(protist, "Q10892").
 wikidata(proton_pump_inhibitor, "Q421704").
 wikidata(protoplast, "Q1126500").
 wikidata(protozoan, "Q101274").
+wikidata(protura, "Q271631").
 wikidata(provirus, "Q422467").
 wikidata(prurigo_nodularis, "Q3924802").
 wikidata(pruritic_urticarial_papules_and_plaques_of_pregnancy, "Q1140452").
@@ -82397,6 +83155,8 @@ wikidata(psychosurgery, "Q1758020").
 wikidata(psychotherapy, "Q183257").
 wikidata(psychotic_depression, "Q2914583").
 wikidata(puberty, "Q101065").
+wikidata(pubic_crest, "Q7257270").
+wikidata(pubic_symphysis, "Q1571074").
 wikidata(pubis, "Q220815").
 wikidata(public_health_emergency_of_international_concern, "Q17076801").
 wikidata(publication, "Q732577").
@@ -82443,10 +83203,12 @@ wikidata(pursed_lip_breathing, "Q1827457").
 wikidata(putamen, "Q550934").
 wikidata(putrefaction, "Q671701").
 wikidata(pyelonephritis, "Q506652").
+wikidata(pylorus, "Q290248").
 wikidata(pyoderma_gangrenosum, "Q1526459").
 wikidata(pyogenic_granuloma, "Q1571254").
 wikidata(pyostomatitis_vegetans, "Q7263154").
 wikidata(pyramidal_cell, "Q2116409").
+wikidata(pyramidalis_muscle, "Q1756826").
 wikidata(pyrazinamide, "Q417571").
 wikidata(pyrethroid, "Q745766").
 wikidata(pyridoxal_phosphate, "Q418957").
@@ -82546,6 +83308,8 @@ wikidata(rectal_administration, "Q419892").
 wikidata(rectal_bleeding, "Q3422583").
 wikidata(rectal_cancer, "Q188874").
 wikidata(rectum, "Q158716").
+wikidata(rectus_abdominis, "Q275150").
+wikidata(rectus_sheath, "Q2142447").
 wikidata(recurrent_airway_obstruction, "Q1269708").
 wikidata(recurrent_brief_depression, "Q3044888").
 wikidata(recurrent_depressive_disorder, "Q42844").
@@ -82634,6 +83398,7 @@ wikidata(resurrection, "Q188681").
 wikidata(reteplase, "Q3933703").
 wikidata(reticular_formation, "Q750588").
 wikidata(reticulocyte, "Q1404923").
+wikidata(reticulum, "Q10498").
 wikidata(retina, "Q169342").
 wikidata(retinal_detachment, "Q625164").
 wikidata(retinal_migraine, "Q2736368").
@@ -82641,6 +83406,7 @@ wikidata(retinoblastoma, "Q500695").
 wikidata(retinoid, "Q420418").
 wikidata(retroperitoneal_fibrosis, "Q1600050").
 wikidata(retroperitoneal_space, "Q577238").
+wikidata(retroperitoneum, "Q577238").
 wikidata(retroviridae, "Q189308").
 wikidata(rett_syndrome, "Q917357").
 wikidata(revascularization, "Q7317735").
@@ -82749,6 +83515,8 @@ wikidata(rubiaceae, "Q156569").
 wikidata(ruby_throated_hummingbird, "Q834843").
 wikidata(rucaparib, "Q7376558").
 wikidata(rufinamide, "Q408565").
+wikidata(rumen, "Q427652").
+wikidata(ruminant, "Q192164").
 wikidata(runny_nose, "Q1115038").
 wikidata(russell_brand, "Q296609").
 wikidata(russia, "Q159").
@@ -82944,6 +83712,7 @@ wikidata(serotonin_reuptake_inhibitor, "Q7455053").
 wikidata(serotonin_syndrome, "Q616181").
 wikidata(serotonin_transporter, "Q410142").
 wikidata(serotonylation, "Q2273834").
+wikidata(serous_membrane, "Q1364005").
 wikidata(serrated_polyposis_syndrome, "Q55785530").
 wikidata(sertraline, "Q407617").
 wikidata(serum_albumin, "Q424232").
@@ -83017,6 +83786,7 @@ wikidata(side_effects, "Q3269441").
 wikidata(siderophage, "Q2281784").
 wikidata(sigma_1_receptor, "Q408572").
 wikidata(sigma_receptor, "Q7512419").
+wikidata(sigmoid_colon, "Q677253").
 wikidata(sigmoid_sinus, "Q9292294").
 wikidata(sigmoidoscopy, "Q941169").
 wikidata(sigmund_freud, "Q9215").
@@ -83205,6 +83975,7 @@ wikidata(spatial_memory, "Q3560550").
 wikidata(special_education, "Q212105").
 wikidata(special_senses, "Q7574866").
 wikidata(speciation, "Q39350").
+wikidata(species, "Q7432").
 wikidata(specific_phobia, "Q2015728").
 wikidata(spectrum_disorder, "Q7575316").
 wikidata(speech, "Q52946").
@@ -83215,6 +83986,7 @@ wikidata(speech_disorder, "Q1282114").
 wikidata(speech_language_pathology, "Q33226").
 wikidata(sperm, "Q17145").
 wikidata(sperm_washing, "Q17012648").
+wikidata(spermatic_cord, "Q740900").
 wikidata(spermicide, "Q513122").
 wikidata(sphenoid_bone, "Q16321").
 wikidata(spheroplast, "Q2630359").
@@ -83301,6 +84073,7 @@ wikidata(stephen_hales, "Q312017").
 wikidata(stereotyped_behavior, "Q1198115").
 wikidata(stereotypic_movement_disorder, "Q2845978").
 wikidata(stereotypy, "Q1198115").
+wikidata(sternite, "Q1777684").
 wikidata(sternum, "Q8481").
 wikidata(steroid, "Q177911").
 wikidata(steroid_diabetes, "Q7611608").
@@ -83315,6 +84088,7 @@ wikidata(stock_character, "Q636497").
 wikidata(stomach, "Q1029907").
 wikidata(stomach_acid, "Q846270").
 wikidata(stomach_cancer, "Q189588").
+wikidata(stomach_disease, "Q175827").
 wikidata(stomach_pain, "Q183425").
 wikidata(stomatitis, "Q911386").
 wikidata(stool_test, "Q2563658").
@@ -83355,10 +84129,12 @@ wikidata(struggle_for_existence, "Q3510630").
 wikidata(students, "Q48282").
 wikidata(stupor, "Q268594").
 wikidata(stuttering, "Q186676").
+wikidata(stylus, "Q2647209").
 wikidata(subacute_sclerosing_panencephalitis, "Q2475919").
 wikidata(subarachnoid_cistern, "Q1442272").
 wikidata(subarachnoid_hemorrhage, "Q693442").
 wikidata(subclavian_artery, "Q490059").
+wikidata(subcostal_plane, "Q7630979").
 wikidata(subcutaneous_injection, "Q2035485").
 wikidata(subdural_hematoma, "Q3144926").
 wikidata(sublingual_administration, "Q784720").
@@ -83446,6 +84222,7 @@ wikidata(supportive_psychotherapy, "Q7644630").
 wikidata(suprachiasmatic_nucleus, "Q1156516").
 wikidata(supramarginal_gyrus, "Q1528202").
 wikidata(suprapubic_aspiration, "Q7644739").
+wikidata(suprasternal_notch, "Q461113").
 wikidata(supraventricular_tachycardia, "Q1598909").
 wikidata(surface_water, "Q752112").
 wikidata(surgeon, "Q774306").
@@ -83578,6 +84355,7 @@ wikidata(temporal_arteritis, "Q707816").
 wikidata(temporal_bone, "Q16313").
 wikidata(temporal_lobe, "Q744385").
 wikidata(temporal_lobe_epilepsy, "Q616667").
+wikidata(tendinous_intersection, "Q85847635").
 wikidata(tendon, "Q232358").
 wikidata(tendon_rupture, "Q40889763").
 wikidata(tenecteplase, "Q1644947").
@@ -83591,6 +84369,7 @@ wikidata(tension_type_headache, "Q1338684").
 wikidata(tephrosia, "Q3236409").
 wikidata(tepotinib, "Q27088961").
 wikidata(terbutaline, "Q424340").
+wikidata(tergite, "Q652546").
 wikidata(teriflunomide, "Q3077133").
 wikidata(terminal_delirium, "Q142576348").
 wikidata(terminal_illness, "Q1364787").
@@ -83602,6 +84381,7 @@ wikidata(tess_of_the_d_urbervilles, "Q649409").
 wikidata(testicle, "Q9384").
 wikidata(testicular_cancer, "Q324464").
 wikidata(testicular_torsion, "Q1434575").
+wikidata(testis, "Q9384").
 wikidata(testosterone, "Q1318776").
 wikidata(tetanus, "Q47790").
 wikidata(tetracyclic_antidepressant, "Q176564").
@@ -83673,6 +84453,7 @@ wikidata(thoracic_cavity, "Q994554").
 wikidata(thoracic_diaphragm, "Q9654").
 wikidata(thoracic_ganglia, "Q7796112").
 wikidata(thoracic_vertebrae, "Q578786").
+wikidata(thoracolumbar_fascia, "Q1397352").
 wikidata(thorax, "Q9645").
 wikidata(thought, "Q9420").
 wikidata(thought_action_fusion, "Q117743271").
@@ -83825,6 +84606,7 @@ wikidata(transrectal_ultrasonography, "Q2449773").
 wikidata(transtheoretical_model, "Q495240").
 wikidata(transthoracic_echocardiogram, "Q7835379").
 wikidata(transurethral_resection_of_the_prostate, "Q1759552").
+wikidata(transverse_abdominal_muscle, "Q1427665").
 wikidata(transverse_colon, "Q2619732").
 wikidata(transverse_myelitis, "Q202217").
 wikidata(tranylcypromine, "Q420885").
@@ -83940,6 +84722,7 @@ wikidata(ultramicrobacteria, "Q670940").
 wikidata(ultrasound, "Q162564").
 wikidata(ultraviolet_radiation, "Q11391").
 wikidata(umbilical_cord, "Q172563").
+wikidata(umbilical_region, "Q3855277").
 wikidata(umbilical_veins, "Q1232438").
 wikidata(umeclidinium_bromide, "Q15624035").
 wikidata(unaids, "Q588982").
@@ -119441,6 +120224,271 @@ meta(w318049_s1701, condition, "with WPI 3-6").
 meta(w318049_s1701, qualifier, acr_2010_criteria).
 meta(w318049_s1702, qualifier, at_least).
 meta(w318049_s1703, qualifier, "2010 requires no other diagnosable disorder explaining the pain and allows WPI 3-6; 2016 states a fibromyalgia diagnosis is valid irrespective of other diagnoses and uses WPI 4-6").
+meta(w3191861_s3, condition, "in vertebrates").
+meta(w3191861_s4, condition, "in vertebrates").
+meta(w3191861_s5, qualifier, "Greek name").
+meta(w3191861_s801, qualifier, "Latin name").
+meta(w3191861_s6, qualifier, front_part).
+meta(w3191861_s34, qualifier, "upper limit, at the thorax").
+meta(w3191861_s34, population, human).
+meta(w3191861_s35, qualifier, "lower limit, at the pelvis").
+meta(w3191861_s35, population, human).
+meta(w3191861_s40, qualifier, edge).
+meta(w3191861_s56, qualifier, "boundary in the front").
+meta(w3191861_s57, qualifier, "peritoneal surface is the boundary at the rear").
+meta(w3191861_s60, population, vertebrate).
+meta(w3191861_s61, qualifier, "at the front and to the sides").
+meta(w3191861_s62, qualifier, "by part of it, at the back").
+meta(w3191861_s63, qualifier, "can also enclose ventral and lateral walls").
+meta(w3191861_s63, modality, possible).
+meta(w3191861_s71, qualifier, "continuous with, and above, the pelvic cavity").
+meta(w3191861_s74, qualifier, "by the diaphragm").
+meta(w3191861_s87, qualifier, "continuous with it").
+meta(w3191861_s91, qualifier, "a number of its organs").
+meta(w3191861_s92, qualifier, "a number of its organs").
+meta(w3191861_s93, qualifier, "a number of its organs").
+meta(w3191861_s97, qualifier, "most of its organs").
+meta(w3191861_s119, qualifier, "communicate with the rest of the system via various ducts").
+meta(w3191861_s123, qualifier, many).
+meta(w3191861_s133, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s133, certainty, uncertain).
+meta(w3191861_s797, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s797, certainty, uncertain).
+meta(w3191861_s134, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s134, certainty, uncertain).
+meta(w3191861_s798, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s798, certainty, uncertain).
+meta(w3191861_s135, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s135, certainty, uncertain).
+meta(w3191861_s799, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s799, certainty, uncertain).
+meta(w3191861_s136, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s136, certainty, uncertain).
+meta(w3191861_s800, qualifier, "may be seen as either an abdominal organ or a pelvic organ").
+meta(w3191861_s800, certainty, uncertain).
+meta(w3191861_s147, qualifier, "a fold may completely cover certain organs").
+meta(w3191861_s147, modality, possible).
+meta(w3191861_s148, qualifier, "may cover only one side of organs that usually lie closer to the abdominal wall").
+meta(w3191861_s148, modality, possible).
+meta(w3191861_s155, qualifier, "layers of muscles").
+meta(w3191861_s156, order, 1).
+meta(w3191861_s156, qualifier, "outermost of the three muscle layers").
+meta(w3191861_s157, order, 2).
+meta(w3191861_s157, qualifier, "middle of the three muscle layers").
+meta(w3191861_s158, order, 3).
+meta(w3191861_s158, qualifier, "innermost of the three muscle layers").
+meta(w3191861_s182, qualifier, "fibers merge towards the midline and surround it in a sheath before joining up on the opposite side at the linea alba").
+meta(w3191861_s183, qualifier, "fibers join up on the opposite side there").
+meta(w3191861_s191, qualifier, "the fascia underlies the muscle").
+meta(w3191861_s194, qualifier, "costal cartilages 7-12").
+meta(w3191861_s194, low, 7).
+meta(w3191861_s194, high, 12).
+meta(w3191861_s200, role, insertion).
+meta(w3191861_s201, role, insertion).
+meta(w3191861_s202, role, insertion).
+meta(w3191861_s203, role, insertion).
+meta(w3191861_s210, value, 3).
+meta(w3191861_s210, unit, fibrous_bands).
+meta(w3191861_s216, qualifier, "by its fibers").
+meta(w3191861_s217, qualifier, "by its fibers").
+meta(w3191861_s218, qualifier, "by its fibers").
+meta(w3191861_s220, qualifier, "runs up the abdomen on either side of it").
+meta(w3191861_s221, role, insertion).
+meta(w3191861_s222, role, insertion).
+meta(w3191861_s223, role, insertion).
+meta(w3191861_s232, qualifier, "can drop through the abdominal wall there").
+meta(w3191861_s232, modality, possible).
+meta(w3191861_s234, population, women).
+meta(w3191861_s239, place, inguinal_canal).
+meta(w3191861_s239, modality, possible).
+meta(w3191861_s241, modality, possible).
+meta(w3191861_s250, role, insertion).
+meta(w3191861_s250, qualifier, "halfway up to the navel").
+meta(w3191861_s251, qualifier, "most of the digestive tract").
+meta(w3191861_s251, population, human).
+meta(w3191861_s255, qualifier, "most of it").
+meta(w3191861_s255, reason, "most of the digestive tract is placed in the abdomen").
+meta(w3191861_s256, qualifier, "most of it").
+meta(w3191861_s256, reason, "most of the digestive tract is placed in the abdomen").
+meta(w3191861_s259, qualifier, "the lower esophagus").
+meta(w3191861_s300, condition, "during forceful exhalation").
+meta(w3191861_s302, qualifier, "the inner organs").
+meta(w3191861_s303, condition, "together with the back muscles").
+meta(w3191861_s305, condition, "together with the abdominal muscles").
+meta(w3191861_s307, qualifier, "important in defining the form").
+meta(w3191861_s309, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s310, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s311, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s312, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s313, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s314, condition, "when the glottis is closed and the thorax and pelvis are fixed").
+meta(w3191861_s321, condition, "when the pelvis is fixed").
+meta(w3191861_s324, condition, "when the thorax is fixed").
+meta(w3191861_s328, reason, "it is the deepest muscle").
+meta(w3191861_s329, qualifier, greatly).
+meta(w3191861_s329, modality, possible).
+meta(w3191861_s341, qualifier, "used to bend and support the spine from the front").
+meta(w3191861_s342, qualifier, "used to bend and support the spine from the front").
+meta(w3191861_s344, condition, "when upright").
+meta(w3191861_s346, qualifier, "by the tendonous sheath extending from the external obliques").
+meta(w3191861_s349, condition, "in very fit people").
+meta(w3191861_s350, unit, vertical_sections).
+meta(w3191861_s350, qualifier, "on each side").
+meta(w3191861_s353, qualifier, "main work").
+meta(w3191861_s356, condition, "perceived so depending on the type of society").
+meta(w3191861_s356, reason, "excess food").
+meta(w3191861_s356, modality, possible).
+meta(w3191861_s357, condition, "perceived so depending on the type of society").
+meta(w3191861_s357, reason, "excess food").
+meta(w3191861_s357, modality, possible).
+meta(w3191861_s358, condition, "perceived so depending on the type of society").
+meta(w3191861_s358, reason, "lack of exercise").
+meta(w3191861_s358, modality, possible).
+meta(w3191861_s363, condition, "in many cultures").
+meta(w3191861_s364, qualifier, "perceived similarly to breast cleavage").
+meta(w3191861_s364, condition, "in many cultures").
+meta(w3191861_s366, qualifier, "key elements of spinal support").
+meta(w3191861_s367, qualifier, "good posture").
+meta(w3191861_s369, reason, "when these muscles are out of balance, overly weak or tight, they can cause painful spasms, cramps and injuries").
+meta(w3191861_s370, modality, possible).
+meta(w3191861_s370, qualifier, painful).
+meta(w3191861_s371, modality, possible).
+meta(w3191861_s372, modality, possible).
+meta(w3191861_s378, condition, "when properly exercised").
+meta(w3191861_s379, condition, "when properly exercised").
+meta(w3191861_s381, condition, "when properly exercised").
+meta(w3191861_s382, qualifier, "severity").
+meta(w3191861_s382, condition, "when properly exercised").
+meta(w3191861_s384, condition, "when properly exercised").
+meta(w3191861_s385, qualifier, "helps avoid some back surgeries").
+meta(w3191861_s387, condition, "when properly exercised").
+meta(w3191861_s389, condition, "after spine surgery").
+meta(w3191861_s391, condition, "when strengthened").
+meta(w3191861_s409, qualifier, "excessive build-up between the abdominal organs").
+meta(w3191861_s422, qualifier, "severe blood loss").
+meta(w3191861_s422, modality, possible).
+meta(w3191861_s423, modality, possible).
+meta(w3191861_s427, modality, possible).
+meta(w3191861_s428, modality, possible).
+meta(w3191861_s435, population, newborn).
+meta(w3191861_s435, certainty, possible).
+meta(w3191861_s436, qualifier, "in general").
+meta(w3191861_s441, qualifier, many).
+meta(w3191861_s469, qualifier, "a number of techniques can be used").
+meta(w3191861_s484, qualifier, above).
+meta(w3191861_s485, qualifier, below).
+meta(w3191861_s490, qualifier, "at about its midpoint").
+meta(w3191861_s495, qualifier, at_least).
+meta(w3191861_s496, qualifier, "usually one about the xiphoid process").
+meta(w3191861_s497, qualifier, "usually one at the navel").
+meta(w3191861_s499, condition, "in combination with the tendinous intersections").
+meta(w3191861_s500, condition, "in combination with the linea alba").
+meta(w3191861_s503, qualifier, "upper lateral limit").
+meta(w3191861_s504, qualifier, "at or near").
+meta(w3191861_s506, qualifier, "cartilages of false ribs 8, 9 and 10 joining one another").
+meta(w3191861_s508, qualifier, "lower lateral limit, by the anterior crest").
+meta(w3191861_s509, qualifier, "lower lateral limit").
+meta(w3191861_s521, qualifier, "just below, on either side").
+meta(w3191861_s522, population, men).
+meta(w3191861_s525, qualifier, "may rupture through it").
+meta(w3191861_s525, modality, possible).
+meta(w3191861_s528, qualifier, horizontal).
+meta(w3191861_s529, qualifier, vertical).
+meta(w3191861_s531, qualifier, "highest horizontal line").
+meta(w3191861_s531, order, 1).
+meta(w3191861_s532, qualifier, "the transpyloric line of C. Addison").
+meta(w3191861_s535, qualifier, halfway).
+meta(w3191861_s536, qualifier, "halfway, measured to the top of the symphysis").
+meta(w3191861_s538, qualifier, "often, an inch to the right of the mid-line").
+meta(w3191861_s538, value, 1).
+meta(w3191861_s538, unit, inch).
+meta(w3191861_s542, qualifier, "a little below, for each kidney").
+meta(w3191861_s545, qualifier, "left end approximately touches the lower limit of the spleen").
+meta(w3191861_s546, qualifier, behind).
+meta(w3191861_s549, qualifier, "second horizontal line").
+meta(w3191861_s549, order, 2).
+meta(w3191861_s550, qualifier, "drawn from its lowest point (tenth rib)").
+meta(w3191861_s552, qualifier, "lowest point").
+meta(w3191861_s554, qualifier, "upper part").
+meta(w3191861_s556, value, 1).
+meta(w3191861_s556, unit, inch).
+meta(w3191861_s556, qualifier, "an inch or so").
+meta(w3191861_s557, qualifier, roughly).
+meta(w3191861_s558, qualifier, "roughly, the lower ends").
+meta(w3191861_s559, qualifier, "roughly, the upper limit").
+meta(w3191861_s561, order, 3).
+meta(w3191861_s563, qualifier, "third horizontal line").
+meta(w3191861_s563, order, 3).
+meta(w3191861_s564, qualifier, "runs across between the two rough tubercles").
+meta(w3191861_s566, qualifier, "on the outer lip").
+meta(w3191861_s567, value, 2.5).
+meta(w3191861_s567, unit, inch).
+meta(w3191861_s567, qualifier, about).
+meta(w3191861_s568, qualifier, "the body of the vertebra").
+meta(w3191861_s569, qualifier, "through or just above").
+meta(w3191861_s572, qualifier, "where the small intestine joins the large intestine").
+meta(w3191861_s573, qualifier, "where the small intestine joins the large intestine").
+meta(w3191861_s576, qualifier, "vertical, one on each side").
+meta(w3191861_s580, qualifier, "starting point is midway").
+meta(w3191861_s581, qualifier, "starting point is midway").
+meta(w3191861_s584, reason, "the ileo-caecal valve is situated where it cuts the intertubercular line").
+meta(w3191861_s585, place, ileocecal_valve).
+meta(w3191861_s586, qualifier, "where the line cuts the intertubercular line").
+meta(w3191861_s590, value, 1).
+meta(w3191861_s590, unit, inch).
+meta(w3191861_s593, qualifier, "at the lower margin of the ribs, usually the ninth").
+meta(w3191861_s594, qualifier, "where the line meets the transpyloric line at the lower margin of the ribs, usually the ninth").
+meta(w3191861_s597, qualifier, "upper three-quarters of the line, to the inner edge of the colon").
+meta(w3191861_s600, qualifier, "lower limit").
+meta(w3191861_s601, value, 0.5).
+meta(w3191861_s601, unit, inch).
+meta(w3191861_s601, qualifier, "about half an inch above its upper limit").
+meta(w3191861_s605, qualifier, often).
+meta(w3191861_s621, qualifier, "upper row, right").
+meta(w3191861_s622, qualifier, "upper row, middle").
+meta(w3191861_s623, qualifier, "upper row, left").
+meta(w3191861_s624, qualifier, "middle row, right").
+meta(w3191861_s625, qualifier, "middle row, middle").
+meta(w3191861_s626, qualifier, "middle row, left").
+meta(w3191861_s627, qualifier, "lower row, right").
+meta(w3191861_s628, qualifier, "lower row, middle").
+meta(w3191861_s629, qualifier, "lower row, left").
+meta(w3191861_s666, place, right_iliac_fossa).
+meta(w3191861_s666, qualifier, "common site").
+meta(w3191861_s667, place, right_iliac_fossa).
+meta(w3191861_s667, qualifier, "common site").
+meta(w3191861_s674, reason, "most of the anatomical structures that will produce pain and tenderness in this region are not in fact in the concavity of the ileum").
+meta(w3191861_s676, qualifier, "in some mammals").
+meta(w3191861_s678, qualifier, suborder).
+meta(w3191861_s695, qualifier, "a series of upper plates").
+meta(w3191861_s696, qualifier, "a series of lower plates").
+meta(w3191861_s711, unit, segments).
+meta(w3191861_s711, qualifier, "in most orders of insects").
+meta(w3191861_s712, condition, "in the adult of most higher orders").
+meta(w3191861_s714, qualifier, "number of segments").
+meta(w3191861_s716, unit, segments).
+meta(w3191861_s716, qualifier, "only seven visible").
+meta(w3191861_s722, unit, segments).
+meta(w3191861_s722, qualifier, only).
+meta(w3191861_s738, order, 1).
+meta(w3191861_s740, qualifier, fused).
+meta(w3191861_s743, order, 2).
+meta(w3191861_s747, qualifier, "some ants, as an additional segment").
+meta(w3191861_s756, condition, "in adult form").
+meta(w3191861_s756, qualifier, "unlike other arthropods").
+meta(w3191861_s756, exception, "Protura and Archaeognatha have rudimentary or possibly rudimentary appendages").
+meta(w3191861_s759, qualifier, "leg-like, on the first three abdominal segments").
+meta(w3191861_s762, qualifier, "small and articulated, on the abdomen").
+meta(w3191861_s765, qualifier, "sometimes considered to be").
+meta(w3191861_s765, certainty, possible).
+meta(w3191861_s768, qualifier, many).
+meta(w3191861_s769, condition, "in the larva").
+meta(w3191861_s770, condition, "in the larva").
+meta(w3191861_s778, qualifier, "in addition to the prolegs").
+meta(w3191861_s788, qualifier, "used interchangeably in arachnids").
+meta(w3191861_s793, condition, "in arachnids").
+meta(w3191861_s794, condition, "in arachnids").
+meta(w3191861_s795, condition, "in arachnids").
 meta(w36808_s3, qualifier, "Latin name").
 meta(w36808_s4, qualifier, "Greek name (καρδία)").
 meta(w36808_s27, qualifier, "right and left pulmonary veins").
