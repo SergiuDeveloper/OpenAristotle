@@ -53,6 +53,7 @@ article(w40017873, "Diabetes").
 article(w63030231, "COVID-19").
 article(w152776, "Organ (biology)").
 article(w16831059, "Suicide").
+article(w168848, "Human skeleton").
 article(w1771587, "Pregnancy").
 article(w19019270, "Sexually transmitted infection").
 article(w19167679, "Virus").
@@ -39941,6 +39942,449 @@ stmt(w16831059_s1440, parasitic_infection, instance_of, disease).
 stmt(w16831059_s1441, animal_suicide, caused_by, fungal_infection).
 stmt(w16831059_s1443, animal_suicide, caused_by, disruption_of_social_tie).
 stmt(w16831059_s1444, disruption_of_social_tie, instance_of, event).
+stmt(w168848_s1, human_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s2, human_skeleton, definition, "The human skeleton is the internal framework of the human body.").
+stmt(w168848_s3, human_skeleton, also_known_as, "σκελετός").
+stmt(w168848_s4, human_skeleton, part_of, human_body).
+stmt(w168848_s6, human_skeleton, found_in, human).
+stmt(w168848_s8, human_skeleton, has_part, bone).
+stmt(w168848_s10, human_skeleton, count, 270).
+stmt(w168848_s11, human_skeleton, count, 206).
+stmt(w168848_s12, bone_count_decrease, caused_by, bone_fusion).
+stmt(w168848_s13, bone_count_decrease, instance_of, biological_process).
+stmt(w168848_s14, bone_fusion, instance_of, biological_process).
+stmt(w168848_s15, accessory_bone, instance_of, anatomical_structure).
+stmt(w168848_s16, accessory_bone, subclass_of, bone).
+stmt(w168848_s17, bone_mass, instance_of, measurement).
+stmt(w168848_s18, bone_mass, share_of_body_mass_percent, 14).
+stmt(w168848_s19, bone_mass, mass_kg, 10).
+stmt(w168848_s501, bone_mass, mass_kg, 11).
+stmt(w168848_s20, bone_mass, has_feature, "reaches maximum mass between the ages of 25 and 30").
+stmt(w168848_s21, human_skeleton, divided_into, axial_skeleton).
+stmt(w168848_s22, human_skeleton, divided_into, appendicular_skeleton).
+stmt(w168848_s23, axial_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s24, appendicular_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s25, appendicular_skeleton, attached_to, axial_skeleton).
+stmt(w168848_s26, human_skeleton, function, "Support").
+stmt(w168848_s27, human_skeleton, function, "Movement").
+stmt(w168848_s28, human_skeleton, function, "Protection").
+stmt(w168848_s29, human_skeleton, function, "Production of blood cells").
+stmt(w168848_s30, human_skeleton, function, "Storage of minerals").
+stmt(w168848_s31, human_skeleton, function, "Endocrine regulation").
+stmt(w168848_s32, human_skeleton, note, "The human skeleton performs six major functions.").
+stmt(w168848_s33, axial_skeleton, count, 80).
+stmt(w168848_s34, axial_skeleton, has_part, vertebral_column).
+stmt(w168848_s35, axial_skeleton, has_part, rib_cage).
+stmt(w168848_s36, axial_skeleton, has_part, skull).
+stmt(w168848_s37, axial_skeleton, has_part, skull_associated_bone).
+stmt(w168848_s38, vertebral_column, instance_of, anatomical_structure).
+stmt(w168848_s39, vertebral_column, also_known_as, "spinal column").
+stmt(w168848_s40, vertebral_column, also_known_as, "spine").
+stmt(w168848_s41, rib_cage, instance_of, anatomical_structure).
+stmt(w168848_s42, skull, instance_of, anatomical_structure).
+stmt(w168848_s43, skull_associated_bone, instance_of, anatomical_structure).
+stmt(w168848_s44, vertebral_column, count, 32).
+stmt(w168848_s500, vertebral_column, count, 34).
+stmt(w168848_s45, sacrum, part_of, vertebral_column).
+stmt(w168848_s46, coccyx, part_of, vertebral_column).
+stmt(w168848_s47, sacrum, instance_of, anatomical_structure).
+stmt(w168848_s48, coccyx, instance_of, anatomical_structure).
+stmt(w168848_s49, rib_cage, has_part, rib).
+stmt(w168848_s50, rib_cage, has_part, sternum).
+stmt(w168848_s51, rib, instance_of, anatomical_structure).
+stmt(w168848_s52, sternum, instance_of, anatomical_structure).
+stmt(w168848_s53, skull, count, 22).
+stmt(w168848_s54, skull_associated_bone, count, 7).
+stmt(w168848_s55, axial_skeleton, maintains, upright_posture).
+stmt(w168848_s56, upright_posture, instance_of, concept).
+stmt(w168848_s57, axial_skeleton, function, "Transmit the weight from the head, the trunk, and the upper extremities down to the lower extremities at the hip joints").
+stmt(w168848_s58, hip_joint, instance_of, anatomical_structure).
+stmt(w168848_s59, axial_skeleton, transmits_to, lower_limb).
+stmt(w168848_s60, ligament, supports, vertebral_column).
+stmt(w168848_s62, erector_spinae_muscle, supports, vertebral_column).
+stmt(w168848_s63, erector_spinae_muscle, used_for, "balance").
+stmt(w168848_s64, erector_spinae_muscle, instance_of, anatomical_structure).
+stmt(w168848_s65, appendicular_skeleton, count, 126).
+stmt(w168848_s66, appendicular_skeleton, has_part, shoulder_girdle).
+stmt(w168848_s67, appendicular_skeleton, has_part, upper_limb).
+stmt(w168848_s68, appendicular_skeleton, has_part, pelvis).
+stmt(w168848_s69, appendicular_skeleton, has_part, lower_limb).
+stmt(w168848_s70, shoulder_girdle, instance_of, anatomical_structure).
+stmt(w168848_s71, shoulder_girdle, also_known_as, "pectoral girdle").
+stmt(w168848_s72, upper_limb, instance_of, anatomical_structure).
+stmt(w168848_s73, upper_limb, also_known_as, "upper extremity").
+stmt(w168848_s74, pelvis, instance_of, anatomical_structure).
+stmt(w168848_s75, pelvis, also_known_as, "pelvic girdle").
+stmt(w168848_s76, lower_limb, instance_of, anatomical_structure).
+stmt(w168848_s77, lower_limb, also_known_as, "lower extremity").
+stmt(w168848_s78, appendicular_skeleton, enables, locomotion).
+stmt(w168848_s79, locomotion, instance_of, biological_process).
+stmt(w168848_s80, appendicular_skeleton, protects, digestive_organ).
+stmt(w168848_s81, appendicular_skeleton, protects, excretory_organ).
+stmt(w168848_s82, appendicular_skeleton, protects, reproductive_organ).
+stmt(w168848_s83, digestive_organ, instance_of, anatomical_structure).
+stmt(w168848_s84, excretory_organ, instance_of, anatomical_structure).
+stmt(w168848_s85, reproductive_organ, instance_of, anatomical_structure).
+stmt(w168848_s86, human_skeleton, supports, human_body).
+stmt(w168848_s87, human_skeleton, maintains, body_shape).
+stmt(w168848_s88, body_shape, instance_of, concept).
+stmt(w168848_s89, pelvis, supports, pelvic_structure).
+stmt(w168848_s90, pelvic_structure, instance_of, anatomical_structure).
+stmt(w168848_s91, rib_cage, prevents, lung_collapse).
+stmt(w168848_s92, costal_cartilage, prevents, lung_collapse).
+stmt(w168848_s93, intercostal_muscle, prevents, lung_collapse).
+stmt(w168848_s94, lung_collapse, instance_of, disease).
+stmt(w168848_s95, lung_collapse, affects, lung).
+stmt(w168848_s96, costal_cartilage, instance_of, anatomical_structure).
+stmt(w168848_s97, intercostal_muscle, instance_of, anatomical_structure).
+stmt(w168848_s100, joint, connects, bone).
+stmt(w168848_s101, joint, enables, movement).
+stmt(w168848_s102, movement, instance_of, biological_process).
+stmt(w168848_s103, ball_and_socket_joint, subclass_of, joint).
+stmt(w168848_s104, pivot_joint, subclass_of, joint).
+stmt(w168848_s105, ball_and_socket_joint, instance_of, anatomical_structure).
+stmt(w168848_s106, pivot_joint, instance_of, anatomical_structure).
+stmt(w168848_s107, ball_and_socket_joint, greater_range_of_movement_than, pivot_joint).
+stmt(w168848_s108, pivot_joint, located_in, neck).
+stmt(w168848_s110, movement, driven_by, skeletal_muscle).
+stmt(w168848_s112, skeletal_muscle, attached_to, human_skeleton).
+stmt(w168848_s113, movement, involves, skeletal_muscle).
+stmt(w168848_s114, movement, involves, bone).
+stmt(w168848_s115, movement, involves, joint).
+stmt(w168848_s116, nervous_system, regulates, movement).
+stmt(w168848_s118, bone_density_reduction, instance_of, biological_process).
+stmt(w168848_s119, bone_density_reduction, decreases, movement_agility).
+stmt(w168848_s120, bone_density_reduction, decreases, movement_dexterity).
+stmt(w168848_s121, movement_agility, instance_of, concept).
+stmt(w168848_s122, movement_dexterity, instance_of, concept).
+stmt(w168848_s123, bone_density_reduction, caused_by, shift_from_hunting_to_agriculture).
+stmt(w168848_s124, shift_from_hunting_to_agriculture, instance_of, event).
+stmt(w168848_s125, human_skeleton, protects, internal_organ).
+stmt(w168848_s127, skull, protects, brain).
+stmt(w168848_s129, vertebra, protects, spinal_cord).
+stmt(w168848_s130, vertebra, instance_of, anatomical_structure).
+stmt(w168848_s131, vertebra, part_of, vertebral_column).
+stmt(w168848_s133, rib_cage, protects, lung).
+stmt(w168848_s134, rib_cage, protects, heart).
+stmt(w168848_s135, rib_cage, protects, blood_vessel).
+stmt(w168848_s136, vertebral_column, protects, lung).
+stmt(w168848_s137, vertebral_column, protects, heart).
+stmt(w168848_s138, vertebral_column, protects, blood_vessel).
+stmt(w168848_s139, sternum, protects, lung).
+stmt(w168848_s140, sternum, protects, heart).
+stmt(w168848_s141, sternum, protects, blood_vessel).
+stmt(w168848_s144, haematopoiesis, instance_of, biological_process).
+stmt(w168848_s145, haematopoiesis, definition, "Haematopoiesis is the development of blood cells that takes place in the bone marrow.").
+stmt(w168848_s146, haematopoiesis, occurs_in, human_skeleton).
+stmt(w168848_s147, haematopoiesis, occurs_in, bone_marrow).
+stmt(w168848_s148, haematopoiesis, produces, blood_cell).
+stmt(w168848_s151, haematopoiesis, occurs_in, long_bone).
+stmt(w168848_s152, haematopoiesis, occurs_in, femur).
+stmt(w168848_s153, haematopoiesis, occurs_in, tibia).
+stmt(w168848_s154, haematopoiesis, occurs_in, pelvis).
+stmt(w168848_s155, haematopoiesis, occurs_in, cranium).
+stmt(w168848_s156, haematopoiesis, occurs_in, vertebra).
+stmt(w168848_s157, haematopoiesis, occurs_in, sternum).
+stmt(w168848_s158, long_bone, instance_of, anatomical_structure).
+stmt(w168848_s159, long_bone, subclass_of, bone).
+stmt(w168848_s160, femur, subclass_of, long_bone).
+stmt(w168848_s161, tibia, subclass_of, long_bone).
+stmt(w168848_s162, femur, instance_of, anatomical_structure).
+stmt(w168848_s163, tibia, instance_of, anatomical_structure).
+stmt(w168848_s164, cranium, instance_of, anatomical_structure).
+stmt(w168848_s167, bone_matrix, stores, calcium).
+stmt(w168848_s168, bone_matrix, role_in, calcium_metabolism).
+stmt(w168848_s169, bone_matrix, instance_of, anatomical_structure).
+stmt(w168848_s170, bone_matrix, part_of, bone).
+stmt(w168848_s172, calcium_metabolism, instance_of, biological_process).
+stmt(w168848_s173, bone_marrow, stores, iron).
+stmt(w168848_s174, bone_marrow, role_in, iron_metabolism).
+stmt(w168848_s176, iron_metabolism, instance_of, biological_process).
+stmt(w168848_s177, ferritin, stores, iron).
+stmt(w168848_s179, bone, note, "Bones are not entirely made of calcium, but a mixture of chondroitin sulfate and hydroxyapatite.").
+stmt(w168848_s180, bone, made_of, chondroitin_sulfate).
+stmt(w168848_s181, bone, made_of, hydroxyapatite).
+stmt(w168848_s182, chondroitin_sulfate, instance_of, chemical).
+stmt(w168848_s183, hydroxyapatite, instance_of, chemical).
+stmt(w168848_s184, hydroxyapatite, made_of, calcium).
+stmt(w168848_s185, hydroxyapatite, made_of, oxygen).
+stmt(w168848_s186, hydroxyapatite, made_of, phosphorus).
+stmt(w168848_s187, hydroxyapatite, made_of, hydrogen).
+stmt(w168848_s188, oxygen, instance_of, chemical).
+stmt(w168848_s189, phosphorus, instance_of, chemical).
+stmt(w168848_s190, hydrogen, instance_of, chemical).
+stmt(w168848_s191, chondroitin_sulfate, subclass_of, sugar).
+stmt(w168848_s192, sugar, instance_of, chemical).
+stmt(w168848_s193, chondroitin_sulfate, made_of, oxygen).
+stmt(w168848_s194, chondroitin_sulfate, made_of, carbon).
+stmt(w168848_s195, carbon, instance_of, chemical).
+stmt(w168848_s196, osteocalcin, released_by, bone_cell).
+stmt(w168848_s198, osteocalcin, subclass_of, hormone).
+stmt(w168848_s200, bone_cell, instance_of, cell_type).
+stmt(w168848_s201, osteocalcin, regulates, blood_sugar).
+stmt(w168848_s202, osteocalcin, regulates, fat_deposition).
+stmt(w168848_s204, blood_sugar, also_known_as, "glucose").
+stmt(w168848_s205, fat_deposition, instance_of, biological_process).
+stmt(w168848_s206, osteocalcin, increases, insulin_secretion).
+stmt(w168848_s207, osteocalcin, increases, insulin_sensitivity).
+stmt(w168848_s208, osteocalcin, increases, insulin_producing_cell).
+stmt(w168848_s209, osteocalcin, decreases, fat_store).
+stmt(w168848_s210, insulin_secretion, instance_of, biological_process).
+stmt(w168848_s212, insulin_producing_cell, instance_of, cell_type).
+stmt(w168848_s213, fat_store, instance_of, anatomical_structure).
+stmt(w168848_s214, sexual_dimorphism, instance_of, concept).
+stmt(w168848_s215, human_skeleton, less_sexually_dimorphic_than, primate_skeleton).
+stmt(w168848_s216, primate_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s217, primate_skeleton, found_in, primate).
+stmt(w168848_s218, primate, instance_of, organism).
+stmt(w168848_s219, human, subclass_of, primate).
+stmt(w168848_s220, sexual_dimorphism, observed_in, skull).
+stmt(w168848_s221, sexual_dimorphism, observed_in, dentition).
+stmt(w168848_s222, sexual_dimorphism, observed_in, long_bone).
+stmt(w168848_s223, sexual_dimorphism, observed_in, pelvis).
+stmt(w168848_s224, sexual_dimorphism, note, "These skeletal differences between the sexes are exhibited across human populations.").
+stmt(w168848_s225, dentition, instance_of, anatomical_structure).
+stmt(w168848_s226, female_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s227, male_skeleton, instance_of, anatomical_structure).
+stmt(w168848_s228, female_skeleton, subclass_of, human_skeleton).
+stmt(w168848_s229, male_skeleton, subclass_of, human_skeleton).
+stmt(w168848_s230, male_skeleton, larger_than, female_skeleton).
+stmt(w168848_s231, male_skeleton, more_robust_than, female_skeleton).
+stmt(w168848_s232, female_pelvis, differs_from, male_pelvis).
+stmt(w168848_s233, female_pelvis, instance_of, anatomical_structure).
+stmt(w168848_s234, male_pelvis, instance_of, anatomical_structure).
+stmt(w168848_s235, female_pelvis, subclass_of, pelvis).
+stmt(w168848_s236, male_pelvis, subclass_of, pelvis).
+stmt(w168848_s237, men, lacks, penile_bone).
+stmt(w168848_s238, penile_bone, found_in, primate).
+stmt(w168848_s239, penile_bone, instance_of, anatomical_structure).
+stmt(w168848_s242, sexual_dimorphism, observed_in, soft_tissue).
+stmt(w168848_s243, soft_tissue, instance_of, anatomical_structure).
+stmt(w168848_s244, sexual_dimorphism, evidence_gap, "It is not known whether or to what extent the skeletal sex differences are genetic or environmental.").
+stmt(w168848_s245, sexual_dimorphism, observed_in, median_nuchal_line).
+stmt(w168848_s246, sexual_dimorphism, observed_in, mastoid_process).
+stmt(w168848_s247, sexual_dimorphism, observed_in, supraorbital_margin).
+stmt(w168848_s248, sexual_dimorphism, observed_in, supraorbital_ridge).
+stmt(w168848_s249, sexual_dimorphism, observed_in, chin).
+stmt(w168848_s250, median_nuchal_line, instance_of, anatomical_structure).
+stmt(w168848_s251, mastoid_process, instance_of, anatomical_structure).
+stmt(w168848_s252, supraorbital_margin, instance_of, anatomical_structure).
+stmt(w168848_s253, supraorbital_ridge, instance_of, anatomical_structure).
+stmt(w168848_s254, chin, instance_of, anatomical_structure).
+stmt(w168848_s255, median_nuchal_line, part_of, skull).
+stmt(w168848_s256, mastoid_process, part_of, skull).
+stmt(w168848_s257, supraorbital_margin, part_of, skull).
+stmt(w168848_s258, supraorbital_ridge, part_of, skull).
+stmt(w168848_s259, chin, part_of, skull).
+stmt(w168848_s260, sexual_dimorphism, observed_in, canine_tooth).
+stmt(w168848_s261, canine_tooth, instance_of, anatomical_structure).
+stmt(w168848_s262, canine_tooth, part_of, dentition).
+stmt(w168848_s263, great_ape, instance_of, organism).
+stmt(w168848_s264, human, subclass_of, great_ape).
+stmt(w168848_s265, dentition, less_sexually_dimorphic_than, great_ape_dentition).
+stmt(w168848_s503, great_ape_dentition, instance_of, anatomical_structure).
+stmt(w168848_s504, great_ape_dentition, found_in, great_ape).
+stmt(w168848_s266, male_long_bone, larger_than, female_long_bone).
+stmt(w168848_s267, male_long_bone, more_robust_than, female_long_bone).
+stmt(w168848_s268, male_long_bone, instance_of, anatomical_structure).
+stmt(w168848_s269, female_long_bone, instance_of, anatomical_structure).
+stmt(w168848_s270, male_long_bone, subclass_of, long_bone).
+stmt(w168848_s271, female_long_bone, subclass_of, long_bone).
+stmt(w168848_s272, morphometric_analysis, assesses, sexual_dimorphism).
+stmt(w168848_s273, gross_morphological_analysis, assesses, sexual_dimorphism).
+stmt(w168848_s274, morphometric_analysis, instance_of, procedure).
+stmt(w168848_s275, gross_morphological_analysis, instance_of, procedure).
+stmt(w168848_s276, pelvis, superlative, most_sexually_dimorphic_human_bone).
+stmt(w168848_s277, sexual_dimorphism, observed_in, pelvic_cavity).
+stmt(w168848_s278, sexual_dimorphism, observed_in, ilium).
+stmt(w168848_s279, sexual_dimorphism, observed_in, greater_sciatic_notch).
+stmt(w168848_s280, sexual_dimorphism, observed_in, subpubic_angle).
+stmt(w168848_s282, ilium, instance_of, anatomical_structure).
+stmt(w168848_s283, greater_sciatic_notch, instance_of, anatomical_structure).
+stmt(w168848_s284, subpubic_angle, instance_of, measurement).
+stmt(w168848_s285, phenice_method, instance_of, procedure).
+stmt(w168848_s286, phenice_method, used_for, "determining the sex of an unidentified human skeleton").
+stmt(w168848_s287, phenice_method, performed_by, anthropologist).
+stmt(w168848_s288, phenice_method, accuracy_percent, 96).
+stmt(w168848_s502, phenice_method, accuracy_percent, 100).
+stmt(w168848_s289, anthropologist, instance_of, population_group).
+stmt(w168848_s290, female_pelvis, wider_than, male_pelvis).
+stmt(w168848_s291, pelvic_inlet, part_of, pelvis).
+stmt(w168848_s292, pelvic_inlet, instance_of, anatomical_structure).
+stmt(w168848_s293, female_sacrum, instance_of, anatomical_structure).
+stmt(w168848_s294, female_sacrum, subclass_of, sacrum).
+stmt(w168848_s295, female_sacrum, part_of, female_pelvis).
+stmt(w168848_s296, female_sacrum, shape, "curved inwards").
+stmt(w168848_s297, female_sacrum, role_in, childbirth).
+stmt(w168848_s299, skeletal_disorder, instance_of, disease).
+stmt(w168848_s300, skeletal_disorder, affects, human_skeleton).
+stmt(w168848_s301, skeletal_disorder, note, "There are many classified skeletal disorders.").
+stmt(w168848_s302, osteoporosis, subclass_of, skeletal_disorder).
+stmt(w168848_s303, scoliosis, subclass_of, skeletal_disorder).
+stmt(w168848_s306, scoliosis, definition, "Scoliosis is a side-to-side curve in the back or spine.").
+stmt(w168848_s307, scoliosis, affects, vertebral_column).
+stmt(w168848_s308, scoliosis, imaging_finding, "a pronounced \"C\" or \"S\" shape when viewed on an x-ray of the spine").
+stmt(w168848_s309, scoliosis, more_common_in, women).
+stmt(w168848_s310, scoliosis, occurs_during, adolescence).
+stmt(w168848_s311, adolescence, instance_of, concept).
+stmt(w168848_s313, arthritis, definition, "Arthritis is a disorder of the joints that involves inflammation of one or more joints.").
+stmt(w168848_s314, arthritis, affects, joint).
+stmt(w168848_s315, arthritis, involves, inflammation).
+stmt(w168848_s317, arthritis, has_symptom, painful_joint_movement).
+stmt(w168848_s318, arthritis, has_symptom, unusual_joint_movement).
+stmt(w168848_s319, arthritis, has_symptom, joint_immobility).
+stmt(w168848_s320, painful_joint_movement, instance_of, symptom).
+stmt(w168848_s321, unusual_joint_movement, instance_of, symptom).
+stmt(w168848_s322, joint_immobility, instance_of, symptom).
+stmt(w168848_s323, arthritis, note, "The symptoms of arthritis vary between types of arthritis.").
+stmt(w168848_s324, osteoarthritis, subclass_of, arthritis).
+stmt(w168848_s326, osteoarthritis, superlative, most_common_form_of_arthritis).
+stmt(w168848_s327, osteoarthritis, affects, joint).
+stmt(w168848_s328, osteoarthritis, damages, cartilage).
+stmt(w168848_s330, cartilage_degradation, instance_of, biological_process).
+stmt(w168848_s331, cartilage_degradation, caused_by, osteoarthritis).
+stmt(w168848_s332, cartilage_degradation, decreases, joint_mobility).
+stmt(w168848_s333, cartilage_degradation, decreases, joint_space).
+stmt(w168848_s334, joint_mobility, instance_of, measurement).
+stmt(w168848_s335, joint_space, instance_of, anatomical_structure).
+stmt(w168848_s336, osteoporosis, definition, "Osteoporosis is a disease of bone where there is reduced bone mineral density, increasing the likelihood of fractures.").
+stmt(w168848_s337, osteoporosis, affects, bone).
+stmt(w168848_s338, osteoporosis, decreases, bone_mineral_density).
+stmt(w168848_s340, osteoporosis, increases_risk_of, bone_fracture).
+stmt(w168848_s342, osteoporosis, has_criterion, "bone mineral density 2.5 standard deviations below peak bone mass, relative to the age and sex-matched average, as measured by dual energy X-ray absorptiometry").
+stmt(w168848_s343, osteoporosis, threshold_max, 2.5).
+stmt(w168848_s344, osteoporosis, defined_by, world_health_organization).
+stmt(w168848_s346, osteoporosis, diagnosed_by, dual_energy_x_ray_absorptiometry).
+stmt(w168848_s347, dual_energy_x_ray_absorptiometry, instance_of, diagnostic_test).
+stmt(w168848_s348, dual_energy_x_ray_absorptiometry, also_known_as, "DEXA scan").
+stmt(w168848_s349, dual_energy_x_ray_absorptiometry, measures, bone_mineral_density).
+stmt(w168848_s350, established_osteoporosis, subclass_of, osteoporosis).
+stmt(w168848_s351, established_osteoporosis, instance_of, disease).
+stmt(w168848_s352, established_osteoporosis, has_criterion, "the presence of a fragility fracture").
+stmt(w168848_s353, established_osteoporosis, involves, fragility_fracture).
+stmt(w168848_s354, fragility_fracture, instance_of, disease).
+stmt(w168848_s355, fragility_fracture, subclass_of, bone_fracture).
+stmt(w168848_s356, postmenopausal_osteoporosis, subclass_of, osteoporosis).
+stmt(w168848_s357, postmenopausal_osteoporosis, instance_of, disease).
+stmt(w168848_s358, postmenopausal_osteoporosis, definition, "Postmenopausal osteoporosis is osteoporosis in women after menopause.").
+stmt(w168848_s359, osteoporosis, more_common_in, postmenopausal_women).
+stmt(w168848_s361, osteoporosis, affects, men).
+stmt(w168848_s362, osteoporosis, affects, premenopausal_women).
+stmt(w168848_s363, premenopausal_women, instance_of, population_group).
+stmt(w168848_s364, osteoporosis, has_risk_factor, hormonal_disorder).
+stmt(w168848_s365, osteoporosis, has_risk_factor, chronic_disease).
+stmt(w168848_s366, osteoporosis, caused_by, smoking).
+stmt(w168848_s367, osteoporosis, caused_by, glucocorticoid).
+stmt(w168848_s368, hormonal_disorder, instance_of, disease).
+stmt(w168848_s369, chronic_disease, instance_of, disease).
+stmt(w168848_s372, osteoporosis, may_be_asymptomatic, "Osteoporosis usually has no symptoms until a fracture occurs.").
+stmt(w168848_s373, dual_energy_x_ray_absorptiometry, used_in, osteoporosis_risk_group).
+stmt(w168848_s374, osteoporosis_risk_group, instance_of, population_group).
+stmt(w168848_s375, osteoporosis_risk_group, described_as, "people with one or more risk factors, who have developed osteoporosis and are at risk of fracture").
+stmt(w168848_s376, smoking_cessation, recommended_for, osteoporosis).
+stmt(w168848_s377, alcohol_reduction, recommended_for, osteoporosis).
+stmt(w168848_s378, physical_exercise, recommended_for, osteoporosis).
+stmt(w168848_s379, healthy_diet, recommended_for, osteoporosis).
+stmt(w168848_s380, calcium_supplement, recommended_for, osteoporosis).
+stmt(w168848_s381, vitamin_d, recommended_for, osteoporosis).
+stmt(w168848_s382, bisphosphonate, treats, osteoporosis).
+stmt(w168848_s383, strontium_ranelate, treats, osteoporosis).
+stmt(w168848_s384, hormone_replacement_therapy, considers, osteoporosis).
+stmt(w168848_s389, calcium_supplement, instance_of, drug).
+stmt(w168848_s394, sushruta_samhita, instance_of, publication).
+stmt(w168848_s395, sushruta_samhita, originated_in, india).
+stmt(w168848_s397, sushruta_samhita, history, "Composed between the 6th century BCE and 5th century CE").
+stmt(w168848_s398, sushruta_samhita, claim, "There are 360 bones.").
+stmt(w168848_s399, salya_shastra_books, claim, "There are only 300 bones.").
+stmt(w168848_s400, salya_shastra_books, instance_of, publication).
+stmt(w168848_s401, salya_shastra_books, described_as, "books on Salya-Shastra (surgical science)").
+stmt(w168848_s402, salya_shastra, instance_of, concept).
+stmt(w168848_s403, salya_shastra, means, "surgical science").
+stmt(w168848_s404, sushruta_bone_count, instance_of, concept).
+stmt(w168848_s405, sushruta_bone_count, described_in, sushruta_samhita).
+stmt(w168848_s406, sushruta_bone_count, count, 300).
+stmt(w168848_s407, sushruta_bone_count, count, 120).
+stmt(w168848_s408, sushruta_bone_count, count, 117).
+stmt(w168848_s409, sushruta_bone_count, count, 63).
+stmt(w168848_s410, sushruta_bone_count, note, "The text explains how these subtotals were empirically verified.").
+stmt(w168848_s411, sushruta_school, differs_from, atreya_caraka_tradition).
+stmt(w168848_s412, sushruta_school, instance_of, organization).
+stmt(w168848_s413, atreya_caraka_tradition, instance_of, organization).
+stmt(w168848_s414, sushruta_bone_count, note, "The discussion shows that the Indian tradition nurtured diversity of thought.").
+stmt(w168848_s416, charaka_samhita, part_of, atreya_caraka_tradition).
+stmt(w168848_s417, bone_count_difference_between_schools, instance_of, concept).
+stmt(w168848_s418, bone_count_difference_between_schools, reason, "Charaka Samhita includes 32 tooth sockets in its count.").
+stmt(w168848_s419, bone_count_difference_between_schools, reason, "The schools differ on how and when to count a cartilage as bone.").
+stmt(w168848_s420, sushruta_school, classifies_as, "cartilage sometimes counted as bone, unlike modern anatomy").
+stmt(w168848_s421, atreya_caraka_tradition, classifies_as, "cartilage sometimes counted as bone, unlike modern anatomy").
+stmt(w168848_s422, study_of_bones, instance_of, concept).
+stmt(w168848_s423, study_of_bones, history, "In ancient Greece it started under Ptolemaic kings due to their link to Egypt.").
+stmt(w168848_s426, herophilos, pioneered, study_of_bones).
+stmt(w168848_s427, herophilos, instance_of, person).
+stmt(w168848_s428, herophilos, dissected, human_cadaver).
+stmt(w168848_s429, human_cadaver, instance_of, anatomical_structure).
+stmt(w168848_s430, alexandria, instance_of, place).
+stmt(w168848_s431, herophilos_works, instance_of, publication).
+stmt(w168848_s432, herophilos_works, written_by, herophilos).
+stmt(w168848_s433, herophilos_works, status, lost).
+stmt(w168848_s434, herophilos_works, cited_by, galen).
+stmt(w168848_s435, herophilos_works, cited_by, rufus_of_ephesus).
+stmt(w168848_s441, rufus_of_ephesus, instance_of, person).
+stmt(w168848_s442, galen, note, "Galen himself did little dissection.").
+stmt(w168848_s443, galen, influenced_by, marinus_of_alexandria).
+stmt(w168848_s444, marinus_of_alexandria, instance_of, person).
+stmt(w168848_s445, galen, observed, gladiator_cadaver).
+stmt(w168848_s446, galen, observed, animal).
+stmt(w168848_s447, gladiator_cadaver, instance_of, anatomical_structure).
+stmt(w168848_s448, animal, instance_of, organism).
+stmt(w168848_s449, katherine_park, instance_of, person).
+stmt(w168848_s450, dissection, instance_of, procedure).
+stmt(w168848_s451, dissection, history, "In medieval Europe dissection continued to be practiced.").
+stmt(w168848_s452, dissection, misconception, "Dissection was taboo in medieval Europe and thus completely banned.").
+stmt(w168848_s453, holy_autopsy, instance_of, procedure).
+stmt(w168848_s454, holy_autopsy, example, clare_of_montefalco).
+stmt(w168848_s455, clare_of_montefalco, instance_of, person).
+stmt(w168848_s456, holy_autopsy, supports, continued_medieval_dissection).
+stmt(w168848_s457, continued_medieval_dissection, instance_of, concept).
+stmt(w168848_s458, alexandria, known_for, anatomy).
+stmt(w168848_s459, anatomy, instance_of, concept).
+stmt(w168848_s460, ibn_zuhr, associated_with, anatomy).
+stmt(w168848_s461, ibn_zuhr, instance_of, person).
+stmt(w168848_s462, chinese_understanding_of_skeleton, instance_of, concept).
+stmt(w168848_s463, chinese_understanding_of_skeleton, described_as, "divergent, as the closest corresponding concept in the medicinal system seems to be the meridians").
+stmt(w168848_s464, chinese_understanding_of_skeleton, similar_to, meridian).
+stmt(w168848_s465, meridian, instance_of, concept).
+stmt(w168848_s466, surgery, performed_by, hua_tuo).
+stmt(w168848_s468, hua_tuo, instance_of, person).
+stmt(w168848_s469, chinese_understanding_of_skeleton, note, "Given that Hua Tuo regularly performed surgery, there may be some distance between medical theory and actual understanding.").
+stmt(w168848_s470, human_skeleton, studied_by, leonardo_da_vinci).
+stmt(w168848_s472, leonardo_skeleton_studies, instance_of, publication).
+stmt(w168848_s473, leonardo_skeleton_studies, created_by, leonardo_da_vinci).
+stmt(w168848_s474, leonardo_skeleton_studies, status, unpublished).
+stmt(w168848_s475, dissection, performed_by, renaissance_artist).
+stmt(w168848_s476, renaissance_artist, instance_of, population_group).
+stmt(w168848_s477, dissection, performed_by, antonio_del_pollaiuolo).
+stmt(w168848_s478, antonio_del_pollaiuolo, instance_of, person).
+stmt(w168848_s479, muscle, studied_by, renaissance_artist).
+stmt(w168848_s481, modern_anatomy, founded_by, vesalius).
+stmt(w168848_s482, modern_anatomy, instance_of, concept).
+stmt(w168848_s483, vesalius, instance_of, person).
+stmt(w168848_s484, de_humani_corporis_fabrica, written_by, vesalius).
+stmt(w168848_s485, de_humani_corporis_fabrica, instance_of, publication).
+stmt(w168848_s486, de_humani_corporis_fabrica, depicts, human_skeleton).
+stmt(w168848_s487, de_humani_corporis_fabrica, depicts, body_part).
+stmt(w168848_s488, body_part, instance_of, anatomical_structure).
+stmt(w168848_s489, de_humani_corporis_fabrica, corrected, galenic_theory).
+stmt(w168848_s490, galenic_theory, instance_of, concept).
+stmt(w168848_s491, galenic_theory, proposed_by, galen).
+stmt(w168848_s492, lower_jaw, count, 1).
+stmt(w168848_s493, lower_jaw, historical_belief, "The lower jaw was held to be two bones instead of a single bone.").
+stmt(w168848_s494, lower_jaw, instance_of, anatomical_structure).
+stmt(w168848_s495, human_skeleton, studied_by, alessandro_achillini).
+stmt(w168848_s496, alessandro_achillini, instance_of, person).
+stmt(w168848_s497, santa_muerte, instance_of, concept).
+stmt(w168848_s498, santa_muerte, described_as, "a death goddess or folk saint").
+stmt(w168848_s499, santa_muerte, represented_as, human_skeleton).
 stmt(w1771587_s2, pregnancy, name, "Pregnancy").
 stmt(w1771587_s3, pregnancy, definition, "Pregnancy is the time during which one or more offspring gestates inside a woman's uterus.").
 stmt(w1771587_s4, pregnancy, also_known_as, gestation).
@@ -40229,7 +40673,6 @@ stmt(w1771587_s319, teenage_pregnancy, subclass_of, pregnancy).
 stmt(w1771587_s320, teenage_pregnancy, also_known_as, adolescent_pregnancy).
 stmt(w1771587_s321, teenage_pregnancy, also_known_as, "adolescent pregnancy").
 stmt(w1771587_s322, adolescent_pregnancy, instance_of, concept).
-stmt(w1771587_s323, adolescence, instance_of, concept).
 stmt(w1771587_s324, adolescence, definition, "Adolescence is the period between the ages of 10 and 19 years.").
 stmt(w1771587_s326, world_health_organization, also_known_as, "WHO").
 stmt(w1771587_s327, adolescence, age_min_years, 10).
@@ -42843,7 +43286,6 @@ stmt(w19167679_s3, virus, definition, "A virus is a submicroscopic infectious ag
 stmt(w19167679_s4, virus, replicates_in, living_cell).
 stmt(w19167679_s5, living_cell, instance_of, cell_type).
 stmt(w19167679_s6, virus, infects, animal).
-stmt(w19167679_s7, animal, instance_of, organism).
 stmt(w19167679_s8, virus, infects, plant).
 stmt(w19167679_s10, virus, infects, microorganism).
 stmt(w19167679_s12, virus, infects, bacterium).
@@ -46227,7 +46669,6 @@ stmt(w19356_s1778, two_continua_model, example, "People with optimal mental heal
 stmt(w19356_s1779, psychopathology_in_non_human_primates, instance_of, concept).
 stmt(w19356_s1780, psychopathology_in_non_human_primates, studied_since, 1950).
 stmt(w19356_s1782, chimpanzee, abnormal_behavioral_patterns_count, 20).
-stmt(w19356_s1783, great_ape, instance_of, organism).
 stmt(w19356_s1784, great_ape, has_symptom, stereotypy).
 stmt(w19356_s1785, stereotypy, instance_of, symptom).
 stmt(w19356_s1786, great_ape, has_symptom, self_mutilation).
@@ -49096,7 +49537,6 @@ stmt(w23312_s1270, mecillinam, related_to, penicillin).
 stmt(w23312_s1271, carbapenem, related_to, penicillin).
 stmt(w23312_s1272, cephalosporin, related_to, penicillin).
 stmt(w23312_s1273, penicillin, made_from, sugar).
-stmt(w23312_s1274, sugar, instance_of, chemical).
 stmt(w23312_s1275, penicillium_rubens, produces, penicillin).
 stmt(w23312_s1276, penicillin, instance_of, secondary_metabolite).
 stmt(w23312_s1277, secondary_metabolite, instance_of, concept).
@@ -49130,7 +49570,6 @@ stmt(w23312_s1305, alkaline_ph, overrides, glucose_repression).
 stmt(w23312_s1306, glucose_repression, instance_of, biological_process).
 stmt(w23312_s1307, phosphate, instance_of, chemical).
 stmt(w23312_s1308, phosphate, decreases, penicillin_production).
-stmt(w23312_s1309, oxygen, instance_of, chemical).
 stmt(w23312_s1310, oxygen, decreases, penicillin_production).
 stmt(w23312_s1311, ammonium, instance_of, chemical).
 stmt(w23312_s1312, ammonium, decreases, penicillin_production).
@@ -49214,8 +49653,6 @@ stmt(w242621_s8, sternum, example_of, fused_bone).
 stmt(w242621_s10, anatomical_variation, instance_of, concept).
 stmt(w242621_s11, adult_human_skeleton, varies_by, age).
 stmt(w242621_s12, adult_human_skeleton, varies_by, anatomical_variation).
-stmt(w242621_s13, axial_skeleton, instance_of, anatomical_structure).
-stmt(w242621_s14, appendicular_skeleton, instance_of, anatomical_structure).
 stmt(w242621_s15, adult_human_skeleton, divided_into, axial_skeleton).
 stmt(w242621_s16, adult_human_skeleton, divided_into, appendicular_skeleton).
 stmt(w242621_s17, axial_skeleton, count, 80).
@@ -49226,13 +49663,11 @@ stmt(w242621_s21, unpaired_bones, instance_of, concept).
 stmt(w242621_s22, unpaired_bones, count, 34).
 stmt(w242621_s23, standard_list_of_206_bones, instance_of, concept).
 stmt(w242621_s24, standard_list_of_206_bones, definition, "The list of 206 bones in the adult skeleton can be subdivided into the axial skeleton (80 bones) and the appendicular skeleton (126 bones).").
-stmt(w242621_s25, accessory_bone, instance_of, anatomical_structure).
 stmt(w242621_s26, sesamoid_bone, instance_of, anatomical_structure).
 stmt(w242621_s27, sesamoid_bone, example_of, accessory_bone).
 stmt(w242621_s28, accessory_bone, excluded_from, standard_list_of_206_bones).
 stmt(w242621_s29, infant_skeleton, instance_of, anatomical_structure).
 stmt(w242621_s30, infant_skeleton, count, 270).
-stmt(w242621_s31, bone_fusion, instance_of, biological_process).
 stmt(w242621_s32, normal_human_development, instance_of, biological_process).
 stmt(w242621_s33, bone_fusion, occurs_during, normal_human_development).
 stmt(w242621_s35, bone_fusion, occurs_during, childhood).
@@ -49293,20 +49728,15 @@ stmt(w242621_s91, abnormally_low_bone_count, caused_by, oligodactyly).
 stmt(w242621_s92, head, instance_of, anatomical_structure).
 stmt(w242621_s93, thorax, instance_of, anatomical_structure).
 stmt(w242621_s94, thorax, also_known_as, "Chest").
-stmt(w242621_s95, vertebral_column, instance_of, anatomical_structure).
 stmt(w242621_s96, vertebral_column, also_known_as, "Spine").
 stmt(w242621_s97, head, part_of, axial_skeleton).
 stmt(w242621_s98, thorax, part_of, axial_skeleton).
 stmt(w242621_s99, vertebral_column, part_of, axial_skeleton).
-stmt(w242621_s100, upper_limb, instance_of, anatomical_structure).
-stmt(w242621_s101, lower_limb, instance_of, anatomical_structure).
 stmt(w242621_s102, pelvic_girdle, instance_of, anatomical_structure).
-stmt(w242621_s103, shoulder_girdle, instance_of, anatomical_structure).
 stmt(w242621_s104, upper_limb, part_of, appendicular_skeleton).
 stmt(w242621_s105, lower_limb, part_of, appendicular_skeleton).
 stmt(w242621_s106, pelvic_girdle, part_of, appendicular_skeleton).
 stmt(w242621_s107, shoulder_girdle, part_of, appendicular_skeleton).
-stmt(w242621_s108, skull, instance_of, anatomical_structure).
 stmt(w242621_s109, skull, count, 22).
 stmt(w242621_s110, head, count, 29).
 stmt(w242621_s111, middle_ear_bones, instance_of, anatomical_structure).
@@ -49390,10 +49820,8 @@ stmt(w242621_s188, stapes, instance_of, anatomical_structure).
 stmt(w242621_s189, stapes, count, 2).
 stmt(w242621_s190, stapes, part_of, middle_ear_bones).
 stmt(w242621_s191, stapes, listed_in, standard_list_of_206_bones).
-stmt(w242621_s192, rib_cage, instance_of, anatomical_structure).
 stmt(w242621_s193, rib_cage, count, 25).
 stmt(w242621_s194, rib_cage, part_of, thorax).
-stmt(w242621_s195, sternum, instance_of, anatomical_structure).
 stmt(w242621_s196, sternum, count, 1).
 stmt(w242621_s197, sternum, part_of, rib_cage).
 stmt(w242621_s198, sternum, listed_in, standard_list_of_206_bones).
@@ -49406,7 +49834,6 @@ stmt(w242621_s204, xiphoid_process, part_of, sternum).
 stmt(w242621_s205, parts_of_sternum, instance_of, concept).
 stmt(w242621_s206, parts_of_sternum, count, 3).
 stmt(w242621_s207, parts_of_sternum, part_of, sternum).
-stmt(w242621_s208, rib, instance_of, anatomical_structure).
 stmt(w242621_s209, ribs, instance_of, anatomical_structure).
 stmt(w242621_s210, ribs, count, 24).
 stmt(w242621_s211, ribs, part_of, rib_cage).
@@ -49420,14 +49847,12 @@ stmt(w242621_s218, cervical_rib, occurs_in, some_people).
 stmt(w242621_s219, vertebrae, instance_of, anatomical_structure).
 stmt(w242621_s220, vertebrae, count, 24).
 stmt(w242621_s221, vertebrae, part_of, vertebral_column).
-stmt(w242621_s222, sacrum, instance_of, anatomical_structure).
 stmt(w242621_s223, sacrum, count, 1).
 stmt(w242621_s224, sacrum, part_of, vertebral_column).
 stmt(w242621_s225, sacrum, listed_in, standard_list_of_206_bones).
 stmt(w242621_s226, fused_vertebrae_of_sacrum, instance_of, anatomical_structure).
 stmt(w242621_s227, fused_vertebrae_of_sacrum, count, 5).
 stmt(w242621_s228, fused_vertebrae_of_sacrum, part_of, sacrum).
-stmt(w242621_s229, coccyx, instance_of, anatomical_structure).
 stmt(w242621_s230, coccyx, also_known_as, "tailbone").
 stmt(w242621_s231, coccyx, count, 1).
 stmt(w242621_s232, coccyx, part_of, vertebral_column).
@@ -49455,7 +49880,6 @@ stmt(w242621_s253, thoracic_vertebrae, part_of, vertebrae).
 stmt(w242621_s254, lumbar_vertebrae, instance_of, anatomical_structure).
 stmt(w242621_s255, lumbar_vertebrae, count, 5).
 stmt(w242621_s256, lumbar_vertebrae, part_of, vertebrae).
-stmt(w242621_s257, pelvis, instance_of, anatomical_structure).
 stmt(w242621_s258, pelvic_spine, instance_of, anatomical_structure).
 stmt(w242621_s259, pelvic_spine, part_of, pelvis).
 stmt(w242621_s260, sacrum, part_of, pelvic_spine).
@@ -49471,7 +49895,6 @@ stmt(w242621_s269, hip_bone, listed_in, standard_list_of_206_bones).
 stmt(w242621_s270, parts_of_hip_bone, instance_of, concept).
 stmt(w242621_s271, parts_of_hip_bone, count, 3).
 stmt(w242621_s272, parts_of_hip_bone, part_of, hip_bone).
-stmt(w242621_s273, ilium, instance_of, anatomical_structure).
 stmt(w242621_s274, ilium, count, 2).
 stmt(w242621_s275, ilium, part_of, hip_bone).
 stmt(w242621_s276, ischium, instance_of, anatomical_structure).
@@ -49597,7 +50020,6 @@ stmt(w242621_s397, foot, count, 26).
 stmt(w242621_s398, foot, part_of, lower_limb).
 stmt(w242621_s399, feet, instance_of, anatomical_structure).
 stmt(w242621_s400, feet, count, 52).
-stmt(w242621_s401, femur, instance_of, anatomical_structure).
 stmt(w242621_s402, femur, count, 2).
 stmt(w242621_s403, femur, part_of, bones_of_thigh_knee_and_leg).
 stmt(w242621_s404, femur, listed_in, standard_list_of_206_bones).
@@ -49605,7 +50027,6 @@ stmt(w242621_s405, patella, instance_of, anatomical_structure).
 stmt(w242621_s406, patella, count, 2).
 stmt(w242621_s407, patella, part_of, bones_of_thigh_knee_and_leg).
 stmt(w242621_s408, patella, listed_in, standard_list_of_206_bones).
-stmt(w242621_s409, tibia, instance_of, anatomical_structure).
 stmt(w242621_s410, tibia, count, 2).
 stmt(w242621_s411, tibia, part_of, bones_of_thigh_knee_and_leg).
 stmt(w242621_s412, tibia, listed_in, standard_list_of_206_bones).
@@ -50118,7 +50539,6 @@ stmt(w25107_s502, anterior_horn_cell, located_in, ventral_grey_matter).
 stmt(w25107_s503, ventral_grey_matter, instance_of, anatomical_structure).
 stmt(w25107_s504, ventral_grey_matter, part_of, spinal_cord).
 stmt(w25107_s505, anterior_horn_cell, function, "Responsible for movement of the muscles, including those of the trunk, limbs and the intercostal muscles.").
-stmt(w25107_s506, intercostal_muscle, instance_of, anatomical_structure).
 stmt(w25107_s507, spinal_polio, has_mechanism, nerve_cell_inflammation).
 stmt(w25107_s508, nerve_cell_inflammation, instance_of, biological_process).
 stmt(w25107_s509, wallerian_degeneration, caused_by, spinal_neuron_death).
@@ -53456,7 +53876,6 @@ stmt(w28764_s577, serotonin, ki_nm, 4.32).
 stmt(w28764_s578, v_5_ht1b_receptor, regulates, vasoconstriction).
 stmt(w28764_s579, v_5_ht1b_receptor, regulates, aggression).
 stmt(w28764_s580, v_5_ht1b_receptor, decreases, bone_mass).
-stmt(w28764_s581, bone_mass, instance_of, measurement).
 stmt(w28764_s582, v_5_ht1b_receptor, instance_of, autoreceptor).
 stmt(w28764_s583, autoreceptor, instance_of, concept).
 stmt(w28764_s584, serotonin, ki_nm, 5.03).
@@ -53686,7 +54105,6 @@ stmt(w28764_s834, blood_serotonin_level, instance_of, measurement).
 stmt(w28764_s835, blood_serotonin_level, predictor_of, low_bone_density).
 stmt(w28764_s836, low_bone_density, instance_of, measurement).
 stmt(w28764_s837, serotonin, produced_in, bone_cell).
-stmt(w28764_s838, bone_cell, instance_of, cell_type).
 stmt(w28764_s839, serotonin, acts_on, bone_cell).
 stmt(w28764_s840, v_5_ht2b_receptor, increases, bone_mass).
 stmt(w28764_s841, v_5_ht2c_receptor, increases, bone_mass).
@@ -58673,7 +59091,6 @@ stmt(w3191861_s37, thoracic_diaphragm, also_known_as, "diaphragm").
 stmt(w3191861_s38, pelvic_brim, instance_of, anatomical_structure).
 stmt(w3191861_s39, pelvic_brim, definition, "The pelvic brim is the edge of the pelvic inlet and stretches from the lumbosacral joint to the pubic symphysis.").
 stmt(w3191861_s40, pelvic_brim, part_of, pelvic_inlet).
-stmt(w3191861_s41, pelvic_inlet, instance_of, anatomical_structure).
 stmt(w3191861_s42, pelvic_brim, extends_to, lumbosacral_joint).
 stmt(w3191861_s43, pelvic_brim, extends_to, pubic_symphysis).
 stmt(w3191861_s44, lumbosacral_joint, instance_of, anatomical_structure).
@@ -58809,7 +59226,6 @@ stmt(w3191861_s194, transverse_abdominal_muscle, originates_in, costal_cartilage
 stmt(w3191861_s195, transverse_abdominal_muscle, originates_in, iliac_crest).
 stmt(w3191861_s196, transverse_abdominal_muscle, originates_in, thoracolumbar_fascia).
 stmt(w3191861_s197, inguinal_ligament, instance_of, anatomical_structure).
-stmt(w3191861_s198, costal_cartilage, instance_of, anatomical_structure).
 stmt(w3191861_s199, thoracolumbar_fascia, instance_of, anatomical_structure).
 stmt(w3191861_s200, transverse_abdominal_muscle, attaches_to, conjoint_tendon).
 stmt(w3191861_s201, transverse_abdominal_muscle, attaches_to, xiphoid_process).
@@ -61080,7 +61496,6 @@ stmt(w36808_s1933, galenic_doctrine, dominated, academic_community).
 stmt(w36808_s1934, academic_community, instance_of, population_group).
 stmt(w36808_s1935, andreas_vesalius, instance_of, person).
 stmt(w36808_s1936, de_humani_corporis_fabrica, written_by, andreas_vesalius).
-stmt(w36808_s1937, de_humani_corporis_fabrica, instance_of, publication).
 stmt(w36808_s1938, de_humani_corporis_fabrica, written_by, andreas_vesalius).
 stmt(w36808_s1939, de_humani_corporis_fabrica, year, 1543).
 stmt(w36808_s1940, de_humani_corporis_fabrica, described_as, "Vesalius's magnum opus").
@@ -62735,7 +63150,6 @@ stmt(w3726299_s377, extremity_injury, caused_by, motor_vehicle_crash).
 stmt(w3726299_s378, extremity_examination, instance_of, procedure).
 stmt(w3726299_s379, blunt_extremity_trauma, diagnosed_by, extremity_examination).
 stmt(w3726299_s380, extremity_examination, assesses, soft_tissue).
-stmt(w3726299_s381, soft_tissue, instance_of, anatomical_structure).
 stmt(w3726299_s382, extremity_examination, assesses, nerve).
 stmt(w3726299_s384, extremity_examination, assesses, blood_vessel).
 stmt(w3726299_s386, extremity_examination, assesses, bone).
@@ -62814,7 +63228,6 @@ stmt(w3726299_s464, blunt_pelvic_trauma, affects, iliac_artery).
 stmt(w3726299_s465, iliac_artery, instance_of, anatomical_structure).
 stmt(w3726299_s466, blunt_pelvic_trauma, affects, urinary_tract).
 stmt(w3726299_s468, blunt_pelvic_trauma, affects, reproductive_organ).
-stmt(w3726299_s469, reproductive_organ, instance_of, anatomical_structure).
 stmt(w3726299_s470, blunt_pelvic_trauma, affects, rectum).
 stmt(w3726299_s472, blunt_pelvic_trauma, has_complication, pelvic_fracture).
 stmt(w3726299_s473, pelvic_fracture, instance_of, disease).
@@ -65832,7 +66245,6 @@ stmt(w490620_s393, occipital_lobe, function, "Visual reception, visual-spatial p
 stmt(w490620_s394, occipital_lobe, regulates, visual_perception).
 stmt(w490620_s395, occipital_lobe, regulates, visual_spatial_ability).
 stmt(w490620_s396, occipital_lobe, regulates, movement).
-stmt(w490620_s397, movement, instance_of, biological_process).
 stmt(w490620_s398, occipital_lobe, regulates, colour_recognition).
 stmt(w490620_s399, colour_recognition, instance_of, biological_process).
 stmt(w490620_s400, cuneus, instance_of, anatomical_structure).
@@ -66286,7 +66698,6 @@ stmt(w490620_s886, corticospinal_tract, passes_through, spinal_cord).
 stmt(w490620_s888, cranial_nerve, carries, movement).
 stmt(w490620_s889, gross_movement, instance_of, biological_process).
 stmt(w490620_s890, gross_movement, subclass_of, movement).
-stmt(w490620_s891, locomotion, instance_of, biological_process).
 stmt(w490620_s892, locomotion, subclass_of, gross_movement).
 stmt(w490620_s893, gross_movement, generated_in, motor_cortex).
 stmt(w490620_s894, motor_cortex, part_count, 3).
@@ -67712,7 +68123,6 @@ stmt(w54176_s49, blood, part_of, human_body).
 stmt(w54176_s51, lymphatic_vessel, part_of, human_body).
 stmt(w54176_s53, lymph, part_of, human_body).
 stmt(w54176_s55, human_body, studied_by, anatomy).
-stmt(w54176_s56, anatomy, instance_of, concept).
 stmt(w54176_s57, human_body, studied_by, physiology).
 stmt(w54176_s58, physiology, instance_of, concept).
 stmt(w54176_s59, human_body, studied_by, histology).
@@ -67736,12 +68146,10 @@ stmt(w54176_s83, oxygen, share_of_body_mass_percent, 65.0).
 stmt(w54176_s84, oxygen, share_of_body_atoms_percent, 24.0).
 stmt(w54176_s85, oxygen, also_known_as, "O").
 stmt(w54176_s86, human_body, contains, carbon).
-stmt(w54176_s87, carbon, instance_of, chemical).
 stmt(w54176_s88, carbon, share_of_body_mass_percent, 18.5).
 stmt(w54176_s89, carbon, share_of_body_atoms_percent, 12.0).
 stmt(w54176_s90, carbon, also_known_as, "C").
 stmt(w54176_s91, human_body, contains, hydrogen).
-stmt(w54176_s92, hydrogen, instance_of, chemical).
 stmt(w54176_s93, hydrogen, share_of_body_mass_percent, 9.5).
 stmt(w54176_s94, hydrogen, share_of_body_atoms_percent, 62.0).
 stmt(w54176_s95, hydrogen, also_known_as, "H").
@@ -67755,7 +68163,6 @@ stmt(w54176_s103, calcium, share_of_body_mass_percent, 1.5).
 stmt(w54176_s104, calcium, share_of_body_atoms_percent, 0.22).
 stmt(w54176_s105, calcium, also_known_as, "Ca").
 stmt(w54176_s106, human_body, contains, phosphorus).
-stmt(w54176_s107, phosphorus, instance_of, chemical).
 stmt(w54176_s108, phosphorus, share_of_body_mass_percent, 1.0).
 stmt(w54176_s109, phosphorus, share_of_body_atoms_percent, 0.22).
 stmt(w54176_s110, phosphorus, also_known_as, "P").
@@ -68134,7 +68541,6 @@ stmt(w54176_s588, lymph, definition, "Lymph is the fluid found in between cells.
 stmt(w54176_s589, lymphatic_system, similar_to, circulatory_system).
 stmt(w54176_s591, musculoskeletal_system, subclass_of, organ_system).
 stmt(w54176_s592, human_skeleton, part_of, musculoskeletal_system).
-stmt(w54176_s593, human_skeleton, instance_of, anatomical_structure).
 stmt(w54176_s594, muscle, part_of, musculoskeletal_system).
 stmt(w54176_s595, bone, part_of, human_skeleton).
 stmt(w54176_s596, ligament, part_of, human_skeleton).
@@ -68417,7 +68823,6 @@ stmt(w54176_s956, limb, connects, torso).
 stmt(w54176_s957, head, connects, torso).
 stmt(w54176_s958, neck, connects, torso).
 stmt(w54176_s959, human_skeleton, determines, body_shape).
-stmt(w54176_s960, body_shape, instance_of, concept).
 stmt(w54176_s961, human_skeleton, made_from, bone).
 stmt(w54176_s962, human_skeleton, made_from, cartilage).
 stmt(w54176_s963, human_skeleton, surrounded_by, adipose_tissue).
@@ -68572,7 +68977,6 @@ stmt(w54176_s1139, health_professional, learns_from, demonstration).
 stmt(w54176_s1140, demonstration, instance_of, concept).
 stmt(w54176_s1141, medical_student, learns_from, dissection).
 stmt(w54176_s1142, medical_student, instance_of, population_group).
-stmt(w54176_s1143, dissection, instance_of, procedure).
 stmt(w54176_s1144, dental_student, learns_from, dissection).
 stmt(w54176_s1145, dental_student, instance_of, population_group).
 stmt(w54176_s1146, dissection, uses, cadaver).
@@ -69449,7 +69853,6 @@ stmt(w55584_s901, aphorisms, instance_of, publication).
 stmt(w55584_s902, gout, not_observed_in, eunuchs).
 stmt(w55584_s903, eunuchs, instance_of, population_group).
 stmt(w55584_s904, gout, not_observed_in, premenopausal_women).
-stmt(w55584_s905, premenopausal_women, instance_of, population_group).
 stmt(w55584_s906, gout, described_by, aulus_cornelius_celsus).
 stmt(w55584_s907, aulus_cornelius_celsus, instance_of, person).
 stmt(w55584_s908, gout, associated_with, alcohol).
@@ -70316,7 +70719,6 @@ stmt(w57330_s905, realdo_colombo, instance_of, person).
 stmt(w57330_s906, padua, instance_of, place).
 stmt(w57330_s907, pulmonary_circulation, discovered_by, realdo_colombo).
 stmt(w57330_s908, vesalius, succeeded_by, realdo_colombo).
-stmt(w57330_s909, vesalius, instance_of, person).
 stmt(w57330_s911, english_physician, instance_of, population_group).
 stmt(w57330_s912, hieronymus_fabricius, instance_of, person).
 stmt(w57330_s913, exercitatio_anatomica_de_motu_cordis_et_sanguinis_in_animalibus, instance_of, publication).
@@ -77114,6 +77516,7 @@ wikidata(aleppo, "Q41183").
 wikidata(alertness, "Q1423044").
 wikidata(aleut, "Q191710").
 wikidata(alexander_fleming, "Q37064").
+wikidata(alexandria, "Q87").
 wikidata(alexithymia, "Q1129046").
 wikidata(algae, "Q37868").
 wikidata(algeria, "Q262").
@@ -77300,6 +77703,7 @@ wikidata(anterograde_amnesia, "Q572111").
 wikidata(anthracycline, "Q417589").
 wikidata(anthrax, "Q129104").
 wikidata(anthropause, "Q102596055").
+wikidata(anthropologist, "Q4773904").
 wikidata(anti_psychiatry, "Q582667").
 wikidata(antiandrogen, "Q574820").
 wikidata(antiarrhythmic_drug, "Q241549").
@@ -77644,6 +78048,7 @@ wikidata(bainbridge_reflex, "Q633600").
 wikidata(balance_disorder, "Q3540864").
 wikidata(bali, "Q3125978").
 wikidata(balkans, "Q23522").
+wikidata(ball_and_socket_joint, "Q1507124").
 wikidata(balloon_catheter, "Q1106192").
 wikidata(balneotherapy, "Q2016490").
 wikidata(balo_concentric_sclerosis, "Q1783645").
@@ -78069,6 +78474,8 @@ wikidata(calcium, "Q706").
 wikidata(calcium_carbonate, "Q23767").
 wikidata(calcium_channel, "Q15322916").
 wikidata(calcium_channel_blocker, "Q421700").
+wikidata(calcium_metabolism, "Q910704").
+wikidata(calcium_supplement, "Q28403082").
 wikidata(caldifarciminota, "Q140577645").
 wikidata(california, "Q99").
 wikidata(calorie_restriction, "Q1332886").
@@ -78094,6 +78501,7 @@ wikidata(candidiasis, "Q273510").
 wikidata(canine_distemper, "Q601037").
 wikidata(canine_influenza, "Q2040895").
 wikidata(canine_parvovirus, "Q2931887").
+wikidata(canine_tooth, "Q19625").
 wikidata(canine_transmissible_venereal_tumor, "Q1779250").
 wikidata(cannabidiol, "Q422917").
 wikidata(cannabinoid, "Q422936").
@@ -78386,6 +78794,7 @@ wikidata(children, "Q7569").
 wikidata(chile, "Q298").
 wikidata(chills, "Q2260058").
 wikidata(chimpanzee, "Q4126704").
+wikidata(chin, "Q82714").
 wikidata(china, "Q148").
 wikidata(china_floods_1931, "Q1150973").
 wikidata(chinese_center_for_disease_control_and_prevention, "Q5100405").
@@ -78499,6 +78908,7 @@ wikidata(citrus, "Q81513").
 wikidata(civil_penalty, "Q5124675").
 wikidata(civil_unrest, "Q686984").
 wikidata(cladribine, "Q414030").
+wikidata(clare_of_montefalco, "Q271780").
 wikidata(clarithromycin, "Q118551").
 wikidata(classic_autism, "Q1104126").
 wikidata(classical_planet, "Q1135397").
@@ -78787,6 +79197,7 @@ wikidata(cranial_nerve, "Q180454").
 wikidata(cranial_nerve_nucleus, "Q1620205").
 wikidata(cranial_neural_crest, "Q5182130").
 wikidata(cranial_vault, "Q3563467").
+wikidata(cranium, "Q13147").
 wikidata(crayfish, "Q1211742").
 wikidata(crazy_paving, "Q5183294").
 wikidata(cre_recombinase, "Q908966").
@@ -78970,6 +79381,7 @@ wikidata(denitrification, "Q742637").
 wikidata(denmark, "Q35").
 wikidata(denosumab, "Q408283").
 wikidata(dense_breast_tissue, "Q109535915").
+wikidata(dentition, "Q641973").
 wikidata(deoxycholic_acid, "Q425680").
 wikidata(deoxynivalenol, "Q420518").
 wikidata(dependent_origination, "Q522046").
@@ -79471,6 +79883,7 @@ wikidata(equine_influenza, "Q1753787").
 wikidata(erasistratus, "Q377781").
 wikidata(erdosteine, "Q3731252").
 wikidata(erectile_dysfunction, "Q184674").
+wikidata(erector_spinae_muscle, "Q774933").
 wikidata(erenumab, "Q28209017").
 wikidata(ergometrine, "Q424508").
 wikidata(ergot, "Q6445454").
@@ -80145,6 +80558,7 @@ wikidata(great_cardiac_vein, "Q2886255").
 wikidata(great_cerebral_vein, "Q585980").
 wikidata(great_saphenous_vein, "Q543323").
 wikidata(great_vessels, "Q5600417").
+wikidata(greater_sciatic_notch, "Q5600912").
 wikidata(greece, "Q41").
 wikidata(greek_mythology, "Q34726").
 wikidata(green_algae, "Q271844").
@@ -80188,6 +80602,7 @@ wikidata(h5n8, "Q6030277").
 wikidata(habit, "Q1299714").
 wikidata(habit_reversal_training, "Q1566908").
 wikidata(hadith, "Q234343").
+wikidata(haematopoiesis, "Q919283").
 wikidata(haemocyanin, "Q407688").
 wikidata(haemodynamic_response, "Q1981408").
 wikidata(haemoglobin, "Q43041").
@@ -80361,6 +80776,7 @@ wikidata(hereditary_elliptocytosis, "Q2298020").
 wikidata(hereditary_spherocytosis, "Q541244").
 wikidata(hermann_nothnagel, "Q73361").
 wikidata(heroin, "Q60168").
+wikidata(herophilos, "Q312500").
 wikidata(herophilus, "Q312500").
 wikidata(herpes_simplex, "Q6473911").
 wikidata(herpesviridae, "Q149348").
@@ -80473,6 +80889,7 @@ wikidata(hpa_axis, "Q1369123").
 wikidata(hpv_infection, "Q184627").
 wikidata(hpv_vaccine, "Q900189").
 wikidata(hspa1a, "Q18027337").
+wikidata(hua_tuo, "Q31749").
 wikidata(huanan_seafood_market, "Q83264280").
 wikidata(hubei, "Q46862").
 wikidata(hugging, "Q328703").
@@ -80902,6 +81319,7 @@ wikidata(iron_deficiency_anemia, "Q954674").
 wikidata(iron_homeostasis, "Q5925744").
 wikidata(iron_lung, "Q1313477").
 wikidata(iron_man_3, "Q209538").
+wikidata(iron_metabolism, "Q5925744").
 wikidata(iron_overload, "Q2025687").
 wikidata(iron_supplement, "Q769796").
 wikidata(irradiation, "Q2737837").
@@ -81302,6 +81720,7 @@ wikidata(loins, "Q1574029").
 wikidata(london, "Q84").
 wikidata(london_hospital, "Q7374421").
 wikidata(loneliness, "Q223270").
+wikidata(long_bone, "Q1512017").
 wikidata(long_covid, "Q100732653").
 wikidata(long_qt_syndrome, "Q653924").
 wikidata(long_term_memory, "Q18601").
@@ -81331,6 +81750,7 @@ wikidata(low_protein_diet, "Q17067874").
 wikidata(low_residue_diet, "Q3455086").
 wikidata(low_salt_diet, "Q2068354").
 wikidata(low_sodium_diet, "Q2068354").
+wikidata(lower_jaw, "Q16370").
 wikidata(lower_motor_neuron, "Q3916640").
 wikidata(lsd, "Q23118").
 wikidata(lubazodone, "Q6695106").
@@ -82590,6 +83010,7 @@ wikidata(penicillinase, "Q311379").
 wikidata(penicillium, "Q843136").
 wikidata(penicillium_chrysogenum, "Q137155").
 wikidata(penicillium_rubens, "Q60969184").
+wikidata(penile_bone, "Q835986").
 wikidata(penile_cancer, "Q1342955").
 wikidata(penile_discharge, "Q5803863").
 wikidata(penile_prosthesis, "Q2069010").
@@ -82686,6 +83107,7 @@ wikidata(phencyclidine, "Q407324").
 wikidata(phenelzine, "Q1747559").
 wikidata(phenethylamine, "Q407411").
 wikidata(phenformin, "Q753100").
+wikidata(phenice_method, "Q17054381").
 wikidata(phenobarbital, "Q407241").
 wikidata(phenol, "Q130336").
 wikidata(phenotype, "Q104053").
@@ -82773,6 +83195,7 @@ wikidata(pituitary_gland, "Q156871").
 wikidata(pivampicillin, "Q3122143").
 wikidata(pivka, "Q3501699").
 wikidata(pivmecillinam, "Q418086").
+wikidata(pivot_joint, "Q1474177").
 wikidata(pizotifen, "Q413784").
 wikidata(placebo, "Q269829").
 wikidata(placenta, "Q1212935").
@@ -83005,6 +83428,7 @@ wikidata(primary_motor_cortex, "Q18707").
 wikidata(primary_polydipsia, "Q929963").
 wikidata(primary_progressive_aphasia, "Q18767").
 wikidata(primary_sclerosing_cholangitis, "Q1058608").
+wikidata(primate, "Q7380").
 wikidata(primate_evolution, "Q3138136").
 wikidata(prime_minister_of_hungary, "Q3315094").
 wikidata(prime_minister_of_the_united_kingdom, "Q14211").
@@ -83562,6 +83986,7 @@ wikidata(sanatorium, "Q46124").
 wikidata(sanbo, "Q11355480").
 wikidata(sanger_sequencing, "Q181940").
 wikidata(sanitation, "Q949149").
+wikidata(santa_muerte, "Q2031359").
 wikidata(santhara, "Q3450786").
 wikidata(sarcoidosis, "Q193894").
 wikidata(sarcoma, "Q223911").
@@ -83735,6 +84160,7 @@ wikidata(sexual_anhedonia, "Q7458756").
 wikidata(sexual_assault, "Q673281").
 wikidata(sexual_behavior, "Q608").
 wikidata(sexual_desire, "Q1107654").
+wikidata(sexual_dimorphism, "Q181497").
 wikidata(sexual_dysfunction, "Q1137463").
 wikidata(sexual_intercourse, "Q5873").
 wikidata(sexual_obsession, "Q7458802").
@@ -84221,6 +84647,7 @@ wikidata(supportive_care, "Q621558").
 wikidata(supportive_psychotherapy, "Q7644630").
 wikidata(suprachiasmatic_nucleus, "Q1156516").
 wikidata(supramarginal_gyrus, "Q1528202").
+wikidata(supraorbital_ridge, "Q331321").
 wikidata(suprapubic_aspiration, "Q7644739").
 wikidata(suprasternal_notch, "Q461113").
 wikidata(supraventricular_tachycardia, "Q1598909").
@@ -84768,6 +85195,7 @@ wikidata(upper_limb, "Q841423").
 wikidata(upper_limbs, "Q841423").
 wikidata(upper_motor_neuron, "Q3875059").
 wikidata(upper_respiratory_tract_infection, "Q2622199").
+wikidata(upright_posture, "Q135474416").
 wikidata(uranium, "Q1098").
 wikidata(urate, "Q105522").
 wikidata(urate_oxidase, "Q18057009").
@@ -84904,6 +85332,7 @@ wikidata(verapamil, "Q410291").
 wikidata(verbal_memory, "Q7920941").
 wikidata(vermis, "Q3078809").
 wikidata(verrucomicrobiota, "Q25228461").
+wikidata(vertebra, "Q180323").
 wikidata(vertebral_artery, "Q516546").
 wikidata(vertebral_column, "Q482853").
 wikidata(vertebrate, "Q25241").
@@ -110410,6 +110839,222 @@ meta(w16831059_s1433, qualifier, "anecdotal reports").
 meta(w16831059_s1437, qualifier, "thought to cause unintentional self-killing").
 meta(w16831059_s1439, qualifier, "infection by certain parasites or fungi").
 meta(w16831059_s1443, qualifier, "such as the ending of a long association with an owner and thus not accepting food from another individual").
+meta(w168848_s3, qualifier, "Greek name").
+meta(w168848_s10, unit, bones).
+meta(w168848_s10, qualifier, about).
+meta(w168848_s10, condition, "at birth").
+meta(w168848_s11, unit, bones).
+meta(w168848_s11, qualifier, about).
+meta(w168848_s11, condition, "by adulthood").
+meta(w168848_s11, exception, "not counting accessory bones").
+meta(w168848_s12, qualifier, "some bones fuse together between birth and adulthood").
+meta(w168848_s18, qualifier, about).
+meta(w168848_s19, low, 10).
+meta(w168848_s19, high, 11).
+meta(w168848_s19, qualifier, "about, lower end of the range").
+meta(w168848_s19, population, "an average person").
+meta(w168848_s501, low, 10).
+meta(w168848_s501, high, 11).
+meta(w168848_s501, qualifier, "about, upper end of the range").
+meta(w168848_s501, population, "an average person").
+meta(w168848_s20, low, 25).
+meta(w168848_s20, high, 30).
+meta(w168848_s20, unit, years).
+meta(w168848_s33, unit, bones).
+meta(w168848_s35, qualifier, "the non-cartilage parts").
+meta(w168848_s44, unit, bones).
+meta(w168848_s44, qualifier, at_least).
+meta(w168848_s44, condition, "depending on the number of elements in sacrum and coccyx").
+meta(w168848_s500, unit, bones).
+meta(w168848_s500, qualifier, at_most).
+meta(w168848_s500, condition, "depending on the number of elements in sacrum and coccyx").
+meta(w168848_s49, value, 12).
+meta(w168848_s49, unit, pairs).
+meta(w168848_s53, unit, bones).
+meta(w168848_s54, unit, bones).
+meta(w168848_s54, claimed_by, some_sources).
+meta(w168848_s54, qualifier, "added to the 22 skull bones by some sources").
+meta(w168848_s59, qualifier, "weight of the head, the trunk and the upper extremities").
+meta(w168848_s59, place, hip_joint).
+meta(w168848_s60, qualifier, "many ligaments").
+meta(w168848_s65, unit, bones).
+meta(w168848_s80, qualifier, "the major organs").
+meta(w168848_s81, qualifier, "the major organs").
+meta(w168848_s82, qualifier, "the major organs").
+meta(w168848_s89, qualifier, "provides a floor, with associated ligaments and muscles").
+meta(w168848_s101, qualifier, "some allow a wider range of movement than others").
+meta(w168848_s107, qualifier, "the pivot joint at the neck").
+meta(w168848_s112, qualifier, "at various sites on bones").
+meta(w168848_s116, qualifier, "coordinates muscles, bones and joints").
+meta(w168848_s119, certainty, probable).
+meta(w168848_s119, qualifier, "it is believed").
+meta(w168848_s119, condition, "in prehistoric times").
+meta(w168848_s120, certainty, probable).
+meta(w168848_s120, qualifier, "it is believed").
+meta(w168848_s120, condition, "in prehistoric times").
+meta(w168848_s123, qualifier, significant).
+meta(w168848_s125, qualifier, "helps to protect many vital internal organs from being damaged").
+meta(w168848_s135, qualifier, "major blood vessels").
+meta(w168848_s138, qualifier, "major blood vessels").
+meta(w168848_s141, qualifier, "major blood vessels").
+meta(w168848_s151, population, children).
+meta(w168848_s151, qualifier, "primarily, in the marrow").
+meta(w168848_s152, population, children).
+meta(w168848_s152, qualifier, "in the marrow").
+meta(w168848_s153, population, children).
+meta(w168848_s153, qualifier, "in the marrow").
+meta(w168848_s154, population, adults).
+meta(w168848_s154, qualifier, mainly).
+meta(w168848_s155, population, adults).
+meta(w168848_s155, qualifier, mainly).
+meta(w168848_s156, population, adults).
+meta(w168848_s156, qualifier, mainly).
+meta(w168848_s157, population, adults).
+meta(w168848_s157, qualifier, mainly).
+meta(w168848_s173, qualifier, "in ferritin").
+meta(w168848_s177, place, bone_marrow).
+meta(w168848_s181, value, 70).
+meta(w168848_s181, unit, percent).
+meta(w168848_s184, value, 39.8).
+meta(w168848_s184, unit, percent_by_mass).
+meta(w168848_s185, value, 41.4).
+meta(w168848_s185, unit, percent_by_mass).
+meta(w168848_s186, value, 18.5).
+meta(w168848_s186, unit, percent_by_mass).
+meta(w168848_s187, value, 0.2).
+meta(w168848_s187, unit, percent_by_mass).
+meta(w168848_s193, qualifier, primarily).
+meta(w168848_s194, qualifier, primarily).
+meta(w168848_s201, qualifier, "contributes to the regulation").
+meta(w168848_s202, qualifier, "contributes to the regulation").
+meta(w168848_s208, qualifier, "the number of cells").
+meta(w168848_s215, qualifier, "that of many other primate species").
+meta(w168848_s220, qualifier, "subtle differences in morphology").
+meta(w168848_s221, qualifier, "subtle differences in morphology").
+meta(w168848_s222, qualifier, "subtle differences in morphology").
+meta(w168848_s223, qualifier, "subtle differences in morphology").
+meta(w168848_s230, qualifier, "in general, comparing corresponding elements").
+meta(w168848_s230, condition, "within a given population").
+meta(w168848_s231, qualifier, "in general, comparing corresponding elements").
+meta(w168848_s231, condition, "within a given population").
+meta(w168848_s232, reason, "to facilitate childbirth").
+meta(w168848_s237, qualifier, "unlike most primates").
+meta(w168848_s238, qualifier, "most primates, but not humans").
+meta(w168848_s242, qualifier, "highly pronounced in some areas, whereas differences tend to be limited in the skeleton").
+meta(w168848_s260, qualifier, "dental dimorphism centers on the canine teeth, but is not nearly as pronounced as in the other great apes").
+meta(w168848_s265, qualifier, "not nearly as pronounced as in the other great apes").
+meta(w168848_s266, qualifier, generally).
+meta(w168848_s266, condition, "within a given population").
+meta(w168848_s267, qualifier, "often, at the muscle attachment sites").
+meta(w168848_s267, reason, "reflects a difference in overall muscle mass and development between sexes").
+meta(w168848_s272, place, long_bone).
+meta(w168848_s272, qualifier, commonly).
+meta(w168848_s273, place, long_bone).
+meta(w168848_s273, qualifier, commonly).
+meta(w168848_s277, qualifier, "size and shape").
+meta(w168848_s278, qualifier, "size and shape").
+meta(w168848_s279, qualifier, "size and shape").
+meta(w168848_s286, qualifier, commonly).
+meta(w168848_s288, low, 96).
+meta(w168848_s288, high, 100).
+meta(w168848_s288, qualifier, "lower end of the range").
+meta(w168848_s288, population, "some populations").
+meta(w168848_s502, low, 96).
+meta(w168848_s502, high, 100).
+meta(w168848_s502, qualifier, "upper end of the range").
+meta(w168848_s502, population, "some populations").
+meta(w168848_s290, qualifier, "in the pelvic inlet and throughout the pelvis").
+meta(w168848_s290, reason, "to allow for childbirth").
+meta(w168848_s296, reason, "to give the child a \"funnel\" that assists its pathway from the uterus to the birth canal").
+meta(w168848_s302, qualifier, "one of the most common").
+meta(w168848_s303, qualifier, common).
+meta(w168848_s308, qualifier, often).
+meta(w168848_s309, qualifier, "most common with females").
+meta(w168848_s310, qualifier, "most apparent then").
+meta(w168848_s317, certainty, possible).
+meta(w168848_s318, certainty, possible).
+meta(w168848_s318, qualifier, "joints may move in unusual directions").
+meta(w168848_s319, certainty, possible).
+meta(w168848_s319, qualifier, "may be immobile completely").
+meta(w168848_s327, qualifier, "both the larger and smaller joints").
+meta(w168848_s328, qualifier, "cartilage in the affected joints will degrade, soften and wear away").
+meta(w168848_s333, qualifier, "the space between bones where cartilage should be").
+meta(w168848_s342, claimed_by, world_health_organization).
+meta(w168848_s342, population, women).
+meta(w168848_s343, unit, standard_deviations_below_peak_bone_mass).
+meta(w168848_s343, qualifier, "bone mineral density").
+meta(w168848_s343, claimed_by, world_health_organization).
+meta(w168848_s343, population, women).
+meta(w168848_s352, claimed_by, world_health_organization).
+meta(w168848_s359, qualifier, "most common").
+meta(w168848_s361, certainty, possible).
+meta(w168848_s361, condition, "in the presence of particular hormonal disorders and other chronic diseases or as a result of smoking and medications").
+meta(w168848_s362, certainty, possible).
+meta(w168848_s362, condition, "in the presence of particular hormonal disorders and other chronic diseases or as a result of smoking and medications").
+meta(w168848_s364, population, "men and premenopausal women").
+meta(w168848_s364, qualifier, "particular hormonal disorders").
+meta(w168848_s365, population, "men and premenopausal women").
+meta(w168848_s366, population, "men and premenopausal women").
+meta(w168848_s366, certainty, possible).
+meta(w168848_s367, population, "men and premenopausal women").
+meta(w168848_s367, certainty, possible).
+meta(w168848_s367, qualifier, "medications, specifically glucocorticoids").
+meta(w168848_s373, qualifier, "often done").
+meta(w168848_s373, reason, "osteoporosis usually has no symptoms until a fracture occurs").
+meta(w168848_s378, qualifier, regularly).
+meta(w168848_s380, certainty, possible).
+meta(w168848_s380, qualifier, "may also be advised").
+meta(w168848_s381, certainty, possible).
+meta(w168848_s381, qualifier, "may also be advised").
+meta(w168848_s382, qualifier, "may be included when medication is used").
+meta(w168848_s383, qualifier, "may be included when medication is used").
+meta(w168848_s384, qualifier, "may be one factor considered when commencing the therapy").
+meta(w168848_s384, certainty, possible).
+meta(w168848_s398, value, 360).
+meta(w168848_s398, unit, bones).
+meta(w168848_s399, value, 300).
+meta(w168848_s399, unit, bones).
+meta(w168848_s406, unit, bones).
+meta(w168848_s406, qualifier, total).
+meta(w168848_s407, unit, bones).
+meta(w168848_s407, place, "the extremities (e.g. hands, legs)").
+meta(w168848_s408, unit, bones).
+meta(w168848_s408, place, "the pelvic area, sides, back, abdomen and breast").
+meta(w168848_s409, unit, bones).
+meta(w168848_s409, place, "the neck and upwards").
+meta(w168848_s411, qualifier, "reached its own conclusions on the count of bones").
+meta(w168848_s418, value, 32).
+meta(w168848_s418, unit, tooth_sockets).
+meta(w168848_s418, qualifier, partly).
+meta(w168848_s419, qualifier, partly).
+meta(w168848_s426, qualifier, "is credited to be the pioneer of the field").
+meta(w168848_s428, place, alexandria).
+meta(w168848_s434, qualifier, often).
+meta(w168848_s435, qualifier, often).
+meta(w168848_s443, qualifier, "relied on the work of others like him").
+meta(w168848_s451, claimed_by, katherine_park).
+meta(w168848_s452, claimed_by, katherine_park).
+meta(w168848_s458, qualifier, "continued as a center of anatomy under Islamic rule").
+meta(w168848_s460, qualifier, "a notable figure under Islamic rule").
+meta(w168848_s463, certainty, probable).
+meta(w168848_s464, qualifier, "closest corresponding concept").
+meta(w168848_s464, certainty, probable).
+meta(w168848_s466, qualifier, regularly).
+meta(w168848_s469, certainty, possible).
+meta(w168848_s474, condition, "in his time").
+meta(w168848_s475, qualifier, "many artists").
+meta(w168848_s475, reason, "for better understanding of the body").
+meta(w168848_s477, qualifier, "the first artist to do so").
+meta(w168848_s479, qualifier, "concentrated mostly on the muscles").
+meta(w168848_s481, qualifier, "is regarded as the founder").
+meta(w168848_s486, qualifier, "many illustrations").
+meta(w168848_s489, qualifier, "some theories dating from Galen").
+meta(w168848_s492, unit, bones).
+meta(w168848_s492, claimed_by, vesalius).
+meta(w168848_s493, claimed_by, galen).
+meta(w168848_s495, qualifier, "contributed to its further understanding").
+meta(w168848_s499, year, 1797).
+meta(w168848_s499, qualifier, "as early as").
 meta(w1771587_s11, qualifier, "the offspring gestates inside the woman's uterus").
 meta(w1771587_s41, qualifier, "sign of early pregnancy").
 meta(w1771587_s60, qualifier, about).
